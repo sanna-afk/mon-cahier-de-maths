@@ -46,6 +46,9 @@ button,.btn{font:inherit}
 @media(max-width:560px){.nav .srch span{display:none}.nav .srch{padding:0 12px}.top .wrap{padding-block:5px;row-gap:2px}}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}.skip:focus{top:10px}
 #contenu:focus{outline:none}
+span.rad{display:inline-block!important;color:inherit!important;font-size:inherit!important;position:relative;margin-left:.62em;padding:0 .05em 0 .04em;border-top:.075em solid currentColor;line-height:1.15}
+span.rad::before{content:"";position:absolute;right:100%;top:-.075em;height:1.3em;width:.62em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 100' preserveAspectRatio='none'%3E%3Cpath d='M1 58 L13 51 L30 90 L56 0 L62 0 L62 5.8 L60 5.8 L33.5 100 L27.5 100 L11.5 59 L4 63.5 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 100' preserveAspectRatio='none'%3E%3Cpath d='M1 58 L13 51 L30 90 L56 0 L62 0 L62 5.8 L60 5.8 L33.5 100 L27.5 100 L11.5 59 L4 63.5 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+@media (forced-colors:active){span.rad::before{background:CanvasText}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hsearch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;max-width:520px}
 .hsearch input{flex:1 1 160px;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -616,6 +619,12 @@ const qb=$("qb");let qbTo=null;
 const qbShow=()=>{qb.hidden=!qbTo||scrollY<300};
 addEventListener("scroll",()=>requestAnimationFrame(qbShow),{passive:true});
 document.querySelectorAll(".mail").forEach(e=>{const r=x=>[...x].reverse().join(""),m=r(e.dataset.u)+String.fromCharCode(64)+r(e.dataset.d),l=document.createElement("a");l.href="mailto:"+m;l.textContent=m;e.replaceChildren(l)});
+/* Racine carrée : un vrai radical, dont la barre couvre le nombre (√45, √(36 + 64)). */
+const radify=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())if(w.currentNode.nodeValue.includes("√"))L.push(w.currentNode);
+  for(const t of L){const v=t.nodeValue,re=/√(\([^()]*\)|\d+(?:,\d+)?|[A-Za-z])/g,f=document.createDocumentFragment();let i=0,m;
+    while((m=re.exec(v))){f.append(v.slice(i,m.index));const h=document.createElement("span");h.className="vh";h.textContent="racine carrée de ";const r=document.createElement("span");r.className="rad";r.textContent=m[1].startsWith("(")?m[1].slice(1,-1):m[1];f.append(h,r);i=re.lastIndex}
+    if(i){f.append(v.slice(i));t.replaceWith(f)}}};
+new MutationObserver(ms=>{for(const x of ms)for(const n of x.addedNodes)if(n.nodeType===1||n.nodeType===3)radify(n.nodeType===1?n:n.parentNode)}).observe($("contenu"),{childList:true,subtree:true});radify($("contenu"));
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));let m,view="accueil",cur="";
   if(h==="niveaux-choix"){view="accueil"}
