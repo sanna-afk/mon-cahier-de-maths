@@ -238,6 +238,12 @@ a.lv:hover{border-color:var(--k)}
 .ch button{flex:1 1 140px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}
 .ch button[data-v="1"][aria-pressed=true]{background:var(--c4);border-color:var(--c4);color:#fff}
 .ch button[data-v="2"][aria-pressed=true]{background:var(--c5);border-color:var(--c5);color:#fff}
+.adv:empty{display:none}.adv{margin-top:12px;padding:12px 14px;border-radius:10px;border:1.5px dashed var(--k);background:var(--bg)}
+.adv p{margin:0 0 6px}.adv .go{margin-top:8px}.adv .open,.bilan .pto{min-height:44px;padding:0 14px;font-size:15px}
+.advt{font-size:14.5px;color:var(--soft)}.advok{color:var(--k);font-weight:500;margin:0!important}
+.adv:has(.advok){border-style:solid;padding:8px 14px}
+.bilan .pto{display:inline-flex;align-items:center;border-radius:10px;border:1.5px solid var(--k);color:var(--k);text-decoration:none;font-weight:500}
+.plan{padding-left:22px;margin:0}.plan li{margin:6px 0}
 .bilan{margin-top:28px;padding-top:18px;border-top:2px solid var(--ink)}.bilan h2{font-size:24px;margin-bottom:8px}
 .bravo{font-size:18px;font-weight:500;color:var(--c4)}
 .todo{padding-left:20px}.todo li{margin:8px 0}.todo span{color:var(--soft);font-size:15px}
@@ -380,20 +386,23 @@ function point(k,n){
    <div class="bar" aria-hidden="true"><i id="pbar"></i></div><p class="pcount" id="pcount"></p>
    <ol class="qs">${it.map(([s,q,a],i)=>`<li class="q" data-i="${i}"><p class="sk">${s}${cpOf(id,i)?` <span class="cpt">Compétence : ${cpOf(id,i)}</span>`:""}</p><p class="qq"><b>${i+1}.</b> ${q}</p>
      <button type="button" class="rep" aria-expanded="false">Voir la réponse</button><div class="ans" hidden>${a}</div>
-     <div class="ch" role="group" aria-label="Mon choix pour la question ${i+1}"><button type="button" data-v="1">Je sais faire</button><button type="button" data-v="2">À revoir</button></div></li>`).join("")}</ol>
+     <div class="ch" role="group" aria-label="Mon choix pour la question ${i+1}"><button type="button" data-v="1">Je sais faire</button><button type="button" data-v="2">À revoir</button></div><div class="adv" aria-live="polite"></div></li>`).join("")}</ol>
    <section class="bilan" id="bilan" aria-live="polite"></section>
    <p class="reset"><button type="button" id="again">Tout recommencer</button></p>
   </div></div>`;
+  const P=`${k}/ch${pad(n)}/`,doc=(f,t,lab)=>`<a class="open" target="_blank" rel="noopener" href="${P}${f}.pdf" data-id="${P}${f}" data-t="${t}">${lab}</a>`;
+  const advFor=r=>`<p><b>Pour retravailler :</b> ${r[3]}.</p><p class="advt">${r[4].length?"Relis d'abord la réponse ci-dessus, puis le passage du cours. Refais ensuite l'exercice sur ton cahier sans regarder, et vérifie avec le corrigé.":"Relis d'abord la réponse ci-dessus, puis la partie du cours indiquée. Refais ensuite la question sur ton cahier sans regarder."}</p><div class="go">${r[4].map(f=>doc(`fiche${f}`,`Fiche d'exercices ${f}`,`Fiche ${f}`)).join("")}${doc("cours","Cours complet","Cours")}${r[4].length?doc("corriges","Corrigés des fiches 1 et 2","Corrigés"):""}</div>`;
   const draw=()=>{const s=aeStat(id);
     $("pbar").style.width=(100*(s.ok+s.rv)/s.tot)+"%";$("pcount").textContent=`${s.ok+s.rv} réponse${s.ok+s.rv>1?"s":""} sur ${s.tot}`;
-    document.querySelectorAll("#v-point .q").forEach(li=>{const i=+li.dataset.i;li.querySelectorAll(".ch button").forEach(bt=>bt.setAttribute("aria-pressed",st[i]===+bt.dataset.v?"true":"false"));li.dataset.v=st[i]||""});
+    document.querySelectorAll("#v-point .q").forEach(li=>{const i=+li.dataset.i;li.querySelectorAll(".ch button").forEach(bt=>bt.setAttribute("aria-pressed",st[i]===+bt.dataset.v?"true":"false"));li.dataset.v=st[i]||"";const ad=li.querySelector(".adv");if(st[i]===2){if(!ad.innerHTML)ad.innerHTML=advFor(it[i])}else ad.innerHTML=st[i]===1?'<p class="advok">✓ Noté : je sais faire.</p>':""});
     const rv=it.map((r,i)=>[r,i]).filter(([,i])=>st[i]===2);
     let h="";
-    if(!s.done)h=`<h2>Mon bilan</h2><p>Le bilan s'affiche quand j'ai répondu aux ${s.tot} questions.</p>`;
-    else if(!rv.length)h=`<h2>Mon bilan</h2><p class="bravo">Bravo ! Je sais faire tout ce qui est demandé dans ce chapitre. Je peux me préparer au contrôle avec les fiches.</p>`;
+    if(!s.done)h=`<h2>Mon bilan</h2><p>Le bilan s'affiche quand j'ai répondu aux ${s.tot} questions.${s.ok+s.rv?` Pour l'instant : ${s.ok} « je sais faire », ${s.rv} « à revoir ».`:""}</p>`;
+    else if(!rv.length){const nc=DATA[k].find(x=>x[0]===n+1);h=`<h2>Mon bilan</h2><p class="bravo">Bravo ! Je sais faire tout ce qui est demandé dans ce chapitre. Je peux me préparer au contrôle avec les fiches.</p><div class="go">${doc("fiche2","Fiche d'exercices 2","S'entraîner avec la fiche 2")}${nc?`<a class="pto" href="#${k}-${pad(nc[0])}">Chapitre suivant : ${mxs(esc(nc[1]))} →</a>`:""}</div>`}
     else{const fs=[...new Set(rv.flatMap(([r])=>r[4]))].sort();
       h=`<h2>Mon bilan</h2><p>Je sais faire ${s.ok} point${s.ok>1?"s":""} sur ${s.tot}. Voici ce que je dois retravailler :</p><ul class="todo">${rv.map(([r,i])=>`<li><b>${i+1}.</b> ${r[0]}<br><span>→ ${r[3]}</span></li>`).join("")}</ul>
-      <div class="go">${fs.map(f=>`<a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/fiche${f}.pdf" data-id="${k}/ch${pad(n)}/fiche${f}" data-t="Fiche d'exercices ${f}">Ouvrir la Fiche ${f}</a>`).join("")}<a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/cours.pdf" data-id="${k}/ch${pad(n)}/cours" data-t="Cours complet">Relire le cours</a><a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/corriges.pdf" data-id="${k}/ch${pad(n)}/corriges" data-t="Corrigés des fiches 1 et 2">Corrigés</a></div>`}
+      <div class="go">${fs.map(f=>`<a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/fiche${f}.pdf" data-id="${k}/ch${pad(n)}/fiche${f}" data-t="Fiche d'exercices ${f}">Ouvrir la Fiche ${f}</a>`).join("")}<a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/cours.pdf" data-id="${k}/ch${pad(n)}/cours" data-t="Cours complet">Relire le cours</a><a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/corriges.pdf" data-id="${k}/ch${pad(n)}/corriges" data-t="Corrigés des fiches 1 et 2">Corrigés</a></div>
+      <h3 class="cph3">Mon plan de révision</h3><ol class="plan"><li>Je relis dans le cours les passages des points à revoir.</li><li>Je refais les exercices indiqués sur mon cahier, sans regarder la correction.</li><li>Je vérifie avec les corrigés et je corrige mes erreurs.</li><li>Dans quelques jours, je refais le point : « Tout recommencer », en bas de la page.</li></ol>`}
     if(s.done&&CPT[id]){const g={};it.forEach((_,i)=>{const c=CPT[id][i];(g[c]=g[c]||{ok:0,t:0}).t++;if(st[i]===1)g[c].ok++});
       h+=`<h3 class="cph3">Par compétence</h3><ul class="cpc">${[...CPO].filter(c=>g[c]).map(c=>`<li><b>${CPN[c]}</b> : ${g[c].ok} sur ${g[c].t} « je sais faire »</li>`).join("")}</ul><p><a href="#faire-le-point">Voir toutes mes compétences en ${k}</a></p>`}
     $("bilan").innerHTML=h};
