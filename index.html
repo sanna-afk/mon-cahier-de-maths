@@ -209,6 +209,8 @@ a.lv:hover{border-color:var(--k)}
 .avn{margin:6px 0 0;font-size:14.5px;color:var(--soft)}.avn a{color:var(--k)}
 .chs .tav{border-style:dashed}
 .lv .lva{margin-top:8px;font-weight:500;color:var(--k)}
+button.open{background:none;font:inherit;font-weight:500;cursor:pointer}
+.gw{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.gq{font-size:15px;color:var(--soft)}
 .cknote{margin:0;color:var(--soft);font-size:14.5px}
 .seen{font-size:13.5px;color:var(--soft);white-space:nowrap}
 .pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:36px}
@@ -338,6 +340,10 @@ const GRP=[["Découvrir",[["activite","Activité d'introduction","À chercher av
 /* Fil d'Ariane : liste de [libellé, lien] ; le dernier élément est la page en cours. */
 const crumb=it=>`<nav class="crumb" aria-label="Fil d'Ariane"><ol>${it.map(([t,h],i)=>i<it.length-1?`<li><a href="${h}">${t}</a></li>`:`<li aria-current="page">${t}</li>`).join("")}</ol></nav>`;
 const chLab=(k,c)=>`Ch. ${c[0]} : ${mxs(esc(c[1]))}`;
+/* Corrigés à la demande : un bouton d'abord, le lien ensuite. */
+const gate=(p,t,lab)=>`<button type="button" class="open gate" data-p="${p}" data-t="${t}" data-lab="${lab}">${lab}</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("button.gate");if(!b)return;const w=document.createElement("span");w.className="gw";
+  w.innerHTML=`<span class="gq">As-tu bien cherché sur ton cahier ?</span> <a class="open" href="${b.dataset.p}.pdf" target="_blank" rel="noopener" data-t="${b.dataset.t}" data-id="${b.dataset.p}">Oui, ouvrir le corrigé</a>`;b.replaceWith(w);w.querySelector("a").focus()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 let seen={};try{seen=JSON.parse(localStorage.getItem("mg-vus")||"{}")||{}}catch(e){}
@@ -446,7 +452,7 @@ function chap(k,n){
   const v=LV[k],list=DATA[k],ix=list.findIndex(c=>c[0]===n);if(ix<0)return false;const c=list[ix];
   const prev=list[ix-1],next=list[ix+1];
   $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap">${crumb([["Accueil","#accueil"],[k,`#${k}`],[chLab(k,c)]])}<h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p>${favBtn(`${k}-${pad(n)}`)}</div></div>
-  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span></div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
+  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span></div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}${f==="corriges"?gate(id,esc(t),"Voir le corrigé"):`<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>`}${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
   <nav class="pn">${prev?`<a href="#${k}-${pad(prev[0])}">← Chapitre ${prev[0]}</a>`:"<span></span>"}<a class="all" href="#${k}">↑ Tous les chapitres de ${k}</a>${next?`<a href="#${k}-${pad(next[0])}">Chapitre ${next[0]} →</a>`:""}</nav></div></div>`;
   return true;
 }
@@ -517,7 +523,7 @@ function search(q){
     $("scount").textContent=res.length?`${res.length} chapitre${res.length>1?"s":""} trouvé${res.length>1?"s":""}${lv?` en ${lv}`:""}${res.length>MAX?` (les ${MAX} premiers sont affichés : précise ta recherche)`:""}.`:`Aucun résultat${lv?` en ${lv}`:""}.`;
     $("shelp").innerHTML=res.length?"":`<p>Vérifie l'orthographe, essaie un mot plus court ou un autre niveau.</p>${ex}`;
     $("sres").innerHTML=shown.map(({o,notes})=>{const id=`${o.k}-${pad(o.n)}`,want=docs.length?docs:["cours","corriges"];
-      const links=DOCS.filter(([f])=>want.includes(f)).map(([f,t])=>{const p=`${o.k}/ch${pad(o.n)}/${f}`;return `<a class="open" href="${p}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${p}">${esc(t)}</a>`}).join("")+(AE[id]&&(!docs.length||docs.includes("autoeval"))?`<a class="pto" href="#${id}-point">Je fais le point en ligne</a>`:"");
+      const links=DOCS.filter(([f])=>want.includes(f)).map(([f,t])=>{const p=`${o.k}/ch${pad(o.n)}/${f}`;return f==="corriges"?gate(p,esc(t),esc(t)):`<a class="open" href="${p}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${p}">${esc(t)}</a>`}).join("")+(AE[id]&&(!docs.length||docs.includes("autoeval"))?`<a class="pto" href="#${id}-point">Je fais le point en ligne</a>`:"");
       return `<li class="sr" style="--k:${LV[o.k].k}"><a class="srt" href="#${id}"><span class="srl">${o.k} · chapitre ${o.n}</span><strong>${mxs(hl(o.t,st))}</strong><small>${mxs(hl(o.d,st))}</small></a>${notes.slice(0,2).map(j=>`<p class="srn"><span>Notion :</span> ${mxs(hl(o.sk[j],st))}</p>`).join("")}<div class="srd">${links}</div></li>`}).join("")};
   i.addEventListener("input",fill);i.form.addEventListener("submit",e=>{e.preventDefault();i.blur()});
   $("v-search").querySelector(".lvf").onclick=e=>{const b=e.target.closest("button");if(!b)return;sLv=b.dataset.k;const t=words(i.value).filter(w=>!LVW[w]);if(t.length!==words(i.value).length)i.value=t.join(" ");fill()};
