@@ -5,7 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141826" media="(prefers-color-scheme: dark)">
-<title>Mon cahier de maths</title>
+<title>Mon cahier de maths – Cours et exercices de maths au collège, de la 6e à la 3e</title>
+<meta name="description" content="Cours complets, fiches d'exercices avec corrigés et auto-évaluations de maths pour le collège, de la 6e à la 3e, par Sanae GASMI, professeure certifiée.">
+<meta name="author" content="Sanae GASMI">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sanna-afk.github.io/mon-cahier-de-maths/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2560'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Georgia,serif' text-anchor='middle' fill='%23fff'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mon cahier de maths">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://sanna-afk.github.io/mon-cahier-de-maths/">
+<meta property="og:title" content="Mon cahier de maths – Cours et exercices du collège">
+<meta property="og:description" content="Cours complets, fiches d'exercices avec corrigés et auto-évaluations de maths pour le collège, de la 6e à la 3e, par Sanae GASMI, professeure certifiée.">
+<meta property="og:image" content="https://sanna-afk.github.io/mon-cahier-de-maths/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mon cahier de maths : cours, fiches d'exercices et corrigés de la 6e à la 3e">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Mon cahier de maths", "url": "https://sanna-afk.github.io/mon-cahier-de-maths/", "description": "Cours complets, fiches d'exercices avec corrigés et auto-évaluations de maths pour le collège, de la 6e à la 3e, par Sanae GASMI, professeure certifiée.", "inLanguage": "fr", "author": {"@type": "Person", "name": "Sanae GASMI", "jobTitle": "Professeure certifiée de mathématiques"}, "about": {"@type": "Thing", "name": "Mathématiques"}, "educationalLevel": ["6e", "5e", "4e", "3e"], "audience": {"@type": "EducationalAudience", "educationalRole": "student"}}</script>
 <meta name="claude:search" content="Site de ressources de mathématiques pour le collège : cours complets, fiches d'exercices avec corrigés, activités et auto-évaluations en PDF, rangés par niveau (6e, 5e, 4e, 3e) et par chapitre. Ressemble à un cahier d'écolier à grands carreaux avec des intercalaires de couleur. Classe en ligne, espace élèves, cahier de maths.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -640,7 +657,7 @@ function route(){
   qbTo=view==="chap"?[`#${m[1]}`,`Chapitres de ${m[1]}`]:(view==="point"||view==="ess")?[`#${m[1]}-${m[2]}`,`Chapitre ${+m[2]}`]:view==="accueil"?null:["#accueil","Accueil"];
   if(qbTo){qb.href=qbTo[0];qb.lastChild.textContent=qbTo[1];qb.setAttribute("aria-label","Revenir à : "+qbTo[1])}qbShow();
   for(const a of document.querySelectorAll(".nav a"))a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+cur);
-  document.title=view==="accueil"?"Mon cahier de maths":view==="apropos"?"À propos – Mon cahier de maths":view==="search"?"Recherche – Mon cahier de maths":view==="ess"?`L'essentiel – ${document.querySelector("#v-ess .lvhead p").textContent} – Mon cahier de maths`:(view==="niveau"?`Maths ${h} – Mon cahier de maths`:(view==="point"||view==="fp")?`Je fais le point – Mon cahier de maths`:`${document.querySelector("#v-chap h1").textContent} – Mon cahier de maths`);
+  document.title=view==="accueil"?"Mon cahier de maths – Cours et exercices de maths au collège, de la 6e à la 3e":view==="apropos"?"À propos – Mon cahier de maths":view==="search"?"Recherche – Mon cahier de maths":view==="ess"?`L'essentiel – ${document.querySelector("#v-ess .lvhead p").textContent} – Mon cahier de maths`:(view==="niveau"?`Maths ${h} – Mon cahier de maths`:(view==="point"||view==="fp")?`Je fais le point – Mon cahier de maths`:`${document.querySelector("#v-chap h1").textContent} – Mon cahier de maths`);
   if(h==="niveaux-choix")requestAnimationFrame(()=>$("niveaux-choix").scrollIntoView());else window.scrollTo(0,0);
 }
 addEventListener("hashchange",()=>{if(!vw.hidden)closeV();route()});route();
