@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141826" media="(prefers-color-scheme: dark)">
 <title>Mon cahier de maths</title>
 <meta name="claude:search" content="Site de ressources de mathématiques pour le collège : cours complets, fiches d'exercices avec corrigés, activités et auto-évaluations en PDF, rangés par niveau (6e, 5e, 4e, 3e) et par chapitre. Ressemble à un cahier d'écolier à grands carreaux avec des intercalaires de couleur. Classe en ligne, espace élèves, cahier de maths.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141826);--paper:light-dark(#fbfcff,#1b2033);--ink:light-dark(#1b2560,#e6e9f7);--soft:light-dark(#4a5384,#a9b0d6);--line:light-dark(#d3dcf3,#2c3453);--line2:light-dark(#eef2fb,#20263b);--marge:light-dark(#d23b2f,#ff7a6e);--c6:light-dark(#2a56c6,#7d9cff);--c5:light-dark(#c2372c,#ff8a7f);--c4:light-dark(#137267,#5fd3c3);--c3:light-dark(#6a3fa0,#c3a2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 a{color:inherit}
@@ -29,16 +32,17 @@ button,.btn{font:inherit}
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .25s ease}
+.top.hid{transform:translateY(-100%)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
-.logo{font-weight:700;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.logo{font-weight:700;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:10px;margin-inline-end:auto;min-height:44px}
 .logo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--bg);font-style:normal;font-size:17px}
 .nav{display:flex;flex-wrap:wrap;gap:6px}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;text-decoration:none;font-weight:500;border:1.5px solid transparent}
 .nav a[aria-current]{border-color:currentColor}
 .nav .srch{gap:6px;color:var(--ink);border-color:var(--line)}
 .nav .srch[aria-current]{border-color:currentColor}
-@media(max-width:560px){.nav .srch span{display:none}.nav .srch{padding:0 12px}}
+@media(max-width:560px){.nav .srch span{display:none}.nav .srch{padding:0 12px}.top .wrap{padding-block:5px;row-gap:2px}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hsearch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;max-width:520px}
 .hsearch input{flex:1 1 160px;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -153,6 +157,7 @@ a.lv:hover{border-color:var(--k)}
 .lvhead p{margin:10px 0 0;font-size:18px;opacity:.92;max-width:40em}
 .crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:15px;margin-bottom:14px;opacity:.92}
 .crumb a{text-decoration:underline;text-underline-offset:3px}
+@media(pointer:coarse){.crumb{align-items:center;gap:0 6px;margin-top:-10px;margin-bottom:4px}.crumb a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin:0 -8px}}
 .find{display:flex;margin-top:22px;max-width:520px}
 .find input{flex:1;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border-radius:12px;border:0;background:var(--bg);color:var(--ink)}
 .chs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
@@ -432,6 +437,10 @@ function route(){
   if(h==="niveaux-choix")requestAnimationFrame(()=>$("niveaux-choix").scrollIntoView());else window.scrollTo(0,0);
 }
 addEventListener("hashchange",()=>{if(!vw.hidden)closeV();route()});route();
+/* Sur téléphone, l'en-tête se range quand on descend dans la page et revient dès qu'on remonte. */
+{const top=document.querySelector(".top"),mq=matchMedia("(max-width:760px)");let y0=scrollY,tk=false;
+addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY;if(!mq.matches||y<120||y<y0-4)top.classList.remove("hid");else if(y>y0+4)top.classList.add("hid");y0=y;tk=false})},{passive:true});
+top.addEventListener("focusin",()=>top.classList.remove("hid"));}
 }</script>
 </body>
 </html>
