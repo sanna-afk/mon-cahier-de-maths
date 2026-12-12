@@ -72,6 +72,12 @@ button,.btn{font:inherit}
 .resume span span{display:block;font-size:14.5px;color:var(--soft)}
 .resume em{font-style:normal;font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--k);color:var(--bg)}
 .resume:hover b{text-decoration:underline;text-underline-offset:3px}
+.favs{margin-top:16px;max-width:520px}.favs h2{font-size:16px;margin:0 0 6px}
+.favs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.favs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--k);background:var(--bg);color:var(--k);text-decoration:none;font-weight:500;font-size:15px}
+.fav{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:none;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+.fav[aria-pressed=true]{background:var(--bg);color:var(--k);border-color:var(--bg)}
+.chs .tfav{border-style:solid}
 .chip.c6{background:var(--c6)}.chip.c5{background:var(--c5)}.chip.c4{background:var(--c4)}.chip.c3{background:var(--c3)}
 :root:not([data-theme=light]) .chip{color:light-dark(#fff,#10131f)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:2;max-width:520px}}
@@ -82,6 +88,7 @@ button,.btn{font:inherit}
     <h1>Mon cahier de maths, en ligne</h1>
     <p>Les cours complets, les fiches d'exercices avec leurs corrigés et les auto-évaluations de mes classes de collège, de la 6e à la 3e. Tout est en PDF, rangé par niveau et par chapitre, pour revoir une leçon ou s'entraîner à la maison.</p>
     <div id="resume"></div>
+    <div id="favs"></div>
     <div class="chips"><a class="chip c6" href="#6e">6e</a><a class="chip c5" href="#5e">5e</a><a class="chip c4" href="#4e">4e</a><a class="chip c3" href="#3e">3e</a></div>
     <form class="hsearch" id="hsearch" role="search" action="#recherche"><label class="vh" for="hq">Chercher un chapitre, une notion ou un document</label><input id="hq" type="search" placeholder="Ex. fractions, Pythagore, corrigés 4e" autocomplete="off" enterkeyhint="search"><button type="submit">Chercher</button></form>
   </div>
@@ -330,7 +337,15 @@ function drawResume(){const e=$("resume");let h="";try{h=localStorage.getItem(LA
   const m=h.match(/^(6e|5e|4e|3e)-(\d{2})$/),c=m&&DATA[m[1]].find(x=>x[0]===+m[2]);
   if(!c){e.innerHTML="";return}const s=stepStat(m[1],c[0]);
   e.innerHTML=`<a class="resume" href="#${h}" style="--k:${LV[m[1]].k}"><span><small>Reprendre mon travail</small><b>${m[1]} · Chapitre ${c[0]} : ${mxs(esc(c[1]))}</b>${s.d?`<span>Avancement : ${pct(s)} %</span>`:""}</span><em>Continuer →</em></a>`}
-function drawLv(){drawResume();$("lvcards").innerHTML=Object.entries(LV).map(([k,v])=>{const s=lvStat(k);return `<a class="lv" href="#${k}" style="--k:${v.k}"><b>${k}</b><span>${esc(v.txt)}</span>${s.d?`<span class="lva">Mon avancement : ${pct(s)} %</span>`:""}<em>${DATA[k].length} chapitres →</em></a>`}).join("")}
+/* Mes favoris : les chapitres à revoir, gardés sur l'appareil. */
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem("mg-favoris")||"[]");if(!Array.isArray(FAV))FAV=[]}catch(e){FAV=[]}
+const isFav=id=>FAV.includes(id);
+const favBtn=id=>`<button type="button" class="fav" data-fav="${id}" aria-pressed="${isFav(id)}">${isFav(id)?"★ Dans mes favoris":"☆ Ajouter à mes favoris"}</button>`;
+function toggleFav(id){FAV=isFav(id)?FAV.filter(x=>x!==id):[...FAV,id];try{localStorage.setItem("mg-favoris",JSON.stringify(FAV))}catch(e){}}
+function drawFavs(){const e=$("favs"),l=FAV.map(id=>{const m=id.match(/^(6e|5e|4e|3e)-(\d{2})$/),c=m&&DATA[m[1]].find(x=>x[0]===+m[2]);return c?{id,k:m[1],c}:null}).filter(Boolean);
+  e.innerHTML=l.length?`<div class="favs"><h2>Mes favoris, à revoir</h2><ul>${l.map(({id,k,c})=>`<li><a href="#${id}" style="--k:${LV[k].k}"><span aria-hidden="true">★</span>${k} · ${mxs(esc(c[1]))}</a></li>`).join("")}</ul></div>`:""}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-fav]");if(!b)return;const id=b.dataset.fav;toggleFav(id);b.outerHTML=favBtn(id);document.querySelector(`button[data-fav="${id}"]`).focus()});
+function drawLv(){drawResume();drawFavs();$("lvcards").innerHTML=Object.entries(LV).map(([k,v])=>{const s=lvStat(k);return `<a class="lv" href="#${k}" style="--k:${v.k}"><b>${k}</b><span>${esc(v.txt)}</span>${s.d?`<span class="lva">Mon avancement : ${pct(s)} %</span>`:""}<em>${DATA[k].length} chapitres →</em></a>`}).join("")}
 let AES={};try{AES=JSON.parse(localStorage.getItem("mg-ae")||"{}")||{}}catch(e){}
 const saveAE=()=>{try{localStorage.setItem("mg-ae",JSON.stringify(AES))}catch(e){}};
 const mxs=s=>s.replace(/(^|[^A-Za-zÀ-ÖØ-öø-ÿ])x(?![A-Za-zÀ-ÖØ-öø-ÿ])/g,'$1<i class="mx">x</i>');
@@ -383,13 +398,13 @@ function niveau(k,q){
   const v=LV[k],list=DATA[k];
   $("v-niveau").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><span>${k}</span></div><h1>Maths en ${esc(v.nom.toLowerCase())}</h1><p>${list.length} chapitres. Choisis un chapitre pour voir le cours, les fiches et les corrigés.</p><form class="find" role="search"><input id="q" type="search" placeholder="Chercher un chapitre (ex. fractions)" aria-label="Chercher un chapitre" autocomplete="off"></form></div></div><div class="band" style="--k:${v.k}"><div class="wrap"><p class="lvprog" id="lvprog"></p><div class="avl" id="avl"></div><ul class="chs" id="chs"></ul></div></div>`;
   const fill=s=>{const n=s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();const r=list.filter(c=>!n||(c[1]+" "+c[2]).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().includes(n));
-    $("chs").innerHTML=r.length?r.map(c=>`<li><a href="#${k}-${pad(c[0])}"><span class="no">${c[0]}</span><strong>${esc(c[1])}</strong><small>${mxs(esc(c[2]))}</small>${(s=>s.d?`<span class="tag tav">Avancement : ${pct(s)} %</span>`:"")(stepStat(k,c[0]))}${(s=>s.done?`<span class="tag">Point fait : ${s.ok}/${s.tot}</span>`:"")(aeStat(`${k}-${pad(c[0])}`))}</a></li>`).join(""):`<li class="empty">Aucun chapitre ne correspond en ${k}. <a href="#recherche:${encodeURIComponent(s.trim())}">Chercher dans tous les niveaux</a></li>`};
+    $("chs").innerHTML=r.length?r.map(c=>`<li><a href="#${k}-${pad(c[0])}"><span class="no">${c[0]}</span><strong>${esc(c[1])}</strong><small>${mxs(esc(c[2]))}</small>${isFav(`${k}-${pad(c[0])}`)?'<span class="tag tfav">★ Favori</span>':""}${(s=>s.d?`<span class="tag tav">Avancement : ${pct(s)} %</span>`:"")(stepStat(k,c[0]))}${(s=>s.done?`<span class="tag">Point fait : ${s.ok}/${s.tot}</span>`:"")(aeStat(`${k}-${pad(c[0])}`))}</a></li>`).join(""):`<li class="empty">Aucun chapitre ne correspond en ${k}. <a href="#recherche:${encodeURIComponent(s.trim())}">Chercher dans tous les niveaux</a></li>`};
   fill("");{const s=lvStat(k);$("avl").innerHTML=s.d?`<p class="avt"><b>Mon avancement en ${k}</b> : ${s.d} étape${s.d>1?"s":""} cochée${s.d>1?"s":""} sur ${s.t} (${pct(s)} %)</p>${pbar(s,"Avancement du niveau")}<p class="avn">Le travail fait, pas une note : « Point fait » indique ce que tu sais faire.</p>`:""}{const d=list.filter(c=>aeStat(`${k}-${pad(c[0])}`).done).length;$("lvprog").textContent=d?`J'ai fait le point sur ${d} chapitre${d>1?"s":""} sur ${list.length}.`:"";}const i=$("q");i.addEventListener("input",()=>fill(i.value));i.form.addEventListener("submit",e=>e.preventDefault());
 }
 function chap(k,n){
   const v=LV[k],list=DATA[k],ix=list.findIndex(c=>c[0]===n);if(ix<0)return false;const c=list[ix];
   const prev=list[ix-1],next=list[ix+1];
-  $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><a href="#${k}">${k}</a><span>›</span><span>Chapitre ${c[0]}</span></div><h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p></div></div>
+  $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><a href="#${k}">${k}</a><span>›</span><span>Chapitre ${c[0]}</span></div><h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p>${favBtn(`${k}-${pad(n)}`)}</div></div>
   <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span></div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
   <nav class="pn">${prev?`<a href="#${k}-${pad(prev[0])}">← Chapitre ${prev[0]}</a>`:"<span></span>"}<a class="all" href="#${k}">↑ Tous les chapitres de ${k}</a>${next?`<a href="#${k}-${pad(next[0])}">Chapitre ${next[0]} →</a>`:""}</nav></div></div>`;
   return true;
