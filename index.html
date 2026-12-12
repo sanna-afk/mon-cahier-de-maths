@@ -169,9 +169,13 @@ a.lv:hover{border-color:var(--k)}
 :root:not([data-theme=light]) .lvhead{color:light-dark(#fff,#10131f)}
 .lvhead h1{font-size:clamp(34px,5vw,52px)}
 .lvhead p{margin:10px 0 0;font-size:18px;opacity:.92;max-width:40em}
-.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:15px;margin-bottom:14px;opacity:.92}
+.crumb{font-size:15px;margin-bottom:14px;opacity:.92}
+.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;list-style:none;margin:0;padding:0}
+.crumb li{display:flex;align-items:center;max-width:100%}
+.crumb li>a,.crumb li[aria-current]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb li+li::before{content:"›";content:"›"/"";margin-right:6px;flex:none}
 .crumb a{text-decoration:underline;text-underline-offset:3px}
-@media(pointer:coarse){.crumb{align-items:center;gap:0 6px;margin-top:-10px;margin-bottom:4px}.crumb a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin:0 -8px}}
+@media(pointer:coarse){.crumb{margin-top:-10px;margin-bottom:4px}.crumb a{display:block;line-height:44px;min-height:44px;padding:0 8px;margin:0 -8px}}
 .find{display:flex;margin-top:22px;max-width:520px}
 .find input{flex:1;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border-radius:12px;border:0;background:var(--bg);color:var(--ink)}
 .chs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
@@ -323,6 +327,9 @@ const GRP=[["Découvrir",[["activite","Activité d'introduction","À chercher av
 ["Apprendre",[["cours","Cours complet","La leçon entière, avec les exemples résolus."]]],
 ["S'entraîner",[["fiche1","Fiche d'exercices 1","À faire sur le cahier."],["fiche2","Fiche d'exercices 2","Une deuxième série d'exercices."],["corriges","Corrigés des fiches 1 et 2","À ouvrir après avoir cherché."]]],
 ["Faire le point",[["autoeval","Auto-évaluation à imprimer","La même, en PDF, pour la faire sur papier."]]]];
+/* Fil d'Ariane : liste de [libellé, lien] ; le dernier élément est la page en cours. */
+const crumb=it=>`<nav class="crumb" aria-label="Fil d'Ariane"><ol>${it.map(([t,h],i)=>i<it.length-1?`<li><a href="${h}">${t}</a></li>`:`<li aria-current="page">${t}</li>`).join("")}</ol></nav>`;
+const chLab=(k,c)=>`Ch. ${c[0]} : ${mxs(esc(c[1]))}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 let seen={};try{seen=JSON.parse(localStorage.getItem("mg-vus")||"{}")||{}}catch(e){}
@@ -365,7 +372,7 @@ function pointCard(k,n){const id=`${k}-${pad(n)}`;if(!AE[id])return"";const s=ae
 function point(k,n){
   const id=`${k}-${pad(n)}`,it=AE[id],v=LV[k],c=DATA[k].find(x=>x[0]===n);if(!it||!c)return false;
   const st=AES[id]||(AES[id]={});
-  $("v-point").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><a href="#${k}">${k}</a><span>›</span><a href="#${id}">Chapitre ${n}</a><span>›</span><span>Je fais le point</span></div><h1>Je fais le point</h1><p>Chapitre ${n} · ${mxs(esc(c[1]))}</p></div></div>
+  $("v-point").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap">${crumb([["Accueil","#accueil"],[k,`#${k}`],[chLab(k,c),`#${id}`],["Je fais le point"]])}<h1>Je fais le point</h1><p>Chapitre ${n} · ${mxs(esc(c[1]))}</p></div></div>
   <div class="band" style="--k:${v.k}"><div class="wrap pt">
    <p class="how1">Pour chaque question : je cherche sur mon cahier, puis je regarde la réponse et je choisis honnêtement.</p>
    <div class="bar" aria-hidden="true"><i id="pbar"></i></div><p class="pcount" id="pcount"></p>
@@ -408,7 +415,7 @@ function cpBlock(k){if(!Object.keys(CPT).some(id=>id.startsWith(k+"-")))return""
 let fpLv="";try{fpLv=localStorage.getItem("mg-niv")||""}catch(e){}
 function fpage(){
   if(!LV[fpLv])fpLv="";
-  $("v-fp").innerHTML=`<div class="lvhead band" style="--k:var(--ink)"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><span>Je fais le point</span></div><h1>Je fais le point</h1><p>Je choisis mon niveau, puis le chapitre que je viens de travailler.</p></div></div>
+  $("v-fp").innerHTML=`<div class="lvhead band" style="--k:var(--ink)"><div class="wrap">${crumb([["Accueil","#accueil"],["Je fais le point"]])}<h1>Je fais le point</h1><p>Je choisis mon niveau, puis le chapitre que je viens de travailler.</p></div></div>
   <div class="band fp"><div class="wrap"><div class="tabs" role="group" aria-label="Mon niveau">${Object.entries(LV).map(([k,v])=>`<button type="button" data-k="${k}" style="color:${v.k};${fpLv===k?`background:${v.k}`:""}" aria-pressed="${fpLv===k}">${k}</button>`).join("")}</div><div id="fpl"></div></div></div>`;
   const list=()=>{if(!fpLv){$("fpl").innerHTML='<p class="empty">Choisis d\'abord ton niveau.</p>';return}
     const v=LV[fpLv];$("fpl").style.setProperty("--k",v.k);
@@ -418,7 +425,7 @@ function fpage(){
 }
 function niveau(k,q){
   const v=LV[k],list=DATA[k];
-  $("v-niveau").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><span>${k}</span></div><h1>Maths en ${esc(v.nom.toLowerCase())}</h1><p>${list.length} chapitres. Choisis un chapitre pour voir le cours, les fiches et les corrigés.</p><form class="find" role="search"><input id="q" type="search" placeholder="Chercher un chapitre (ex. fractions)" aria-label="Chercher un chapitre" autocomplete="off"></form></div></div><div class="band" style="--k:${v.k}"><div class="wrap"><p class="lvprog" id="lvprog"></p><div class="avl" id="avl"></div><ul class="chs" id="chs"></ul></div></div>`;
+  $("v-niveau").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap">${crumb([["Accueil","#accueil"],[k]])}<h1>Maths en ${esc(v.nom.toLowerCase())}</h1><p>${list.length} chapitres. Choisis un chapitre pour voir le cours, les fiches et les corrigés.</p><form class="find" role="search"><input id="q" type="search" placeholder="Chercher un chapitre (ex. fractions)" aria-label="Chercher un chapitre" autocomplete="off"></form></div></div><div class="band" style="--k:${v.k}"><div class="wrap"><p class="lvprog" id="lvprog"></p><div class="avl" id="avl"></div><ul class="chs" id="chs"></ul></div></div>`;
   const fill=s=>{const n=s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();const r=list.filter(c=>!n||(c[1]+" "+c[2]).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().includes(n));
     $("chs").innerHTML=r.length?r.map(c=>`<li><a href="#${k}-${pad(c[0])}"><span class="no">${c[0]}</span><strong>${esc(c[1])}</strong><small>${mxs(esc(c[2]))}</small>${isFav(`${k}-${pad(c[0])}`)?'<span class="tag tfav">★ Favori</span>':""}${(s=>s.d?`<span class="tag tav">Avancement : ${pct(s)} %</span>`:"")(stepStat(k,c[0]))}${(s=>s.done?`<span class="tag">Point fait : ${s.ok}/${s.tot}</span>`:"")(aeStat(`${k}-${pad(c[0])}`))}</a></li>`).join(""):`<li class="empty">Aucun chapitre ne correspond en ${k}. <a href="#recherche:${encodeURIComponent(s.trim())}">Chercher dans tous les niveaux</a></li>`};
   fill("");{const s=lvStat(k);$("avl").innerHTML=s.d?`<p class="avt"><b>Mon avancement en ${k}</b> : ${s.d} étape${s.d>1?"s":""} cochée${s.d>1?"s":""} sur ${s.t} (${pct(s)} %)</p>${pbar(s,"Avancement du niveau")}<p class="avn">Le travail fait, pas une note : « Point fait » indique ce que tu sais faire.</p>`:""}{const d=list.filter(c=>aeStat(`${k}-${pad(c[0])}`).done).length;$("lvprog").textContent=d?`J'ai fait le point sur ${d} chapitre${d>1?"s":""} sur ${list.length}.`:"";}const i=$("q");i.addEventListener("input",()=>fill(i.value));i.form.addEventListener("submit",e=>e.preventDefault());
@@ -426,7 +433,7 @@ function niveau(k,q){
 function chap(k,n){
   const v=LV[k],list=DATA[k],ix=list.findIndex(c=>c[0]===n);if(ix<0)return false;const c=list[ix];
   const prev=list[ix-1],next=list[ix+1];
-  $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><a href="#${k}">${k}</a><span>›</span><span>Chapitre ${c[0]}</span></div><h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p>${favBtn(`${k}-${pad(n)}`)}</div></div>
+  $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap">${crumb([["Accueil","#accueil"],[k,`#${k}`],[chLab(k,c)]])}<h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p>${favBtn(`${k}-${pad(n)}`)}</div></div>
   <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span></div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
   <nav class="pn">${prev?`<a href="#${k}-${pad(prev[0])}">← Chapitre ${prev[0]}</a>`:"<span></span>"}<a class="all" href="#${k}">↑ Tous les chapitres de ${k}</a>${next?`<a href="#${k}-${pad(next[0])}">Chapitre ${next[0]} →</a>`:""}</nav></div></div>`;
   return true;
@@ -487,7 +494,7 @@ function findAll(q,lvBtn){
   return{res,st,lv,docs:[...new Set(docs)]}}
 let sLv="";
 function search(q){
-  $("v-search").innerHTML=`<div class="lvhead band sbhead"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><span>Recherche</span></div><h1>Chercher dans le cahier</h1><p>Un chapitre, une notion ou un document, de la 6e à la 3e.</p><form class="find" role="search"><input id="sq" type="search" placeholder="Ex. fractions, Pythagore, corrigés 4e" aria-label="Chercher un chapitre, une notion ou un document" autocomplete="off" enterkeyhint="search"></form><div class="lvf" role="group" aria-label="Niveau">${["",...Object.keys(LV)].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sLv}">${k||"Tous"}</button>`).join("")}</div></div></div><div class="band"><div class="wrap"><p class="scount" id="scount" aria-live="polite"></p><ul class="sres" id="sres"></ul><div class="shelp" id="shelp"></div></div></div>`;
+  $("v-search").innerHTML=`<div class="lvhead band sbhead"><div class="wrap">${crumb([["Accueil","#accueil"],["Recherche"]])}<h1>Chercher dans le cahier</h1><p>Un chapitre, une notion ou un document, de la 6e à la 3e.</p><form class="find" role="search"><input id="sq" type="search" placeholder="Ex. fractions, Pythagore, corrigés 4e" aria-label="Chercher un chapitre, une notion ou un document" autocomplete="off" enterkeyhint="search"></form><div class="lvf" role="group" aria-label="Niveau">${["",...Object.keys(LV)].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sLv}">${k||"Tous"}</button>`).join("")}</div></div></div><div class="band"><div class="wrap"><p class="scount" id="scount" aria-live="polite"></p><ul class="sres" id="sres"></ul><div class="shelp" id="shelp"></div></div></div>`;
   const i=$("sq");i.value=q;
   const fill=()=>{const v=i.value,{res,st,lv,docs}=findAll(v,sLv);
     history.replaceState(null,"","#recherche"+(v.trim()?":"+encodeURIComponent(v.trim()):""));
