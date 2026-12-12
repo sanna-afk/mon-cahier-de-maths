@@ -245,6 +245,15 @@ a.lv:hover{border-color:var(--k)}
 .fp .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .fp .tabs button{min-height:48px;min-width:64px;padding:0 18px;border-radius:12px;border:1.5px solid currentColor;background:none;font:inherit;font-weight:700;font-size:18px;cursor:pointer}
 .fp .tabs button[aria-pressed=true]{color:#fff!important}
+.cpt{display:inline-block;margin-left:6px;padding:0 8px;border-radius:10px;border:1px solid var(--line);font-size:13px;white-space:nowrap}
+.cps{margin:0 0 28px;padding:18px 20px;border-radius:14px;border:1.5px solid var(--k);background:var(--paper);max-width:820px}
+.cps h2{font-size:22px;color:var(--k);margin:0 0 10px}
+.cps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.cps li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:0 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cps li small{grid-column:2;color:var(--soft);font-size:14px}
+.cpd{color:var(--k);letter-spacing:2px}
+.cph3{font-size:18px;margin:18px 0 6px}.cpc{padding-left:20px;margin:0}.cpc li{margin:4px 0}
+@media(max-width:700px){.cps ul{grid-template-columns:1fr}.cps li{grid-template-columns:1fr}.cps li small{grid-column:1}}
 .fp .chs .tag{border-color:var(--k);color:var(--k)}
 </style>
 <section id="v-fp" class="view" hidden></section>
@@ -360,7 +369,7 @@ function point(k,n){
   <div class="band" style="--k:${v.k}"><div class="wrap pt">
    <p class="how1">Pour chaque question : je cherche sur mon cahier, puis je regarde la réponse et je choisis honnêtement.</p>
    <div class="bar" aria-hidden="true"><i id="pbar"></i></div><p class="pcount" id="pcount"></p>
-   <ol class="qs">${it.map(([s,q,a],i)=>`<li class="q" data-i="${i}"><p class="sk">${s}</p><p class="qq"><b>${i+1}.</b> ${q}</p>
+   <ol class="qs">${it.map(([s,q,a],i)=>`<li class="q" data-i="${i}"><p class="sk">${s}${cpOf(id,i)?` <span class="cpt">Compétence : ${cpOf(id,i)}</span>`:""}</p><p class="qq"><b>${i+1}.</b> ${q}</p>
      <button type="button" class="rep" aria-expanded="false">Voir la réponse</button><div class="ans" hidden>${a}</div>
      <div class="ch" role="group" aria-label="Mon choix pour la question ${i+1}"><button type="button" data-v="1">Je sais faire</button><button type="button" data-v="2">À revoir</button></div></li>`).join("")}</ol>
    <section class="bilan" id="bilan" aria-live="polite"></section>
@@ -376,6 +385,8 @@ function point(k,n){
     else{const fs=[...new Set(rv.flatMap(([r])=>r[4]))].sort();
       h=`<h2>Mon bilan</h2><p>Je sais faire ${s.ok} point${s.ok>1?"s":""} sur ${s.tot}. Voici ce que je dois retravailler :</p><ul class="todo">${rv.map(([r,i])=>`<li><b>${i+1}.</b> ${r[0]}<br><span>→ ${r[3]}</span></li>`).join("")}</ul>
       <div class="go">${fs.map(f=>`<a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/fiche${f}.pdf" data-id="${k}/ch${pad(n)}/fiche${f}" data-t="Fiche d'exercices ${f}">Ouvrir la Fiche ${f}</a>`).join("")}<a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/cours.pdf" data-id="${k}/ch${pad(n)}/cours" data-t="Cours complet">Relire le cours</a><a class="open" target="_blank" rel="noopener" href="${k}/ch${pad(n)}/corriges.pdf" data-id="${k}/ch${pad(n)}/corriges" data-t="Corrigés des fiches 1 et 2">Corrigés</a></div>`}
+    if(s.done&&CPT[id]){const g={};it.forEach((_,i)=>{const c=CPT[id][i];(g[c]=g[c]||{ok:0,t:0}).t++;if(st[i]===1)g[c].ok++});
+      h+=`<h3 class="cph3">Par compétence</h3><ul class="cpc">${[...CPO].filter(c=>g[c]).map(c=>`<li><b>${CPN[c]}</b> : ${g[c].ok} sur ${g[c].t} « je sais faire »</li>`).join("")}</ul><p><a href="#faire-le-point">Voir toutes mes compétences en ${k}</a></p>`}
     $("bilan").innerHTML=h};
   $("v-point").onclick=e=>{const r=e.target.closest(".rep");if(r){const a=r.nextElementSibling;a.hidden=!a.hidden;r.setAttribute("aria-expanded",String(!a.hidden));r.textContent=a.hidden?"Voir la réponse":"Cacher la réponse";return}
     const bt=e.target.closest(".ch button");if(bt){const i=+bt.closest(".q").dataset.i,v=+bt.dataset.v;if(st[i]===v)delete st[i];else st[i]=v;saveAE();draw();return}
@@ -383,6 +394,17 @@ function point(k,n){
   draw();return true;
 }
 
+/* Compétences du programme (6e, 5e, 4e ; pas en 3e, notée sur 20). Une lettre par question de « Je fais le point ». */
+const CPN={H:"Chercher",M:"Modéliser",P:"Représenter",R:"Raisonner",C:"Calculer",O:"Communiquer"},CPO="HMPRCO";
+const CPT={"4e-01":"CCCCC","4e-02":"CCCCHHM","4e-03":"OCCPCCM","4e-04":"OCMRC","4e-05":"OCCCCR","4e-06":"RCCCM","4e-07":"OCOCC","4e-08":"OPROO","4e-09":"CCCCC","4e-10":"RRRRH","4e-11":"CHCHO","4e-12":"RCRHR","4e-13":"CCHHM","4e-14":"CCMRR","4e-15":"MOHMP","4e-16":"OCORH","4e-17":"HCRPC","4e-18":"HHOOO","4e-19":"ROPCC","4e-20":"RCCCO","5e-01":"CCCCMCC","5e-02":"ROPOCCM","5e-03":"PPRPM","5e-04":"RPPOCC","5e-05":"CCCCCM","5e-06":"CRCOM","5e-07":"OPPRR","5e-08":"OCPCM","5e-09":"CCCCM","5e-10":"MCRCC","5e-11":"RRCRR","5e-12":"MCCOR","5e-13":"RRPRC","5e-14":"RCCMR","5e-15":"COCCM","5e-16":"PPRHC","5e-17":"PMMPH","5e-18":"OCRCC","5e-19":"PPCCC","5e-20":"MPPPR","6e-01":"OHOPCCC","6e-02":"OPORORPR","6e-03":"CCCRM","6e-04":"PHROP","6e-05":"CCCRM","6e-06":"ORPPO","6e-07":"CCCOP","6e-08":"COCCM","6e-09":"CCCCC","6e-10":"ORPPP","6e-11":"CCCCP","6e-12":"HPPPP","6e-13":"MOOPO","6e-14":"PROCP","6e-15":"HCCCM","6e-16":"OHOHH","6e-17":"RPCRH","6e-18":"COHCH","6e-19":"PMMHR"};
+const cpOf=(id,i)=>(CPT[id]&&CPN[CPT[id][i]])||"";
+function cpStat(k){const r={};for(const ch of CPO)r[ch]={ok:0,rv:0};for(const id in CPT){if(!id.startsWith(k+"-"))continue;const st=AES[id]||{};[...CPT[id]].forEach((ch,i)=>{if(st[i]===1)r[ch].ok++;else if(st[i]===2)r[ch].rv++})}return r}
+const CPL=[[90,"Très bonne maîtrise",4],[70,"Maîtrise satisfaisante",3],[40,"Maîtrise fragile",2],[0,"Maîtrise insuffisante",1]],CPMIN=4;
+function cpBlock(k){if(!Object.keys(CPT).some(id=>id.startsWith(k+"-")))return"";const r=cpStat(k);
+  return `<section class="cps" aria-labelledby="cph"><h2 id="cph">Mes compétences en ${k}</h2><ul>${[...CPO].map(ch=>{const {ok,rv}=r[ch],t=ok+rv;let lv,dt;
+    if(t<CPMIN){lv=t?"Pas encore assez de réponses":"Pas encore de réponse";dt=t?`${t} réponse${t>1?"s":""}, il en faut au moins ${CPMIN}`:"Fais le point sur un chapitre pour commencer"}
+    else{const p=Math.round(100*ok/t),l=CPL.find(x=>p>=x[0]);lv=`<span class="cpd" aria-hidden="true">${"●".repeat(l[2])}${"○".repeat(4-l[2])}</span> ${l[1]}`;dt=`${ok} « je sais faire » sur ${t} réponse${t>1?"s":""}`}
+    return `<li><b>${CPN[ch]}</b><span class="cpl">${lv}</span><small>${dt}</small></li>`}).join("")}</ul><p class="avn">Calculé avec mes réponses dans « Je fais le point », tous chapitres de ${k} confondus. C'est une indication pour m'aider à progresser, pas une note.</p></section>`}
 let fpLv="";try{fpLv=localStorage.getItem("mg-niv")||""}catch(e){}
 function fpage(){
   if(!LV[fpLv])fpLv="";
@@ -390,7 +412,7 @@ function fpage(){
   <div class="band fp"><div class="wrap"><div class="tabs" role="group" aria-label="Mon niveau">${Object.entries(LV).map(([k,v])=>`<button type="button" data-k="${k}" style="color:${v.k};${fpLv===k?`background:${v.k}`:""}" aria-pressed="${fpLv===k}">${k}</button>`).join("")}</div><div id="fpl"></div></div></div>`;
   const list=()=>{if(!fpLv){$("fpl").innerHTML='<p class="empty">Choisis d\'abord ton niveau.</p>';return}
     const v=LV[fpLv];$("fpl").style.setProperty("--k",v.k);
-    $("fpl").innerHTML=`<ul class="chs">${DATA[fpLv].map(c=>{const id=`${fpLv}-${pad(c[0])}`,s=aeStat(id);return `<li><a href="#${id}-point"><span class="no">${c[0]}</span><strong>${mxs(esc(c[1]))}</strong><small>${s.done?"Point fait":(s.ok+s.rv?`Commencé : ${s.ok+s.rv} sur ${s.tot}`:`${s.tot} questions`)}</small>${s.done?`<span class="tag">${s.ok}/${s.tot} je sais faire</span>`:""}</a></li>`}).join("")}</ul>`};
+    $("fpl").innerHTML=`${cpBlock(fpLv)}<ul class="chs">${DATA[fpLv].map(c=>{const id=`${fpLv}-${pad(c[0])}`,s=aeStat(id);return `<li><a href="#${id}-point"><span class="no">${c[0]}</span><strong>${mxs(esc(c[1]))}</strong><small>${s.done?"Point fait":(s.ok+s.rv?`Commencé : ${s.ok+s.rv} sur ${s.tot}`:`${s.tot} questions`)}</small>${s.done?`<span class="tag">${s.ok}/${s.tot} je sais faire</span>`:""}</a></li>`}).join("")}</ul>`};
   $("v-fp").querySelector(".tabs").onclick=e=>{const bt=e.target.closest("button");if(!bt)return;fpLv=bt.dataset.k;try{localStorage.setItem("mg-niv",fpLv)}catch(e){}fpage()};
   list();
 }
@@ -493,7 +515,7 @@ function route(){
   else if(h==="recherche"||h.startsWith("recherche:")){const i=search(h.slice(10));view="search";cur="recherche";if(!i.value)requestAnimationFrame(()=>i.focus())}
   else if(LV[h]){niveau(h);view="niveau";cur=h;try{localStorage.setItem("mg-niv",h)}catch(e){}fpLv=h}
   else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})$/))&&chap(m[1],+m[2])){view="chap";cur=m[1];drawAvc(m[1],+m[2]);try{localStorage.setItem(LAST,h)}catch(e){}}
-  else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})-point$/))&&point(m[1],+m[2])){view="point";cur=m[1];try{localStorage.setItem(LAST,`${m[1]}-${m[2]}`)}catch(e){}}
+  else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})-point$/))&&point(m[1],+m[2])){view="point";cur=m[1];fpLv=m[1];try{localStorage.setItem(LAST,`${m[1]}-${m[2]}`)}catch(e){}}
   if(view==="accueil")drawLv();
   for(const s of document.querySelectorAll(".view"))s.hidden=s.id!=="v-"+view;
   qbTo=view==="chap"?[`#${m[1]}`,`Chapitres de ${m[1]}`]:view==="point"?[`#${m[1]}-${m[2]}`,`Chapitre ${+m[2]}`]:view==="accueil"?null:["#accueil","Accueil"];
