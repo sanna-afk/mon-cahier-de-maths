@@ -162,6 +162,27 @@ a.lv:hover{border-color:var(--k)}
   </ol>
 </div></div>
 </section>
+<style>
+.apropos{max-width:46em}
+.apropos p{margin:0 0 16px}
+.apropos .sig{margin-top:26px;font-weight:700}
+.apropos a{color:var(--c6);text-underline-offset:3px}
+</style>
+<section id="v-apropos" class="view" hidden>
+<div class="lvhead band" style="--k:var(--ink)"><div class="wrap">
+  <nav class="crumb" aria-label="Fil d'Ariane"><ol><li><a href="#accueil">Accueil</a></li><li aria-current="page">À propos</li></ol></nav>
+  <h1>À propos</h1>
+  <p>Qui a écrit ce cahier de maths, et pourquoi.</p>
+</div></div>
+<div class="band"><div class="wrap apropos">
+  <p>Je suis professeure certifiée de mathématiques (CAPES) et j'enseigne depuis plus de vingt ans, du collège jusqu'à l'enseignement supérieur. J'enseigne aujourd'hui au collège, en 4e et en 3e. J'interviens aussi auprès d'adultes en reprise d'études et, à partir de janvier 2027, en licence à l'IAE Lyon 3. Avant cela, j'ai enseigné au lycée, à l'IUT Lyon 1, à l'INSA de Lyon et en préparation aux concours des écoles de commerce et d'ingénieurs.</p>
+  <p>Ma formation de départ est scientifique et technique : une maîtrise de physique et un DESS d'informatique, suivis d'une première expérience de développeuse. C'est ce double regard qui guide ma façon d'enseigner.</p>
+  <p><b>Ma démarche.</b> Je crois que les mathématiques s'apprennent en pratiquant, pas à pas, avec le droit de se tromper. Je cherche à rendre les notions accessibles à tous, y compris aux élèves qui pensent « ne pas être faits pour les maths ». Je donne des méthodes claires, des exercices progressifs et des corrections détaillées, pour que chacun puisse avancer à son rythme et reprendre confiance.</p>
+  <p><b>Mes réalisations.</b> Ce cahier de maths en fait partie. J'ai aussi conçu des applications web d'entraînement, utilisables hors ligne et corrigées automatiquement : <i>Réflexe Calcul IFSI</i>, pour les futurs infirmiers, et <i>Réflexe Maths Concours</i>, pour six concours post-bac. Je me forme en continu au numérique et à l'intelligence artificielle : en décembre 2026, j'ai obtenu la certification IBM SkillsBuild « Getting Started with Generative AI », qui couvre les bases de l'IA générative, les grands modèles de langage et l'usage éthique de ces outils (<a href="https://www.credly.com/go/61adNEiQ" target="_blank" rel="noopener">voir la certification sur Credly</a>).</p>
+  <p><b>Me contacter :</b> <span class="mail" data-u="shtamedreihacnom" data-d="rf.kooltuo">adresse visible avec JavaScript activé</span></p>
+  <p class="sig">Sanae GASMI</p>
+</div></div>
+</section>
 
 <style>
 .view[hidden]{display:none}
@@ -344,6 +365,7 @@ footer{padding-bottom:88px!important}
 <footer class="band"><div class="wrap">
   <p>Documents écrits par Sanae GASMI, professeure certifiée de mathématiques. Année 2027-2028. Usage personnel des élèves et des familles ; merci de ne pas les revendre ni les republier.</p>
   <p>Les contrôles et les interrogations ne sont pas en ligne.</p>
+  <p><a href="#a-propos">À propos de l'autrice et contact</a></p>
 </div></footer>
 
 <style>
@@ -584,12 +606,14 @@ function search(q){
   fill();return i}
 $("hsearch").addEventListener("submit",e=>{e.preventDefault();const v=$("hq").value.trim();location.hash="recherche"+(v?":"+encodeURIComponent(v):"")});
 /* Retour rapide : un bouton qui apparaît quand on a descendu dans la page. */
+document.querySelectorAll(".mail").forEach(e=>{const r=x=>[...x].reverse().join(""),m=r(e.dataset.u)+String.fromCharCode(64)+r(e.dataset.d),l=document.createElement("a");l.href="mailto:"+m;l.textContent=m;e.replaceChildren(l)});
 const qb=$("qb");let qbTo=null;
 const qbShow=()=>{qb.hidden=!qbTo||scrollY<300};
 addEventListener("scroll",()=>requestAnimationFrame(qbShow),{passive:true});
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));let m,view="accueil",cur="";
   if(h==="niveaux-choix"){view="accueil"}
+  else if(h==="a-propos"){view="apropos"}
   else if(h==="faire-le-point"){fpage();view="fp"}
   else if(h==="recherche"||h.startsWith("recherche:")){const i=search(h.slice(10));view="search";cur="recherche";if(!i.value)requestAnimationFrame(()=>i.focus())}
   else if(LV[h]){niveau(h);view="niveau";cur=h;try{localStorage.setItem("mg-niv",h)}catch(e){}fpLv=h}
@@ -601,7 +625,7 @@ function route(){
   qbTo=view==="chap"?[`#${m[1]}`,`Chapitres de ${m[1]}`]:(view==="point"||view==="ess")?[`#${m[1]}-${m[2]}`,`Chapitre ${+m[2]}`]:view==="accueil"?null:["#accueil","Accueil"];
   if(qbTo){qb.href=qbTo[0];qb.lastChild.textContent=qbTo[1];qb.setAttribute("aria-label","Revenir à : "+qbTo[1])}qbShow();
   for(const a of document.querySelectorAll(".nav a"))a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+cur);
-  document.title=view==="accueil"?"Mon cahier de maths":view==="search"?"Recherche – Mon cahier de maths":view==="ess"?`L'essentiel – ${document.querySelector("#v-ess .lvhead p").textContent} – Mon cahier de maths`:(view==="niveau"?`Maths ${h} – Mon cahier de maths`:(view==="point"||view==="fp")?`Je fais le point – Mon cahier de maths`:`${document.querySelector("#v-chap h1").textContent} – Mon cahier de maths`);
+  document.title=view==="accueil"?"Mon cahier de maths":view==="apropos"?"À propos – Mon cahier de maths":view==="search"?"Recherche – Mon cahier de maths":view==="ess"?`L'essentiel – ${document.querySelector("#v-ess .lvhead p").textContent} – Mon cahier de maths`:(view==="niveau"?`Maths ${h} – Mon cahier de maths`:(view==="point"||view==="fp")?`Je fais le point – Mon cahier de maths`:`${document.querySelector("#v-chap h1").textContent} – Mon cahier de maths`);
   if(h==="niveaux-choix")requestAnimationFrame(()=>$("niveaux-choix").scrollIntoView());else window.scrollTo(0,0);
 }
 addEventListener("hashchange",()=>{if(!vw.hidden)closeV();route()});route();
