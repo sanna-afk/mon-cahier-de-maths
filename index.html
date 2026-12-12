@@ -181,6 +181,12 @@ a.lv:hover{border-color:var(--k)}
 .grp .tx span{display:block;color:var(--soft);font-size:15px}
 .open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--k);color:var(--k);text-decoration:none;font-weight:500;white-space:nowrap}
 .open:hover{background:var(--k);color:var(--bg)}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px dashed var(--line);cursor:pointer;font-size:15px;white-space:nowrap;user-select:none}
+.ck input{width:22px;height:22px;margin:0;accent-color:var(--k);cursor:pointer}
+.ck:has(input:checked){border-style:solid;border-color:var(--k);color:var(--k);font-weight:500}
+.ck:has(input:focus-visible){outline:3px solid var(--marge);outline-offset:2px}
+.grp li.done .tx b::after{content:" ✓";color:var(--k)}
+.cknote{margin:0;color:var(--soft);font-size:14.5px}
 .seen{font-size:13.5px;color:var(--soft);white-space:nowrap}
 .pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:36px}
 .pn .all{order:-1;flex-basis:100%}
@@ -296,6 +302,8 @@ const mark=id=>{seen[id]=1;try{localStorage.setItem("mg-vus",JSON.stringify(seen
 const $=id=>document.getElementById(id);
 $("lvcards").innerHTML=Object.entries(LV).map(([k,v])=>`<a class="lv" href="#${k}" style="--k:${v.k}"><b>${k}</b><span>${esc(v.txt)}</span><em>${DATA[k].length} chapitres →</em></a>`).join("");
 
+let ET={};try{ET=JSON.parse(localStorage.getItem("mg-etapes")||"{}")||{}}catch(e){}
+const saveET=()=>{try{localStorage.setItem("mg-etapes",JSON.stringify(ET))}catch(e){}};
 let AES={};try{AES=JSON.parse(localStorage.getItem("mg-ae")||"{}")||{}}catch(e){}
 const saveAE=()=>{try{localStorage.setItem("mg-ae",JSON.stringify(AES))}catch(e){}};
 const mxs=s=>s.replace(/(^|[^A-Za-zÀ-ÖØ-öø-ÿ])x(?![A-Za-zÀ-ÖØ-öø-ÿ])/g,'$1<i class="mx">x</i>');
@@ -355,7 +363,7 @@ function chap(k,n){
   const v=LV[k],list=DATA[k],ix=list.findIndex(c=>c[0]===n);if(ix<0)return false;const c=list[ix];
   const prev=list[ix-1],next=list[ix+1];
   $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><a href="#${k}">${k}</a><span>›</span><span>Chapitre ${c[0]}</span></div><h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p></div></div>
-  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs">${pointCard(k,n)}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li><div class="tx"><b>${t}</b><span>${d}</span></div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a></li>`}).join("")}</ul></div>`).join("")}</div>
+  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs">${pointCard(k,n)}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span></div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
   <nav class="pn">${prev?`<a href="#${k}-${pad(prev[0])}">← Chapitre ${prev[0]}</a>`:"<span></span>"}<a class="all" href="#${k}">↑ Tous les chapitres de ${k}</a>${next?`<a href="#${k}-${pad(next[0])}">Chapitre ${next[0]} →</a>`:""}</nav></div></div>`;
   return true;
 }
@@ -385,6 +393,7 @@ async function openV(url,title,btn){
 }
 $("vwx").addEventListener("click",closeV);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!vw.hidden)closeV()});
+document.addEventListener("change",e=>{const c=e.target.closest("input[data-st]");if(!c)return;if(c.checked)ET[c.dataset.st]=1;else delete ET[c.dataset.st];saveET();c.closest("li").classList.toggle("done",c.checked)});
 document.addEventListener("click",e=>{const a=e.target.closest("a.open");if(a){mark(a.dataset.id);const li=a.closest(".grp li");if(li&&!li.querySelector(".seen"))a.insertAdjacentHTML("beforebegin",'<span class="seen">déjà ouvert</span>')}});
 /* Recherche interne : tout se passe dans le navigateur, rien n'est envoyé ni enregistré. */
 const nrm=s=>String(s).split("").map(c=>c.normalize("NFD")[0].toLowerCase()).join("");
