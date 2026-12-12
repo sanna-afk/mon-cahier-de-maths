@@ -186,6 +186,11 @@ a.lv:hover{border-color:var(--k)}
 .ck:has(input:checked){border-style:solid;border-color:var(--k);color:var(--k);font-weight:500}
 .ck:has(input:focus-visible){outline:3px solid var(--marge);outline-offset:2px}
 .grp li.done .tx b::after{content:" ✓";color:var(--k)}
+.avc,.avl{max-width:640px}.avl{margin:0 0 18px}.avc:empty,.avl:empty{display:none}
+.avt{margin:0 0 6px}.avt b{color:var(--k)}
+.avn{margin:6px 0 0;font-size:14.5px;color:var(--soft)}.avn a{color:var(--k)}
+.chs .tav{border-style:dashed}
+.lv .lva{margin-top:8px;font-weight:500;color:var(--k)}
 .cknote{margin:0;color:var(--soft);font-size:14.5px}
 .seen{font-size:13.5px;color:var(--soft);white-space:nowrap}
 .pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:36px}
@@ -300,10 +305,19 @@ const pad=n=>String(n).padStart(2,"0");
 let seen={};try{seen=JSON.parse(localStorage.getItem("mg-vus")||"{}")||{}}catch(e){}
 const mark=id=>{seen[id]=1;try{localStorage.setItem("mg-vus",JSON.stringify(seen))}catch(e){}};
 const $=id=>document.getElementById(id);
-$("lvcards").innerHTML=Object.entries(LV).map(([k,v])=>`<a class="lv" href="#${k}" style="--k:${v.k}"><b>${k}</b><span>${esc(v.txt)}</span><em>${DATA[k].length} chapitres →</em></a>`).join("");
+
 
 let ET={};try{ET=JSON.parse(localStorage.getItem("mg-etapes")||"{}")||{}}catch(e){}
 const saveET=()=>{try{localStorage.setItem("mg-etapes",JSON.stringify(ET))}catch(e){}};
+/* Avancement = étapes cochées. Ce n'est pas la maîtrise (celle-ci se voit dans « Je fais le point »). */
+const STEPS=GRP.flatMap(([,it])=>it.map(x=>x[0])).filter(f=>f!=="corriges");
+const stepStat=(k,n)=>{const d=STEPS.filter(f=>ET[`${k}/ch${pad(n)}/${f}`]).length;return{d,t:STEPS.length}};
+const lvStat=k=>DATA[k].reduce((a,c)=>{const s=stepStat(k,c[0]);a.d+=s.d;a.t+=s.t;return a},{d:0,t:0});
+const pct=s=>s.t?Math.round(100*s.d/s.t):0;
+const pbar=(s,lab)=>`<div class="bar" role="progressbar" aria-label="${lab}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(s)}"><i style="width:${pct(s)}%"></i></div>`;
+function drawAvc(k,n){const e=$("avc");if(!e)return;const s=stepStat(k,n),id=`${k}-${pad(n)}`;
+  e.innerHTML=`<p class="avt"><b>Mon avancement</b> : ${s.d} étape${s.d>1?"s":""} cochée${s.d>1?"s":""} sur ${s.t} (${pct(s)} %)</p>${pbar(s,"Avancement du chapitre")}<p class="avn">C'est le travail fait, pas une note. Pour savoir ce que tu maîtrises vraiment${AE[id]?`, <a href="#${id}-point">fais le point en ligne</a>`:", fais l'auto-évaluation"}.</p>`}
+function drawLv(){$("lvcards").innerHTML=Object.entries(LV).map(([k,v])=>{const s=lvStat(k);return `<a class="lv" href="#${k}" style="--k:${v.k}"><b>${k}</b><span>${esc(v.txt)}</span>${s.d?`<span class="lva">Mon avancement : ${pct(s)} %</span>`:""}<em>${DATA[k].length} chapitres →</em></a>`}).join("")}
 let AES={};try{AES=JSON.parse(localStorage.getItem("mg-ae")||"{}")||{}}catch(e){}
 const saveAE=()=>{try{localStorage.setItem("mg-ae",JSON.stringify(AES))}catch(e){}};
 const mxs=s=>s.replace(/(^|[^A-Za-zÀ-ÖØ-öø-ÿ])x(?![A-Za-zÀ-ÖØ-öø-ÿ])/g,'$1<i class="mx">x</i>');
@@ -354,16 +368,16 @@ function fpage(){
 }
 function niveau(k,q){
   const v=LV[k],list=DATA[k];
-  $("v-niveau").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><span>${k}</span></div><h1>Maths en ${esc(v.nom.toLowerCase())}</h1><p>${list.length} chapitres. Choisis un chapitre pour voir le cours, les fiches et les corrigés.</p><form class="find" role="search"><input id="q" type="search" placeholder="Chercher un chapitre (ex. fractions)" aria-label="Chercher un chapitre" autocomplete="off"></form></div></div><div class="band" style="--k:${v.k}"><div class="wrap"><p class="lvprog" id="lvprog"></p><ul class="chs" id="chs"></ul></div></div>`;
+  $("v-niveau").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><span>${k}</span></div><h1>Maths en ${esc(v.nom.toLowerCase())}</h1><p>${list.length} chapitres. Choisis un chapitre pour voir le cours, les fiches et les corrigés.</p><form class="find" role="search"><input id="q" type="search" placeholder="Chercher un chapitre (ex. fractions)" aria-label="Chercher un chapitre" autocomplete="off"></form></div></div><div class="band" style="--k:${v.k}"><div class="wrap"><p class="lvprog" id="lvprog"></p><div class="avl" id="avl"></div><ul class="chs" id="chs"></ul></div></div>`;
   const fill=s=>{const n=s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();const r=list.filter(c=>!n||(c[1]+" "+c[2]).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().includes(n));
-    $("chs").innerHTML=r.length?r.map(c=>`<li><a href="#${k}-${pad(c[0])}"><span class="no">${c[0]}</span><strong>${esc(c[1])}</strong><small>${mxs(esc(c[2]))}</small>${(s=>s.done?`<span class="tag">Point fait : ${s.ok}/${s.tot}</span>`:"")(aeStat(`${k}-${pad(c[0])}`))}</a></li>`).join(""):`<li class="empty">Aucun chapitre ne correspond en ${k}. <a href="#recherche:${encodeURIComponent(s.trim())}">Chercher dans tous les niveaux</a></li>`};
-  fill("");{const d=list.filter(c=>aeStat(`${k}-${pad(c[0])}`).done).length;$("lvprog").textContent=d?`J'ai fait le point sur ${d} chapitre${d>1?"s":""} sur ${list.length}.`:"";}const i=$("q");i.addEventListener("input",()=>fill(i.value));i.form.addEventListener("submit",e=>e.preventDefault());
+    $("chs").innerHTML=r.length?r.map(c=>`<li><a href="#${k}-${pad(c[0])}"><span class="no">${c[0]}</span><strong>${esc(c[1])}</strong><small>${mxs(esc(c[2]))}</small>${(s=>s.d?`<span class="tag tav">Avancement : ${pct(s)} %</span>`:"")(stepStat(k,c[0]))}${(s=>s.done?`<span class="tag">Point fait : ${s.ok}/${s.tot}</span>`:"")(aeStat(`${k}-${pad(c[0])}`))}</a></li>`).join(""):`<li class="empty">Aucun chapitre ne correspond en ${k}. <a href="#recherche:${encodeURIComponent(s.trim())}">Chercher dans tous les niveaux</a></li>`};
+  fill("");{const s=lvStat(k);$("avl").innerHTML=s.d?`<p class="avt"><b>Mon avancement en ${k}</b> : ${s.d} étape${s.d>1?"s":""} cochée${s.d>1?"s":""} sur ${s.t} (${pct(s)} %)</p>${pbar(s,"Avancement du niveau")}<p class="avn">Le travail fait, pas une note : « Point fait » indique ce que tu sais faire.</p>`:""}{const d=list.filter(c=>aeStat(`${k}-${pad(c[0])}`).done).length;$("lvprog").textContent=d?`J'ai fait le point sur ${d} chapitre${d>1?"s":""} sur ${list.length}.`:"";}const i=$("q");i.addEventListener("input",()=>fill(i.value));i.form.addEventListener("submit",e=>e.preventDefault());
 }
 function chap(k,n){
   const v=LV[k],list=DATA[k],ix=list.findIndex(c=>c[0]===n);if(ix<0)return false;const c=list[ix];
   const prev=list[ix-1],next=list[ix+1];
   $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a><span>›</span><a href="#${k}">${k}</a><span>›</span><span>Chapitre ${c[0]}</span></div><h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p></div></div>
-  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs">${pointCard(k,n)}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span></div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
+  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span></div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
   <nav class="pn">${prev?`<a href="#${k}-${pad(prev[0])}">← Chapitre ${prev[0]}</a>`:"<span></span>"}<a class="all" href="#${k}">↑ Tous les chapitres de ${k}</a>${next?`<a href="#${k}-${pad(next[0])}">Chapitre ${next[0]} →</a>`:""}</nav></div></div>`;
   return true;
 }
@@ -393,7 +407,7 @@ async function openV(url,title,btn){
 }
 $("vwx").addEventListener("click",closeV);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!vw.hidden)closeV()});
-document.addEventListener("change",e=>{const c=e.target.closest("input[data-st]");if(!c)return;if(c.checked)ET[c.dataset.st]=1;else delete ET[c.dataset.st];saveET();c.closest("li").classList.toggle("done",c.checked)});
+document.addEventListener("change",e=>{const c=e.target.closest("input[data-st]");if(!c)return;if(c.checked)ET[c.dataset.st]=1;else delete ET[c.dataset.st];saveET();c.closest("li").classList.toggle("done",c.checked);const m=c.dataset.st.match(/^(\w+)\/ch(\d+)\//);if(m)drawAvc(m[1],+m[2])});
 document.addEventListener("click",e=>{const a=e.target.closest("a.open");if(a){mark(a.dataset.id);const li=a.closest(".grp li");if(li&&!li.querySelector(".seen"))a.insertAdjacentHTML("beforebegin",'<span class="seen">déjà ouvert</span>')}});
 /* Recherche interne : tout se passe dans le navigateur, rien n'est envoyé ni enregistré. */
 const nrm=s=>String(s).split("").map(c=>c.normalize("NFD")[0].toLowerCase()).join("");
@@ -450,8 +464,9 @@ function route(){
   else if(h==="faire-le-point"){fpage();view="fp"}
   else if(h==="recherche"||h.startsWith("recherche:")){const i=search(h.slice(10));view="search";cur="recherche";if(!i.value)requestAnimationFrame(()=>i.focus())}
   else if(LV[h]){niveau(h);view="niveau";cur=h;try{localStorage.setItem("mg-niv",h)}catch(e){}fpLv=h}
-  else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})$/))&&chap(m[1],+m[2])){view="chap";cur=m[1]}
+  else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})$/))&&chap(m[1],+m[2])){view="chap";cur=m[1];drawAvc(m[1],+m[2])}
   else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})-point$/))&&point(m[1],+m[2])){view="point";cur=m[1]}
+  if(view==="accueil")drawLv();
   for(const s of document.querySelectorAll(".view"))s.hidden=s.id!=="v-"+view;
   qbTo=view==="chap"?[`#${m[1]}`,`Chapitres de ${m[1]}`]:view==="point"?[`#${m[1]}-${m[2]}`,`Chapitre ${+m[2]}`]:view==="accueil"?null:["#accueil","Accueil"];
   if(qbTo){qb.href=qbTo[0];qb.lastChild.textContent=qbTo[1];qb.setAttribute("aria-label","Revenir à : "+qbTo[1])}qbShow();
