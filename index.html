@@ -606,10 +606,10 @@ function search(q){
   fill();return i}
 $("hsearch").addEventListener("submit",e=>{e.preventDefault();const v=$("hq").value.trim();location.hash="recherche"+(v?":"+encodeURIComponent(v):"")});
 /* Retour rapide : un bouton qui apparaît quand on a descendu dans la page. */
-document.querySelectorAll(".mail").forEach(e=>{const r=x=>[...x].reverse().join(""),m=r(e.dataset.u)+String.fromCharCode(64)+r(e.dataset.d),l=document.createElement("a");l.href="mailto:"+m;l.textContent=m;e.replaceChildren(l)});
 const qb=$("qb");let qbTo=null;
 const qbShow=()=>{qb.hidden=!qbTo||scrollY<300};
 addEventListener("scroll",()=>requestAnimationFrame(qbShow),{passive:true});
+document.querySelectorAll(".mail").forEach(e=>{const r=x=>[...x].reverse().join(""),m=r(e.dataset.u)+String.fromCharCode(64)+r(e.dataset.d),l=document.createElement("a");l.href="mailto:"+m;l.textContent=m;e.replaceChildren(l)});
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));let m,view="accueil",cur="";
   if(h==="niveaux-choix"){view="accueil"}
