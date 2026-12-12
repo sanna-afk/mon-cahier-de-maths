@@ -66,6 +66,12 @@ button,.btn{font:inherit}
 .hero svg{width:100%;height:100%;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:700;color:#fff;font-size:18px}
+.resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:22px;max-width:520px;padding:14px 18px;border-radius:14px;border:1.5px solid var(--k);border-left-width:6px;background:var(--bg);text-decoration:none}
+.resume small{display:block;font-size:14px;font-weight:700;color:var(--k)}
+.resume b{display:block;font-weight:500}
+.resume span span{display:block;font-size:14.5px;color:var(--soft)}
+.resume em{font-style:normal;font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--k);color:var(--bg)}
+.resume:hover b{text-decoration:underline;text-underline-offset:3px}
 .chip.c6{background:var(--c6)}.chip.c5{background:var(--c5)}.chip.c4{background:var(--c4)}.chip.c3{background:var(--c3)}
 :root:not([data-theme=light]) .chip{color:light-dark(#fff,#10131f)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:2;max-width:520px}}
@@ -75,6 +81,7 @@ button,.btn{font:inherit}
   <div>
     <h1>Mon cahier de maths, en ligne</h1>
     <p>Les cours complets, les fiches d'exercices avec leurs corrigés et les auto-évaluations de mes classes de collège, de la 6e à la 3e. Tout est en PDF, rangé par niveau et par chapitre, pour revoir une leçon ou s'entraîner à la maison.</p>
+    <div id="resume"></div>
     <div class="chips"><a class="chip c6" href="#6e">6e</a><a class="chip c5" href="#5e">5e</a><a class="chip c4" href="#4e">4e</a><a class="chip c3" href="#3e">3e</a></div>
     <form class="hsearch" id="hsearch" role="search" action="#recherche"><label class="vh" for="hq">Chercher un chapitre, une notion ou un document</label><input id="hq" type="search" placeholder="Ex. fractions, Pythagore, corrigés 4e" autocomplete="off" enterkeyhint="search"><button type="submit">Chercher</button></form>
   </div>
@@ -317,7 +324,13 @@ const pct=s=>s.t?Math.round(100*s.d/s.t):0;
 const pbar=(s,lab)=>`<div class="bar" role="progressbar" aria-label="${lab}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(s)}"><i style="width:${pct(s)}%"></i></div>`;
 function drawAvc(k,n){const e=$("avc");if(!e)return;const s=stepStat(k,n),id=`${k}-${pad(n)}`;
   e.innerHTML=`<p class="avt"><b>Mon avancement</b> : ${s.d} étape${s.d>1?"s":""} cochée${s.d>1?"s":""} sur ${s.t} (${pct(s)} %)</p>${pbar(s,"Avancement du chapitre")}<p class="avn">C'est le travail fait, pas une note. Pour savoir ce que tu maîtrises vraiment${AE[id]?`, <a href="#${id}-point">fais le point en ligne</a>`:", fais l'auto-évaluation"}.</p>`}
-function drawLv(){$("lvcards").innerHTML=Object.entries(LV).map(([k,v])=>{const s=lvStat(k);return `<a class="lv" href="#${k}" style="--k:${v.k}"><b>${k}</b><span>${esc(v.txt)}</span>${s.d?`<span class="lva">Mon avancement : ${pct(s)} %</span>`:""}<em>${DATA[k].length} chapitres →</em></a>`}).join("")}
+/* Reprendre mon travail : le dernier chapitre ouvert, gardé sur l'appareil. */
+const LAST="mg-dernier";
+function drawResume(){const e=$("resume");let h="";try{h=localStorage.getItem(LAST)||""}catch(x){}
+  const m=h.match(/^(6e|5e|4e|3e)-(\d{2})$/),c=m&&DATA[m[1]].find(x=>x[0]===+m[2]);
+  if(!c){e.innerHTML="";return}const s=stepStat(m[1],c[0]);
+  e.innerHTML=`<a class="resume" href="#${h}" style="--k:${LV[m[1]].k}"><span><small>Reprendre mon travail</small><b>${m[1]} · Chapitre ${c[0]} : ${mxs(esc(c[1]))}</b>${s.d?`<span>Avancement : ${pct(s)} %</span>`:""}</span><em>Continuer →</em></a>`}
+function drawLv(){drawResume();$("lvcards").innerHTML=Object.entries(LV).map(([k,v])=>{const s=lvStat(k);return `<a class="lv" href="#${k}" style="--k:${v.k}"><b>${k}</b><span>${esc(v.txt)}</span>${s.d?`<span class="lva">Mon avancement : ${pct(s)} %</span>`:""}<em>${DATA[k].length} chapitres →</em></a>`}).join("")}
 let AES={};try{AES=JSON.parse(localStorage.getItem("mg-ae")||"{}")||{}}catch(e){}
 const saveAE=()=>{try{localStorage.setItem("mg-ae",JSON.stringify(AES))}catch(e){}};
 const mxs=s=>s.replace(/(^|[^A-Za-zÀ-ÖØ-öø-ÿ])x(?![A-Za-zÀ-ÖØ-öø-ÿ])/g,'$1<i class="mx">x</i>');
@@ -464,8 +477,8 @@ function route(){
   else if(h==="faire-le-point"){fpage();view="fp"}
   else if(h==="recherche"||h.startsWith("recherche:")){const i=search(h.slice(10));view="search";cur="recherche";if(!i.value)requestAnimationFrame(()=>i.focus())}
   else if(LV[h]){niveau(h);view="niveau";cur=h;try{localStorage.setItem("mg-niv",h)}catch(e){}fpLv=h}
-  else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})$/))&&chap(m[1],+m[2])){view="chap";cur=m[1];drawAvc(m[1],+m[2])}
-  else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})-point$/))&&point(m[1],+m[2])){view="point";cur=m[1]}
+  else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})$/))&&chap(m[1],+m[2])){view="chap";cur=m[1];drawAvc(m[1],+m[2]);try{localStorage.setItem(LAST,h)}catch(e){}}
+  else if((m=h.match(/^(6e|5e|4e|3e)-(\d{2})-point$/))&&point(m[1],+m[2])){view="point";cur=m[1];try{localStorage.setItem(LAST,`${m[1]}-${m[2]}`)}catch(e){}}
   if(view==="accueil")drawLv();
   for(const s of document.querySelectorAll(".view"))s.hidden=s.id!=="v-"+view;
   qbTo=view==="chap"?[`#${m[1]}`,`Chapitres de ${m[1]}`]:view==="point"?[`#${m[1]}-${m[2]}`,`Chapitre ${+m[2]}`]:view==="accueil"?null:["#accueil","Accueil"];
