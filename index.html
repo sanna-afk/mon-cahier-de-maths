@@ -408,6 +408,22 @@ footer{padding-bottom:88px!important}
 .vwh b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vwh button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer}
 .vwb{flex:1;overflow:auto;padding:16px 12px 40px;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-overflow-scrolling:touch}
+.pj{position:fixed;inset:0;z-index:60;background:#1b1e26;overflow:hidden;color:#f2f3f7}
+.pj[hidden]{display:none}
+.pj:focus{outline:none}
+.pj canvas{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
+.pj.idle canvas{cursor:none}
+.pjs{position:absolute;border:3px solid #ffb020;background:rgba(255,176,32,.15);border-radius:4px;pointer-events:none}
+.pjs[hidden],.pjm[hidden],.pjb [hidden]{display:none}
+.pjm{position:absolute;left:0;right:0;top:45%;margin:0;text-align:center;font-size:20px}
+.pjb{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;max-width:calc(100vw - 24px);padding:8px 12px;border-radius:14px;background:rgba(20,22,30,.9);box-shadow:0 4px 18px rgba(0,0,0,.35);transition:opacity .3s}
+.pj.idle .pjb{opacity:0;pointer-events:none}
+.pjb b{font-weight:500;max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pjb button{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+.pjb button:disabled{opacity:.35;cursor:default}
+.pjb .pjq{background:#f2f3f7;color:#14161e;border-color:#f2f3f7}
+.pjb small{font-size:13.5px;opacity:.8}
+@media (max-width:640px){.proj{display:none}}
 .vwb canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18)}
 .vnum{margin:0 0 14px;font-size:14.5px;color:var(--soft)}
 .vmsg{margin:40px 16px;color:var(--soft);text-align:center}
@@ -415,6 +431,20 @@ footer{padding-bottom:88px!important}
 <div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-labelledby="vwt">
   <div class="vwh"><b id="vwt"></b><button id="vwx" type="button">Fermer</button></div>
   <div class="vwb" id="vwb"></div>
+</div>
+<div class="pj" id="pj" tabindex="-1" hidden role="dialog" aria-modal="true" aria-labelledby="pjt">
+  <canvas id="pjc"></canvas>
+  <div class="pjs" id="pjs" hidden></div>
+  <p class="pjm" id="pjm" hidden></p>
+  <div class="pjb" id="pjb">
+    <b id="pjt"></b>
+    <button type="button" id="pjp" aria-label="Page précédente"><i class="i i-l" aria-hidden="true"></i></button>
+    <span id="pjn"></span>
+    <button type="button" id="pjs2" aria-label="Page suivante"><i class="i i-r" aria-hidden="true"></i></button>
+    <button type="button" id="pjf" hidden>Page entière</button>
+    <small id="pjh"></small>
+    <button type="button" id="pjq" class="pjq">Quitter</button>
+  </div>
 </div>
 <script>{
 const DATA={"6e":[[1,"Nombres entiers et décimaux","Grands nombres, écritures, demi-droite graduée, comparer, arrondir"],[2,"Distances, milieu, cercles","Notations, distance, milieu, cercle et disque, problèmes de distances"],[3,"Additionner, soustraire, problèmes","Calcul mental, opérations posées, ordre de grandeur, schémas"],[4,"Fractions (1)","Partage, quotient, écritures, demi-droite graduée"],[5,"Multiplier des nombres décimaux","Multiplier par 10, 100… et par 0,1…, produit de deux décimaux, problèmes"],[6,"Angles","Vocabulaire, types, mesurer, construire, bissectrice"],[7,"Longueurs et périmètres","Conversions, périmètre d'un polygone, du cercle, figures composées"],[8,"Diviser","Division euclidienne, quotient décimal, problèmes"],[9,"Fractions (2) et pourcentages","Égalités, comparaisons, sommes, fraction d'un nombre, pourcentages"],[10,"Médiatrice et symétrie axiale","Définition, propriété, constructions, figures symétriques"],[11,"Aires","Comparer, unités, rectangle, carré, figures composées"],[12,"Données","Enquêtes, tableaux, filtres"],[13,"Proportionnalité","Reconnaître, linéarité, retour à l'unité, tableau, échelles"],[14,"Triangles","Construire, triangles particuliers, angles, cercle circonscrit"],[15,"Durées et horaires","Horaires, durées, conversions, problèmes"],[16,"Pensée informatique","Instructions, exécuter, boucle, corriger"],[17,"Probabilités","Hasard, échelle, calculer, fréquences"],[18,"Volumes","Comparer, cm³, pavé, contenance"],[19,"Résoudre des problèmes","Schémas en barres, motifs, stratégies"]],"5e":[[1,"Enchaîner des opérations","Priorités, parenthèses, distributivité, division par un décimal"],[2,"Nombres relatifs (1)","Repérer, opposé, distance à zéro, comparer et ranger"],[3,"Repérage dans le plan","Repère, abscisse, ordonnée, lire et placer des points"],[4,"Triangles (1)","Triangles particuliers, constructions, somme des angles"],[5,"Nombres relatifs (2)","Additionner, soustraire, enchaîner, problèmes"],[6,"Multiples et diviseurs","Multiples, diviseurs, critères de divisibilité, problèmes"],[7,"Symétrie centrale","Symétrique d'un point, constructions, propriétés, centre de symétrie"],[8,"Statistiques","Effectifs, fréquences, diagrammes, moyenne"],[9,"Fractions","Comparer, additionner, soustraire, problèmes"],[10,"Calcul littéral","Formules, substitution, distributivité, réduction"],[11,"Angles et parallélisme","Alternes-internes, correspondants, parallélisme"],[12,"Proportionnalité","Reconnaître, calculer, pourcentages, vitesse, échelle, graphique"],[13,"Parallélogrammes","Définition, propriétés, construction, particuliers, aire"],[14,"Équations et preuves","Inconnue, résoudre, tester, démontrer"],[15,"Carrés, cubes et puissances","Carré, cube, priorités"],[16,"Triangles (2) – droites remarquables et aire","Hauteurs, médianes, médiatrices, aire"],[17,"Pensée informatique","Entrées, sorties, formules, boucles"],[18,"Probabilités","Vocabulaire, équiprobabilité, fréquences"],[19,"Espace et volumes","Perspective, patrons, volumes, disque, cylindre"],[20,"Grandeurs en fonction d'autres","Formules, tableaux, graphiques"]],"4e":[[1,"Nombres relatifs","Multiplication, division, priorités opératoires"],[2,"Fractions (1)","Fractions égales, comparer, additionner, fraction d'un nombre"],[3,"Racine carrée et théorème de Pythagore","Carrés parfaits, racine carrée, encadrer, calculer une longueur"],[4,"Calcul littéral (1)","Écrire, calculer, tester, réduire une expression"],[5,"Distributivité simple","Développer, factoriser, réduire, démontrer"],[6,"Équations (1)","Tester, résoudre ax + b = c, problèmes"],[7,"Fractions (2) – nombres rationnels","Opposé, produit, inverse, quotient, enchaînements"],[8,"Translations et parallélogrammes","Glisser une figure, construire, conserver"],[9,"Puissances","Définition, puissances de 10, produits, priorités"],[10,"Théorème de Pythagore (2)","Réciproque, contraposée, logique"],[11,"Statistiques","Moyenne pondérée, médiane, étendue, tableur"],[12,"La droite des milieux","Trois théorèmes, démontrer"],[13,"Proportionnalité et ratios","Quatrième proportionnelle, coefficient multiplicateur, ratios"],[14,"Équations (2) et démonstrations","ax + b = cx + d, mise en équation, preuves"],[15,"Fonctions – dépendance entre grandeurs","Programmes, formules, tableaux, graphiques"],[16,"Probabilités","Vocabulaire, contraire, et/ou, deux épreuves, fluctuation"],[17,"Triangle rectangle et cercle circonscrit","Propriétés directe et réciproque, construction"],[18,"Pensée informatique – variables et conditions","Variables, conditions, boucles, Scratch"],[19,"Pyramides et cônes","Reconnaître, représenter, volumes"],[20,"Grandeurs quotients","Vitesse, débit, masse volumique"]],"3e":[[1,"Arithmétique","Diviseurs, nombres premiers, décomposition"],[2,"Équations","Résoudre, x² = a, mettre en équation"],[3,"Triangles semblables","Reconnaître, calculer des longueurs"],[4,"Théorème de Pythagore","Calculer une longueur, prouver qu'un triangle est rectangle"],[5,"Proportionnalité et grandeurs","Pourcentages, ratios, vitesses"],[6,"Calcul littéral","Développer, factoriser, résoudre, prouver"],[7,"Notion de fonction","Image, antécédent, tableau de valeurs, courbe"],[8,"Statistiques","Moyenne, médiane, étendue, fréquences"],[9,"Transformations","Symétries, translation, rotation, homothétie"],[10,"Puissances","Puissances, puissances de 10, notation scientifique"],[11,"Théorème de Thalès","Calculer des longueurs, prouver un parallélisme"],[12,"Trigonométrie","Cosinus, sinus, tangente : calculer longueurs et angles"],[13,"Fonctions linéaires et affines","Calculer, représenter, trouver une fonction"],[14,"Probabilités","Calculer des probabilités, une ou deux épreuves"],[15,"Géométrie dans l'espace","Volumes, sections, agrandissement, repérage"]]};
@@ -434,9 +464,11 @@ const GRP=[["Découvrir",[["activite","Activité d'introduction","À chercher av
 const crumb=it=>`<nav class="crumb" aria-label="Fil d'Ariane"><ol>${it.map(([t,h],i)=>i<it.length-1?`<li><a href="${h}">${t}</a></li>`:`<li aria-current="page">${t}</li>`).join("")}</ol></nav>`;
 const chLab=(k,c)=>`Ch. ${c[0]} : ${mxs(esc(c[1]))}`;
 /* Corrigés à la demande : un bouton d'abord, le lien ensuite. */
+/* Bouton « Projeter » : ouvre le document en plein écran pour le vidéoprojecteur. */
+const proj=(p,t)=>`<button type="button" class="open proj" data-p="${p}" data-t="${t}" title="Afficher en plein écran pour le vidéoprojecteur">Projeter</button>`;
 const gate=(p,t,lab)=>`<button type="button" class="open gate" data-p="${p}" data-t="${t}" data-lab="${lab}">${lab}</button>`;
 document.addEventListener("click",e=>{const b=e.target.closest("button.gate");if(!b)return;const w=document.createElement("span");w.className="gw";
-  w.innerHTML=`<span class="gq">As-tu bien cherché sur ton cahier ?</span> <a class="open" href="${b.dataset.p}.pdf" target="_blank" rel="noopener" data-t="${b.dataset.t}" data-id="${b.dataset.p}">Oui, ouvrir le corrigé</a>`;b.replaceWith(w);w.querySelector("a").focus()});
+  w.innerHTML=`<span class="gq">As-tu bien cherché sur ton cahier ?</span> <a class="open" href="${b.dataset.p}.pdf" target="_blank" rel="noopener" data-t="${b.dataset.t}" data-id="${b.dataset.p}">Oui, ouvrir le corrigé</a> ${proj(b.dataset.p,b.dataset.t)}`;b.replaceWith(w);w.querySelector("a").focus()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 let seen={};try{seen=JSON.parse(localStorage.getItem("mg-vus")||"{}")||{}}catch(e){}
@@ -562,7 +594,7 @@ function chap(k,n){
   const v=LV[k],list=DATA[k],ix=list.findIndex(c=>c[0]===n);if(ix<0)return false;const c=list[ix];
   const prev=list[ix-1],next=list[ix+1];
   $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap">${crumb([["Accueil","#accueil"],[k,`#${k}`],[chLab(k,c)]])}<h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p>${favBtn(`${k}-${pad(n)}`)}</div></div>
-  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${AE[`${k}-${pad(n)}`]?`<a class="esscard" href="#${k}-${pad(n)}-essentiel"><span><b>L'essentiel du chapitre</b><span>Ce que je dois savoir faire, avec un exemple corrigé pour chaque point. À relire avant un contrôle.</span></span><em>Lire <i class="i i-r" aria-hidden="true"></i></em></a>`:""}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span>${lvx(id)}</div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}${f==="corriges"?gate(id,esc(t),"Voir le corrigé"):`<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>`}${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
+  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${AE[`${k}-${pad(n)}`]?`<a class="esscard" href="#${k}-${pad(n)}-essentiel"><span><b>L'essentiel du chapitre</b><span>Ce que je dois savoir faire, avec un exemple corrigé pour chaque point. À relire avant un contrôle.</span></span><em>Lire <i class="i i-r" aria-hidden="true"></i></em></a>`:""}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span>${lvx(id)}</div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}${f==="corriges"?gate(id,esc(t),"Voir le corrigé"):`<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${proj(id,esc(t))}`}${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
   <nav class="pn">${prev?`<a href="#${k}-${pad(prev[0])}"><i class="i i-l" aria-hidden="true"></i> Chapitre ${prev[0]}</a>`:"<span></span>"}<a class="all" href="#${k}"><i class="i i-u" aria-hidden="true"></i> Tous les chapitres de ${k}</a>${next?`<a href="#${k}-${pad(next[0])}">Chapitre ${next[0]} <i class="i i-r" aria-hidden="true"></i></a>`:""}</nav></div></div>`;
   return true;
 }
@@ -594,6 +626,97 @@ $("vwx").addEventListener("click",closeV);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!vw.hidden)closeV()});
 document.addEventListener("change",e=>{const c=e.target.closest("input[data-st]");if(!c)return;if(c.checked)ET[c.dataset.st]=1;else delete ET[c.dataset.st];saveET();c.closest("li").classList.toggle("done",c.checked);const m=c.dataset.st.match(/^(\w+)\/ch(\d+)\//);if(m)drawAvc(m[1],+m[2])});
 document.addEventListener("click",e=>{const a=e.target.closest("a.open");if(a){mark(a.dataset.id);const li=a.closest(".grp li");if(li&&!li.querySelector(".seen"))a.insertAdjacentHTML("beforebegin",'<span class="seen">déjà ouvert</span>')}});
+/* Mode projection, pour le vidéoprojecteur en classe : plein écran, une page à la fois, ajustée à l'écran.
+   On trace un rectangle à la souris autour d'un exercice pour l'agrandir ; un clic revient à la page entière. */
+const pj=$("pj"),pjc=$("pjc"),pjs=$("pjs"),pjm=$("pjm"),pjb=$("pjb");
+let P=null,pjJob=0,pjSel=null,pjIdle=0;
+const PJH0="Trace un rectangle autour d'un exercice pour l'agrandir",PJH1="Clique pour revenir à la page entière";
+function pjBar(){
+  if(!P)return;$("pjn").textContent=P.n?`Page ${P.i} sur ${P.n}`:"";
+  $("pjp").disabled=P.i<=1;$("pjs2").disabled=P.i>=P.n;
+  $("pjp").hidden=$("pjs2").hidden=$("pjn").hidden=P.n<2;
+  $("pjf").hidden=!P.zoom;$("pjh").textContent=P.hi?(P.zoom?PJH1:PJH0):"";
+}
+function pjDraw(){
+  if(!P||!P.hi)return;
+  const dpr=window.devicePixelRatio||1,W=pj.clientWidth,H=pj.clientHeight;
+  pjc.width=Math.round(W*dpr);pjc.height=Math.round(H*dpr);pjc.style.width=W+"px";pjc.style.height=H+"px";
+  const s=P.src,m=12,k=Math.min((W-2*m)/s.w,(H-2*m)/s.h),dw=s.w*k,dh=s.h*k,ox=(W-dw)/2,oy=(H-dh)/2;
+  P.map={k,ox,oy};
+  const g=pjc.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  g.fillStyle="#fff";g.fillRect(ox,oy,dw,dh);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+  g.drawImage(P.hi,s.x,s.y,s.w,s.h,ox,oy,dw,dh);
+  pjBar();
+}
+function pjFull(){if(!P||!P.hi)return;P.zoom=false;P.src={x:0,y:0,w:P.hi.width,h:P.hi.height};pjDraw()}
+async function pjPage(i){
+  if(!P||!P.pdf||i<1||i>P.n)return;
+  const my=++pjJob;P.i=i;P.zoom=false;pjBar();pjm.textContent="Chargement de la page…";pjm.hidden=false;
+  try{
+    const pg=await P.pdf.getPage(i);if(my!==pjJob)return;
+    const v0=pg.getViewport({scale:1}),dpr=window.devicePixelRatio||1;
+    /* Page rendue en haute définition (environ 3 fois la hauteur de l'écran) pour qu'un exercice agrandi reste net. */
+    let sc=3*Math.max(screen.height,screen.width)*dpr/Math.max(v0.width,v0.height);
+    sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
+    const v=pg.getViewport({scale:sc}),c=document.createElement("canvas");
+    c.width=Math.floor(v.width);c.height=Math.floor(v.height);
+    const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:g,viewport:v}).promise;if(my!==pjJob)return;
+    P.hi=c;pjm.hidden=true;pjFull();
+  }catch(e){if(my===pjJob){pjm.textContent="La page n'a pas pu s'afficher.";pjm.hidden=false}}
+}
+async function pjOpen(url,title,btn){
+  const my=++pjJob;P={i:1,n:0,hi:null,zoom:false,btn};
+  $("pjt").textContent=title;pj.hidden=false;document.body.style.overflow="hidden";
+  pjc.width=pjc.height=0;pjm.textContent="Chargement du document…";pjm.hidden=false;pjBar();pjWake();
+  if(pj.requestFullscreen)pj.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
+  pj.focus();
+  try{
+    const L=await loadLib();if(my!==pjJob)return;
+    const pdf=await L.getDocument({url,isEvalSupported:false}).promise;if(my!==pjJob||!P){pdf.destroy();return}
+    P.pdf=pdf;P.n=pdf.numPages;await pjPage(1);
+  }catch(e){if(my===pjJob){pjm.textContent="Le document n'a pas pu s'afficher. Vérifie ta connexion internet et réessaie.";pjm.hidden=false}}
+}
+function pjClose(){
+  if(pj.hidden)return;pjJob++;const b=P&&P.btn;if(P&&P.pdf)P.pdf.destroy();P=null;pjSel=null;pjs.hidden=true;
+  pj.hidden=true;document.body.style.overflow="";clearTimeout(pjIdle);
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  if(b&&document.contains(b))b.focus();
+}
+/* La barre d'outils disparaît quand la souris ne bouge plus, pour laisser toute la place au document. */
+function pjWake(){pj.classList.remove("idle");clearTimeout(pjIdle);pjIdle=setTimeout(()=>{if(!pjSel&&!pjb.matches(":hover")&&!pjb.contains(document.activeElement))pj.classList.add("idle")},2500)}
+pj.addEventListener("pointermove",pjWake);pj.addEventListener("focusin",pjWake);
+const pjPt=e=>{const r=pj.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+pjc.addEventListener("pointerdown",e=>{if(!P||!P.hi||e.button>0)return;e.preventDefault();const p=pjPt(e);pjSel={x0:p.x,y0:p.y,x1:p.x,y1:p.y};pjc.setPointerCapture(e.pointerId)});
+pjc.addEventListener("pointermove",e=>{if(!pjSel)return;const p=pjPt(e);pjSel.x1=p.x;pjSel.y1=p.y;
+  const x=Math.min(pjSel.x0,p.x),y=Math.min(pjSel.y0,p.y),w=Math.abs(p.x-pjSel.x0),h=Math.abs(p.y-pjSel.y0);
+  if(w>6||h>6){Object.assign(pjs.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});pjs.hidden=false}});
+function pjUp(){
+  if(!pjSel)return;const s=pjSel;pjSel=null;pjs.hidden=true;if(!P||!P.hi)return;
+  const w=Math.abs(s.x1-s.x0),h=Math.abs(s.y1-s.y0);
+  if(w<16||h<16){if(P.zoom)pjFull();return}
+  const {k,ox,oy}=P.map,src=P.src;
+  let x0=src.x+(Math.min(s.x0,s.x1)-ox)/k,y0=src.y+(Math.min(s.y0,s.y1)-oy)/k,x1=x0+w/k,y1=y0+h/k;
+  x0=Math.max(src.x,x0);y0=Math.max(src.y,y0);x1=Math.min(src.x+src.w,x1);y1=Math.min(src.y+src.h,y1);
+  if(x1-x0<8||y1-y0<8)return;
+  P.src={x:x0,y:y0,w:x1-x0,h:y1-y0};P.zoom=true;pjDraw();
+}
+pjc.addEventListener("pointerup",pjUp);pjc.addEventListener("pointercancel",()=>{pjSel=null;pjs.hidden=true});
+$("pjp").addEventListener("click",()=>P&&pjPage(P.i-1));
+$("pjs2").addEventListener("click",()=>P&&pjPage(P.i+1));
+$("pjf").addEventListener("click",pjFull);
+$("pjq").addEventListener("click",pjClose);
+addEventListener("keydown",e=>{
+  if(pj.hidden||!P)return;const k=e.key;
+  if(k==="Escape"){e.preventDefault();if(P.zoom)pjFull();else pjClose();return}
+  if(["ArrowRight","ArrowDown","PageDown"].includes(k)){e.preventDefault();pjPage(P.i+1);pjWake()}
+  else if(["ArrowLeft","ArrowUp","PageUp"].includes(k)){e.preventDefault();pjPage(P.i-1);pjWake()}
+  else if(k==="Tab"){const f=[...pjb.querySelectorAll("button:not([hidden]):not(:disabled)")];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+});
+/* Quitter le plein écran (touche Échap du navigateur) referme aussi la projection. */
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)pjClose()});
+addEventListener("resize",()=>{if(!pj.hidden)pjDraw()});
+document.addEventListener("click",e=>{const b=e.target.closest("button.proj");if(!b)return;mark(b.dataset.p);pjOpen(b.dataset.p+".pdf",b.dataset.t,b)});
 /* Recherche interne : tout se passe dans le navigateur, rien n'est envoyé ni enregistré. */
 const nrm=s=>String(s).split("").map(c=>c.normalize("NFD")[0].toLowerCase()).join("");
 const STOP=new Set("a au aux avec c ce ces chap chapitre ch d de des du en est et j je l la le les ma mes mon ou par pour qu que sur un une".split(" "));
