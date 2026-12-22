@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/6e/ch01/activite.pdf</loc></url>
   <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/6e/ch01/cours.pdf</loc></url>
   <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/6e/ch01/fiche1.pdf</loc></url>
@@ -445,4 +445,10 @@
   <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch15/fiche2.pdf</loc></url>
   <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch15/corriges.pdf</loc></url>
   <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch15/autoeval.pdf</loc></url>
+  <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch16/activite.pdf</loc></url>
+  <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch16/cours.pdf</loc></url>
+  <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch16/fiche1.pdf</loc></url>
+  <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch16/fiche2.pdf</loc></url>
+  <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch16/corriges.pdf</loc></url>
+  <url><loc>https://sanna-afk.github.io/mon-cahier-de-maths/3e/ch16/autoeval.pdf</loc></url>
 </urlset>
