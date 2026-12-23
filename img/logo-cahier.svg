@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mon cahier de maths"><title>Mon cahier de maths</title>
+<rect x="9" y="6" width="46" height="54" rx="7" fill="#1B2F55"/>
+<g stroke="#5BC0EB" stroke-opacity=".16" stroke-width="1"><path d="M17 18h36M17 27h36M17 36h36M17 45h36M24 8v50M33 8v50M42 8v50"/></g>
+<g stroke="#9AA8C2" stroke-width="3.2" stroke-linecap="round"><path d="M5 15h8M5 24.5h8M5 34h8M5 43.5h8M5 53h8"/></g>
+<path d="M22 50V20l28 30z" fill="#5BC0EB"/>
+<path d="M28 44v-10.5L38.5 44z" fill="#1B2F55"/>
+<path d="M52 0l2.6 6.4L61 9l-6.4 2.6L52 18l-2.6-6.4L43 9l6.4-2.6z" fill="#F2B134"/>
+</svg>

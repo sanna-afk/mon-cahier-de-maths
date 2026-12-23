@@ -57,7 +57,8 @@ button,.btn{font:inherit}
 .top.hid{transform:translateY(-100%)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
 .logo{font-weight:700;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:10px;margin-inline-end:auto;min-height:44px}
-.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--bg);font-style:normal;font-size:17px}
+.logo img{width:40px;height:40px;flex:none}
+.logo .lm{color:light-dark(#1A7FB8,#5BC0EB)}
 .nav{display:flex;flex-wrap:wrap;gap:6px}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;text-decoration:none;font-weight:500;border:1.5px solid transparent}
 .nav a[aria-current]{border-color:currentColor}
@@ -86,7 +87,7 @@ span.rad::before{content:"";position:absolute;right:100%;top:-.075em;height:1.3e
 .qq,.ans,.hint,.ex,.exr,.sk{container-type:inline-size}
 </style>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#accueil"><i>π</i>Mon cahier de maths</a>
+  <a class="logo" href="#accueil"><img src="img/logo-cahier.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="lm">maths</span></span></a>
   <nav class="nav" aria-label="Niveaux">
     <a class="n6" href="#6e">6e</a><a class="n5" href="#5e">5e</a><a class="n4" href="#4e">4e</a><a class="n3" href="#3e">3e</a>
     <a class="srch" href="#recherche" aria-label="Rechercher dans le cahier"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Chercher</span></a>
