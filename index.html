@@ -129,34 +129,30 @@ span.rad::before{content:"";position:absolute;right:100%;top:-.075em;height:1.3e
     <form class="hsearch" id="hsearch" role="search" action="#recherche"><label class="vh" for="hq">Chercher un chapitre, une notion ou un document</label><input id="hq" type="search" placeholder="Ex. fractions, Pythagore, corrigés 4e" autocomplete="off" enterkeyhint="search"><button type="submit">Chercher</button></form>
   </div>
   <div class="pic" aria-hidden="true">
-    <svg viewBox="0 0 500 400">
-      <defs>
-        <pattern id="sy" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 8H32M0 16H32M0 24H32" stroke="var(--line2)" stroke-width="1"/><path d="M0 .5H32M.5 0V32" stroke="var(--line)" stroke-width="1"/></pattern>
-        <linearGradient id="sh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
-      </defs>
-      <rect x="40" y="34" width="430" height="350" rx="10" fill="url(#sh)" transform="translate(8 10)"/>
-      <rect x="40" y="34" width="430" height="350" rx="10" fill="var(--paper)" stroke="var(--line)"/>
-      <rect x="41" y="35" width="428" height="348" rx="9" fill="url(#sy)"/>
-      <path d="M104 35V383" stroke="var(--marge)" stroke-width="2"/>
-      <g fill="var(--c6)"><circle cx="58" cy="90" r="7"/><circle cx="58" cy="210" r="7"/><circle cx="58" cy="330" r="7"/></g>
-      <g fill="var(--bg)"><circle cx="58" cy="90" r="3.5"/><circle cx="58" cy="210" r="3.5"/><circle cx="58" cy="330" r="3.5"/></g>
-      <text x="124" y="78" font-family="Lexend,sans-serif" font-weight="700" font-size="22" fill="var(--c5)">Chapitre 3</text>
-      <text x="124" y="104" font-family="Lexend,sans-serif" font-size="15" fill="var(--soft)">Le théorème de Pythagore</text>
-      <g stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linejoin="round">
-        <path d="M150 330L150 186L342 330Z"/>
-        <path d="M150 314H166V330"/>
+    <svg viewBox="0 0 500 400" style="overflow:visible">
+      <defs><pattern id="sy" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 6.5H26M0 13H26M0 19.5H26" stroke="var(--line2)" stroke-width="1"/><path d="M0 .5H26M.5 0V26" stroke="var(--line)" stroke-width="1"/></pattern></defs>
+      <g transform="translate(16 22) rotate(-2.5 109.0 159.0)">
+        <rect x="6" y="9" width="222" height="320" rx="10" fill="#000" opacity=".12"/>
+        <rect x="-3" y="-4" width="226" height="326" rx="10" fill="var(--c4)"/>
+        <rect width="218" height="318" rx="7" fill="var(--paper)"/><rect width="218" height="318" rx="7" fill="url(#sy)"/>
+        <path d="M30 0V318" stroke="var(--marge)" stroke-width="1.7"/>
+        <g font-family="Lexend,sans-serif"><text x="38" y="36" font-size="17" font-weight="700" fill="var(--c4)">4e · Chapitre 3</text><text x="38" y="57" font-size="12.5" font-weight="400" fill="var(--soft)">Le théorème de Pythagore</text><text x="38" y="80" font-size="14.5" font-weight="400" fill="var(--c6)">AC² = AB² + BC²</text></g>
+        <circle cx="125" cy="204" r="80" fill="none" stroke="var(--c4)" stroke-width="1.6" stroke-dasharray="5 6" opacity=".8"/>
+        <path d="M61 252V156L189 252ZM61 241H72V252" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linejoin="round"/><g font-family="Lexend,sans-serif" font-size="15" fill="var(--ink)" font-style="italic"><text x="44" y="151">A</text><text x="43" y="269">B</text><text x="193" y="269">C</text></g>
+        <circle cx="13" cy="22" r="3.4" fill="var(--soft)"/><path d="M13 22C10 12 -9 12 -9 21C-9 27 -2 28 2 26" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="45" r="3.4" fill="var(--soft)"/><path d="M13 45C10 35 -9 35 -9 44C-9 50 -2 51 2 49" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="68" r="3.4" fill="var(--soft)"/><path d="M13 68C10 58 -9 58 -9 67C-9 73 -2 74 2 72" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="91" r="3.4" fill="var(--soft)"/><path d="M13 91C10 81 -9 81 -9 90C-9 96 -2 97 2 95" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="114" r="3.4" fill="var(--soft)"/><path d="M13 114C10 104 -9 104 -9 113C-9 119 -2 120 2 118" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="137" r="3.4" fill="var(--soft)"/><path d="M13 137C10 127 -9 127 -9 136C-9 142 -2 143 2 141" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="160" r="3.4" fill="var(--soft)"/><path d="M13 160C10 150 -9 150 -9 159C-9 165 -2 166 2 164" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="183" r="3.4" fill="var(--soft)"/><path d="M13 183C10 173 -9 173 -9 182C-9 188 -2 189 2 187" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="206" r="3.4" fill="var(--soft)"/><path d="M13 206C10 196 -9 196 -9 205C-9 211 -2 212 2 210" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="229" r="3.4" fill="var(--soft)"/><path d="M13 229C10 219 -9 219 -9 228C-9 234 -2 235 2 233" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="252" r="3.4" fill="var(--soft)"/><path d="M13 252C10 242 -9 242 -9 251C-9 257 -2 258 2 256" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="275" r="3.4" fill="var(--soft)"/><path d="M13 275C10 265 -9 265 -9 274C-9 280 -2 281 2 279" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="298" r="3.4" fill="var(--soft)"/><path d="M13 298C10 288 -9 288 -9 297C-9 303 -2 304 2 302" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
       </g>
-      <circle cx="246" cy="258" r="120" fill="none" stroke="var(--c4)" stroke-width="1.6" stroke-dasharray="5 6" opacity=".8"/>
-      <g font-family="Lexend,sans-serif" font-size="16" fill="var(--ink)" font-style="italic">
-        <text x="132" y="182">A</text><text x="132" y="348">B</text><text x="346" y="348">C</text>
-      </g>
-      <g font-family="Lexend,sans-serif" font-size="17" fill="var(--c6)">
-        <text x="124" y="131">AC² = AB² + BC²</text>
-      </g>
-      <g transform="translate(420 200) rotate(14)">
-        <rect x="-6" y="0" width="12" height="118" rx="3" fill="var(--c5)"/>
-        <path d="M-6 118L0 136L6 118Z" fill="var(--ink)"/>
-        <rect x="-6" y="0" width="12" height="18" rx="2" fill="var(--ink)" opacity=".85"/>
+      <g transform="translate(268 54) rotate(2.5 109.0 159.0)">
+        <rect x="6" y="9" width="222" height="320" rx="10" fill="#000" opacity=".12"/>
+        <rect x="-3" y="-4" width="226" height="326" rx="10" fill="var(--1re)"/>
+        <rect width="218" height="318" rx="7" fill="var(--paper)"/><rect width="218" height="318" rx="7" fill="url(#sy)"/>
+        <path d="M30 0V318" stroke="var(--marge)" stroke-width="1.7"/>
+        <g font-family="Lexend,sans-serif"><text x="38" y="36" font-size="17" font-weight="700" fill="var(--1re)">1re spé · Chapitre 4</text><text x="38" y="57" font-size="12.5" font-weight="400" fill="var(--soft)">Nombre dérivé et tangente</text><text x="38" y="80" font-size="14.5" font-weight="400" fill="var(--c6)">y = f′(a)(x − a) + f(a)</text></g>
+        <path d="M36 262H204M199 258L204 262L199 266M70 288V118M66 123L70 118L74 123" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M122.0 262.0V236" stroke="var(--soft)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <path d="M44.0 255.5Q111.6 289.3 179.2 147.3" fill="none" stroke="var(--c6)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M80.4 277.6L189.6 168.4" stroke="var(--c5)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="122" cy="236" r="4.2" fill="var(--ink)"/><g font-family="Lexend,sans-serif" font-size="15" fill="var(--ink)" font-style="italic"><text x="118" y="279">a</text><text x="55" y="278">O</text><text x="128" y="249">M</text></g>
+        <circle cx="13" cy="22" r="3.4" fill="var(--soft)"/><path d="M13 22C10 12 -9 12 -9 21C-9 27 -2 28 2 26" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="45" r="3.4" fill="var(--soft)"/><path d="M13 45C10 35 -9 35 -9 44C-9 50 -2 51 2 49" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="68" r="3.4" fill="var(--soft)"/><path d="M13 68C10 58 -9 58 -9 67C-9 73 -2 74 2 72" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="91" r="3.4" fill="var(--soft)"/><path d="M13 91C10 81 -9 81 -9 90C-9 96 -2 97 2 95" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="114" r="3.4" fill="var(--soft)"/><path d="M13 114C10 104 -9 104 -9 113C-9 119 -2 120 2 118" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="137" r="3.4" fill="var(--soft)"/><path d="M13 137C10 127 -9 127 -9 136C-9 142 -2 143 2 141" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="160" r="3.4" fill="var(--soft)"/><path d="M13 160C10 150 -9 150 -9 159C-9 165 -2 166 2 164" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="183" r="3.4" fill="var(--soft)"/><path d="M13 183C10 173 -9 173 -9 182C-9 188 -2 189 2 187" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="206" r="3.4" fill="var(--soft)"/><path d="M13 206C10 196 -9 196 -9 205C-9 211 -2 212 2 210" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="229" r="3.4" fill="var(--soft)"/><path d="M13 229C10 219 -9 219 -9 228C-9 234 -2 235 2 233" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="252" r="3.4" fill="var(--soft)"/><path d="M13 252C10 242 -9 242 -9 251C-9 257 -2 258 2 256" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="275" r="3.4" fill="var(--soft)"/><path d="M13 275C10 265 -9 265 -9 274C-9 280 -2 281 2 279" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="298" r="3.4" fill="var(--soft)"/><path d="M13 298C10 288 -9 288 -9 297C-9 303 -2 304 2 302" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
       </g>
     </svg>
   </div>
