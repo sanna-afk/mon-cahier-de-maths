@@ -17,6 +17,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 11 | 5e ch. 13 à 16 | Vérifié ; 5E14-01, 5E14-02, 5E15-01 et 5E16-02 corrigées en ligne le 24/12/2026 ; en attente : 5E14-03, 5E15-02, 5E16-01 |
 | 12 | 5e ch. 17 à 20 | Vérifié ; 5E18-02, 5E19-01, 5E19-03, 5E20-01 et 5E20-02 corrigées en ligne le 24/12/2026, 5E19-02 corrigée dans le corrigé de l'activité (Q3) ; en attente : 5E17-01, 5E18-01, 5E19-02 (énoncé de l'activité), 5E19-04, 5E19-05 |
 | 13 | 4e ch. 1, 2, 4 et 6 | Vérifié ; 4E01-01, 4E04-01 et 4E06-01 corrigées en ligne le 24/12/2026 ; en attente : 4E01-02, 4E01-03, 4E02-01, 4E06-02, 4E06-03, 4E06-04 |
+| 14 | 4e ch. 7 à 10 | Vérifié ; 4E08-01, 4E09-01, 4E09-02 et 4E10-01 corrigées en ligne le 24/12/2026 ; en attente : 4E07-01, 4E07-02, 4E08-02, 4E08-03, 4E10-02, 4E10-03, 4E10-04, 4E10-05 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -55,6 +56,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 5e ch. 17 : « parmi les températures relevées » (5E17-02), l'interprétation du graphique est celle du niveau.
 - 4e ch. 4 : unité des longueurs et x strictement positif (4E04-02).
 - 5e ch. 19, exemple de la roue : les 6 secteurs égaux sont déjà cités dans le titre de l'exemple.
+- 4e ch. 7 : « 9 divise 9x » et « plus grand facteur commun » (4E07-03), vocabulaire courant à ce niveau.
 
 ## Même oubli corrigé ailleurs
 
@@ -62,3 +64,4 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - Tirage « au hasard » et pièce ou dé « équilibré » précisés aussi en 4e ch. 19 et en maths complémentaires ch. 9.
 - Arcs de cercle ajoutés aussi sur les figures du corrigé de 6e ch. 16.
 - Tirages « au hasard » précisés aussi en 4e ch. 19, 3e ch. 14, 1re spécialité ch. 7, 1re sans spécialité ch. 7 et terminale spécialité ch. 15 (24/12/2026).
+- Côtés opposés égaux précisés aussi dans l'exercice du menuisier (3e ch. 5, fiche 2, ex. 6).
