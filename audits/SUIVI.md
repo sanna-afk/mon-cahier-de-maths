@@ -6,9 +6,17 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 |---|---|---|
 | 01 | 4e (« Je fais le point » de tous les chapitres, et tout le ch. 3) | Vérifié, corrections en ligne le 24/12/2026 |
 | 02 | 3e ch. 3, 6e ch. 4, 7 et 19 | Vérifié, corrections en ligne le 24/12/2026 |
+| 03 | 4e ch. 5, 3e ch. 11, 1re spécialité ch. 16, terminale spécialité ch. 10 | Vérifié, les 6 erreurs certaines corrigées en ligne le 24/12/2026 ; 4 suggestions soumises à l'autrice |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
 - 3e ch. 3 : sens du rapport dans le cours p. 2 ; angles droits de l'exercice de la rivière (ils sont codés sur le dessin).
 - 6e ch. 7 : définitions des angles aigu et obtus (le cours donne les bornes).
 - 6e ch. 19 : dimensions intérieures de la brique.
+- 4e ch. 5 : consigne de l'activité (aucun couple de sommets du L n'est parallèle à (RS), le parallélogramme n'est jamais aplati) ; « même sens » pour des segments dont l'ordre des lettres est précisé (4E05-04).
+- 1re spécialité ch. 16 : répéter « n assez grand » dans le résumé et le rappel (1RE16-02), le cours et la question le précisent déjà.
+- Terminale spécialité ch. 10 : « plans parallèles » (TLE10-03), l'expression comprend les plans confondus.
+
+## Même oubli corrigé ailleurs
+
+- Repère orthonormé précisé aussi dans « Je fais le point », « L'essentiel » et `autoeval.pdf` de 1re spécialité ch. 14 et de terminale spécialité ch. 13.
