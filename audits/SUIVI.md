@@ -12,6 +12,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 06 | 6e ch. 11 à 14 | Vérifié ; 6E11-01, 6E11-02, 6E12-01, 6E12-03, 6E13-01, 6E13-02, 6E13-03 et 6E14-01 corrigées en ligne le 24/12/2026 ; ajoutées en ligne le 24/12/2026 : 6E13-04, 6E14-02, 6E14-04 |
 | 07 | 6e ch. 15 à 18 | Vérifié ; 6E15-01, 6E15-03, 6E16-02, 6E17-01 et 6E18-01 corrigées en ligne le 24/12/2026, « pièce équilibrée » ajouté pour 6E18-03 ; ajoutées en ligne le 24/12/2026 : 6E15-05, 6E16-03, 6E17-02, 6E17-04 |
 | 08 | 5e ch. 1 à 4 | Vérifié ; 5E01-01, 5E02-05, 5E03-01, 5E03-03, 5E04-01, 5E04-02, 5E04-03 et 5E04-05 corrigées en ligne le 24/12/2026 ; ajoutées en ligne le 24/12/2026 : 5E01-02, 5E02-03, 5E02-04, 5E04-04 |
+| 09 | 5e ch. 5 à 8 | Vérifié ; 5E05-01, 5E05-03, 5E06-01 et 5E07-01 corrigées en ligne le 24/12/2026 ; en attente : 5E06-03, 5E07-02, 5E08-01, 5E08-02, 5E08-03 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -38,6 +39,10 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 5e ch. 2 : cas de 0 dans « négatif plus petit que positif » et « signes contraires » (5E02-01, 5E02-02), déjà traité à part dans le cours ; première phrase du cours (5E02-06).
 - 5e ch. 3 : repère « orthogonal » (5E03-02), le cours décrit deux axes perpendiculaires.
 - 5e ch. 4 : existence d'un triangle (5E04-06), déjà dans « Je fais le point ».
+- 5e ch. 5 : distances à zéro égales (5E05-02), déjà dans le cours et les exercices d'opposés.
+- 5e ch. 6 : arrêt de la recherche des diviseurs (5E06-02), la phrase actuelle est juste et adaptée au niveau.
+- 5e ch. 7 : cas A = O dans le vrai ou faux (5E07-03) ; écart de moins d'un degré sur un schéma dont les mesures sont écrites (5E07-04).
+- 5e ch. 8 : multiple commun « strictement positif » (5E08-04), trop pointilleux pour la 5e.
 
 ## Même oubli corrigé ailleurs
 
