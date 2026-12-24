@@ -18,6 +18,8 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 12 | 5e ch. 17 à 20 | Vérifié ; 5E18-02, 5E19-01, 5E19-03, 5E20-01 et 5E20-02 corrigées en ligne le 24/12/2026, 5E19-02 corrigée dans le corrigé de l'activité (Q3) ; en attente : 5E17-01, 5E18-01, 5E19-02 (énoncé de l'activité), 5E19-04, 5E19-05 |
 | 13 | 4e ch. 1, 2, 4 et 6 | Vérifié ; 4E01-01, 4E04-01 et 4E06-01 corrigées en ligne le 24/12/2026 ; en attente : 4E01-02, 4E01-03, 4E02-01, 4E06-02, 4E06-03, 4E06-04 |
 | 14 | 4e ch. 7 à 10 | Vérifié ; 4E08-01, 4E09-01, 4E09-02 et 4E10-01 corrigées en ligne le 24/12/2026 ; en attente : 4E07-01, 4E07-02, 4E08-02, 4E08-03, 4E10-02, 4E10-03, 4E10-04, 4E10-05 |
+| 15 | 4e ch. 11 à 14 | Vérifié ; 4E11-01, 4E11-02, 4E12-01, 4E12-03, 4E13-01, 4E13-02, 4E13-06 et 4E14-01 corrigées en ligne le 24/12/2026 ; en attente : 4E12-04, 4E12-06, 4E13-03, 4E13-04, 4E13-05, 4E14-04, 4E14-05 |
+| 16 | 4e ch. 15 à 18 | Vérifié ; 4E15-01, 4E16-01, 4E17-01, 4E17-02, 4E18-01 et 4E18-02 corrigées en ligne le 24/12/2026 ; en attente : 4E15-02, 4E15-03, 4E16-03, 4E17-04, 4E17-05, 4E17-06, 4E18-03, 4E18-04 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -57,6 +59,12 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 4e ch. 4 : unité des longueurs et x strictement positif (4E04-02).
 - 5e ch. 19, exemple de la roue : les 6 secteurs égaux sont déjà cités dans le titre de l'exemple.
 - 4e ch. 7 : « 9 divise 9x » et « plus grand facteur commun » (4E07-03), vocabulaire courant à ce niveau.
+- 4e ch. 11 : l'étendue comme indicateur de régularité (4E11-03), c'est son usage au collège.
+- 4e ch. 12 : zéro inclus (4E12-02) et justification de l'encadrement au tableur (4E12-05), trop pointilleux pour la 4e.
+- 4e ch. 14 : cas de la base nulle et domaine des exposants (4E14-02, 4E14-03), le cours les traite déjà.
+- 4e ch. 16 : ensemble de la lettre et affirmation universelle (4E16-02, 4E16-04), déjà précisés dans les exemples.
+- 4e ch. 17 : « nombre de départ autorisé » (4E17-03), hors du niveau.
+- 4e ch. 18 : tester n'est pas prouver un programme (4E18-05), L'essentiel le montre déjà.
 
 ## Même oubli corrigé ailleurs
 
@@ -65,3 +73,4 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - Arcs de cercle ajoutés aussi sur les figures du corrigé de 6e ch. 16.
 - Tirages « au hasard » précisés aussi en 4e ch. 19, 3e ch. 14, 1re spécialité ch. 7, 1re sans spécialité ch. 7 et terminale spécialité ch. 15 (24/12/2026).
 - Côtés opposés égaux précisés aussi dans l'exercice du menuisier (3e ch. 5, fiche 2, ex. 6).
+- a⁰ = 1 pour a ≠ 0 précisé aussi en 3e ch. 7 (Je retiens) ; « ajouter à » lui ajoute un nombre, aussi en 3e ch. 16 (24/12/2026).
