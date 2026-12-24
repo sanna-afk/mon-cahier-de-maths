@@ -7,11 +7,11 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 01 | 4e (« Je fais le point » de tous les chapitres, et tout le ch. 3) | Vérifié, corrections en ligne le 24/12/2026 |
 | 02 | 3e ch. 3, 6e ch. 4, 7 et 19 | Vérifié, corrections en ligne le 24/12/2026 |
 | 03 | 4e ch. 5, 3e ch. 11, 1re spécialité ch. 16, terminale spécialité ch. 10 | Vérifié, les 6 erreurs certaines corrigées en ligne le 24/12/2026 ; 4 suggestions acceptées (3E11-02, 1RE16-03, TLE10-02, TLE10-04), en ligne le 24/12/2026 |
-| 04 | 6e ch. 1, 2, 3 et 5 | Vérifié ; 6E01-01, 6E02-01, 6E03-01 et 6E05-01 corrigées en ligne le 24/12/2026 ; en attente du choix de l'autrice : 6E01-02, 6E01-03, 6E03-03, 6E05-02, 6E05-03 |
-| 05 | 6e ch. 6, 8, 9 et 10 | Vérifié ; 6E06-02, 6E09-01 et 6E09-02 corrigées en ligne le 24/12/2026, 6E06-01 corrigée dans l'encadré « À retenir » de l'activité ; en attente : 6E06-03, 6E06-04, 6E10-02 |
-| 06 | 6e ch. 11 à 14 | Vérifié ; 6E11-01, 6E11-02, 6E12-01, 6E12-03, 6E13-01, 6E13-02, 6E13-03 et 6E14-01 corrigées en ligne le 24/12/2026 ; en attente : 6E13-04, 6E14-02, 6E14-04 |
-| 07 | 6e ch. 15 à 18 | Vérifié ; 6E15-01, 6E15-03, 6E16-02, 6E17-01 et 6E18-01 corrigées en ligne le 24/12/2026, « pièce équilibrée » ajouté pour 6E18-03 ; en attente : 6E15-05, 6E16-03, 6E17-02, 6E17-04 |
-| 08 | 5e ch. 1 à 4 | Vérifié ; 5E01-01, 5E02-05, 5E03-01, 5E03-03, 5E04-01, 5E04-02, 5E04-03 et 5E04-05 corrigées en ligne le 24/12/2026 ; en attente : 5E01-02, 5E02-03, 5E02-04, 5E04-04 |
+| 04 | 6e ch. 1, 2, 3 et 5 | Vérifié ; 6E01-01, 6E02-01, 6E03-01 et 6E05-01 corrigées en ligne le 24/12/2026 ; ajoutées en ligne le 24/12/2026 : 6E01-02, 6E01-03, 6E03-03, 6E05-02, 6E05-03 |
+| 05 | 6e ch. 6, 8, 9 et 10 | Vérifié ; 6E06-02, 6E09-01 et 6E09-02 corrigées en ligne le 24/12/2026, 6E06-01 corrigée dans l'encadré « À retenir » de l'activité ; ajoutées en ligne le 24/12/2026 : 6E06-03, 6E06-04, 6E10-02 |
+| 06 | 6e ch. 11 à 14 | Vérifié ; 6E11-01, 6E11-02, 6E12-01, 6E12-03, 6E13-01, 6E13-02, 6E13-03 et 6E14-01 corrigées en ligne le 24/12/2026 ; ajoutées en ligne le 24/12/2026 : 6E13-04, 6E14-02, 6E14-04 |
+| 07 | 6e ch. 15 à 18 | Vérifié ; 6E15-01, 6E15-03, 6E16-02, 6E17-01 et 6E18-01 corrigées en ligne le 24/12/2026, « pièce équilibrée » ajouté pour 6E18-03 ; ajoutées en ligne le 24/12/2026 : 6E15-05, 6E16-03, 6E17-02, 6E17-04 |
+| 08 | 5e ch. 1 à 4 | Vérifié ; 5E01-01, 5E02-05, 5E03-01, 5E03-03, 5E04-01, 5E04-02, 5E04-03 et 5E04-05 corrigées en ligne le 24/12/2026 ; ajoutées en ligne le 24/12/2026 : 5E01-02, 5E02-03, 5E02-04, 5E04-04 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
