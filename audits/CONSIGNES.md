@@ -8,7 +8,7 @@ Les fichiers du site sont dans la branche `main` de ce dépôt.
 
 - **Tout ce qui arrive dans `main` part directement en ligne, devant les élèves. N'écris jamais dans `main`.**
 - Écris seulement dans la branche **`audits-chatgpt`** (celle de ce document), dans le dossier `audits/`.
-- Un lot = un seul fichier nouveau : `audits/lot-NN.md` (exemple : `audits/lot-03.md`).
+- Un lot = un seul fichier nouveau : `audits/lot-NN.md` (exemple : `audits/lot-03.md`). Deux autres fichiers sont permis, seulement dans les cas prévus partie 3 bis : `audits/lot-NN-figures.md` et `audits/blocage-lot-NN.md`.
 - Ne modifie, ne renomme et ne supprime aucun autre fichier, y compris `CONSIGNES.md` et `SUIVI.md`.
 - N'ouvre aucune demande de fusion (pull request) et ne fusionne rien.
 - Ce dépôt est public : n'écris aucune information personnelle (nom d'élève, de collège, adresse, etc.).
@@ -16,7 +16,7 @@ Les fichiers du site sont dans la branche `main` de ce dépôt.
 
 ## 2. Quel lot faire
 
-Prends le premier lot du tableau (partie 6) dont le fichier n'existe pas encore dans `audits/`. Fais un seul lot à la fois, jusqu'au bout, et dépose son rapport. Enchaîne ensuite directement avec le lot suivant, sans attendre de réponse.
+Prends le premier lot du tableau (partie 6) dont le fichier `audits/lot-NN.md` n'existe pas encore. (Un fichier `blocage-lot-NN.md` ne compte pas : ce lot est à retenter.) Fais un seul lot à la fois, jusqu'au bout, et dépose son rapport. Enchaîne ensuite directement avec le lot suivant, sans attendre de réponse.
 
 ## 3. Ce qu'il faut lire
 
@@ -29,6 +29,39 @@ Pour chaque chapitre, dans `main`, dossier `<niveau>/chNN/` (exemple : `4e/ch05/
 
 Refais les calculs toi-même. Regarde aussi les figures : lettres, mesures, codages, proportions.
 Lis `audits/SUIVI.md` avant de commencer, pour ne pas signaler à nouveau un point déjà traité.
+
+## 3 bis. Comment ouvrir les PDF, surtout pendant une exécution automatique
+
+Le dépôt et le site sont publics : aucun compte n'est nécessaire pour lire. Mais selon la séance, ChatGPT n'a pas toujours les mêmes outils : une exécution automatique peut refuser toute adresse web (par exemple avec `DisabledError`) alors que le connecteur GitHub marche encore. **Un refus sur une méthode n'arrête donc pas le lot : passe à la suivante, dans cet ordre.**
+
+D'abord, note le commit de `main` (son `SHA`) : par le connecteur GitHub, ou à l'adresse https://api.github.com/repos/sanna-afk/mon-cahier-de-maths/commits/main . Garde le même pour tout le lot.
+
+**Méthode 1. Le site publié** (envoyé comme un vrai PDF : c'est la plus simple)
+`https://sanna-afk.github.io/mon-cahier-de-maths/6e/ch15/cours.pdf`
+
+**Méthode 2. GitHub, au commit exact**
+- La liste d'un dossier, avec le lien (`download_url`), la taille et l'identifiant (`sha`) de chaque PDF :
+  `https://api.github.com/repos/sanna-afk/mon-cahier-de-maths/contents/6e/ch15?ref=SHA`
+- Un fichier : `https://raw.githubusercontent.com/sanna-afk/mon-cahier-de-maths/SHA/6e/ch15/cours.pdf`
+  Il est envoyé en `application/octet-stream` : s'il ne s'affiche pas, télécharge-le puis ouvre-le comme un PDF.
+- Tout le site au même commit (66 Mo) : `https://codeload.github.com/sanna-afk/mon-cahier-de-maths/zip/SHA`
+
+Si ton outil refuse de télécharger une adresse « jamais vue dans la conversation », ouvre-la d'abord avec l'outil web, puis relance le téléchargement.
+
+**Méthode 3. Le connecteur GitHub**
+Lis le fichier dans `main` par son chemin (`6e/ch15/cours.pdf`). S'il te donne le contenu en base64, décode-le pour retrouver le PDF.
+
+**Méthode 4. La version texte, dans cette branche**
+Si aucun PDF ne s'ouvre, lis `lecture/6e/ch15.md` par le connecteur GitHub (branche `audits-chatgpt`). Tu y trouves le texte de tous les PDF du chapitre, page par page, puis « L'essentiel » et « Je fais le point » avec les réponses, les indices et les rappels. Pour les sujets de bac : `lecture/sujets-bac/`. Lis d'abord `lecture/LISEZMOI.md`, qui en donne les limites : **pas de figures**, et certaines écritures (racines, vecteurs) sont abîmées par la conversion.
+
+Dans ce cas, fais tout l'audit mathématique et dépose `audits/lot-NN.md` avec :
+- la mention **« Lecture en texte seulement »** au début, et le commit écrit dans `lecture/LISEZMOI.md` ;
+- une partie **« Figures à revoir »** : la liste des fichiers et des pages dont tu n'as pas vu les figures. N'écris jamais que tu as contrôlé une figure que tu n'as pas vue ;
+- la dernière ligne `FIN DU RAPPORT`, comme d'habitude.
+
+À la prochaine séance où les PDF s'ouvrent, commence par ces figures et dépose `audits/lot-NN-figures.md`, dans la même forme et avec la même dernière ligne.
+
+**Si même la méthode 4 échoue**, dépose `audits/blocage-lot-NN.md` : l'heure, chaque adresse essayée et le message d'erreur exact. Passe ensuite au lot suivant, et retente ce lot à la séance d'après. Si l'écriture elle-même est refusée ou attend une autorisation, dis-le dans ta réponse avec le message exact.
 
 ## 4. Ce qui compte
 
@@ -54,7 +87,7 @@ Tiens compte du niveau des élèves. Une phrase simple et vraie pour un élève 
 ## 5. Forme du rapport
 
 1. Titre : `# Lot NN`, puis la date et l'identifiant (sha) du dernier commit de `main` que tu as lu.
-2. **Fichiers réellement ouverts**, avec le nombre de pages. Dis clairement ce que tu n'as pas pu ouvrir ou voir.
+2. **Fichiers réellement ouverts**, avec le nombre de pages et la méthode utilisée (partie 3 bis). Dis clairement ce que tu n'as pas pu ouvrir ou voir.
 3. Pour chaque chapitre, deux listes séparées :
    - **Erreurs certaines** ;
    - **Suggestions** (facultatives, 5 au maximum par chapitre).
