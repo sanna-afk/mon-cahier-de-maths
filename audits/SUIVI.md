@@ -8,6 +8,9 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 02 | 3e ch. 3, 6e ch. 4, 7 et 19 | Vérifié, corrections en ligne le 24/12/2026 |
 | 03 | 4e ch. 5, 3e ch. 11, 1re spécialité ch. 16, terminale spécialité ch. 10 | Vérifié, les 6 erreurs certaines corrigées en ligne le 24/12/2026 ; 4 suggestions acceptées (3E11-02, 1RE16-03, TLE10-02, TLE10-04), en ligne le 24/12/2026 |
 | 04 | 6e ch. 1, 2, 3 et 5 | Vérifié ; 6E01-01, 6E02-01, 6E03-01 et 6E05-01 corrigées en ligne le 24/12/2026 ; en attente du choix de l'autrice : 6E01-02, 6E01-03, 6E03-03, 6E05-02, 6E05-03 |
+| 05 | 6e ch. 6, 8, 9 et 10 | Vérifié ; 6E06-02, 6E09-01 et 6E09-02 corrigées en ligne le 24/12/2026, 6E06-01 corrigée dans l'encadré « À retenir » de l'activité ; en attente : 6E06-03, 6E06-04, 6E10-02 |
+| 06 | 6e ch. 11 à 14 | Vérifié ; 6E11-01, 6E11-02, 6E12-01, 6E12-03, 6E13-01, 6E13-02, 6E13-03 et 6E14-01 corrigées en ligne le 24/12/2026 ; en attente : 6E13-04, 6E14-02, 6E14-04 |
+| 07 | 6e ch. 15 à 18 | Vérifié ; 6E15-01, 6E15-03, 6E16-02, 6E17-01 et 6E18-01 corrigées en ligne le 24/12/2026, « pièce équilibrée » ajouté pour 6E18-03 ; en attente : 6E15-05, 6E16-03, 6E17-02, 6E17-04 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -19,7 +22,19 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - Terminale spécialité ch. 10 : « plans parallèles » (TLE10-03), l'expression comprend les plans confondus.
 - 6e ch. 2 : « deux longueurs égales » pour le milieu (6E02-02) et « ne se coupent jamais » pour des parallèles (6E02-03), formulations adaptées à la 6e.
 - 6e ch. 3 : opérations posées en colonnes dans l'auto-évaluation (6E03-02), elles sont déjà dans le cours et les corrigés des fiches.
+- 6e ch. 6 : « le nombre devient plus grand » ou « plus petit » dans la règle du cours et les rappels (6E06-01), 0 n'est pas en jeu à ce niveau.
+- 6e ch. 8 : conjecture sur le périmètre du cercle (6E08-01), « deux demi-cercles = un cercle » (6E08-02).
+- 6e ch. 9 : « 0 ≤ r » (6E09-03), divisions qui ne s'arrêtent pas (6E09-04, traité au ch. 1).
+- 6e ch. 10 : « 3 fois plus » (6E10-01), motif qui « continue de la même façon » (6E10-03).
+- 6e ch. 11 : lettres de l'alphabet (6E11-03), cas particuliers des figures dessinées (6E11-04), lettres du schéma d'aide (6E11-05).
+- 6e ch. 12 : passage de minuit (6E12-02, traité dans les exercices), lignes du temps schématiques (6E12-04), renvoi (6E12-05).
+- 6e ch. 13 et 14 : « soldé à 25 % » (6E13-05), sens des conversions (6E14-03).
+- 6e ch. 15 : schéma du corrigé, dont les longueurs sont écrites (6E15-02), résumé (6E15-04), demi-œuf (6E15-06).
+- 6e ch. 16 : « angle au sommet » d'un triangle isocèle, expression usuelle (6E16-01), lettres du schéma d'aide (6E16-04), mesure OB = OC (6E16-05).
+- 6e ch. 17 : orientation de départ du dessin (6E17-03).
+- 6e ch. 18 : roue dont les secteurs sont différents (6E18-02), « la fréquence se rapproche de la probabilité » (6E18-03), espacement des abscisses, toutes écrites (6E18-04), 6E18-05 et 6E18-06.
 
 ## Même oubli corrigé ailleurs
 
 - Repère orthonormé précisé aussi dans « Je fais le point », « L'essentiel » et `autoeval.pdf` de 1re spécialité ch. 14 et de terminale spécialité ch. 13.
+- Tirage « au hasard » et pièce ou dé « équilibré » précisés aussi en 4e ch. 19 et en maths complémentaires ch. 9.
