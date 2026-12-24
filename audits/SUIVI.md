@@ -11,6 +11,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 05 | 6e ch. 6, 8, 9 et 10 | Vérifié ; 6E06-02, 6E09-01 et 6E09-02 corrigées en ligne le 24/12/2026, 6E06-01 corrigée dans l'encadré « À retenir » de l'activité ; en attente : 6E06-03, 6E06-04, 6E10-02 |
 | 06 | 6e ch. 11 à 14 | Vérifié ; 6E11-01, 6E11-02, 6E12-01, 6E12-03, 6E13-01, 6E13-02, 6E13-03 et 6E14-01 corrigées en ligne le 24/12/2026 ; en attente : 6E13-04, 6E14-02, 6E14-04 |
 | 07 | 6e ch. 15 à 18 | Vérifié ; 6E15-01, 6E15-03, 6E16-02, 6E17-01 et 6E18-01 corrigées en ligne le 24/12/2026, « pièce équilibrée » ajouté pour 6E18-03 ; en attente : 6E15-05, 6E16-03, 6E17-02, 6E17-04 |
+| 08 | 5e ch. 1 à 4 | Vérifié ; 5E01-01, 5E02-05, 5E03-01, 5E03-03, 5E04-01, 5E04-02, 5E04-03 et 5E04-05 corrigées en ligne le 24/12/2026 ; en attente : 5E01-02, 5E02-03, 5E02-04, 5E04-04 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -33,8 +34,13 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 6e ch. 16 : « angle au sommet » d'un triangle isocèle, expression usuelle (6E16-01), lettres du schéma d'aide (6E16-04), mesure OB = OC (6E16-05).
 - 6e ch. 17 : orientation de départ du dessin (6E17-03).
 - 6e ch. 18 : roue dont les secteurs sont différents (6E18-02), « la fréquence se rapproche de la probabilité » (6E18-03), espacement des abscisses, toutes écrites (6E18-04), 6E18-05 et 6E18-06.
+- 5e ch. 1 : vérification par un ordre de grandeur (5E01-03), modèle de calculatrice (5E01-04).
+- 5e ch. 2 : cas de 0 dans « négatif plus petit que positif » et « signes contraires » (5E02-01, 5E02-02), déjà traité à part dans le cours ; première phrase du cours (5E02-06).
+- 5e ch. 3 : repère « orthogonal » (5E03-02), le cours décrit deux axes perpendiculaires.
+- 5e ch. 4 : existence d'un triangle (5E04-06), déjà dans « Je fais le point ».
 
 ## Même oubli corrigé ailleurs
 
 - Repère orthonormé précisé aussi dans « Je fais le point », « L'essentiel » et `autoeval.pdf` de 1re spécialité ch. 14 et de terminale spécialité ch. 13.
 - Tirage « au hasard » et pièce ou dé « équilibré » précisés aussi en 4e ch. 19 et en maths complémentaires ch. 9.
+- Arcs de cercle ajoutés aussi sur les figures du corrigé de 6e ch. 16.
