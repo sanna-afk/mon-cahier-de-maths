@@ -505,7 +505,7 @@ const LVN=["","je m'entraîne","j'approfondis","je relève un défi"];
 const exList=a=>a.length>1?`ex. ${a.slice(0,-1).join(", ")} et ${a[a.length-1]}`:`ex. ${a[0]}`;
 function lvx(id){const s=EXL[id];if(!s)return"";const g={1:[],2:[],3:[]};[...s].forEach((c,i)=>g[c].push(i+1));
   return `<ul class="lvx" aria-label="Niveaux des exercices">${[1,2,3].filter(n=>g[n].length).map(n=>`<li><span class="lvs" aria-hidden="true">${ST.repeat(n)}</span> <i>${LVN[n]}</i> : ${exList(g[n])}</li>`).join("")}</ul>`}
-const GRP=[["Découvrir",[["activite","Activité d'introduction","À chercher avant la leçon."]]],
+const GRP=[["Découvrir",[["activite","Activité d'introduction","À chercher avant la leçon."],["activite-corrige","Corrigé de l'activité","À ouvrir après avoir cherché."]]],
 ["Apprendre",[["cours","Cours complet","La leçon entière, avec les exemples résolus."]]],
 ["S'entraîner",[["fiche1","Fiche d'exercices 1","À faire sur le cahier."],["fiche2","Fiche d'exercices 2","Une deuxième série d'exercices."],["corriges","Corrigés des fiches 1 et 2","À ouvrir après avoir cherché."]]],
 ["Faire le point",[["autoeval","Auto-évaluation à imprimer","La même, en PDF, pour la faire sur papier."]]]];
@@ -513,6 +513,7 @@ const GRP=[["Découvrir",[["activite","Activité d'introduction","À chercher av
 const crumb=it=>`<nav class="crumb" aria-label="Fil d'Ariane"><ol>${it.map(([t,h],i)=>i<it.length-1?`<li><a href="${h}">${t}</a></li>`:`<li aria-current="page">${t}</li>`).join("")}</ol></nav>`;
 const chLab=(k,c)=>`Ch. ${c[0]} : ${mxs(esc(c[1]))}`;
 /* Corrigés à la demande : un bouton d'abord, le lien ensuite. */
+const isC=f=>f==="corriges"||f==="activite-corrige";
 /* Bouton « Projeter » : ouvre le document en plein écran pour le vidéoprojecteur. */
 const proj=(p,t)=>`<button type="button" class="open proj" data-p="${p}" data-t="${t}" title="Afficher en plein écran pour le vidéoprojecteur">Projeter</button>`;
 const gate=(p,t,lab)=>`<button type="button" class="open gate" data-p="${p}" data-t="${t}" data-lab="${lab}">${lab}</button>`;
@@ -528,7 +529,7 @@ const $=id=>document.getElementById(id);
 let ET={};try{ET=JSON.parse(localStorage.getItem("mg-etapes")||"{}")||{}}catch(e){}
 const saveET=()=>{try{localStorage.setItem("mg-etapes",JSON.stringify(ET))}catch(e){}};
 /* Avancement = étapes cochées. Ce n'est pas la maîtrise (celle-ci se voit dans « Je fais le point »). */
-const STEPS=GRP.flatMap(([,it])=>it.map(x=>x[0])).filter(f=>f!=="corriges");
+const STEPS=GRP.flatMap(([,it])=>it.map(x=>x[0])).filter(f=>!isC(f));
 const stepStat=(k,n)=>{const d=STEPS.filter(f=>ET[`${k}/ch${pad(n)}/${f}`]).length;return{d,t:STEPS.length}};
 const lvStat=k=>DATA[k].reduce((a,c)=>{const s=stepStat(k,c[0]);a.d+=s.d;a.t+=s.t;return a},{d:0,t:0});
 const pct=s=>s.t?Math.round(100*s.d/s.t):0;
@@ -662,7 +663,7 @@ function chap(k,n){
   const v=LV[k],list=DATA[k],ix=list.findIndex(c=>c[0]===n);if(ix<0)return false;const c=list[ix];
   const prev=list[ix-1],next=list[ix+1];
   $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap">${crumb([["Accueil","#accueil"],[nm(k),`#${k}`],[chLab(k,c)]])}<h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p>${favBtn(`${k}-${pad(n)}`)}</div></div>
-  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${AE[`${k}-${pad(n)}`]?`<a class="esscard" href="#${k}-${pad(n)}-essentiel"><span><b>L'essentiel du chapitre</b><span>Ce que je dois savoir faire, avec un exemple corrigé pour chaque point. À relire avant un contrôle.</span></span><em>Lire <i class="i i-r" aria-hidden="true"></i></em></a>`:""}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&f!=="corriges"?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span>${lvx(id)}</div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}${f==="corriges"?gate(id,esc(t),"Voir le corrigé"):`<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${proj(id,esc(t))}`}${f==="corriges"?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
+  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${pointCard(k,n)}${AE[`${k}-${pad(n)}`]?`<a class="esscard" href="#${k}-${pad(n)}-essentiel"><span><b>L'essentiel du chapitre</b><span>Ce que je dois savoir faire, avec un exemple corrigé pour chaque point. À relire avant un contrôle.</span></span><em>Lire <i class="i i-r" aria-hidden="true"></i></em></a>`:""}${GRP.map(([g,items])=>`<div class="grp"><h2>${g}</h2><ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&!isC(f)?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span>${lvx(id)}</div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}${isC(f)?gate(id,esc(t),"Voir le corrigé"):`<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${proj(id,esc(t))}`}${isC(f)?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul></div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
   <nav class="pn">${prev?`<a href="#${k}-${pad(prev[0])}"><i class="i i-l" aria-hidden="true"></i> Chapitre ${prev[0]}</a>`:"<span></span>"}<a class="all" href="#${k}"><i class="i i-u" aria-hidden="true"></i> Tous les chapitres de ${nm(k)}</a>${next?`<a href="#${k}-${pad(next[0])}">Chapitre ${next[0]} <i class="i i-r" aria-hidden="true"></i></a>`:""}</nav></div></div>`;
   return true;
 }
@@ -789,7 +790,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button.proj");if
 const nrm=s=>String(s).split("").map(c=>c.normalize("NFD")[0].toLowerCase()).join("");
 const STOP=new Set("a au aux avec c ce ces chap chapitre ch d de des du en est et j je l la le les ma mes mon ou par pour qu que sur un une maths math specialite spe bac sujet sujets annale annales epreuve epreuves".split(" "));
 const LVW={"6e":"6e","6eme":"6e","6ieme":"6e","sixieme":"6e","5e":"5e","5eme":"5e","5ieme":"5e","cinquieme":"5e","4e":"4e","4eme":"4e","4ieme":"4e","quatrieme":"4e","3e":"3e","3eme":"3e","3ieme":"3e","troisieme":"3e","2de":"2de","2nde":"2de","seconde":"2de","1re":"1re*","1ere":"1re*","premiere":"1re*","1respe":"1re","1rees":"1reES","tle":"Tle*","terminale":"Tle*","tlespe":"Tle","tlec":"TleC","tlee":"TleE"};
-const DOCW={cours:["cours"],lecon:["cours"],lecons:["cours"],fiche:["fiche1","fiche2"],fiches:["fiche1","fiche2"],exercice:["fiche1","fiche2"],exercices:["fiche1","fiche2"],exo:["fiche1","fiche2"],exos:["fiche1","fiche2"],corrige:["corriges"],corriges:["corriges"],correction:["corriges"],corrections:["corriges"],activite:["activite"],activites:["activite"],autoevaluation:["autoeval"],evaluation:["autoeval"],autoeval:["autoeval"]};
+const DOCW={cours:["cours"],lecon:["cours"],lecons:["cours"],fiche:["fiche1","fiche2"],fiches:["fiche1","fiche2"],exercice:["fiche1","fiche2"],exercices:["fiche1","fiche2"],exo:["fiche1","fiche2"],exos:["fiche1","fiche2"],corrige:["corriges","activite-corrige"],corriges:["corriges","activite-corrige"],correction:["corriges","activite-corrige"],corrections:["corriges","activite-corrige"],activite:["activite","activite-corrige"],activites:["activite","activite-corrige"],autoevaluation:["autoeval"],evaluation:["autoeval"],autoeval:["autoeval"]};
 const DOCS=GRP.flatMap(([,items])=>items);
 const stem=t=>t.length>3?t.replace(/[sx]$/,""):t;
 /* « 1re spé », « maths expertes »… : un mot par niveau du lycée ; « dérivée seconde » n'est pas la classe de seconde. */
@@ -826,7 +827,7 @@ function search(q){
     $("scount").textContent=bq&&!res.length?"Une page trouvée.":res.length?`${res.length} chapitre${res.length>1?"s":""} trouvé${res.length>1?"s":""}${lv?` en ${nm(lv)}`:""}${res.length>MAX?` (les ${MAX} premiers sont affichés : précise ta recherche)`:""}.`:`Aucun résultat${lv?` en ${nm(lv)}`:""}.`;
     $("shelp").innerHTML=res.length||bq?"":`<p>Vérifie l'orthographe, essaie un mot plus court ou un autre niveau.</p>${ex}`;
     $("sres").innerHTML=(bq?`<li class="sr" style="--k:var(--ink)"><a class="srt" href="#sujets-bac"><span class="srl">Lycée</span><strong>Sujets d'entraînement au bac</strong><small>Des sujets originaux au format des épreuves de 1re et de terminale, avec leurs corrigés.</small></a></li>`:"")+shown.map(({o,notes})=>{const id=`${o.k}-${pad(o.n)}`,want=docs.length?docs:["cours","corriges"];
-      const links=DOCS.filter(([f])=>want.includes(f)).map(([f,t])=>{const p=`${o.k}/ch${pad(o.n)}/${f}`;return f==="corriges"?gate(p,esc(t),esc(t)):`<a class="open" href="${p}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${p}">${esc(t)}</a>`}).join("")+(AE[id]&&(!docs.length||docs.includes("autoeval"))?`<a class="pto" href="#${id}-point">Je fais le point en ligne</a>`:"");
+      const links=DOCS.filter(([f])=>want.includes(f)).map(([f,t])=>{const p=`${o.k}/ch${pad(o.n)}/${f}`;return isC(f)?gate(p,esc(t),esc(t)):`<a class="open" href="${p}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${p}">${esc(t)}</a>`}).join("")+(AE[id]&&(!docs.length||docs.includes("autoeval"))?`<a class="pto" href="#${id}-point">Je fais le point en ligne</a>`:"");
       return `<li class="sr" style="--k:${LV[o.k].k}"><a class="srt" href="#${id}"><span class="srl">${nm(o.k)} · chapitre ${o.n}</span><strong>${mxs(hl(o.t,st))}</strong><small>${mxs(hl(o.d,st))}</small></a>${notes.slice(0,2).map(j=>`<p class="srn"><span>Notion :</span> ${mxs(hl(o.sk[j],st))}</p>`).join("")}<div class="srd">${links}</div></li>`}).join("")};
   i.addEventListener("input",fill);i.form.addEventListener("submit",e=>{e.preventDefault();i.blur()});
   $("v-search").querySelector(".lvf").onclick=e=>{const b=e.target.closest("button");if(!b)return;sLv=b.dataset.k;const t=words(lvq(i.value)).filter(w=>!LVW[w]);if(t.length!==words(lvq(i.value)).length)i.value=t.join(" ");fill()};
