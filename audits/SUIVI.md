@@ -13,6 +13,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 07 | 6e ch. 15 à 18 | Vérifié ; 6E15-01, 6E15-03, 6E16-02, 6E17-01 et 6E18-01 corrigées en ligne le 24/12/2026, « pièce équilibrée » ajouté pour 6E18-03 ; ajoutées en ligne le 24/12/2026 : 6E15-05, 6E16-03, 6E17-02, 6E17-04 |
 | 08 | 5e ch. 1 à 4 | Vérifié ; 5E01-01, 5E02-05, 5E03-01, 5E03-03, 5E04-01, 5E04-02, 5E04-03 et 5E04-05 corrigées en ligne le 24/12/2026 ; ajoutées en ligne le 24/12/2026 : 5E01-02, 5E02-03, 5E02-04, 5E04-04 |
 | 09 | 5e ch. 5 à 8 | Vérifié ; 5E05-01, 5E05-03, 5E06-01 et 5E07-01 corrigées en ligne le 24/12/2026 ; en attente : 5E06-03, 5E07-02, 5E08-01, 5E08-02, 5E08-03 |
+| 10 | 5e ch. 9 à 12 | Vérifié ; 5E09-01, 5E09-03, 5E11-01 et 5E11-03 corrigées en ligne le 24/12/2026 ; en attente : 5E12-01, 5E12-03 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -43,6 +44,10 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 5e ch. 6 : arrêt de la recherche des diviseurs (5E06-02), la phrase actuelle est juste et adaptée au niveau.
 - 5e ch. 7 : cas A = O dans le vrai ou faux (5E07-03) ; écart de moins d'un degré sur un schéma dont les mesures sont écrites (5E07-04).
 - 5e ch. 8 : multiple commun « strictement positif » (5E08-04), trop pointilleux pour la 5e.
+- 5e ch. 9 : « multiplier ou additionner des colonnes » (5E09-02), l'exemple 3 montre déjà comment faire.
+- 5e ch. 10 : catégories désignées par un chiffre (5E10-01), trop pointilleux pour la 5e ; exemple chiffré sur les moyennes (5E10-02), la réponse actuelle suffit.
+- 5e ch. 11 : n supérieur ou égal à 1 (5E11-02), « n facteurs » suffit à ce niveau.
+- 5e ch. 12 : motif d'allumettes avec zéro carré (5E12-02), trop pointilleux pour la 5e.
 
 ## Même oubli corrigé ailleurs
 
