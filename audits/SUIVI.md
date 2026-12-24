@@ -6,7 +6,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 |---|---|---|
 | 01 | 4e (« Je fais le point » de tous les chapitres, et tout le ch. 3) | Vérifié, corrections en ligne le 24/12/2026 |
 | 02 | 3e ch. 3, 6e ch. 4, 7 et 19 | Vérifié, corrections en ligne le 24/12/2026 |
-| 03 | 4e ch. 5, 3e ch. 11, 1re spécialité ch. 16, terminale spécialité ch. 10 | Vérifié, les 6 erreurs certaines corrigées en ligne le 24/12/2026 ; 4 suggestions soumises à l'autrice |
+| 03 | 4e ch. 5, 3e ch. 11, 1re spécialité ch. 16, terminale spécialité ch. 10 | Vérifié, les 6 erreurs certaines corrigées en ligne le 24/12/2026 ; 4 suggestions acceptées (3E11-02, 1RE16-03, TLE10-02, TLE10-04) |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 

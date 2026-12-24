@@ -16,7 +16,7 @@ Les fichiers du site sont dans la branche `main` de ce dépôt.
 
 ## 2. Quel lot faire
 
-Prends le premier lot du tableau (partie 6) dont le fichier n'existe pas encore dans `audits/`. Fais un seul lot à la fois, jusqu'au bout, puis passe au suivant si on te le demande.
+Prends le premier lot du tableau (partie 6) dont le fichier n'existe pas encore dans `audits/`. Fais un seul lot à la fois, jusqu'au bout, et dépose son rapport. Enchaîne ensuite directement avec le lot suivant, sans attendre de réponse.
 
 ## 3. Ce qu'il faut lire
 
