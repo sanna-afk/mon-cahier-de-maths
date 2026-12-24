@@ -15,6 +15,8 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 09 | 5e ch. 5 à 8 | Vérifié ; 5E05-01, 5E05-03, 5E06-01 et 5E07-01 corrigées en ligne le 24/12/2026 ; en attente : 5E06-03, 5E07-02, 5E08-01, 5E08-02, 5E08-03 |
 | 10 | 5e ch. 9 à 12 | Vérifié ; 5E09-01, 5E09-03, 5E11-01 et 5E11-03 corrigées en ligne le 24/12/2026 ; en attente : 5E12-01, 5E12-03 |
 | 11 | 5e ch. 13 à 16 | Vérifié ; 5E14-01, 5E14-02, 5E15-01 et 5E16-02 corrigées en ligne le 24/12/2026 ; en attente : 5E14-03, 5E15-02, 5E16-01 |
+| 12 | 5e ch. 17 à 20 | Vérifié ; 5E18-02, 5E19-01, 5E19-03, 5E20-01 et 5E20-02 corrigées en ligne le 24/12/2026, 5E19-02 corrigée dans le corrigé de l'activité (Q3) ; en attente : 5E17-01, 5E18-01, 5E19-02 (énoncé de l'activité), 5E19-04, 5E19-05 |
+| 13 | 4e ch. 1, 2, 4 et 6 | Vérifié ; 4E01-01, 4E04-01 et 4E06-01 corrigées en ligne le 24/12/2026 ; en attente : 4E01-02, 4E01-03, 4E02-01, 4E06-02, 4E06-03, 4E06-04 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -50,9 +52,13 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 5e ch. 11 : n supérieur ou égal à 1 (5E11-02), « n facteurs » suffit à ce niveau.
 - 5e ch. 12 : motif d'allumettes avec zéro carré (5E12-02), trop pointilleux pour la 5e.
 - 5e ch. 15 : « je dois utiliser une lettre » (5E15-03), c'est la méthode du chapitre, travaillée à ce niveau.
+- 5e ch. 17 : « parmi les températures relevées » (5E17-02), l'interprétation du graphique est celle du niveau.
+- 4e ch. 4 : unité des longueurs et x strictement positif (4E04-02).
+- 5e ch. 19, exemple de la roue : les 6 secteurs égaux sont déjà cités dans le titre de l'exemple.
 
 ## Même oubli corrigé ailleurs
 
 - Repère orthonormé précisé aussi dans « Je fais le point », « L'essentiel » et `autoeval.pdf` de 1re spécialité ch. 14 et de terminale spécialité ch. 13.
 - Tirage « au hasard » et pièce ou dé « équilibré » précisés aussi en 4e ch. 19 et en maths complémentaires ch. 9.
 - Arcs de cercle ajoutés aussi sur les figures du corrigé de 6e ch. 16.
+- Tirages « au hasard » précisés aussi en 4e ch. 19, 3e ch. 14, 1re spécialité ch. 7, 1re sans spécialité ch. 7 et terminale spécialité ch. 15 (24/12/2026).
