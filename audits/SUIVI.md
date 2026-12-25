@@ -34,6 +34,13 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 28 | 1re ch. 9 à 12 | Vérifié ; 1RE09-01, 1RE10-01, 10-02, 1RE11-01, 11-03, 1RE12-01 corrigées et 1RE10-04 (corrigé), 1RE11-06 précisées, en ligne le 25/12/2026 |
 | 29 | 1re ch. 13 à 15, 1reES ch. 1 | Vérifié ; 1REES01-01 à 01-03 corrigées et 1RE15-01, 15-02, 1REES01-05 précisées, en ligne le 25/12/2026 |
 | 30 | 1reES ch. 2 à 5 | Vérifié ; 1REES04-01 à 04-03 corrigées et 1REES02-02, 1REES03-01 à 03-03, 1REES04-04, 1REES05-02 précisées, en ligne le 25/12/2026 |
+| 31 | 1reES ch. 6 à 8, Tle ch. 1 | Vérifié ; 1REES07-01, 1REES08-01 corrigées et 1REES06-01, 06-03, 1REES07-02 à 07-04, 1REES08-03, TLE01-01, 01-02 précisées, en ligne le 25/12/2026 |
+| 32 | Tle ch. 2 à 5 | Vérifié ; TLE02-01, TLE03-01, TLE04-01 corrigées et TLE02-02, 02-03, TLE03-02 à 03-05, TLE04-02 à 04-04, TLE05-01, 05-02 précisées, en ligne le 25/12/2026 |
+| 33 | Tle ch. 6 à 9 | Vérifié ; TLE07-01, TLE08-01 corrigées et TLE06-02, 06-03, TLE07-04, 07-06, TLE08-02, 08-04, 08-05, TLE09-01 précisées, en ligne le 25/12/2026 |
+| 34 | Tle ch. 11 à 14 | Vérifié ; TLE12-01 (figure refaite), TLE13-01, TLE14-01 corrigées et TLE11-01, 11-02, TLE12-02, 12-03, 12-05 (a ≠ 0), TLE13-03, TLE14-04, 14-05 précisées, en ligne le 25/12/2026 |
+| 35 | Tle ch. 15 et 16, TleC ch. 1 et 2 | Vérifié ; TLE15-01, 15-02, TLE16-01, TLEC01-01 corrigées et TLE15-03 à 15-05, TLE16-02 à 16-04, TLEC01-02 à 01-04, TLEC02-02 à 02-04 précisées, en ligne le 25/12/2026 |
+| 36 | TleC ch. 3 à 6 | Vérifié ; TLEC03-01, TLEC05-01 à 05-04 corrigées et TLEC03-02, 03-03, TLEC04-01, 04-02, TLEC05-05 à 05-07, TLEC06-01 précisées, en ligne le 25/12/2026 |
+| 37 | TleC ch. 7 à 10 | Vérifié ; TLEC07-01, TLEC09-01, 09-02, TLEC10-01 corrigées et TLEC07-02 (cours) à 07-05, TLEC08-02, 08-03, TLEC09-03, TLEC10-02, 10-05 précisées, en ligne le 25/12/2026 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -105,6 +112,14 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 1reES ch. 1 : 1REES01-04, 01-06 à 01-08, vocabulaire usuel.
 - 1reES ch. 2 : « après n années » (1REES02-01), « croissance linéaire » (1REES02-03, terme du programme), équation du budget (1REES02-04).
 - 1reES ch. 4 et 5 : racine hors du domaine (1REES04-05), interpolation « en général fiable » (1REES05-01), cause commune (1REES05-03), « cher pour sa surface » (1REES05-04).
+- 1reES ch. 6 à 8 : seuil de la rumeur (1REES06-02, le corrigé donne déjà les limites du modèle), durées fractionnaires (1REES08-02, la courbe de l'énoncé est le modèle).
+- Tle ch. 3 et 5 : « pas les deux » pour un seul livre choisi (TLE03-02, seule la phrase du cours est précisée), exemple avec des zéros (TLE05-03).
+- Tle ch. 6 et 7 : TLE06-01 (l'intervalle est déjà donné), TLE07-02 (la méthode est appliquée à l'exemple, où f est continue), TLE07-03 (la droite coupe l'axe, donc elle n'est pas horizontale), TLE07-05 (rédaction suffisante).
+- Tle ch. 8 et 9 : variable entière (TLE08-03, c'est le chapitre de la loi binomiale), TLE09-02 (la propriété est admise dans l'énoncé).
+- Tle ch. 12 à 14 : formule d'Euler (TLE12-04, le signe ≈ est écrit), preuve de l'équation avec g (TLE12-05), trois cas d'intersection (TLE13-02, traités en fiche 2 ex. 2 et dans L'essentiel), TLE14-02 (le cours donne l'encadrement dans l'autre sens), « on ne connaît pas de formule » (TLE14-03).
+- TleC ch. 1 et 2 : dose maximale (TLEC01-03, seule la preuve est ajoutée), continuité « sans lever le crayon » (TLEC02-01, définition du niveau).
+- TleC ch. 3 à 6 : « distance moyenne au Soleil » (TLEC03-04, expression usuelle), notation P(M) après le premier test (TLEC05-08, c'est la méthode du cours), richesses négatives et borne 1 (TLEC06-02, 06-03).
+- TleC ch. 7 à 10 : « risque d'erreur » dans les corrigés (TLEC07-02, le cours dit ce que cela signifie), noms des axes (TLEC07-06), arrêt de la boucle d'Euler (TLEC08-01, les appels proposés sont justes), moyennes simulées (TLEC09-04, la phrase parle des résultats donnés), images de la collection offertes « au hasard » (TLEC09-02, fiche 2 ex. 5), Monte-Carlo (TLEC10-03) et indice 1 (TLEC10-04).
 
 ## Même oubli corrigé ailleurs
 
@@ -117,3 +132,5 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - Dés « équilibrés » précisés aussi en 3e ch. 14 (activité et exemple 8) ; faces « latérales » précisées aussi en 6e ch. 19 (25/12/2026).
 - Signe d'un trinôme : zéros précisés aussi dans « Je retiens » de 1re sans spécialité ch. 4 (25/12/2026).
 - Moyenne « en général proche » de l'espérance précisée aussi en maths complémentaires ch. 7 (25/12/2026).
+- Réponses à un questionnaire choisies « de façon indépendante » précisé aussi en 1re sans spécialité ch. 7, terminale spécialité ch. 15 et maths complémentaires ch. 7 (25/12/2026).
+- Asymptote verticale « à gauche ou à droite » précisée aussi en maths complémentaires ch. 2 ; « En +∞ » au lieu de « À l'infini » dans le rappel de terminale spécialité ch. 9 (25/12/2026).
