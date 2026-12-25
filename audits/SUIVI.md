@@ -20,6 +20,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 14 | 4e ch. 7 à 10 | Vérifié ; 4E08-01, 4E09-01, 4E09-02 et 4E10-01 corrigées en ligne le 24/12/2026 ; en attente : 4E07-01, 4E07-02, 4E08-02, 4E08-03, 4E10-02, 4E10-03, 4E10-04, 4E10-05 |
 | 15 | 4e ch. 11 à 14 | Vérifié ; 4E11-01, 4E11-02, 4E12-01, 4E12-03, 4E13-01, 4E13-02, 4E13-06 et 4E14-01 corrigées en ligne le 24/12/2026 ; en attente : 4E12-04, 4E12-06, 4E13-03, 4E13-04, 4E13-05, 4E14-04, 4E14-05 |
 | 16 | 4e ch. 15 à 18 | Vérifié ; 4E15-01, 4E16-01, 4E17-01, 4E17-02, 4E18-01 et 4E18-02 corrigées en ligne le 24/12/2026 ; en attente : 4E15-02, 4E15-03, 4E16-03, 4E17-04, 4E17-05, 4E17-06, 4E18-03, 4E18-04 |
+| 17 | 4e ch. 19 et 20, 3e ch. 1 et 2 | Vérifié ; 4E19-01, 4E20-01, 4E20-02 et 3E01-02 corrigées en ligne le 25/12/2026 ; en attente : 4E19-03, 4E19-04, 4E19-05, 4E19-06, 4E20-03, 4E20-05, 3E02-01, 3E02-02, 3E02-04 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -65,6 +66,10 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 4e ch. 16 : ensemble de la lettre et affirmation universelle (4E16-02, 4E16-04), déjà précisés dans les exemples.
 - 4e ch. 17 : « nombre de départ autorisé » (4E17-03), hors du niveau.
 - 4e ch. 18 : tester n'est pas prouver un programme (4E18-05), L'essentiel le montre déjà.
+- 4e ch. 19 : phrase sur l'indépendance des deux épreuves (4E19-02), hors du niveau.
+- 4e ch. 20 : « parmi les cinq solides du tableau » (4E20-04), le cours et le titre de la partie le disent déjà.
+- 3e ch. 1 : entiers relatifs et borne des essais par la racine carrée (3E01-01, 3E01-03), trop pointilleux ; le cours montre déjà la règle « 7 × 7 > 37 ».
+- 3e ch. 2 : unités de la durée et colonne (0 ; 0) (3E02-03, 3E02-05), sans effet dans les exercices du chapitre.
 
 ## Même oubli corrigé ailleurs
 
@@ -74,3 +79,4 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - Tirages « au hasard » précisés aussi en 4e ch. 19, 3e ch. 14, 1re spécialité ch. 7, 1re sans spécialité ch. 7 et terminale spécialité ch. 15 (24/12/2026).
 - Côtés opposés égaux précisés aussi dans l'exercice du menuisier (3e ch. 5, fiche 2, ex. 6).
 - a⁰ = 1 pour a ≠ 0 précisé aussi en 3e ch. 7 (Je retiens) ; « ajouter à » lui ajoute un nombre, aussi en 3e ch. 16 (24/12/2026).
+- Dés « équilibrés » précisés aussi en 3e ch. 14 (activité et exemple 8) ; faces « latérales » précisées aussi en 6e ch. 19 (25/12/2026).
