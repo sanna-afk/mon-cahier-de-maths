@@ -1,7 +1,7 @@
 # Lecture en texte
 
 Texte de tous les PDF et des rubriques en ligne, un fichier par chapitre (`lecture/6e/ch06.md`), pour les séances où ChatGPT ne peut pas ouvrir les PDF.
-Fabriqué automatiquement à partir du commit de `main` : `a46b4b7340d2b5a4155351440923d8046cc146e8`
+Fabriqué automatiquement à partir du commit de `main` : `903ac30befb6e08e5eda49efa9b4e96b2e07657c`
 
 ## Limites
 
