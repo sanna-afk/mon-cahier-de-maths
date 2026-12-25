@@ -26,6 +26,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 20 | 3e ch. 13 à 16 | Vérifié ; 3E14-01 corrigée en ligne le 25/12/2026 ; en attente : 3E13-01, 3E16-01 |
 | 21 | 2de ch. 1 à 4 | Vérifié ; en attente : 2DE03-01, 2DE04-01 |
 | 22 | 2de ch. 5 à 8 | Vérifié ; 2DE06-01 corrigée en ligne le 25/12/2026 ; en attente : 2DE06-02 |
+| 23 | 2de ch. 9 à 12 | Vérifié ; 2DE11-01 corrigée en ligne le 25/12/2026 ; en attente : 2DE12-01, 2DE12-02 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
