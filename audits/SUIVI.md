@@ -24,9 +24,9 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 18 | 3e ch. 4 à 7 | Vérifié ; 3E04-01 corrigée en ligne le 25/12/2026 |
 | 19 | 3e ch. 8, 9, 10 et 12 | Vérifié ; précisions acceptées et en ligne le 25/12/2026 : 3E09-01 |
 | 20 | 3e ch. 13 à 16 | Vérifié ; 3E14-01 corrigée en ligne le 25/12/2026 ; précisions acceptées et en ligne le 25/12/2026 : 3E13-01, 3E16-01 |
-| 21 | 2de ch. 1 à 4 | Vérifié ; en attente : 2DE03-01, 2DE04-01 |
-| 22 | 2de ch. 5 à 8 | Vérifié ; 2DE06-01 corrigée en ligne le 25/12/2026 ; en attente : 2DE06-02 |
-| 23 | 2de ch. 9 à 12 | Vérifié ; 2DE11-01 corrigée en ligne le 25/12/2026 ; en attente : 2DE12-01, 2DE12-02 |
+| 21 | 2de ch. 1 à 4 | Vérifié ; précisions en ligne le 25/12/2026 : 2DE03-01, 2DE04-01 |
+| 22 | 2de ch. 5 à 8 | Vérifié ; 2DE06-01 corrigée en ligne le 25/12/2026 ; précisions en ligne le 25/12/2026 : 2DE06-02 |
+| 23 | 2de ch. 9 à 12 | Vérifié ; 2DE11-01 corrigée en ligne le 25/12/2026 ; précisions en ligne le 25/12/2026 : 2DE12-01, 2DE12-02 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
