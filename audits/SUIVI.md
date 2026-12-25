@@ -41,6 +41,10 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 35 | Tle ch. 15 et 16, TleC ch. 1 et 2 | Vérifié ; TLE15-01, 15-02, TLE16-01, TLEC01-01 corrigées et TLE15-03 à 15-05, TLE16-02 à 16-04, TLEC01-02 à 01-04, TLEC02-02 à 02-04 précisées, en ligne le 25/12/2026 |
 | 36 | TleC ch. 3 à 6 | Vérifié ; TLEC03-01, TLEC05-01 à 05-04 corrigées et TLEC03-02, 03-03, TLEC04-01, 04-02, TLEC05-05 à 05-07, TLEC06-01 précisées, en ligne le 25/12/2026 |
 | 37 | TleC ch. 7 à 10 | Vérifié ; TLEC07-01, TLEC09-01, 09-02, TLEC10-01 corrigées et TLEC07-02 (cours) à 07-05, TLEC08-02, 08-03, TLEC09-03, TLEC10-02, 10-05 précisées, en ligne le 25/12/2026 |
+| 38 | TleC ch. 11, TleE ch. 1 à 3 | Vérifié ; TLEC11-01, 11-02, TLEE03-01 corrigées et les 10 suggestions précisées, en ligne le 25/12/2026 |
+| 39 | TleE ch. 4 à 7 | Vérifié ; aucune erreur certaine ; suggestions précisées, sauf celles des remarques refusées, en ligne le 25/12/2026 |
+| 40 | TleE ch. 8 à 10 | Vérifié ; TLEE10-01 corrigée et TLEE08-01, 08-02, 09-01, 09-04, 09-05, 10-02, 10-03 précisées, en ligne le 25/12/2026 |
+| 41 | Sujets de bac (1re, 1re sans spécialité, terminale) | Vérifié ; BAC-ES-01 et BAC-1SP-01 corrigées (langue : 1 point dans l'exercice 1, 0,5 dans les deux autres) et BAC-ES-02, 03, BAC-1SP-02, BAC-TSP-01 à 03 précisées, en ligne le 25/12/2026 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -120,6 +124,9 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - TleC ch. 1 et 2 : dose maximale (TLEC01-03, seule la preuve est ajoutée), continuité « sans lever le crayon » (TLEC02-01, définition du niveau).
 - TleC ch. 3 à 6 : « distance moyenne au Soleil » (TLEC03-04, expression usuelle), notation P(M) après le premier test (TLEC05-08, c'est la méthode du cours), richesses négatives et borne 1 (TLEC06-02, 06-03).
 - TleC ch. 7 à 10 : « risque d'erreur » dans les corrigés (TLEC07-02, le cours dit ce que cela signifie), noms des axes (TLEC07-06), arrêt de la boucle d'Euler (TLEC08-01, les appels proposés sont justes), moyennes simulées (TLEC09-04, la phrase parle des résultats donnés), images de la collection offertes « au hasard » (TLEC09-02, fiche 2 ex. 5), Monte-Carlo (TLEC10-03) et indice 1 (TLEC10-04).
+- TleE ch. 4 à 7 : solution unique renvoyée comme nombre et non comme liste (TLEE07-03, le programme répond à la question posée) ; condition du point fixe ajoutée au cours seulement, pas dans « Je retiens » (TLEE05-02).
+- TleE ch. 8 à 10 : « l'argument augmente de π/4 » (TLEE08-03, la question suivante enlève les tours), chaîne homogène (TLEE09-02, c'est la définition du programme), « à long terme, 40 % du temps » (TLEE09-03, vrai pour cette chaîne), points confondus (TLEE10-04, l'énoncé parle d'un triangle).
+- Sujets de bac : arc contenu dans le parc (BAC-1SP-03, l'énoncé dit que la limite est cet arc).
 
 ## Même oubli corrigé ailleurs
 

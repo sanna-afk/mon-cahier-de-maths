@@ -4,7 +4,7 @@ Fabriqué par Claude à partir de `main`, sans relecture ni avis. Limites : voir
 
 ## sujets-bac/1re-sans-specialite/sujet1-corrige.pdf
 
-Identifiant Git du fichier : `8206fb5d5c784a9144df5f5cf4eeb184fb7894e4`
+Identifiant Git du fichier : `3ea3cb5da5c4dda67ec8efd969be55f4ff68efc4`
 
 ### Page 1 sur 4
 
@@ -91,19 +91,19 @@ Exercice 1 (5 points) : Les adhérents d'une association
                  n=8
              Le nombre d'adhérents atteindra 800 en 2035.
 
-  2.a)                                                               10                                      0,75 point
+  2.a)                                                               10                                       0,5 point
              Augmenter de 10 %, c'est multiplier par 1 +                 = 1,1. Pour passer d'un terme au
                                                                      100
              suivant, je multiplie toujours par 1,1.
              La suite (vn) est géométrique, de raison 1,1 et de premier terme v0 = 400.
                  vn = 400 × 1,1n
 
-  2.b)       Le nombre d'adhérents a doublé quand 1,1n ≥ 2. D'après le tableau, 1,17 est environ              0,5 point
-             1,95 et 1,18 est environ 2,14.
+  2.b)       Le nombre d'adhérents a plus que doublé quand 1,1n > 2. D'après le tableau, 1,17                 0,5 point
+             est environ 1,95 et 1,18 est environ 2,14.
              Le premier entier qui convient est 8. Le nombre d'adhérents aura plus que doublé en
              2035.
 
-  3.      Je compare les deux scénarios année par année, à l'aide du tableau. Au départ, le                  0,75 point
+  3.      Je compare les deux scénarios année par année, à l'aide du tableau. Au départ, le                   0,5 point
           scénario 1 est en tête : v1 = 440 et u1 = 450.
 
                                                 n               2      3       4         5      6
@@ -122,7 +122,7 @@ Exercice 1 (5 points) : Les adhérents d'une association
           Il n'a pas raison : l'augmentation est de plus de 100 %. On n'additionne pas des
           pourcentages d'évolution successifs.
 
-   Maîtrise de la langue et rédaction : 0,5 point. Vocabulaire précis, raisonnement ordonné.
+   Maîtrise de la langue et rédaction : 1 point. Vocabulaire précis, raisonnement ordonné.
 
 Exercice 2 (5 points) : Le public d'un festival
   1.      Je complète avec des additions et des soustractions. Par exemple, il y a                           0,75 point
@@ -404,7 +404,7 @@ journalier, en euros, est B(𝑥) = −2𝑥² + 24𝑥 − 40.
 
 ## sujets-bac/1re-sans-specialite/sujet2-corrige.pdf
 
-Identifiant Git du fichier : `203a42ae28f2d5eeea3b4aa41819ee1e9dd9cdd7`
+Identifiant Git du fichier : `9292c50824888afe58a91a4eff861178fff6bbe9`
 
 ### Page 1 sur 3
 
@@ -465,7 +465,7 @@ Première partie : automatismes (6 points, 0,5 par question)
 
 ```text
 Exercice 1 (5 points) : La fréquentation d'un parc naturel
-  1.      Je calcule la moyenne des rangs, puis celle des nombres de visiteurs.                0,75 point
+  1.      Je calcule la moyenne des rangs, puis celle des nombres de visiteurs.                 0,5 point
 
           Rang moyen :
                0+1+2+3+4+5   15
@@ -490,7 +490,7 @@ Exercice 1 (5 points) : La fréquentation d'un parc naturel
 
                  4𝑥 = 60
                  𝑥 = 15
-             Le parc atteindra 100 000 visiteurs en 2035.
+             Selon ce modèle, le parc atteindra 100 000 visiteurs en 2035.
 
   2.d)       2035 est très loin des années observées, de 2020 à 2025. Rien ne prouve que la 0,5 point
              hausse continuera au même rythme : le parc peut par exemple limiter le nombre
@@ -501,7 +501,7 @@ Exercice 1 (5 points) : La fréquentation d'un parc naturel
                     40      40
              Le nombre de visiteurs a augmenté de 50 % entre 2020 et 2025.
 
-  3.b)       De 2020 à 2025, il y a 5 évolutions annuelles. Si le taux était le même chaque    0,75 point
+  3.b)       De 2020 à 2025, il y a 5 évolutions annuelles. Si le taux était le même chaque     0,5 point
              année, le nombre de visiteurs serait multiplié 5 fois de suite par 1 + t.
              Au total, il a été multiplié par 1 + 0,5 = 1,5. Donc (1 + t)5 = 1,5.
 
@@ -511,7 +511,7 @@ Exercice 1 (5 points) : La fréquentation d'un parc naturel
                  1,08 < 1 + t < 1,09
              Le taux d'évolution annuel moyen est compris entre 8 % et 9 %.
 
-   Maîtrise de la langue et rédaction : 0,5 point. Vocabulaire précis, raisonnement ordonné.
+   Maîtrise de la langue et rédaction : 1 point. Vocabulaire précis, raisonnement ordonné.
 
 Exercice 2 (5 points) : Le vol d'un drone
   1.          h(0) = 0 − 0 + 0 + 10 = 10                                                        0,5 point
@@ -524,7 +524,7 @@ Exercice 2 (5 points) : Le vol d'un drone
 
               h′(𝑥) = 3𝑥² − 18𝑥 + 24
 
-  3.          3(𝑥 − 2)(𝑥 − 4) = 3(𝑥² − 4𝑥 − 2𝑥 + 8)                                             0,5 point
+  3.          3(𝑥 − 2)(𝑥 − 4) = 3(𝑥² − 4𝑥 − 2𝑥 + 8)                                            0,5 point
 
               3(𝑥 − 2)(𝑥 − 4) = 3𝑥² − 18𝑥 + 24
           J'ai bien h′(𝑥) = 3(𝑥 − 2)(𝑥 − 4).

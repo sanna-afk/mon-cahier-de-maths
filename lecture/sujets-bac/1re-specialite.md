@@ -4,7 +4,7 @@ Fabriqué par Claude à partir de `main`, sans relecture ni avis. Limites : voir
 
 ## sujets-bac/1re-specialite/sujet1-corrige.pdf
 
-Identifiant Git du fichier : `de18bea9002fcaf46e5a56d78d82fa7f520b8129`
+Identifiant Git du fichier : `84ec8427e4aa8bd2ac72c6916226ec620faae690`
 
 ### Page 1 sur 4
 
@@ -145,15 +145,16 @@ Exercice 1 (7 points) : Les abonnés d'une médiathèque
 ### Page 3 sur 4
 
 ```text
-  5.b)       Pour tout entier naturel n, 1 000 × 0,8n > 0, donc un < 3 000.                                       0,5 point
+  5.b)       Pour tout entier naturel n, 1 000 × 0,8n > 0, donc un < 3 000.                                            0,5 point
 
-             D'après ce modèle, la médiathèque n'atteindra jamais 3 000 abonnés.
+             D'après ce modèle, la médiathèque n'atteindra jamais 3 000 abonnés. Il ne faut donc
+             pas exécuter seuil(3000) : la condition u < 3000 serait toujours vraie.
 
    Maîtrise de la langue et rédaction : 1 point. Vocabulaire précis, raisonnement ordonné.
 
 Exercice 2 (7 points) : Étude d'une fonction avec une exponentielle
 Partie A : un polynôme du second degré
-  1.      Je calcule le discriminant, avec a = 1, b = 2 et c = −3.                                                  1 point
+  1.      Je calcule le discriminant, avec a = 1, b = 2 et c = −3.                                                       1 point
 
               Δ = 2² − 4 × 1 × (−3) = 16
           Δ est strictement positif, donc l'équation a deux solutions réelles.
@@ -165,19 +166,19 @@ Partie A : un polynôme du second degré
                       2
           Les solutions de l'équation g(𝑥) = 0 sont −3 et 1.
 
-  2.      Le coefficient de 𝑥² est positif : g(𝑥) est positif à l'extérieur des racines et négatif entre          0,5 point
+  2.      Le coefficient de 𝑥² est positif : g(𝑥) est positif à l'extérieur des racines et négatif entre               0,5 point
           les racines.
 
-                                                    x          −∞            −3        1               +∞
+                                                         x          −∞            −3        1               +∞
 
-                                                   g(x)                 +     0    −   0       +
+                                                        g(x)                 +     0    −   0       +
 
 Partie B : étude de la fonction f
-  1.      Pour tout réel 𝑥, e𝑥 > 0. Un produit est nul quand l'un de ses facteurs est nul, donc                   0,5 point
+  1.      Pour tout réel 𝑥, e𝑥 > 0. Un produit est nul quand l'un de ses facteurs est nul, donc                        0,5 point
           f(𝑥) = 0 équivaut à 𝑥² − 3 = 0.
           Les solutions sont − 3 et 3.
 
-  2.      f est un produit : f = u × v, avec u(𝑥) = 𝑥² − 3 et v(𝑥) = e𝑥.                                            1 point
+  2.      f est un produit : f = u × v, avec u(𝑥) = 𝑥² − 3 et v(𝑥) = e𝑥.                                                 1 point
 
           J'ai u′(𝑥) = 2𝑥 et v′(𝑥) = e𝑥.
               f′(𝑥) = u′(𝑥)v(𝑥) + u(𝑥)v′(𝑥)
@@ -185,27 +186,27 @@ Partie B : étude de la fonction f
               f′(𝑥) = (𝑥² + 2𝑥 − 3)e𝑥
           Pour tout réel 𝑥, f′(𝑥) = g(𝑥)e𝑥.
 
-  3.      Pour tout réel 𝑥, e𝑥 > 0, donc f′(𝑥) a le même signe que g(𝑥).                                          1 point
-
-              f(−3) = (9 − 3)e−3 = 6e−3
+  3.      Pour tout réel 𝑥, e𝑥 > 0, donc f′(𝑥) a le même signe que g(𝑥).                                               1 point
+                                           −3            −3
+              f(−3) = (9 − 3)e = 6e
               f(1) = (1 − 3)e1 = −2e
 
-                                            x             −∞                −3             1                +∞
+                                                 x             −∞                −3             1                +∞
 
-                                           f′(x)                    +        0     −       0       +
-                                                                            6e⁻³
-                                           f(x)
-                                                                                       −2e
+                                                f′(x)                    +        0     −       0       +
+                                                                                 6e⁻³
+                                                f(x)
+                                                                                            −2e
 
           f admet un maximum local 6e−3 en −3 et un minimum local −2e en 1.
 
-  4.      La tangente a pour équation y = f′(0)(𝑥 − 0) + f(0).                                                0,75 point
-
-              f(0) = (0 − 3)e0 = −3
+  4.      La tangente a pour équation y = f′(0)(𝑥 − 0) + f(0).                                                     0,75 point
+                                      0
+              f(0) = (0 − 3)e = −3
               f′(0) = (0 + 0 − 3)e0 = −3
           L'équation réduite de la tangente est y = −3𝑥 − 3.
 
-1re spécialité – corrigé 1 – Sanae GASMI                                                                          Page 3 sur 4
+1re spécialité – corrigé 1 – Sanae GASMI                                                                               Page 3 sur 4
 ```
 
 ### Page 4 sur 4
@@ -413,7 +414,7 @@ représentative dans un repère.
 
 ## sujets-bac/1re-specialite/sujet2-corrige.pdf
 
-Identifiant Git du fichier : `96089a67f7da46535968dfdba469dd59b8c7320e`
+Identifiant Git du fichier : `228f28067e8d8c309ab706b985c0ccf61c3c6b89`
 
 ### Page 1 sur 5
 
@@ -483,7 +484,7 @@ Première partie : automatismes (6 points, 0,5 par question)
 
 ```text
 Exercice 1 (5 points) : L'atelier de réparation de vélos
-  1.      L'énoncé donne P(E) = 0,3, PE(N) = 0,2 et PE(N) = 0,1. Je complète avec les      0,75 point
+  1.      L'énoncé donne P(E) = 0,3, PE(N) = 0,2 et PE(N) = 0,1. Je complète avec les       0,5 point
 
           événements contraires : la somme des probabilités des branches issues d'un même nœud est
           égale à 1.
@@ -533,7 +534,7 @@ Exercice 1 (5 points) : L'atelier de réparation de vélos
 
              Je vérifie : 0,63 + 0,24 + 0,07 + 0,06 = 1.
 
-  5.b)           E(X) = 30 × 0,63 + 50 × 0,24 + 60 × 0,07 + 90 × 0,06                                   1 point
+  5.b)           E(X) = 30 × 0,63 + 50 × 0,24 + 60 × 0,07 + 90 × 0,06                                0,75 point
 
                  E(X) = 18,9 + 12 + 4,2 + 5,4
                  E(X) = 40,5
@@ -541,7 +542,7 @@ Exercice 1 (5 points) : L'atelier de réparation de vélos
                  200 × 40,5 = 8 100
              Pour 200 vélos, l'atelier peut prévoir une recette d'environ 8 100 €.
 
-   Maîtrise de la langue et rédaction : 0,5 point. Vocabulaire précis, raisonnement ordonné.
+   Maîtrise de la langue et rédaction : 1 point. Vocabulaire précis, raisonnement ordonné.
 
 1re spécialité – corrigé 2 – Sanae GASMI                                                              Page 2 sur 5
 ```
@@ -846,7 +847,7 @@ chaque coin. On plie ensuite les bords pour obtenir une boîte sans couvercle, d
 
 ## sujets-bac/1re-specialite/sujet3-corrige.pdf
 
-Identifiant Git du fichier : `dc04e4c345805758714df5ed033682c7177082a4`
+Identifiant Git du fichier : `ddfcd65b67a632363a2144fb391c1581bdbdeb16`
 
 ### Page 1 sur 5
 
@@ -923,7 +924,7 @@ Première partie : automatismes (6 points, 0,5 par question)
 
 ```text
 Exercice 1 (5 points) : Étude d'une fonction quotient
-  1.                                       u                                                               1 point
+  1.                                       u                                                           0,75 point
           f est un quotient : f =            , avec u(𝑥) = 𝑥² + 5 et v(𝑥) = 𝑥 + 2.
                                            v
           J'ai u′(𝑥) = 2𝑥 et v′(𝑥) = 1.
@@ -940,7 +941,7 @@ Exercice 1 (5 points) : Étude d'une fonction quotient
               f′(𝑥) =
                              (𝑥 + 2)²
 
-  2.      (𝑥 + 2)² est strictement positif, donc f′(𝑥) a le même signe que 𝑥² + 4𝑥 − 5.                  1 point
+  2.      (𝑥 + 2)² est strictement positif, donc f′(𝑥) a le même signe que 𝑥² + 4𝑥 − 5.              0,75 point
 
               Δ = 4² − 4 × 1 × (−5) = 36
                    −4 − 6
@@ -1031,7 +1032,7 @@ Exercice 1 (5 points) : Étude d'une fonction quotient
           L'ensemble des solutions est l'intervalle [0 ; b], avec b =                      .
                                                                                        2
 
-   Maîtrise de la langue et rédaction : 0,5 point. Vocabulaire précis, raisonnement ordonné.
+   Maîtrise de la langue et rédaction : 1 point. Vocabulaire précis, raisonnement ordonné.
 
 Exercice 2 (5 points) : Creuser un puits
   1.      Pour passer d'un terme au suivant, j'ajoute 200. La suite (un) est arithmétique,         0,75 point

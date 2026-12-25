@@ -4,7 +4,7 @@ Fabriqué par Claude à partir de `main`, sans relecture ni avis. Limites : voir
 
 ## sujets-bac/Tle-specialite/sujet1-corrige.pdf
 
-Identifiant Git du fichier : `0161cdb22520e32235f5e741f67eb00044eb5b87`
+Identifiant Git du fichier : `fbe462bed80bf09585c4b1e7f1c44cb99ee21eb1`
 
 ### Page 1 sur 6
 
@@ -49,12 +49,12 @@ Partie B : un lot de 50 capteurs
 
   3.      L'événement contraire est « aucun capteur n'est défectueux ». Sa probabilité est                          0,75 point
           0,968n.
-              1 − 0,968n ≥ 0,99
-              0,968n ≤ 0,01
-              n × ln(0,968) ≤ ln(0,01)
+              1 − 0,968n > 0,99
+              0,968n < 0,01
+              n × ln(0,968) < ln(0,01)
           Je divise par ln(0,968), qui est négatif : le sens de l'inégalité change.
                        ln(0,01)
-              n≥
+              n>
                       ln(0,968)
           Le quotient est environ égal à 141,6.
           Il faut prélever au moins 142 capteurs.
@@ -866,7 +866,7 @@ Terminale spécialité – corrigé 2 – Sanae GASMI                           
 
 ## sujets-bac/Tle-specialite/sujet2-enonce.pdf
 
-Identifiant Git du fichier : `c026cf0ea1541a83b591e35440d024c21cfaca81`
+Identifiant Git du fichier : `d82b2b1a2dfef374275436a01b6e81df64134ce3`
 
 ### Page 1 sur 3
 
@@ -981,7 +981,7 @@ Un sac contient 10 jetons indiscernables au toucher : 5 jetons portent le nombre
 le nombre 1 et 2 jetons portent le nombre 4.
 
 Partie A : trois jetons tirés en même temps
-On tire simultanément trois jetons du sac.
+On tire simultanément et au hasard trois jetons du sac.
 1.      Combien y a-t-il de tirages possibles ?
 
 2.      Calculer la probabilité que les trois jetons portent trois nombres différents.
@@ -996,8 +996,8 @@ gain.
 
 2.      Montrer que la variance de X est égale à 5,49.
 
-3.      Le joueur répète 100 fois ce tirage. On note S son gain total. Calculer l'espérance et la variance
-        de S.
+3.      Le joueur répète 100 fois ce tirage, de façon indépendante. On note S son gain total. Calculer
+        l'espérance et la variance de S.
 
 4.      À l'aide de l'inégalité de Bienaymé-Tchebychev, montrer que la probabilité que S soit strictement
         compris entre −40 et 60 est supérieure à 0,78.
@@ -1006,12 +1006,12 @@ gain.
 
                                                    Fin du sujet
 
-Terminale spécialité – sujet 2 – Sanae GASMI                                                         Page 3 sur 3
+Terminale spécialité – sujet 2 – Sanae GASMI                                                       Page 3 sur 3
 ```
 
 ## sujets-bac/Tle-specialite/sujet3-corrige.pdf
 
-Identifiant Git du fichier : `ae4582c84a9beec26f04148d4cd457b885ee0520`
+Identifiant Git du fichier : `624a8506ad00f0cd40f81cca48dce6acd2cb2fc7`
 
 ### Page 1 sur 5
 
@@ -1244,7 +1244,10 @@ Terminale spécialité – corrigé 3 – Sanae GASMI                           
                   5            5
                 lim p = 2
               n → +∞  n  3
-          À long terme, le bus est à l'heure environ deux matins sur trois.
+          À long terme, la probabilité que le bus soit à l'heure un matin donné est proche de
+          2
+             .
+          3
 
   5.a)       On répète 4 fois, de façon identique et indépendante, une épreuve de Bernoulli dont     0,5 point
                                           2
