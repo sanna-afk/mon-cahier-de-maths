@@ -31,6 +31,9 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 25 | 2de ch. 17 à 20 | Vérifié ; 2DE17-01, 2DE20-01, 2DE20-03 corrigées et 2DE17-02, 17-03, 2DE18-01 à 18-03, 2DE20-04 (rappel), 20-05, 20-06 précisées, en ligne le 25/12/2026 |
 | 26 | 1re ch. 1 à 4 | Vérifié ; 1RE02-01, 02-02, 1RE03-01, 1RE04-01, 04-02 corrigées et 1RE01-03, 01-04, 1RE03-02, 03-04, 1RE04-04 précisées, en ligne le 25/12/2026 |
 | 27 | 1re ch. 5 à 8 | Vérifié ; 1RE05-01, 05-02, 1RE06-01, 1RE07-01 corrigées et 1RE05-05, 05-06, 1RE08-05 précisées, en ligne le 25/12/2026 |
+| 28 | 1re ch. 9 à 12 | Vérifié ; 1RE09-01, 1RE10-01, 10-02, 1RE11-01, 11-03, 1RE12-01 corrigées et 1RE10-04 (corrigé), 1RE11-06 précisées, en ligne le 25/12/2026 |
+| 29 | 1re ch. 13 à 15, 1reES ch. 1 | Vérifié ; 1REES01-01 à 01-03 corrigées et 1RE15-01, 15-02, 1REES01-05 précisées, en ligne le 25/12/2026 |
+| 30 | 1reES ch. 2 à 5 | Vérifié ; 1REES04-01 à 04-03 corrigées et 1REES02-02, 1REES03-01 à 03-03, 1REES04-04, 1REES05-02 précisées, en ligne le 25/12/2026 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -94,6 +97,14 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 1re ch. 6 : raison nulle (1RE06-02) et variations strictes (1RE06-03), le cours donne les hypothèses ; écart des récompenses (1RE06-04).
 - 1re ch. 7 : hypothèses dans les rappels (1RE07-03), indépendance d'une succession (1RE07-02), protocole (1RE07-05), « le fait d'être jeune » (1RE07-06).
 - 1re ch. 8 : domaines répétés dans le résumé (1RE08-01) et continuité dans la preuve du produit (1RE08-02), le cours donne la dérivabilité.
+- 1re ch. 9 : arc d'un angle négatif (1RE09-02), critère des points images (1RE09-03, déjà dans le corrigé), repère (1RE09-04), cas a = b (1RE09-05).
+- 1re ch. 10 : domaine symétrique dans le rappel (1RE10-03, le cours le dit), « cinq décimales exactes » (1RE10-05, c'est juste : 1,41421), tangente en plus sur le dessin (1RE10-06).
+- 1re ch. 11 : gain « pour 400 parties imaginées » (1RE11-02, l'activité dit « imagine » et « environ »), cas a = 0 (1RE11-04, la formule reste juste), écart type et risque (1RE11-05).
+- 1re ch. 12 : cas de l'angle obtus (1RE12-02, le titre annonce le cas aigu), bateaux en ligne droite (1RE12-03), « produit de deux côtés » (1RE12-04), A et B distincts (1RE12-05).
+- 1re ch. 13 à 15 : 1RE13-01 à 13-03, 1RE14-01, 14-02, 1RE15-03, 15-04, formulations justes et suffisantes à ce niveau.
+- 1reES ch. 1 : 1REES01-04, 01-06 à 01-08, vocabulaire usuel.
+- 1reES ch. 2 : « après n années » (1REES02-01), « croissance linéaire » (1REES02-03, terme du programme), équation du budget (1REES02-04).
+- 1reES ch. 4 et 5 : racine hors du domaine (1REES04-05), interpolation « en général fiable » (1REES05-01), cause commune (1REES05-03), « cher pour sa surface » (1REES05-04).
 
 ## Même oubli corrigé ailleurs
 
@@ -105,3 +116,4 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - a⁰ = 1 pour a ≠ 0 précisé aussi en 3e ch. 7 (Je retiens) ; « ajouter à » lui ajoute un nombre, aussi en 3e ch. 16 (24/12/2026).
 - Dés « équilibrés » précisés aussi en 3e ch. 14 (activité et exemple 8) ; faces « latérales » précisées aussi en 6e ch. 19 (25/12/2026).
 - Signe d'un trinôme : zéros précisés aussi dans « Je retiens » de 1re sans spécialité ch. 4 (25/12/2026).
+- Moyenne « en général proche » de l'espérance précisée aussi en maths complémentaires ch. 7 (25/12/2026).
