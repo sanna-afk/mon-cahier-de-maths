@@ -754,7 +754,8 @@ const ESS={
 };
 /* L'essentiel en vidéo : seulement les chapitres qui en ont une. Clé : niveau-chapitre ; f : fichier (.mp4 et .jpg), d : durée. */
 const VID={
-"4e-03":{f:"4e/ch03/essentiel",d:"4 min"}
+"4e-03":{f:"4e/ch03/essentiel",d:"4 min"},
+"3e-10":{f:"3e/ch10/essentiel",d:"4 min"}
 };
 const vidLink=id=>VID[id]?`<a class="vidl" href="#${id}-essentiel"><span aria-hidden="true">▶</span> Voir l'essentiel en vidéo (${VID[id].d})</a>`:"";
 const vidBox=id=>{const p=VID[id];return p?`<section class="vid" aria-labelledby="vidh"><h2 id="vidh">L'essentiel en vidéo (${p.d})</h2><video controls playsinline preload="metadata" poster="${p.f}.jpg" src="${p.f}.mp4" width="1280" height="720"></video><button type="button" class="hbt" onclick="const a=this.parentNode.querySelector('video');a.currentTime=Math.max(0,a.currentTime-10)">Reculer de 10 secondes</button></section>`:""};
