@@ -17,13 +17,13 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 11 | 5e ch. 13 à 16 | Vérifié ; 5E14-01, 5E14-02, 5E15-01 et 5E16-02 corrigées en ligne le 24/12/2026 ; précisions ajoutées en ligne le 25/12/2026 avec l'accord de l'autrice : 5E14-03, 5E15-02, 5E16-01 |
 | 12 | 5e ch. 17 à 20 | Vérifié ; 5E18-02, 5E19-01, 5E19-03, 5E20-01 et 5E20-02 corrigées en ligne le 24/12/2026, 5E19-02 corrigée dans le corrigé de l'activité (Q3) ; précisions ajoutées en ligne le 25/12/2026 avec l'accord de l'autrice : 5E17-01, 5E18-01, 5E19-02 (énoncé de l'activité), 5E19-04, 5E19-05 |
 | 13 | 4e ch. 1, 2, 4 et 6 | Vérifié ; 4E01-01, 4E04-01 et 4E06-01 corrigées en ligne le 24/12/2026 ; précisions ajoutées en ligne le 25/12/2026 avec l'accord de l'autrice : 4E01-02, 4E01-03, 4E02-01, 4E06-02, 4E06-03, 4E06-04 |
-| 14 | 4e ch. 7 à 10 | Vérifié ; 4E08-01, 4E09-01, 4E09-02 et 4E10-01 corrigées en ligne le 24/12/2026 ; en attente : 4E07-01, 4E07-02, 4E08-02, 4E08-03, 4E10-02, 4E10-03, 4E10-04, 4E10-05 |
-| 15 | 4e ch. 11 à 14 | Vérifié ; 4E11-01, 4E11-02, 4E12-01, 4E12-03, 4E13-01, 4E13-02, 4E13-06 et 4E14-01 corrigées en ligne le 24/12/2026 ; en attente : 4E12-04, 4E12-06, 4E13-03, 4E13-04, 4E13-05, 4E14-04, 4E14-05 |
-| 16 | 4e ch. 15 à 18 | Vérifié ; 4E15-01, 4E16-01, 4E17-01, 4E17-02, 4E18-01 et 4E18-02 corrigées en ligne le 24/12/2026 ; en attente : 4E15-02, 4E15-03, 4E16-03, 4E17-04, 4E17-05, 4E17-06, 4E18-03, 4E18-04 |
-| 17 | 4e ch. 19 et 20, 3e ch. 1 et 2 | Vérifié ; 4E19-01, 4E20-01, 4E20-02 et 3E01-02 corrigées en ligne le 25/12/2026 ; en attente : 4E19-03, 4E19-04, 4E19-05, 4E19-06, 4E20-03, 4E20-05, 3E02-01, 3E02-02, 3E02-04 |
+| 14 | 4e ch. 7 à 10 | Vérifié ; 4E08-01, 4E09-01, 4E09-02 et 4E10-01 corrigées en ligne le 24/12/2026 ; précisions acceptées et en ligne le 25/12/2026 : 4E07-01, 4E07-02, 4E08-02, 4E08-03, 4E10-02, 4E10-03, 4E10-04, 4E10-05 |
+| 15 | 4e ch. 11 à 14 | Vérifié ; 4E11-01, 4E11-02, 4E12-01, 4E12-03, 4E13-01, 4E13-02, 4E13-06 et 4E14-01 corrigées en ligne le 24/12/2026 ; précisions acceptées et en ligne le 25/12/2026 : 4E12-04, 4E12-06, 4E13-03, 4E13-04, 4E13-05, 4E14-04, 4E14-05 |
+| 16 | 4e ch. 15 à 18 | Vérifié ; 4E15-01, 4E16-01, 4E17-01, 4E17-02, 4E18-01 et 4E18-02 corrigées en ligne le 24/12/2026 ; précisions acceptées et en ligne le 25/12/2026 : 4E15-02, 4E15-03, 4E16-03, 4E17-04, 4E17-05, 4E17-06, 4E18-03, 4E18-04 |
+| 17 | 4e ch. 19 et 20, 3e ch. 1 et 2 | Vérifié ; 4E19-01, 4E20-01, 4E20-02 et 3E01-02 corrigées en ligne le 25/12/2026 ; précisions acceptées et en ligne le 25/12/2026 : 4E19-03, 4E19-04, 4E19-05, 4E19-06, 4E20-03, 4E20-05, 3E02-01, 3E02-02, 3E02-04 |
 | 18 | 3e ch. 4 à 7 | Vérifié ; 3E04-01 corrigée en ligne le 25/12/2026 |
-| 19 | 3e ch. 8, 9, 10 et 12 | Vérifié ; en attente : 3E09-01 |
-| 20 | 3e ch. 13 à 16 | Vérifié ; 3E14-01 corrigée en ligne le 25/12/2026 ; en attente : 3E13-01, 3E16-01 |
+| 19 | 3e ch. 8, 9, 10 et 12 | Vérifié ; précisions acceptées et en ligne le 25/12/2026 : 3E09-01 |
+| 20 | 3e ch. 13 à 16 | Vérifié ; 3E14-01 corrigée en ligne le 25/12/2026 ; précisions acceptées et en ligne le 25/12/2026 : 3E13-01, 3E16-01 |
 | 21 | 2de ch. 1 à 4 | Vérifié ; en attente : 2DE03-01, 2DE04-01 |
 | 22 | 2de ch. 5 à 8 | Vérifié ; 2DE06-01 corrigée en ligne le 25/12/2026 ; en attente : 2DE06-02 |
 | 23 | 2de ch. 9 à 12 | Vérifié ; 2DE11-01 corrigée en ligne le 25/12/2026 ; en attente : 2DE12-01, 2DE12-02 |
