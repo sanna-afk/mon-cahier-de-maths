@@ -21,6 +21,9 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 15 | 4e ch. 11 à 14 | Vérifié ; 4E11-01, 4E11-02, 4E12-01, 4E12-03, 4E13-01, 4E13-02, 4E13-06 et 4E14-01 corrigées en ligne le 24/12/2026 ; en attente : 4E12-04, 4E12-06, 4E13-03, 4E13-04, 4E13-05, 4E14-04, 4E14-05 |
 | 16 | 4e ch. 15 à 18 | Vérifié ; 4E15-01, 4E16-01, 4E17-01, 4E17-02, 4E18-01 et 4E18-02 corrigées en ligne le 24/12/2026 ; en attente : 4E15-02, 4E15-03, 4E16-03, 4E17-04, 4E17-05, 4E17-06, 4E18-03, 4E18-04 |
 | 17 | 4e ch. 19 et 20, 3e ch. 1 et 2 | Vérifié ; 4E19-01, 4E20-01, 4E20-02 et 3E01-02 corrigées en ligne le 25/12/2026 ; en attente : 4E19-03, 4E19-04, 4E19-05, 4E19-06, 4E20-03, 4E20-05, 3E02-01, 3E02-02, 3E02-04 |
+| 18 | 3e ch. 4 à 7 | Vérifié ; 3E04-01 corrigée en ligne le 25/12/2026 |
+| 19 | 3e ch. 8, 9, 10 et 12 | Vérifié ; en attente : 3E09-01 |
+| 20 | 3e ch. 13 à 16 | Vérifié ; 3E14-01 corrigée en ligne le 25/12/2026 ; en attente : 3E13-01, 3E16-01 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -70,6 +73,7 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 4e ch. 20 : « parmi les cinq solides du tableau » (4E20-04), le cours et le titre de la partie le disent déjà.
 - 3e ch. 1 : entiers relatifs et borne des essais par la racine carrée (3E01-01, 3E01-03), trop pointilleux ; le cours montre déjà la règle « 7 × 7 > 37 ».
 - 3e ch. 2 : unités de la durée et colonne (0 ; 0) (3E02-03, 3E02-05), sans effet dans les exercices du chapitre.
+- 3e ch. 5 (3E05-01) : la question posée est déjà traitée ; la réciproque n'est pas demandée.
 
 ## Même oubli corrigé ailleurs
 
