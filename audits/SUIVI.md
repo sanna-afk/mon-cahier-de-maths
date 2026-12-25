@@ -27,6 +27,10 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 | 21 | 2de ch. 1 à 4 | Vérifié ; précisions en ligne le 25/12/2026 : 2DE03-01, 2DE04-01 |
 | 22 | 2de ch. 5 à 8 | Vérifié ; 2DE06-01 corrigée en ligne le 25/12/2026 ; précisions en ligne le 25/12/2026 : 2DE06-02 |
 | 23 | 2de ch. 9 à 12 | Vérifié ; 2DE11-01 corrigée en ligne le 25/12/2026 ; précisions en ligne le 25/12/2026 : 2DE12-01, 2DE12-02 |
+| 24 | 2de ch. 13 à 16 | Vérifié ; 2DE13-01 à 13-03, 2DE15-01, 2DE16-01 corrigées et 2DE13-04, 13-07, 2DE14-01, 14-02, 2DE15-03, 2DE16-02 à 16-04 précisées, en ligne le 25/12/2026 |
+| 25 | 2de ch. 17 à 20 | Vérifié ; 2DE17-01, 2DE20-01, 2DE20-03 corrigées et 2DE17-02, 17-03, 2DE18-01 à 18-03, 2DE20-04 (rappel), 20-05, 20-06 précisées, en ligne le 25/12/2026 |
+| 26 | 1re ch. 1 à 4 | Vérifié ; 1RE02-01, 02-02, 1RE03-01, 1RE04-01, 04-02 corrigées et 1RE01-03, 01-04, 1RE03-02, 03-04, 1RE04-04 précisées, en ligne le 25/12/2026 |
+| 27 | 1re ch. 5 à 8 | Vérifié ; 1RE05-01, 05-02, 1RE06-01, 1RE07-01 corrigées et 1RE05-05, 05-06, 1RE08-05 précisées, en ligne le 25/12/2026 |
 
 ## Remarques refusées, à ne pas signaler à nouveau
 
@@ -78,6 +82,18 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - 3e ch. 2 : unités de la durée et colonne (0 ; 0) (3E02-03, 3E02-05), sans effet dans les exercices du chapitre.
 - 3e ch. 5 (3E05-01) : la question posée est déjà traitée ; la réciproque n'est pas demandée.
 - 2de ch. 5 : population non vide et proportion nulle (2DE05-01), trop pointilleux ; aucun exercice concerné.
+- 2de ch. 13 : boîte ou rectangle aplati aux bornes (2DE13-05), rappel sur le pas du balayage, les hypothèses sont dans la question (2DE13-06).
+- 2de ch. 15 : A ≠ B pour la droite (AB), déjà contenu dans la notation (2DE15-02) ; médianes, propriété connue vérifiée sur un exemple (2DE15-04).
+- 2de ch. 19 : cas m = 0 (2DE19-01), le cours écrit « m non nul ».
+- 2de ch. 20 et 1re ch. 7 : équiprobabilité des couples de dés et indépendance de lancers (2DE20-02, 1RE07-04), convention usuelle des énoncés avec des dés équilibrés ; conclusions du test médical (2DE20-07).
+- 1re ch. 1 : unicité de la forme canonique (1RE01-01) et « racines éventuellement égales » (1RE01-02), formulations usuelles.
+- 1re ch. 2 : rang initial (1RE02-03, le cours le dit à la ligne suivante), récurrence à deux termes (1RE02-04), effectifs non entiers d'un modèle (1RE02-05, aussi 1RE06-05), calcul de proche en proche (1RE02-06).
+- 1re ch. 3 : factorisation « dans ℝ » (1RE03-03), « positif » au sens large (1RE03-05).
+- 1re ch. 4 et 8 : « valeur approchée » par la tangente (1RE04-03), quantités entières et modèle continu (1RE04-05, 1RE08-04), vitesse h′(t) (1RE08-03).
+- 1re ch. 5 : phrase d'introduction sur le travail (1RE05-03), repère d'un carré (1RE05-04).
+- 1re ch. 6 : raison nulle (1RE06-02) et variations strictes (1RE06-03), le cours donne les hypothèses ; écart des récompenses (1RE06-04).
+- 1re ch. 7 : hypothèses dans les rappels (1RE07-03), indépendance d'une succession (1RE07-02), protocole (1RE07-05), « le fait d'être jeune » (1RE07-06).
+- 1re ch. 8 : domaines répétés dans le résumé (1RE08-01) et continuité dans la preuve du produit (1RE08-02), le cours donne la dérivabilité.
 
 ## Même oubli corrigé ailleurs
 
@@ -88,3 +104,4 @@ Ce fichier est tenu à jour par Claude. ChatGPT le lit et ne le modifie pas.
 - Côtés opposés égaux précisés aussi dans l'exercice du menuisier (3e ch. 5, fiche 2, ex. 6).
 - a⁰ = 1 pour a ≠ 0 précisé aussi en 3e ch. 7 (Je retiens) ; « ajouter à » lui ajoute un nombre, aussi en 3e ch. 16 (24/12/2026).
 - Dés « équilibrés » précisés aussi en 3e ch. 14 (activité et exemple 8) ; faces « latérales » précisées aussi en 6e ch. 19 (25/12/2026).
+- Signe d'un trinôme : zéros précisés aussi dans « Je retiens » de 1re sans spécialité ch. 4 (25/12/2026).
