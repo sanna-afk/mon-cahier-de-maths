@@ -354,7 +354,7 @@ button.open{background:none;font:inherit;font-weight:500;cursor:pointer}
 .ess .where{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
 .ess .go{margin-top:22px}.psig{display:none}
 .ess .pto,.ess .prn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--k);color:var(--k);text-decoration:none;font:inherit;font-weight:500;background:none;cursor:pointer}
-@media print{.top,.qb,footer,.ess .go,.crumb,.fav{display:none!important}.lvhead{background:none!important;color:#000!important;padding:0!important}.band{padding:8px 0!important}body{font-size:13px}.ess ol.sk2>li{break-inside:avoid;background:none}.psig{display:block;margin-top:16px;font-size:12px;color:#444}}
+@media print{.top,.qb,footer p:not(.cop),.ess .go,.crumb,.fav{display:none!important}.lvhead{background:none!important;color:#000!important;padding:0!important}.band{padding:8px 0!important}body{font-size:13px}.ess ol.sk2>li{break-inside:avoid;background:none}.psig{display:block;margin-top:16px;font-size:12px;color:#444}}
 </style>
 <section id="v-ess" class="view" hidden></section>
 <style>
@@ -422,10 +422,12 @@ footer .amx img{border-radius:6px;flex:none}
 .qb[hidden]{display:inline-flex;visibility:hidden;opacity:0;transform:translateY(12px)}
 .qb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 footer{padding-bottom:88px!important}
+@media print{footer.band{padding:0!important;border:0;font-size:9px;line-height:1.25;color:#444;break-inside:avoid}footer p.cop{max-width:none}.psig{margin-top:4px!important;margin-bottom:0!important}main .band{padding-bottom:0!important}}
 </style>
 <a class="qb" id="qb" href="#accueil" hidden><i class="i i-l" aria-hidden="true"></i><span></span></a>
 <footer class="band"><div class="wrap">
-  <p>Documents écrits par Sanae GASMI, professeure certifiée de mathématiques. Année 2027-2028. Usage personnel des élèves et des familles ; merci de ne pas les revendre ni les republier.</p>
+  <p>Documents écrits par Sanae GASMI, professeure certifiée de mathématiques. Année <span style="white-space:nowrap">2027-2028</span>.</p>
+  <p class="cop">© Sanae GASMI, AstuceMathsX. Utilisation libre en classe et pour réviser. Toute autre reproduction ou diffusion est interdite sans mon accord, sauf exceptions prévues par la loi (article L.&nbsp;122-5 du code de la propriété intellectuelle).</p>
   <p>Les contrôles et les interrogations ne sont pas en ligne.</p>
   <p><a href="#a-propos">À propos de l'autrice et contact</a></p>
   <p class="amx"><img src="img/astucemathsx-icone.svg" width="22" height="22" alt="" loading="lazy"> Un projet AstuceMathsX</p>
