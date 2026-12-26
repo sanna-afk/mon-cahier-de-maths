@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 4 : Dérivation : nombre dérivé et tangente
+Comment trouver la pente d'une courbe en un point ? On utilise le nombre dérivé. | 0.6 | Texte : Sécante → Tangente
+
+# L'idée
+Soit une fonction f définie sur un intervalle. Entre a et a plus h, avec h non nul et les deux abscisses dans l'intervalle, le taux de variation est la différence des images, divisée par h. | 0.6 | Texte : (f(a + h) − f(a))/h ; h ≠ 0
+Il s'agit du coefficient directeur de la droite passant par les deux points correspondants de la courbe : c'est une sécante. | 0.7 | Figure : y = x² sur [0 ; 3], A(1 ; 1), B(2 ; 4), tracer la droite (AB), triangle de pente Δx = 1, Δy = 3
+
+# Ce qu'il faut retenir
+Si ce taux de variation admet une limite réelle lorsque h tend vers zéro, alors f est dérivable en a. Cette limite est le nombre dérivé, noté f prime de a. | 0.7 | Texte : f′(a) = lim quand h → 0 de (f(a+h) − f(a))/h
+La tangente au point d'abscisse a est la droite de coefficient directeur f prime de a passant par le point de coordonnées a et f de a. | 0.7 | Figure : y = x², A(1 ; 1), sécantes successives (h = 1 ; 0,5 ; 0,1 ; −0,1), puis tangente y = 2x − 1
+Son équation est y égale f prime de a, multiplié par x moins a, puis plus f de a. | 0.7 | Texte : y = f′(a)(x − a) + f(a)
+Pour h proche de zéro, on peut approcher f de a plus h par f de a plus h fois f prime de a : c'est l'approximation affine. | 0.6 | Texte : f(a + h) ≈ f(a) + hf′(a)
+
+# Exemple corrigé
+Pour f de x égale x au carré, calculons le nombre dérivé en deux. | 0.6 | Texte : f(x) = x² ; f′(2) = ?
+Le numérateur du taux est le carré de deux plus h, diminué de quatre. On développe, puis on factorise par h. | 0.6 | Texte : [(2 + h)² − 4]/h = (4h + h²)/h = h(4 + h)/h
+Comme h est non nul, on simplifie. Quand h tend vers zéro, quatre plus h tend vers quatre. | 0.7 | Texte : 4 + h → 4 ; f′(2) = 4
+L'image de deux vaut quatre. L'équation de la tangente est donc y égale quatre fois x moins deux, plus quatre, soit quatre x moins quatre. | 0.7 | Figure : courbe exacte y = x² et tangente y = 4x − 4 au point A(2 ; 4), repère gradué ; Texte : y = 4(x − 2) + 4 = 4x − 4
+On peut alors estimer le carré de deux virgule zéro un : environ quatre virgule zéro quatre. | 0.6 | Texte : 2,01² ≈ 4 + 0,01 × 4 = 4,04 ; valeur exacte : 4,0401
+
+# Le piège
+Une fonction n'est pas toujours dérivable. En zéro, pour la valeur absolue, le taux vaut un à droite et moins un à gauche : il n'existe pas de limite commune. | 0.7 | Figure : y = |x|, point anguleux O, pentes −1 et 1 de part et d'autre ; Texte : g non dérivable en 0
+
+# À toi
+On sait que f de trois vaut cinq et que f prime de trois vaut moins deux. Donne l'équation de la tangente en trois. | 5 | Texte : f(3) = 5 ; f′(3) = −2 ; y = ?
+
+# La réponse
+La tangente passe par le point de coordonnées trois et cinq. Son coefficient directeur est moins deux. Elle a donc pour équation y égale moins deux fois x moins trois, plus cinq, soit moins deux x plus onze. | 0.7 | Figure : tracer seulement la droite y = −2x + 11, marquer A(3 ; 5) et (4 ; 3) ; Texte : y = −2(x − 3) + 5 = −2x + 11
+
+# Conclusion
+Le taux de variation donne la pente d'une sécante. Le nombre dérivé, lorsqu'il existe, donne celle de la tangente. | 0.8 | Texte : Taux → Limite → Nombre dérivé → Tangente
