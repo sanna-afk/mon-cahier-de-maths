@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 7 : Probabilités conditionnelles et indépendance
+Calculer une probabilité sachant qu'un événement s'est réalisé, puis déterminer si des événements sont indépendants. | 0.6 | Texte : Conditionnement • Arbres • Indépendance
+
+# L'idée
+Une issue est un résultat possible d'une expérience aléatoire. Un événement est un ensemble d'issues. Avec deux épreuves successives, l'ensemble des couples de résultats possibles peut être représenté par un produit cartésien. | 0.6 | Texte : E × F = {(a ; b), a ∈ E, b ∈ F} ; exemple : pièce et dé, 2 × 6 = 12 couples
+Si la probabilité de A est non nulle, la probabilité de B sachant A est la probabilité de A intersection B divisée par celle de A. | 0.7 | Texte : P_A(B) = P(A ∩ B)/P(A) ; P(A) > 0
+
+# Ce qu'il faut retenir
+Dans un arbre pondéré, les probabilités des branches qui partent d'un même nœud totalisent un. On multiplie les probabilités des branches d'un chemin, puis on additionne celles des chemins qui réalisent l'événement étudié. | 0.7 | Figure : arbre A 0,4 ; Ā 0,6 ; depuis A : B 0,7, B̄ 0,3 ; depuis Ā : B 0,2, B̄ 0,8 ; afficher les produits aux feuilles
+La formule des probabilités totales s'applique à une partition de l'univers dont les événements ont une probabilité non nulle. Avec A et son contraire, on additionne les probabilités des deux chemins menant à B. | 0.7 | Texte : P(B) = P(A)P_A(B) + P(Ā)P_Ā(B)
+A et B sont indépendants si et seulement si leur probabilité d'intersection est égale au produit de leurs probabilités. Si la probabilité de A est non nulle, cela revient à dire que la probabilité de B sachant A est égale à la probabilité de B. | 0.7 | Texte : P(A ∩ B) = P(A)P(B) ⇔ indépendance ; si P(A) > 0 : P_A(B) = P(B)
+Des épreuves indépendantes permettent de multiplier les probabilités des résultats successifs. Une épreuve de Bernoulli comporte deux issues : succès et échec. | 0.6 | Texte : Succès S : p ; Échec S̄ : 1 − p
+
+# Exemple corrigé
+Reprenons notre arbre. La probabilité de A vaut zéro virgule quatre. La probabilité de B sachant A vaut zéro virgule sept ; sachant le contraire de A, zéro virgule deux. | 0.6 | Figure : reprendre l'arbre exact, surligner les deux chemins menant à B
+La probabilité de A intersection B vaut zéro virgule quatre fois zéro virgule sept, soit zéro virgule vingt-huit. | 0.6 | Texte : P(A ∩ B) = 0,4 × 0,7 = 0,28
+La probabilité de B vaut zéro virgule vingt-huit plus zéro virgule six fois zéro virgule deux, soit zéro virgule quatre. | 0.7 | Texte : P(B) = 0,28 + 0,6 × 0,2 = 0,4
+Or le produit de la probabilité de A et de celle de B vaut zéro virgule seize. Il diffère de zéro virgule vingt-huit : les événements ne sont pas indépendants. | 0.7 | Texte : P(A)P(B) = 0,4 × 0,4 = 0,16 ≠ 0,28
+
+# Le piège
+Indépendants ne signifie pas incompatibles. Et B sachant A n'est pas nécessairement A sachant B. | 0.7 | Texte : P_A(B) = P(A ∩ B)/P(A) ; P_B(A) = P(A ∩ B)/P(B) ; dénominateurs différents en général ; montrer séparément P(A ∩ B) = 0 pour événements incompatibles
+
+# À toi
+On lance trois fois une pièce équilibrée, de façon indépendante. Quelle est la probabilité d'obtenir au moins une fois pile ? | 5 | Texte : P(au moins un pile) = ?
+
+# La réponse
+L'événement contraire est obtenir trois fois face. Sa probabilité est un demi au cube, soit un huitième. La probabilité cherchée vaut donc sept huitièmes. | 0.7 | Figure : arbre binaire de profondeur 3, chaque branche 1/2, surligner le chemin Face-Face-Face ; Texte : 1 − (1/2)³ = 7/8
+
+# Conclusion
+Multiplie le long d'un chemin, additionne les chemins utiles, vérifie l'égalité d'indépendance et pense à l'événement contraire pour au moins un. | 0.8 | Texte : Produit • Somme • Indépendance • Contraire
