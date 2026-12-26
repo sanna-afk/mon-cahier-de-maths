@@ -1,0 +1,36 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 4e • Chapitre 17 : Fonctions – dépendance entre grandeurs
+Une grandeur peut dépendre d'une autre. Aujourd'hui, on apprend à exprimer et à représenter cette dépendance. | 0.6 | Texte : Programme • Formule • Tableau • Graphique
+
+# L'idée
+Choisis un nombre, multiplie-le par trois, puis enlève quatre. Avec cinq, on obtient onze. | 0.6 | Figure : chaîne 5 → ×3 → 15 → −4 → 11 ; Texte : 5 × 3 − 4 = 11
+Si on choisit x, le programme donne trois x moins quatre. Le résultat est fonction du nombre de départ. | 0.7 | Figure : chaîne x → ×3 → 3x → −4 → 3x − 4
+Pour retrouver le nombre de départ à partir de dix-sept, on remonte le programme : on ajoute quatre, puis on divise par trois. On retrouve sept. | 0.7 | Figure : chaîne inversée 17 → +4 → 21 → ÷3 → 7 ; Texte : (17 + 4)/3 = 7
+
+# Ce qu'il faut retenir
+Une formule exprime une grandeur en fonction d'une autre. On peut calculer plusieurs valeurs et les organiser dans un tableau. | 0.6 | Texte : Grandeur de départ → Formule → Grandeur obtenue
+Dans un graphique, la grandeur de départ se lit en abscisse et la grandeur obtenue se lit en ordonnée. | 0.7 | Figure : axes orientés, horizontal « grandeur de départ », vertical « grandeur obtenue », point et projections en pointillés
+On relie les points lorsque la situation le permet. On peut lire le graphique dans les deux sens. | 0.6 | Figure : point, flèches de lecture abscisse vers ordonnée puis ordonnée vers abscisse
+
+# Exemple corrigé
+Un taxi coûte quatre euros de prise en charge, plus un euro cinquante par kilomètre. On appelle d la distance en kilomètres, et P le prix en euros. | 0.7 | Figure : taxi et trajet ; Texte : d en km ; P en € ; prise en charge = 4 €
+On sait que le prix est composé d'une partie fixe de quatre euros et d'une partie variable de un euro cinquante fois la distance. | 0.6 | Texte : P = 4 + 1,5 × d
+Pour deux kilomètres, le prix vaut quatre plus un virgule cinq fois deux, soit sept euros. | 0.6 | Texte : P = 4 + 1,5 × 2 = 7 €
+Pour dix kilomètres, quatre plus un virgule cinq fois dix égale dix-neuf euros. | 0.6 | Texte : P = 4 + 1,5 × 10 = 19 €
+On complète le tableau avec les distances zéro, deux, quatre, six, huit et dix kilomètres. | 0.7 | Figure : tableau distance (km) 0 ; 2 ; 4 ; 6 ; 8 ; 10 ; prix (€) 4 ; 7 ; 10 ; 13 ; 16 ; 19 ; afficher progressivement
+On place les points du tableau : par exemple, pour deux kilomètres, sept euros. Ici, on peut relier les points par une droite sur l'intervalle étudié. | 0.7 | Figure : repère d en abscisse gradué 0 à 10 par 2 km, P en ordonnée gradué 0 à 20 par 2 €, placer les six points exacts puis tracer le segment qui les contient
+On peut aussi lire la distance correspondant à un prix de treize euros : on part de treize sur l'axe vertical, puis on descend vers l'axe horizontal. On lit six kilomètres. | 0.7 | Figure : projections pointillées de (6 ; 13) vers les deux axes ; Texte : 13 € ↔ 6 km
+
+# Le piège
+Les points sont alignés mais la droite ne passe pas par l'origine : le prix n'est pas proportionnel à la distance. Il y a quatre euros à payer au départ. | 0.7 | Figure : surligner le point (0 ; 4) et l'origine (0 ; 0) ; Texte : Pas de proportionnalité
+Le graphique de l'aire d'un carré en fonction de son côté n'est même pas une droite. | 0.6 | Figure : repère c en cm et A en cm², courbe A = c² pour 0 ≤ c ≤ 6, points (0,0),(1,1),(2,4),(3,9),(4,16),(5,25),(6,36)
+
+# À toi
+Un forfait coûte dix euros, puis deux euros par heure. Appelle h le nombre d'heures et P le prix en euros. Écris la formule et calcule le prix pour quatre heures. | 5 | Texte : 10 € fixes + 2 €/h ; P = ? ; h = 4
+
+# La réponse
+On sait que le forfait comporte dix euros fixes et deux euros multipliés par le nombre d'heures. La formule est P égal à dix plus deux h. | 0.6 | Texte : P = 10 + 2h
+Pour quatre heures, P vaut dix plus deux fois quatre, soit dix-huit. Le forfait coûte donc dix-huit euros pour quatre heures. | 0.7 | Texte : P = 10 + 2 × 4 = 18 €
+
+# Conclusion
+Une même dépendance peut s'exprimer par un programme, une formule, un tableau ou un graphique. Apprends à passer de l'un à l'autre ! | 0.8 | Texte : Programme ↔ Formule ↔ Tableau ↔ Graphique
