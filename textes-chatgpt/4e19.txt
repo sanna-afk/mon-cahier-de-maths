@@ -1,0 +1,36 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 4e • Chapitre 19 : Probabilités
+Aujourd'hui, on apprend à calculer des chances et à bien distinguer et, ou, et l'événement contraire. | 0.6 | Texte : Issues • Événements • Probabilités
+
+# L'idée
+Quand on lance un dé équilibré à six faces, on ne sait pas à l'avance quelle face apparaîtra. C'est une expérience aléatoire. | 0.6 | Figure : dé équilibré et six faces numérotées ; Texte : Issues : 1, 2, 3, 4, 5, 6
+Une issue est un résultat possible. Un événement est un ensemble d'issues. Obtenir un nombre pair correspond à deux, quatre ou six. | 0.7 | Figure : mettre les faces 2, 4, 6 en évidence ; Texte : A = {2 ; 4 ; 6}
+
+# Ce qu'il faut retenir
+Une probabilité est comprise entre zéro et un. Si toutes les issues ont la même chance, la probabilité d'un événement vaut le nombre d'issues favorables divisé par le nombre total d'issues. | 0.7 | Texte : Équiprobabilité : P(A) = nombre d'issues favorables / nombre total d'issues
+Le contraire de A, noté A barre, se réalise quand A ne se réalise pas. Sa probabilité est un moins P de A. | 0.7 | Texte : P(Ā) = 1 − P(A)
+A inter B signifie A et B, les deux à la fois. A union B signifie A ou B, au moins l'un des deux. | 0.7 | Figure : deux ensembles A et B qui se chevauchent ; surligner l'intersection puis la réunion ; Texte : A ∩ B ; A ∪ B
+Deux événements sont incompatibles s'ils ne peuvent pas se réaliser ensemble. Dans ce cas seulement, on additionne directement leurs probabilités pour calculer celle de A ou B. | 0.7 | Figure : deux ensembles disjoints ; Texte : A ∩ B = ∅ ⇒ P(A ∪ B) = P(A) + P(B)
+
+# Exemple corrigé
+On lance un dé équilibré à six faces. On appelle A l'événement obtenir un nombre pair, et B l'événement obtenir un nombre strictement supérieur à quatre. | 0.6 | Figure : diagramme d'ensembles dans un rectangle avec les six issues : 2 et 4 seulement dans A, 6 dans l'intersection, 5 seulement dans B, 1 et 3 hors des deux ; Texte : A = {2 ; 4 ; 6} ; B = {5 ; 6}
+On sait que le dé est équilibré. Les six issues sont donc équiprobables. | 0.6 | Texte : 6 issues équiprobables
+L'événement A contient trois issues. D'après la formule, sa probabilité est trois sur six, soit un demi. | 0.6 | Texte : P(A) = 3/6 = 1/2
+A et B se réalise uniquement si le résultat est six. Il y a une issue favorable parmi six. | 0.6 | Figure : surligner uniquement 6 ; Texte : A ∩ B = {6} ; P(A ∩ B) = 1/6
+A ou B correspond à deux, quatre, cinq ou six. On compte quatre issues distinctes. | 0.6 | Figure : surligner 2, 4, 5, 6 ; Texte : A ∪ B = {2 ; 4 ; 5 ; 6}
+Sa probabilité est donc quatre sixièmes, soit deux tiers. | 0.7 | Texte : P(A ∪ B) = 4/6 = 2/3
+
+# Le piège
+Ne compte pas six deux fois ! A et B ne sont pas incompatibles, puisqu'ils ont une issue en commun. | 0.7 | Figure : entourer 6 dans la zone commune ; Texte : A ∩ B ≠ ∅
+Quand on répète une expérience, la fréquence observée varie. Sept piles en dix lancers ne suffisent pas à prouver qu'une pièce est truquée. | 0.7 | Texte : fréquence = 7/10 = 0,7 ; probabilité d'une pièce équilibrée = 0,5
+
+# À toi
+On lance deux fois indépendamment une pièce équilibrée. Quelle est la probabilité d'obtenir au moins une fois face ? | 5 | Figure : arbre à deux étages, P et F, branches 1/2, feuilles PP, PF, FP, FF ; Texte : C = « au moins une face »
+
+# La réponse
+On sait que les lancers sont indépendants et équilibrés. L'arbre donne quatre issues équiprobables : pile-pile, pile-face, face-pile, face-face. | 0.6 | Figure : afficher les quatre feuilles de l'arbre
+Le contraire de C est n'obtenir aucune face, c'est-à-dire pile-pile. Il a une probabilité d'un quart. | 0.6 | Texte : P(C̄) = 1/4
+D'après la propriété de l'événement contraire, P de C vaut un moins un quart, soit trois quarts. La probabilité cherchée est donc trois quarts. | 0.7 | Figure : surligner PF, FP, FF ; Texte : P(C) = 1 − P(C̄) = 1 − 1/4 = 3/4
+
+# Conclusion
+Vérifie l'équiprobabilité, liste les issues sans doublon et pense à l'événement contraire. Avec deux épreuves, utilise un arbre ou un tableau. | 0.8 | Texte : Favorables / Possibles • Contraire • Arbre
