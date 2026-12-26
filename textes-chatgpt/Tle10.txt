@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 10 : Orthogonalité et distances dans l'espace
+Le produit scalaire permet de prouver une orthogonalité et de calculer des distances dans l'espace. | 0.6 | Texte : Produit scalaire • Orthogonalité • Distance
+
+# L'idée
+Le produit scalaire de deux vecteurs non nuls est le produit de leurs normes par le cosinus de leur angle. Avec un vecteur nul, il est nul. | 0.7 | Texte : u⃗·v⃗=‖u⃗‖‖v⃗‖cos(u⃗,v⃗)
+
+# Ce qu'il faut retenir
+Dans un repère orthonormé de l'espace, le produit scalaire est la somme des produits des coordonnées correspondantes. La norme d'un vecteur est la racine carrée de la somme des carrés de ses coordonnées. | 0.7 | Texte : u⃗·v⃗=xx′+yy′+zz′ ; ‖u⃗‖=√(x²+y²+z²)
+Deux vecteurs sont orthogonaux si et seulement si leur produit scalaire est nul. Deux droites de l'espace sont orthogonales si leurs vecteurs directeurs sont orthogonaux. Elles sont perpendiculaires si, de plus, elles sont sécantes. | 0.7 | Figure : deux configurations de droites orthogonales, sécantes et non coplanaires
+Une droite est orthogonale à un plan dès qu'elle est orthogonale à deux droites sécantes de ce plan. Un vecteur directeur non nul d'une telle droite est un vecteur normal au plan. | 0.7 | Figure : plan P, deux directions non colinéaires u,v ; n normal, deux angles droits ; Texte : n⃗·u⃗=n⃗·v⃗=0
+Deux plans sont perpendiculaires si leurs vecteurs normaux sont orthogonaux. | 0.6 | Figure : plans perpendiculaires, deux vecteurs normaux
+Le projeté orthogonal H d'un point M sur un plan est le point du plan le plus proche de M. La distance de M au plan est la longueur M H. | 0.7 | Figure : M hors plan, H pied de la perpendiculaire, N autre point du plan, triangle MHN rectangle en H ; Texte : MN²=MH²+HN²
+Le plan médiateur d'un segment relie les points équidistants de ses deux extrémités. | 0.6 | Figure : A,B distincts, I milieu, plan normal à AB ; Texte : MA=MB
+
+# Exemple corrigé
+Un plan est dirigé par u de coordonnées un, un, zéro et v de coordonnées zéro, un, un. Vérifions que n de coordonnées un, moins un, un est normal à ce plan. | 0.6 | Texte : u⃗(1;1;0), v⃗(0;1;1), n⃗(1;−1;1)
+Les vecteurs u et v ne sont pas colinéaires. Le premier produit scalaire vaut un moins un plus zéro, soit zéro. Le second vaut zéro moins un plus un, soit zéro. | 0.7 | Texte : n⃗·u⃗=1−1+0=0 ; n⃗·v⃗=0−1+1=0
+Le vecteur n est non nul et orthogonal aux deux directions du plan : c'est un vecteur normal. | 0.6 | Texte : n⃗ normal à P
+
+# Le piège
+Être orthogonal à une seule direction du plan ne suffit pas pour être normal au plan. | 0.6 | Texte : deux directions non colinéaires nécessaires
+
+# À toi
+H est le projeté de M sur un plan. M H vaut six et H N vaut huit, avec N dans le plan. Calcule M N. | 5 | Figure : triangle MHN rectangle en H ; Texte : MH=6 ; HN=8
+
+# La réponse
+D'après le théorème de Pythagore, M N au carré vaut trente-six plus soixante-quatre, soit cent. M N vaut dix. | 0.7 | Texte : MN=√(6²+8²)=10
+
+# Conclusion
+Utilise le produit scalaire pour l'orthogonalité et le projeté orthogonal pour la plus courte distance. | 0.8 | Texte : Orthogonalité • Norme • Projection
