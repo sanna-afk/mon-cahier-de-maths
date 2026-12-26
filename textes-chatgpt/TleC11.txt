@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 11 : Lois à densité
+Pour modéliser une durée ou une grandeur continue, on représente les probabilités par des aires sous une courbe. | 0.6 | Texte : Densité • Uniforme • Exponentielle
+
+# L'idée
+Une fonction densité est positive ou nulle, et l'aire totale sous sa courbe vaut un. Pour une variable à densité f, la probabilité d'appartenir à un intervalle est l'intégrale de f sur cet intervalle. | 0.7 | Figure : densité f(x)=2x sur [0;1], zone entre 0,2 et 0,6 ; Texte : P(a≤X≤b)=∫ₐᵇf(x)dx
+
+# Ce qu'il faut retenir
+Pour une variable à densité, chaque valeur isolée a une probabilité nulle. La fonction de répartition F associe à x la probabilité que X soit inférieur ou égal à x. | 0.6 | Texte : P(X=a)=0 ; F(x)=P(X≤x)
+Sur un intervalle borné, l'espérance s'obtient en intégrant x fois la densité. La variance est l'espérance du carré de l'écart à l'espérance, et l'écart type en est la racine carrée. | 0.7 | Texte : E(X)=∫ₐᵇxf(x)dx ; V(X)=E(X²)−E(X)² ; σ(X)=√V(X)
+La loi uniforme sur l'intervalle de a à b a une densité constante, un sur b moins a. Une probabilité est le rapport entre la longueur du sous-intervalle et celle de l'intervalle total. | 0.7 | Figure : rectangle de largeur b−a, hauteur 1/(b−a), sous-rectangle [c;d] ; Texte : P(c≤X≤d)=(d−c)/(b−a) ; E(X)=(a+b)/2
+La loi exponentielle de paramètre lambda strictement positif a pour densité lambda fois exponentielle de moins lambda x, pour x positif ou nul. | 0.7 | Figure : densité λe^(−λx), λ=0,5 ; Texte : P(X>x)=e^(−λx) ; P(X≤x)=1−e^(−λx) ; E(X)=1/λ
+Cette loi est sans mémoire : la durée déjà écoulée ne modifie pas la probabilité d'attendre une durée supplémentaire fixée. | 0.6 | Texte : P_(X>t)(X>t+h)=P(X>h) ; t,h≥0
+
+# Exemple corrigé
+Une durée d'attente suit une loi exponentielle de paramètre zéro virgule deux par minute. Quelle est la probabilité d'attendre plus de cinq minutes ? | 0.6 | Texte : λ=0,2 ; P(X>5)
+On calcule exponentielle de moins zéro virgule deux fois cinq. C'est exponentielle de moins un, soit environ zéro virgule trois cent soixante-huit. | 0.7 | Figure : densité 0,2e^(−0,2x), aire colorée à droite de x=5 ; Texte : P(X>5)=e⁻¹≈0,368
+La durée moyenne vaut un sur zéro virgule deux, soit cinq minutes. | 0.6 | Texte : E(X)=5 min
+
+# Le piège
+La densité en un point n'est pas la probabilité d'obtenir ce point. Pour une variable continue, une probabilité correspond à une aire. | 0.6 | Texte : f(a)≠P(X=a)=0 en général
+
+# À toi
+Un temps d'attente suit la loi uniforme entre zéro et vingt minutes. Quelle est la probabilité d'attendre entre cinq et dix minutes ? | 5 | Texte : X uniforme sur [0;20] ; P(5≤X≤10)
+
+# La réponse
+La largeur de l'intervalle demandé vaut cinq, celle de l'intervalle total vingt. La probabilité vaut un quart. | 0.7 | Figure : densité 1/20, zone [5;10] ; Texte : P=5/20=1/4
+
+# Conclusion
+Identifie la densité, transforme la probabilité en aire et utilise les formules de la loi choisie. | 0.8 | Texte : Aire • Répartition • Espérance
