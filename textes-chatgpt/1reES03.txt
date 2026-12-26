@@ -1,0 +1,29 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re sans spécialité • Chapitre 3 : Probabilités conditionnelles et indépendance
+Une information peut modifier la probabilité d'un événement. Apprenons à calculer cette nouvelle probabilité. | 0.6 | Texte : Sachant que • Arbre • Indépendance
+
+# L'idée
+La probabilité de B sachant A est la probabilité que B se réalise lorsque l'on sait que A est réalisé. Si la probabilité de A est non nulle, on divise la probabilité de A intersection B par celle de A. | 0.7 | Texte : P_A(B)=P(A∩B)/P(A), P(A)>0
+L'intersection désigne les issues qui réalisent A et B. Le contraire de A regroupe celles qui ne réalisent pas A. | 0.6 | Figure : deux ensembles A et B dans Ω, intersection colorée ; Texte : P(Ā)=1−P(A)
+
+# Ce qu'il faut retenir
+Dans un arbre pondéré, les probabilités des branches qui partent d'un même point totalisent un. Les branches du deuxième niveau portent des probabilités conditionnelles. | 0.7 | Figure : arbre A 0,4 ; Ā 0,6 ; depuis A : B 0,5, B̄ 0,5 ; depuis Ā : B 0,2, B̄ 0,8
+Pour calculer la probabilité d'un chemin, multiplie les probabilités de ses branches. Pour celle d'un événement, additionne les probabilités des chemins qui le réalisent. | 0.6 | Texte : P(A∩B)=P(A)×P_A(B)
+A et B sont indépendants si la probabilité de leur intersection est égale au produit de leurs probabilités. Si la probabilité de A est non nulle, cela revient à dire que connaître A ne change pas la probabilité de B. | 0.7 | Texte : P(A∩B)=P(A)P(B) ⇔ indépendance ; P_A(B)=P(B) si P(A)>0
+
+# Exemple corrigé
+Dans notre arbre, la probabilité de A est zéro virgule quatre. La probabilité de B sachant A est zéro virgule cinq. Celle de B sachant le contraire de A est zéro virgule deux. | 0.6 | Figure : reprendre l'arbre exact
+Le chemin A puis B a pour probabilité zéro virgule quatre fois zéro virgule cinq, soit zéro virgule deux. Le chemin contraire de A puis B a pour probabilité zéro virgule six fois zéro virgule deux, soit zéro virgule douze. | 0.7 | Texte : 0,4×0,5=0,20 ; 0,6×0,2=0,12
+Deux chemins réalisent B. Donc sa probabilité vaut zéro virgule trente-deux. Comme cette valeur diffère de zéro virgule cinq, A et B ne sont pas indépendants. | 0.7 | Texte : P(B)=0,20+0,12=0,32 ; P_A(B)=0,5≠P(B)
+
+# Le piège
+La probabilité de B sachant A n'est pas forcément la probabilité de A sachant B. Et des événements incompatibles ne sont pas forcément indépendants. | 0.6 | Texte : P_A(B) et P_B(A) ; incompatibles : A∩B=∅
+
+# À toi
+Avec le même arbre, calcule la probabilité de A sachant B. | 5 | Texte : P_B(A)=?
+
+# La réponse
+On divise la probabilité de A intersection B, zéro virgule deux, par la probabilité de B, zéro virgule trente-deux. Cela donne zéro virgule six cent vingt-cinq, soit soixante-deux virgule cinq pour cent. | 0.7 | Texte : P_B(A)=0,2/0,32=0,625=62,5 %
+
+# Conclusion
+La condition donne le dénominateur. Multiplie le long d'un chemin, additionne les chemins utiles, puis vérifie l'indépendance. | 0.8 | Texte : Condition • Produit • Somme
