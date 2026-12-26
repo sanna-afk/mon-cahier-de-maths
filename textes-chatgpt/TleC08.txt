@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 8 : Primitives et équations différentielles
+Une équation différentielle relie une fonction inconnue à sa dérivée. Elle permet de modéliser de nombreuses évolutions. | 0.6 | Texte : Primitives • Solutions • Modèles
+
+# L'idée
+Une primitive F d'une fonction f sur un intervalle est une fonction dérivable dont la dérivée est f. Deux primitives diffèrent d'une constante sur cet intervalle. | 0.7 | Texte : F′=f ; toutes les primitives F+C
+
+# Ce qu'il faut retenir
+Une primitive de x puissance n, pour n entier naturel, est x puissance n plus un sur n plus un. Une primitive de l'exponentielle est elle-même. Pour x strictement positif, une primitive de un sur x est le logarithme de x. | 0.7 | Texte : xⁿ→xⁿ⁺¹/(n+1) ; eˣ→eˣ ; 1/x→ln x
+Une primitive de u prime fois u est u au carré sur deux. Une primitive de u prime fois exponentielle de u est exponentielle de u. Pour u strictement positive, une primitive de u prime sur u est l n de u. | 0.7 | Texte : u′u→u²/2 ; u′eᵘ→eᵘ ; u′/u→ln(u)
+Pour a non nul, les solutions de y prime égale a y sont C fois exponentielle de a x. Pour y prime égale a y plus b, on ajoute la solution constante moins b sur a. | 0.7 | Texte : y′=ay+b ⇒ y(x)=Ceᵃˣ−b/a ; a≠0
+Une condition initiale fixe la constante C et détermine une unique solution. | 0.6 | Texte : y(x₀)=y₀
+Le modèle de Malthus utilise une vitesse proportionnelle à l'effectif. Le refroidissement de Newton utilise une vitesse proportionnelle à l'écart à la température du milieu. Le modèle de Verhulst freine la croissance près d'une capacité maximale. | 0.7 | Texte : y′=ay ; y′=−k(y−T), k>0 ; y′=ay(1−y/M), a>0, 0<y(0)<M
+
+# Exemple corrigé
+Un liquide a une température initiale de quatre-vingts degrés. La pièce est à vingt degrés. Le modèle vérifie y prime égale moins zéro virgule deux fois y moins vingt. | 0.6 | Texte : y′=−0,2(y−20) ; y(0)=80
+On développe : moins zéro virgule deux y plus quatre. La solution constante particulière vaut vingt. | 0.6 | Texte : y′=−0,2y+4 ; −b/a=20
+Les solutions s'écrivent C fois exponentielle de moins zéro virgule deux t plus vingt. En zéro, C plus vingt vaut quatre-vingts, donc C vaut soixante. | 0.7 | Texte : y(t)=20+60e^(−0,2t)
+La température tend vers vingt degrés lorsque le temps augmente. | 0.7 | Figure : courbe exacte t≥0, point (0;80), asymptote y=20
+
+# Le piège
+La constante initiale n'est pas forcément C : dans y prime égale a y plus b, il faut tenir compte de la solution constante particulière. | 0.6 | Texte : y(0)=C−b/a
+
+# À toi
+Pour y prime égale y, y de zéro égale deux, calcule les deux premières étapes de la méthode d'Euler avec un pas de zéro virgule un. | 5 | Texte : y₀=2 ; h=0,1 ; yₙ₊₁=yₙ+h yₙ
+
+# La réponse
+On obtient deux plus zéro virgule un fois deux, soit deux virgule deux. Puis deux virgule deux plus zéro virgule vingt-deux, soit deux virgule quarante-deux. | 0.7 | Texte : y₁=2,2 ; y₂=2,42 ; approximation
+
+# Conclusion
+Trouve la solution générale, utilise la condition initiale, puis interprète le modèle. Euler permet d'approcher numériquement une solution. | 0.8 | Texte : Résoudre • Initialiser • Approcher
