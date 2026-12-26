@@ -1,0 +1,36 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 3e • Chapitre 16 : Programmation avec Scratch
+Aujourd'hui, on apprend à lire un programme, à prévoir son résultat et à utiliser les boucles. | 0.6 | Texte : Variables • Conditions • Boucles
+
+# L'idée
+Un programme, c'est une suite d'instructions. Une variable est comme une boîte qui contient une valeur, et cette valeur peut changer. | 0.6 | Figure : boîte nommée x contenant 5 ; Texte : Variable x = 5
+Mettre x à deux remplace la valeur précédente. Ajouter deux à x augmente la valeur actuelle de deux. Ce n'est pas la même instruction ! | 0.7 | Figure : deux copies de la boîte x = 5, flèches vers x = 2 et x = 7 ; Texte : mettre x à 2 ≠ ajouter 2 à x
+
+# Ce qu'il faut retenir
+Avec si, alors, sinon, on teste une condition. Si elle est vraie, on exécute la première partie ; sinon, on exécute la seconde. | 0.7 | Figure : organigramme avec condition, deux branches vraie et fausse ; Texte : Une seule branche
+Répéter six fois exécute six fois les instructions de la boucle. Répéter jusqu'à ce que s'arrête dès que la condition est vraie. | 0.7 | Texte : répéter n fois / répéter jusqu'à ce que (condition)
+Pour tracer un polygone régulier à n côtés, on répète n fois : avancer d'une même longueur, puis tourner de trois cent soixante divisé par n degrés. | 0.6 | Figure : hexagone régulier ; flèche de rotation extérieure de 60° entre la direction prolongée d'un côté et le suivant ; Texte : angle de rotation = 360° ÷ n
+Un bloc personnalisé permet de réutiliser une suite d'instructions. Avec un paramètre côté, le même bloc peut dessiner des carrés de tailles différentes. | 0.7 | Figure : bloc définir carré (côté), répéter 4 fois [avancer de côté pas ; tourner à gauche de 90°] ; Texte : carré 30 ; carré 50
+
+# Exemple corrigé
+Voici un programme. Il demande un nombre, le stocke dans x, met R à x fois x, puis met R à R moins neuf. Si R est strictement négatif, le lutin dit négatif ; sinon, il dit R. | 0.7 | Figure : blocs Scratch dans cet ordre : quand drapeau cliqué ; demander Nombre ? et attendre ; mettre x à réponse ; mettre R à x * x ; mettre R à R − 9 ; si R < 0 alors dire « négatif » sinon dire R ; Texte : Que dit le lutin si on répond −4 ?
+On sait que la réponse est moins quatre. On suit chaque instruction dans un tableau, sans en sauter. | 0.6 | Figure : tableau à colonnes réponse, x, R après x*x, R après R−9, test R<0, affichage ; première case −4
+D'abord x vaut moins quatre. Puis R vaut moins quatre multiplié par moins quatre, soit seize. | 0.6 | Figure : compléter x = −4 puis R = 16 ; Texte : (−4) × (−4) = 16
+Ensuite, R vaut seize moins neuf, soit sept. | 0.6 | Figure : compléter R = 7 ; Texte : 16 − 9 = 7
+Sept est-il strictement inférieur à zéro ? Non. Le test est faux ; on exécute la partie sinon. | 0.7 | Figure : compléter faux et surligner sinon
+Le lutin affiche donc sept. Le calcul effectué avant le test est celui de la fonction f de x égale x au carré moins neuf. | 0.7 | Figure : compléter affichage 7 ; Texte : f(x) = x² − 9
+
+# Le piège
+Pour dessiner un triangle équilatéral, attention : on ne tourne pas de soixante degrés ! Le lutin tourne de cent vingt degrés, même si l'angle intérieur mesure soixante degrés. | 0.7 | Figure : triangle équilatéral, prolongement du côté entrant, arc extérieur de 120° et arc intérieur de 60° distincts ; Texte : 360° ÷ 3 = 120°
+Et pour simuler un dé, on initialise le compteur à zéro avant la boucle. On compte les six obtenus, puis on divise par le nombre de lancers pour obtenir leur fréquence. | 0.7 | Figure : mettre compteur à 0 ; répéter 1000 fois [mettre dé à nombre aléatoire entre 1 et 6 ; si dé = 6 alors ajouter 1 à compteur] ; dire compteur / 1000 ; Texte : fréquence = compteur ÷ 1000
+
+# À toi
+On veut dessiner un octogone régulier de quarante pas de côté avec le stylo baissé. Combien de répétitions, et de combien de degrés faut-il tourner ? Prends quelques secondes. | 5 | Figure : bloc répéter ? fois [avancer de 40 pas ; tourner à gauche de ? degrés] ; Texte : Octogone régulier = 8 côtés
+
+# La réponse
+On sait que l'octogone régulier a huit côtés. Pour faire un tour complet, on divise trois cent soixante degrés par huit. | 0.6 | Texte : n = 8 ; angle de rotation = 360° ÷ n
+Trois cent soixante divisé par huit égale quarante-cinq. | 0.6 | Texte : 360° ÷ 8 = 45°
+Il faut donc répéter huit fois : avancer de quarante pas et tourner de quarante-cinq degrés. | 0.7 | Figure : bloc complété et tracé animé d'un octogone régulier exact, côté 40 pas, rotation extérieure 45°
+
+# Conclusion
+Retiens la méthode : suis les variables, vérifie les conditions et repère les instructions placées dans la boucle. À toi de programmer ! | 0.8 | Texte : Variables → Conditions → Boucles
