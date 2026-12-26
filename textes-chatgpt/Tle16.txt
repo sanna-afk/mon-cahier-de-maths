@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 16 : Concentration et loi des grands nombres
+Comment garantir qu'une moyenne d'échantillon est probablement proche de l'espérance ? | 0.6 | Texte : Inégalités • Taille d'échantillon
+
+# L'idée
+Une variance mesure la dispersion autour de l'espérance. Une inégalité de concentration permet de majorer la probabilité d'un écart important, sans connaître en détail la loi. | 0.7 | Figure : distribution discrète, centre μ, zone centrale ]μ−δ;μ+δ[, deux queues colorées
+
+# Ce qu'il faut retenir
+L'inégalité de Bienaymé-Tchebychev s'applique à une variable d'espérance mu et de variance V. Pour tout delta strictement positif, la probabilité que l'écart à mu soit au moins delta est inférieure ou égale à V sur delta au carré. | 0.7 | Texte : P(|X−μ|≥δ)≤V/δ² ; δ>0
+Par complémentarité, la probabilité que l'écart soit strictement inférieur à delta est au moins égale à un moins V sur delta au carré. | 0.6 | Texte : P(|X−μ|<δ)≥1−V/δ²
+Pour une moyenne d'échantillon de taille n, composé de variables indépendantes de même loi, la variance vaut V sur n. On obtient l'inégalité de concentration en remplaçant V par V sur n. | 0.7 | Texte : P(|Mₙ−μ|≥δ)≤V/(nδ²)
+La loi faible des grands nombres affirme que pour tout delta strictement positif, cette probabilité tend vers zéro lorsque n tend vers plus l'infini. La moyenne est donc très probablement proche de l'espérance si l'échantillon est grand. | 0.7 | Texte : lim quand n→+∞ P(|Mₙ−μ|≥δ)=0 ; Figure : fréquence simulée de pile approchant 0,5 avec fluctuations
+
+# Exemple corrigé
+Une variable a pour espérance vingt et variance quatre. Quelle taille d'échantillon suffit pour que la probabilité d'un écart d'au moins zéro virgule cinq entre la moyenne et vingt soit au plus cinq pour cent ? | 0.6 | Texte : μ=20 ; V=4 ; δ=0,5 ; objectif P(|Mₙ−20|≥0,5)≤0,05
+Par l'inégalité de concentration, cette probabilité est majorée par quatre divisé par n fois zéro virgule cinq au carré, soit seize sur n. | 0.7 | Texte : P(|Mₙ−20|≥0,5)≤4/(0,25n)=16/n
+Il suffit que seize sur n soit inférieur ou égal à zéro virgule zéro cinq. Puisque n est strictement positif, cela donne n supérieur ou égal à trois cent vingt. | 0.7 | Texte : 16/n≤0,05 ⇔ n≥320
+Un échantillon de taille trois cent vingt suffit pour cette garantie. Ce n'est pas forcément la taille minimale réelle. | 0.6 | Texte : n=320 suffit
+
+# Le piège
+Une majoration n'est pas une égalité. La loi des grands nombres n'affirme pas que la moyenne vaut exactement l'espérance à partir d'une certaine taille. | 0.6 | Texte : majorant ≠ probabilité exacte
+
+# À toi
+Une variable a une variance de neuf. Majore la probabilité de s'écarter de son espérance d'au moins six. | 5 | Texte : V=9 ; δ=6
+
+# La réponse
+Neuf sur six au carré vaut un quart. La probabilité est donc au plus un quart, soit vingt-cinq pour cent. | 0.7 | Texte : P(|X−μ|≥6)≤9/36=1/4
+
+# Conclusion
+Les inégalités donnent des garanties de probabilité. La loi des grands nombres explique pourquoi les fréquences servent à estimer les probabilités. | 0.8 | Texte : V/δ² • V/(nδ²) • Convergence en probabilité
