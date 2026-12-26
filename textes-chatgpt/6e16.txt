@@ -1,0 +1,39 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 6e • Chapitre 16 : Triangles
+Aujourd'hui, on apprend à construire les triangles, reconnaître leurs propriétés et calculer un angle manquant. | 0.6 | Figure : triangle quelconque, isocèle, équilatéral et rectangle
+
+# L'idée
+Pour construire un triangle ABC avec AB égal à cinq centimètres, AC égal à quatre centimètres et BC égal à trois centimètres, commence par une figure à main levée avec les mesures. | 0.7 | Figure : esquisse ABC et dimensions AB = 5 cm, AC = 4 cm, BC = 3 cm ; Texte : Figure à main levée
+Trace ensuite le segment AB de cinq centimètres à la règle. Avec le compas, trace un arc de centre A et de rayon quatre centimètres. | 0.6 | Figure : construction exacte à l'échelle, A(0,0), B(5,0), arc supérieur de rayon 4 centré en A ; Texte : AC = 4 cm
+Trace un deuxième arc, de centre B et de rayon trois centimètres. Leur intersection au-dessus du segment est C. Relie A à C et B à C. | 0.7 | Figure : arc supérieur de rayon 3 centré en B, intersection C(3,2 ; 2,4) en coordonnées techniques sans axes ; tracer [AC] et [BC], laisser les arcs visibles ; Texte : BC = 3 cm
+Pour que trois longueurs positives permettent de construire un vrai triangle, la plus grande doit être strictement inférieure à la somme des deux autres. | 0.7 | Figure : AB = 8 cm, arcs de rayons 4 cm en A et 3 cm en B sans intersection ; Texte : 8 > 4 + 3 : impossible
+Si la plus grande longueur est exactement égale à la somme des deux autres, les trois points sont alignés. | 0.6 | Figure : A, C, B alignés, AC = 4 cm, CB = 3 cm, AB = 7 cm ; Texte : 7 = 4 + 3 : points alignés
+
+# Ce qu'il faut retenir
+Un triangle isocèle a deux côtés de même longueur et ses deux angles à la base ont la même mesure. | 0.6 | Figure : triangle ABC isocèle en A, AB = AC, codes identiques sur [AB] et [AC], arcs égaux aux angles B et C
+Un triangle équilatéral a trois côtés de même longueur. Ses trois angles mesurent chacun soixante degrés. | 0.6 | Figure : triangle équilatéral exact, trois côtés codés, angles 60°
+Un triangle rectangle possède un angle droit, c'est-à-dire de quatre-vingt-dix degrés. | 0.6 | Figure : triangle rectangle en A, code carré à A ; Texte : 90°
+Dans tous les triangles, la somme des mesures des trois angles est égale à cent quatre-vingts degrés. | 0.7 | Figure : triangle exact d'angles 50°, 70°, 60°, découper les trois coins puis les placer côte à côte sur un angle plat ; Texte : 50° + 70° + 60° = 180°
+
+# Exemple corrigé
+Dans un triangle ABC, l'angle BAC mesure cinquante degrés et l'angle ABC mesure soixante-dix degrés. Calcule l'angle ACB. | 0.7 | Figure : triangle exact A et B à la base, angle A = 50°, angle B = 70°, C intersection des deux demi-droites, arcs correspondants ; Texte : angle ACB = ?
+On sait que ABC est un triangle et que ses angles en A et en B mesurent cinquante et soixante-dix degrés. | 0.6 | Texte : BAC = 50° ; ABC = 70° (avec chapeaux d'angle sur BAC et ABC)
+D'après la propriété de la somme des angles d'un triangle, les trois mesures additionnées donnent cent quatre-vingts degrés. | 0.6 | Texte : BAC + ABC + ACB = 180° (chapeaux sur les trois angles)
+On isole l'angle ACB : cent quatre-vingts moins cinquante moins soixante-dix. | 0.6 | Texte : ACB = 180° − 50° − 70° (chapeau sur ACB)
+Cela donne soixante degrés. L'angle ACB mesure donc soixante degrés. | 0.7 | Figure : afficher 60° sur l'arc en C ; Texte : ACB = 60° (chapeau sur ACB)
+
+# Le piège
+Pour construire le cercle circonscrit à un triangle, il faut les médiatrices des côtés, pas les côtés eux-mêmes. Chaque médiatrice est perpendiculaire au côté et passe par son milieu. | 0.7 | Figure : triangle aigu non isocèle, médiatrices de [AB] et [AC] avec milieux codés et angles droits, intersection O, troisième médiatrice passant par O
+Les médiatrices se coupent en un point O à la même distance des trois sommets. On trace le cercle de centre O et de rayon OA : il passe par A, B et C. | 0.7 | Figure : cercle circonscrit exact, rayons OA, OB, OC codés égaux ; Texte : OA = OB = OC
+
+# À toi
+Un triangle DEF est isocèle en D. Chacun de ses deux angles à la base mesure soixante-cinq degrés. Quelle est la mesure de l'angle EDF ? | 5 | Figure : triangle DEF exact, D au sommet, DE = DF codés, angles E et F = 65°, angle D = ? ; Texte : Angle EDF = ?
+
+# La réponse
+On sait que DEF est un triangle et que les angles DEF et DFE mesurent chacun soixante-cinq degrés. | 0.6 | Texte : DEF = DFE = 65° (chapeaux sur DEF et DFE)
+D'après la propriété de la somme des angles d'un triangle, on a cent quatre-vingts degrés pour les trois angles. | 0.6 | Texte : EDF + DEF + DFE = 180° (chapeaux sur EDF, DEF, DFE)
+On calcule cent quatre-vingts moins soixante-cinq moins soixante-cinq : cinquante degrés. | 0.6 | Texte : EDF = 180° − 65° − 65° = 50° (chapeau sur EDF)
+L'angle EDF mesure donc cinquante degrés. | 0.7 | Figure : afficher 50° en D ; Texte : EDF = 50° (chapeau sur EDF)
+
+# Conclusion
+Construis avec soin, conserve les traits de construction, code les égalités et les angles droits, et retiens que la somme des trois angles vaut cent quatre-vingts degrés. | 0.8 | Texte : Somme des angles d'un triangle = 180°
