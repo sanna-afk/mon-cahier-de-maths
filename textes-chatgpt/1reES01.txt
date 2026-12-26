@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re sans spécialité • Chapitre 1 : Croiser deux caractères
+Un tableau croisé permet d'étudier deux caractères d'une même population et de comparer des groupes. | 0.6 | Texte : Effectifs • Fréquences • Diagrammes
+
+# L'idée
+Dans un tableau croisé, les lignes représentent les modalités d'un caractère et les colonnes celles d'un autre. Chaque case contient l'effectif des individus qui vérifient les deux modalités. | 0.7 | Figure : tableau intitulé « 160 élèves » : lignes Seconde, Première ; colonnes Bus, Vélo, Total ; ligne Seconde 50,30,80 ; ligne Première 60,20,80 ; total 110,50,160
+Les totaux des lignes et des colonnes sont les effectifs marginaux. Le total général est l'effectif de la population. | 0.6 | Texte : Vélo : 50 ; Seconde : 80 ; population : 160
+
+# Ce qu'il faut retenir
+Une fréquence marginale est un effectif marginal divisé par l'effectif total. Elle décrit une autre catégorie parmi toute la population. | 0.6 | Texte : fréquence du vélo = 50/160 = 0,3125 = 31,25 %
+Une fréquence conditionnelle est un effectif de la case divisé par l'effectif du groupe de référence. Elle dépend donc de la question posée. | 0.7 | Figure : surligner case Seconde-Vélo 30, puis total ligne 80 ; Texte : 30/80=37,5 %
+Pour comparer deux groupes, on compare les fréquences, plutôt que les effectifs, surtout si les tailles des groupes diffèrent. | 0.6 | Texte : comparer les proportions
+Un diagramme en barres groupées représente les fréquences de chaque catégorie dans les groupes. Dans un diagramme circulaire, l'angle d'un secteur vaut la fréquence multipliée par trois cent soixante degrés. | 0.7 | Figure : barres groupées Seconde : Bus 62,5 %, Vélo 37,5 % ; Première : Bus 75 %, Vélo 25 % ; axe de 0 à 100 % ; Texte : angle=fréquence×360°
+
+# Exemple corrigé
+Parmi les élèves qui viennent en bus, quelle est la fréquence des élèves de seconde ? | 0.6 | Figure : tableau initial, surligner la colonne Bus
+Le groupe de référence est celui des cent dix élèves qui viennent en bus. Cinquante d'entre eux sont en seconde. On divise cinquante par cent dix. | 0.7 | Texte : 50/110 ≈ 0,455, soit environ 45,5 %
+Si on demande au contraire la fréquence du bus parmi les élèves de seconde, le groupe de référence est la ligne seconde. L'effectif est toujours cinquante, mais le dénominateur est quatre-vingts. | 0.7 | Texte : 50/80=62,5 %
+Les deux résultats diffèrent parce que les groupes de référence ne sont pas les mêmes. | 0.6 | Texte : 45,5 % ≠ 62,5 %
+
+# Le piège
+Ne divise pas systématiquement par le total général. Repère les mots parmi ou sachant dans la question. Dans un tableur, fixe au besoin la colonne du dénominateur avec le signe dollar. | 0.6 | Texte : =B2/$D2 ; ici colonnes B Bus, C Vélo, D Total
+
+# À toi
+Quel angle représente vingt-cinq pour cent des élèves dans un diagramme circulaire ? | 5 | Texte : 25 % ; angle ?
+
+# La réponse
+Vingt-cinq sur cent multiplié par trois cent soixante degrés vaut quatre-vingt-dix degrés. | 0.7 | Figure : disque avec secteur exactement 90° ; Texte : 0,25×360°=90°
+
+# Conclusion
+Trouve l'effectif demandé et le bon groupe de référence. C'est le dénominateur qui donne le sens de ta fréquence. | 0.8 | Texte : Case ÷ groupe • Comparer des fréquences
