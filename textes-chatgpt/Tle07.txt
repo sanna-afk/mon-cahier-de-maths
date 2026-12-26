@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 7 : Continuité
+La continuité permet de prouver l'existence de solutions d'équations, et de déterminer la limite de certaines suites. | 0.6 | Texte : Continuité • Valeurs intermédiaires • Point fixe
+
+# L'idée
+Une fonction est continue en a si sa limite en a est égale à son image en a. Elle est continue sur un intervalle si elle est continue en chaque point de cet intervalle. | 0.7 | Texte : lim quand x→a f(x)=f(a) ; Figure : courbe continue et courbe présentant un saut, points ouverts et fermés corrects
+
+# Ce qu'il faut retenir
+Les fonctions de référence sont continues sur leur domaine de définition. Une fonction dérivable est continue. La réciproque est fausse : la valeur absolue est continue en zéro mais n'y est pas dérivable. | 0.6 | Figure : y=|x| ; Texte : Dérivable ⇒ continue
+Le théorème des valeurs intermédiaires affirme que, si f est continue sur un intervalle fermé de a à b, et si k est compris entre f de a et f de b, l'équation f de x égale k a au moins une solution dans cet intervalle. | 0.7 | Figure : courbe continue, droite y=k, intersection ; Texte : k entre f(a) et f(b) ⇒ existence
+Si f est en plus strictement monotone, cette solution est unique. Une fonction continue et strictement monotone sur un intervalle I est une bijection de I sur son intervalle image. | 0.7 | Texte : existence + unicité ; bijection I → f(I)
+Pour une suite définie par u indice n plus un égale f de u indice n, si elle converge vers l et si f est continue en l, alors f de l égale l. C'est l'équation du point fixe. | 0.7 | Texte : uₙ→ℓ ; uₙ₊₁=f(uₙ) ; f continue en ℓ ⇒ f(ℓ)=ℓ
+
+# Exemple corrigé
+Montrons que l'équation x au cube plus x moins cinq égale zéro admet exactement une solution entre un et deux. | 0.6 | Texte : f(x)=x³+x−5 ; [1;2]
+La fonction est polynomiale, donc continue. Sa dérivée vaut trois x au carré plus un, strictement positive. Elle est strictement croissante. | 0.7 | Texte : f′(x)=3x²+1>0
+L'image de un vaut moins trois et l'image de deux vaut cinq. Zéro est entre ces deux valeurs. Le théorème des valeurs intermédiaires, dans le cas strictement monotone, donne une solution unique alpha. | 0.7 | Figure : y=x³+x−5 sur [1;2], intersection avec axe des abscisses ; Texte : f(1)=−3 ; f(2)=5
+Par dichotomie, calculons f de un virgule cinq : moins zéro virgule cent vingt-cinq. La solution est donc comprise entre un virgule cinq et deux. En recommençant, l'intervalle se réduit de moitié. | 0.6 | Texte : f(1,5)=−0,125 ; α∈]1,5;2[
+
+# Le piège
+La continuité garantit l'existence, pas forcément l'unicité. Et l'équation du point fixe ne suffit pas à démontrer qu'une suite converge. | 0.6 | Texte : Vérifier monotonie ; démontrer convergence avant point fixe
+
+# À toi
+Une suite convergente vérifie u indice n plus un égale la moitié du terme précédent plus trois. Calcule sa limite. | 5 | Texte : uₙ₊₁=uₙ/2+3 ; uₙ→ℓ
+
+# La réponse
+La fonction affine est continue. La limite vérifie l égale l sur deux plus trois, donc l vaut six. | 0.7 | Texte : ℓ=ℓ/2+3 ⇔ ℓ=6
+
+# Conclusion
+Continuité pour l'existence, stricte monotonie pour l'unicité, convergence et continuité pour le point fixe. | 0.8 | Texte : TVI • Bijection • Point fixe
