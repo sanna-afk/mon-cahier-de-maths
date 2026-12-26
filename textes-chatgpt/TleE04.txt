@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 4 : Module et argument
+Un nombre complexe est aussi un point du plan. Son module et ses arguments décrivent sa distance à l'origine et sa direction. | 0.6 | Texte : Affixe • Module • Argument
+
+# L'idée
+Dans un repère orthonormé direct, le complexe a plus i b est l'affixe du point M de coordonnées a et b. L'axe horizontal est l'axe des réels, le vertical celui des imaginaires. | 0.7 | Figure : plan complexe, point M(a;b), projections sur les axes
+L'affixe du vecteur A B est la différence des affixes de B et de A. L'affixe du milieu est leur moyenne. | 0.6 | Texte : z_AB=z_B−z_A ; z_I=(z_A+z_B)/2
+
+# Ce qu'il faut retenir
+Le module de z est la distance O M. Pour z égal a plus i b, il vaut racine carrée de a au carré plus b au carré. La distance A B est le module de z B moins z A. | 0.7 | Texte : |z|=√(a²+b²) ; |z|²=zz̄ ; AB=|z_B−z_A|
+Le module d'un produit est le produit des modules. Le module d'un quotient de complexes, avec dénominateur non nul, est le quotient des modules. | 0.6 | Texte : |zw|=|z||w| ; |z/w|=|z|/|w| ; |z+w|≤|z|+|w|
+Pour un complexe non nul, un argument est une mesure en radians de l'angle orienté de l'axe réel positif vers le vecteur O M. Les arguments sont définis à un multiple de deux pi près. | 0.7 | Figure : vecteur OM, arc orienté θ ; Texte : arg(z)=θ [2π]
+La forme trigonométrique est r fois cosinus de thêta plus i sinus de thêta, où r est le module et thêta un argument. | 0.7 | Texte : z=r(cos θ+i sin θ) ; r=|z|>0
+Les complexes de module un forment le cercle trigonométrique. Sur ce cercle, le conjugué d'un complexe est son inverse. | 0.6 | Figure : cercle unité, points z et z̄ symétriques ; Texte : |z|=1 ⇔ 1/z=z̄
+
+# Exemple corrigé
+Écrivons moins deux plus deux i sous forme trigonométrique. | 0.6 | Figure : point M(−2;2) ; Texte : z=−2+2i
+Son module vaut racine carrée de quatre plus quatre, soit deux racine carrée de deux. | 0.6 | Texte : r=√8=2√2
+Le cosinus de l'argument vaut moins deux sur deux racine de deux, soit moins racine de deux sur deux. Le sinus vaut racine de deux sur deux. | 0.7 | Texte : cos θ=−√2/2 ; sin θ=√2/2
+Le point est dans le deuxième quadrant. Un argument est trois pi sur quatre. | 0.7 | Figure : cercle unité et direction 3π/4 ; Texte : z=2√2(cos(3π/4)+i sin(3π/4))
+
+# Le piège
+Le module est positif ou nul, mais zéro n'a pas d'argument. Pour un argument, utilise à la fois le cosinus et le sinus afin de choisir le bon quadrant. | 0.6 | Texte : z≠0 pour arg(z)
+
+# À toi
+Décris l'ensemble des points d'affixe z tels que le module de z moins trois plus i vaut quatre. | 5 | Texte : |z−3+i|=4
+
+# La réponse
+C'est l'ensemble des points à distance quatre du point d'affixe trois moins i : le cercle de centre de coordonnées trois et moins un, de rayon quatre. | 0.7 | Figure : cercle exact centré (3;−1), rayon 4, repère orthonormé ; Texte : |z−(3−i)|=4
+
+# Conclusion
+Le module donne la distance, l'argument la direction et la forme trigonométrique réunit les deux. | 0.8 | Texte : r • θ • z=r(cos θ+i sin θ)
