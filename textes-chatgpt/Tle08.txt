@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 8 : Loi binomiale
+La loi binomiale décrit le nombre de succès lors de répétitions indépendantes d'une même épreuve de Bernoulli. | 0.6 | Figure : arbre binaire, succès S et échec E
+
+# L'idée
+Une épreuve de Bernoulli a deux issues : le succès de probabilité p, et l'échec de probabilité un moins p. Un schéma de Bernoulli répète n fois cette épreuve de façon identique et indépendante. | 0.7 | Texte : S : p ; E : 1−p ; n répétitions indépendantes
+
+# Ce qu'il faut retenir
+La variable X qui compte les succès suit la loi binomiale de paramètres n et p. La probabilité de exactement k succès est k parmi n, multiplié par p puissance k, puis par un moins p puissance n moins k. | 0.7 | Texte : X∼B(n;p) ; P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ ; 0≤k≤n
+Le coefficient binomial compte les façons de placer les k succès parmi les n épreuves. Chaque chemin correspondant a la même probabilité, par indépendance. | 0.6 | Figure : arbre de 3 épreuves, surligner les 3 chemins avec 2 succès
+L'espérance vaut n p ; la variance vaut n p fois un moins p ; l'écart type est la racine carrée de la variance. | 0.7 | Texte : E(X)=np ; V(X)=np(1−p) ; σ(X)=√(np(1−p))
+Pour une probabilité cumulée, utilise la calculatrice ou une somme. Au moins k succès signifie X supérieur ou égal à k : c'est le complémentaire de X inférieur ou égal à k moins un. | 0.7 | Texte : P(X≥k)=1−P(X≤k−1) ; P(X>k)=1−P(X≤k)
+Pour un intervalle d'entiers de a à b inclus, on soustrait la probabilité cumulée jusqu'à a moins un de celle jusqu'à b. | 0.6 | Texte : P(a≤X≤b)=P(X≤b)−P(X≤a−1)
+Un intervalle de fluctuation de niveau au moins quatre-vingt-quinze pour cent contient X avec une probabilité au moins égale à zéro virgule quatre-vingt-quinze. | 0.6 | Texte : P(a≤X≤b)≥0,95
+
+# Exemple corrigé
+On répète cinq fois une épreuve indépendante dont la probabilité de succès vaut zéro virgule deux. X suit la loi binomiale de paramètres cinq et zéro virgule deux. | 0.6 | Texte : X∼B(5;0,2)
+Calculons la probabilité de exactement deux succès. Deux parmi cinq vaut dix. On multiplie dix par zéro virgule deux au carré puis par zéro virgule huit au cube. | 0.7 | Texte : P(X=2)=10×0,2²×0,8³=0,2048
+L'espérance vaut cinq fois zéro virgule deux, soit un. Ce n'est pas le nombre de succès garanti à chaque série d'épreuves. | 0.6 | Texte : E(X)=1
+
+# Le piège
+Au moins deux inclut deux. Plus de deux l'exclut. Ne confonds pas les deux événements. | 0.6 | Texte : P(X≥2)=1−P(X≤1) ; P(X>2)=1−P(X≤2)
+
+# À toi
+Avec quatre lancers indépendants d'une pièce équilibrée, quelle est la probabilité d'obtenir au moins une fois pile ? | 5 | Texte : X∼B(4;0,5) ; P(X≥1) ?
+
+# La réponse
+On calcule le contraire, aucun pile, de probabilité un demi puissance quatre. On obtient quinze seizièmes. | 0.7 | Texte : P(X≥1)=1−(1/2)⁴=15/16
+
+# Conclusion
+Vérifie les conditions du schéma, identifie n et p, et traduis précisément l'événement avant de calculer. | 0.8 | Texte : n • p • Événement • Calcul
