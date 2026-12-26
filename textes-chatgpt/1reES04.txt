@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re sans spécialité • Chapitre 4 : Fonctions du second degré
+La forme factorisée permet de trouver les racines, le signe et le sommet d'une parabole. | 0.6 | Texte : Parabole • Racines • Signe
+
+# L'idée
+Une fonction du second degré s'écrit a x au carré plus b x plus c, avec a non nul. Sa représentation graphique est une parabole. | 0.6 | Texte : f(x)=ax²+bx+c ; a≠0
+Si a est positif, la parabole est ouverte vers le haut et la fonction possède un minimum. Si a est négatif, elle est ouverte vers le bas et la fonction possède un maximum. | 0.7 | Figure : y=x²−1 et y=−x²+4, sommets et axes verticaux
+
+# Ce qu'il faut retenir
+Lorsque la fonction est écrite sous forme factorisée a fois x moins x un fois x moins x deux, ses racines sont x un et x deux, éventuellement égales. Elles vérifient f de x égale zéro. | 0.7 | Texte : f(x)=a(x−x₁)(x−x₂) ; racines x₁,x₂
+L'axe de symétrie a pour abscisse la moyenne des racines. Cette valeur est l'abscisse du sommet. Pour obtenir son ordonnée, on calcule son image. | 0.7 | Texte : α=(x₁+x₂)/2 ; S(α;f(α))
+Avec deux racines distinctes, le signe de la fonction est celui de a à l'extérieur des racines, et le signe contraire entre elles. Aux racines, la fonction vaut zéro. | 0.7 | Figure : tableau générique avec r₁<r₂, signes +0−0+ si a>0, −0+0− si a<0
+Pour résoudre un problème d'optimisation, exprime la grandeur en fonction de x et précise les valeurs possibles. Le sommet donne un extremum lorsque son abscisse appartient au domaine considéré. | 0.6 | Texte : Domaine → Sommet → Conclusion
+
+# Exemple corrigé
+Étudions f de x égale moins deux fois x moins un, fois x moins cinq. | 0.6 | Texte : f(x)=−2(x−1)(x−5)
+Un produit est nul lorsqu'au moins un facteur est nul. Les racines sont un et cinq. Leur moyenne vaut trois. | 0.7 | Texte : f(x)=0 ⇔ x=1 ou x=5 ; α=(1+5)/2=3
+L'image de trois vaut moins deux fois deux fois moins deux, soit huit. Comme a est négatif, le maximum de la fonction vaut huit, atteint en trois. | 0.7 | Figure : tracer f exacte, sommet S(3;8), racines (1;0),(5;0), axe x=3 ; Texte : f(3)=8
+La fonction est positive entre ses racines et négative à l'extérieur. Elle est positive ou nulle sur l'intervalle fermé de un à cinq. | 0.7 | Figure : tableau −,0,+,0,− ; Texte : f(x)≥0 ⇔ x∈[1;5]
+
+# Le piège
+Le signe de a ne donne pas le signe de la fonction partout. Il faut prendre en compte les racines. Ne confonds pas les racines avec l'abscisse du sommet. | 0.6 | Texte : racines 1 et 5 ; sommet (3;8)
+
+# À toi
+Donne les racines et le minimum de g de x égale x moins deux fois x plus quatre. | 5 | Texte : g(x)=(x−2)(x+4)
+
+# La réponse
+Les racines sont deux et moins quatre. Leur moyenne vaut moins un. L'image de moins un vaut moins trois fois trois, soit moins neuf : c'est le minimum. | 0.7 | Texte : α=(2−4)/2=−1 ; g(−1)=−9 ; S(−1;−9)
+
+# Conclusion
+Avec une forme factorisée, repère les racines, calcule leur milieu et construis le tableau de signes. | 0.8 | Texte : Racines → Sommet → Signe
