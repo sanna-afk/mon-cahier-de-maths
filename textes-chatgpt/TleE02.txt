@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 2 : Calcul avec les nombres complexes
+Les nombres complexes étendent les réels grâce à un nombre i dont le carré vaut moins un. | 0.6 | Texte : ℝ⊂ℂ ; i²=−1
+
+# L'idée
+Tout nombre complexe z s'écrit de manière unique a plus i b, avec a et b réels. C'est sa forme algébrique. A est sa partie réelle et b sa partie imaginaire. | 0.7 | Texte : z=a+ib ; Re(z)=a ; Im(z)=b
+Deux complexes sont égaux si et seulement si leurs parties réelles et leurs parties imaginaires sont égales. On ne compare pas les complexes par un ordre compatible avec les opérations comme dans les réels. | 0.6 | Texte : a+ib=c+id ⇔ a=c et b=d
+
+# Ce qu'il faut retenir
+Pour additionner ou soustraire, regroupe les termes réels et imaginaires. Pour multiplier, développe comme d'habitude, puis remplace i au carré par moins un. | 0.6 | Texte : (a+ib)(c+id)=(ac−bd)+i(ad+bc)
+Le conjugué de a plus i b est a moins i b. Le produit d'un complexe par son conjugué vaut a au carré plus b au carré, un réel positif ou nul. | 0.7 | Texte : z̄=a−ib ; zz̄=a²+b²
+Le conjugué d'une somme est la somme des conjugués, celui d'un produit est le produit des conjugués. | 0.6 | Texte : conj(z+w)=z̄+w̄ ; conj(zw)=z̄w̄
+Pour diviser par un complexe non nul, on multiplie le numérateur et le dénominateur par le conjugué du dénominateur. On obtient ainsi un dénominateur réel strictement positif. | 0.7 | Texte : 1/z=z̄/(a²+b²), z≠0
+Le binôme de Newton permet de développer une puissance de somme. Les coefficients sont les nombres k parmi n du triangle de Pascal. | 0.7 | Texte : (a+b)ⁿ=Σ de k=0 à n de C(n,k)aⁿ⁻ᵏbᵏ ; Figure : lignes 0 à 4 de Pascal
+
+# Exemple corrigé
+Écrivons le quotient de trois plus i par un moins deux i sous forme algébrique. | 0.6 | Texte : (3+i)/(1−2i)
+On multiplie en haut et en bas par le conjugué un plus deux i. | 0.7 | Texte : [(3+i)(1+2i)]/[(1−2i)(1+2i)]
+Le dénominateur vaut un au carré plus deux au carré, soit cinq. Au numérateur, trois plus six i plus i plus deux i au carré donne un plus sept i. | 0.7 | Texte : (3+6i+i+2i²)/5=(1+7i)/5
+Le résultat est un cinquième plus sept cinquièmes de i. | 0.6 | Texte : 1/5+(7/5)i
+
+# Le piège
+La partie imaginaire est un réel. Celle de trois moins deux i vaut moins deux et non moins deux i. Et i au carré vaut moins un, pas un. | 0.6 | Texte : Im(3−2i)=−2 ; i²=−1
+
+# À toi
+Résous z plus deux fois son conjugué égale six plus quatre i. | 5 | Texte : z+2z̄=6+4i
+
+# La réponse
+Posons z égale a plus i b. Le membre de gauche vaut trois a moins i b. On identifie les parties : a vaut deux et b vaut moins quatre. | 0.7 | Texte : 3a−ib=6+4i ⇒ a=2,b=−4 ; z=2−4i
+
+# Conclusion
+Développe, remplace i au carré, identifie les parties et utilise le conjugué pour les quotients. | 0.8 | Texte : Calcul • Conjugaison • Binôme
