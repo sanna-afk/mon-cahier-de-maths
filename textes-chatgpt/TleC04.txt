@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 4 : Logarithme népérien
+Le logarithme népérien est la fonction réciproque de l'exponentielle. Il permet de trouver des exposants inconnus. | 0.6 | Texte : ln et exp
+
+# L'idée
+Pour un réel a strictement positif, l'équation exponentielle de x égale a a une solution unique. Cette solution est l n de a. | 0.7 | Texte : eˣ=a ⇔ x=ln(a), a>0
+Le logarithme est défini seulement pour les réels strictement positifs. Le logarithme de un vaut zéro ; celui de e vaut un. | 0.6 | Figure : y=eˣ et y=ln(x), y=x en repère orthonormé ; Texte : ln(eˣ)=x ; e^(ln(a))=a
+
+# Ce qu'il faut retenir
+Pour deux réels a et b strictement positifs, le logarithme du produit est la somme des logarithmes. Le logarithme du quotient est leur différence. | 0.7 | Texte : ln(ab)=ln(a)+ln(b) ; ln(a/b)=ln(a)−ln(b)
+Le logarithme de l'inverse est l'opposé du logarithme. Pour une puissance entière, on multiplie le logarithme par l'exposant. | 0.6 | Texte : ln(1/a)=−ln(a) ; ln(aⁿ)=n ln(a) ; ln(√a)=ln(a)/2
+La dérivée de l n de x vaut un sur x. Pour une fonction u dérivable, strictement positive, la dérivée de l n de u vaut u prime sur u. | 0.7 | Texte : ln′(x)=1/x ; (ln(u))′=u′/u
+Le logarithme est strictement croissant. Il est négatif sur l'intervalle de zéro à un exclu, nul en un et positif au-delà. Il tend vers moins l'infini en zéro par valeurs positives, et vers plus l'infini en plus l'infini. | 0.7 | Figure : courbe exacte ln(x), asymptote x=0, passage (1;0), tableau de variations
+
+# Exemple corrigé
+Cherchons le premier entier n pour lequel zéro virgule huit puissance n est inférieur ou égal à zéro virgule cinq. | 0.6 | Texte : 0,8ⁿ≤0,5
+Comme le logarithme est strictement croissant, les deux expressions positives peuvent être comparées en prenant leurs logarithmes. | 0.6 | Texte : n ln(0,8)≤ln(0,5)
+Le logarithme de zéro virgule huit est négatif : en divisant par ce nombre, on change le sens de l'inégalité. | 0.7 | Texte : n≥ln(0,5)/ln(0,8)≈3,106
+Le premier entier qui convient est quatre. Vérifions : zéro virgule huit puissance trois vaut zéro virgule cinq cent douze, et puissance quatre vaut zéro virgule quatre mille quatre-vingt-seize. | 0.7 | Texte : 0,8³=0,512>0,5 ; 0,8⁴=0,4096≤0,5 ; n=4
+
+# Le piège
+Il est faux d'écrire le logarithme d'une somme comme une somme de logarithmes. Vérifie aussi que l'argument de chaque logarithme est strictement positif. | 0.6 | Texte : ln(a+b)≠ln(a)+ln(b) en général
+
+# À toi
+Dérive f de x égale l n de trois x plus deux, pour x positif ou nul. | 5 | Texte : f(x)=ln(3x+2)
+
+# La réponse
+Trois x plus deux est strictement positif sur ce domaine, et sa dérivée vaut trois. On obtient trois sur trois x plus deux. | 0.7 | Texte : f′(x)=3/(3x+2)
+
+# Conclusion
+Le logarithme transforme les produits en sommes et les puissances en facteurs. Pour une inégalité, vérifie toujours le signe du nombre par lequel tu divises. | 0.8 | Texte : Domaine • Transformation • Résolution
