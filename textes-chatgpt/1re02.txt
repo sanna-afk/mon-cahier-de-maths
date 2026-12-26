@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 2 : Suites numériques
+Calculer des termes, les représenter et déterminer leur sens de variation : voilà les réflexes à acquérir. | 0.6 | Texte : Calculer • Représenter • Étudier
+
+# L'idée
+Une suite numérique associe un nombre réel à chaque entier naturel, à partir de son rang initial. Le terme de rang n se note u indice n. | 0.6 | Texte : (uₙ) ; n ↦ uₙ
+La suite peut commencer au rang zéro ou au rang un. On représente ses termes par des points isolés, sans les relier. | 0.6 | Figure : pour uₙ = n², placer les points (0 ; 0), (1 ; 1), (2 ; 4), (3 ; 9) dans un repère (n ; uₙ), sans segments
+
+# Ce qu'il faut retenir
+Avec une formule explicite, le terme se calcule directement à partir de son rang. Avec une définition par récurrence, on connaît le premier terme et une relation qui permet de calculer le suivant. | 0.7 | Texte : Explicite : uₙ = n² + n ; Récurrence : v₀ = 4 et vₙ₊₁ = 2vₙ − 1
+Une suite est croissante si chaque terme est supérieur ou égal au précédent. Elle est décroissante s'il lui est inférieur ou égal. Pour le démontrer, étudie le signe de la différence entre deux termes consécutifs, pour tout rang. | 0.7 | Texte : uₙ₊₁ − uₙ ≥ 0 ⇒ croissante ; uₙ₊₁ − uₙ ≤ 0 ⇒ décroissante
+Si tous les termes sont strictement positifs, tu peux aussi comparer leur quotient à un. Une suite peut n'être ni croissante ni décroissante. | 0.6 | Texte : uₙ > 0 pour tout n ; comparer uₙ₊₁/uₙ à 1 ; exemple : (−1)ⁿ
+Factorielle n est le produit des entiers de un à n, pour n supérieur ou égal à un. Par convention, factorielle zéro vaut un. | 0.6 | Texte : n! = 1 × 2 × … × n ; 0! = 1 ; 4! = 24
+
+# Exemple corrigé
+Étudions la suite définie par u indice n égale n au carré plus n. Au rang trois, le terme vaut douze. | 0.6 | Texte : uₙ = n² + n ; u₃ = 3² + 3 = 12
+Pour tout entier naturel n, calculons la différence entre le terme suivant et le terme courant. Après développement et réduction, on obtient deux n plus deux. | 0.6 | Texte : uₙ₊₁ − uₙ = (n + 1)² + (n + 1) − (n² + n) = 2n + 2
+Cette différence est strictement positive puisque n est positif ou nul. La suite est donc strictement croissante. | 0.7 | Figure : points isolés (0 ; 0), (1 ; 2), (2 ; 6), (3 ; 12), (4 ; 20) ; Texte : 2n + 2 > 0
+En Python, une liste permet de mémoriser les termes. Pour cette suite, on peut utiliser une compréhension de liste. Le premier élément est à l'indice zéro. | 0.7 | Texte : L = [n**2 + n for n in range(5)] ; L = [0, 2, 6, 12, 20] ; L[0] = 0
+
+# Le piège
+U indice n plus un désigne le terme de rang n plus un. Ce n'est pas le terme de rang n auquel on ajoute un. | 0.6 | Texte : uₙ₊₁ ≠ uₙ + 1 en général ; u₄ = 20 ; u₃ + 1 = 13
+
+# À toi
+La suite v commence à quatre et chaque terme suivant est le double du précédent diminué de un. Calcule ses trois premiers termes. | 5 | Texte : v₀ = 4 ; vₙ₊₁ = 2vₙ − 1 ; v₀ ? v₁ ? v₂ ?
+
+# La réponse
+Au rang zéro, on a quatre. Au rang un, deux fois quatre moins un vaut sept. Au rang deux, deux fois sept moins un vaut treize. | 0.7 | Texte : v₀ = 4 ; v₁ = 2 × 4 − 1 = 7 ; v₂ = 2 × 7 − 1 = 13
+Une boucle Python permet de répéter ce calcul et d'ajouter chaque valeur à la liste. | 0.7 | Texte : sur cinq lignes indentées correctement : v = 4 ; L = [v] ; for i in range(2): ;     v = 2*v - 1 ;     L.append(v) ; résultat L = [4, 7, 13]
+
+# Conclusion
+Repère le rang initial, distingue formule explicite et récurrence, puis étudie la variation sur tous les rangs, pas seulement quelques exemples. | 0.8 | Texte : Rang • Calcul • Variation
