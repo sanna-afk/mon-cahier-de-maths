@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re sans spécialité • Chapitre 8 : Fonctions exponentielles
+Une fonction exponentielle permet de prolonger une évolution à taux constant entre deux rangs entiers. | 0.6 | Texte : Du discret au continu
+
+# L'idée
+Pour une base a strictement positive, la fonction qui associe a puissance x à x prolonge la suite géométrique. Dans ce chapitre, on considère les abscisses positives ou nulles. | 0.6 | Texte : x↦aˣ ; a>0, x≥0 ; a⁰=1
+Toutes ses valeurs sont strictement positives. | 0.6 | Figure : y=1,5ˣ et points aux abscisses entières 0,1,2,3
+
+# Ce qu'il faut retenir
+Si la base est supérieure à un, la fonction est strictement croissante. Si elle est comprise strictement entre zéro et un, elle est strictement décroissante. Si elle vaut un, la fonction est constante. Multiplier la fonction par une constante strictement positive conserve ces variations. | 0.7 | Figure : courbes y=1,5ˣ, y=0,7ˣ et y=1 sur [0;5]
+Pour une même base, lorsqu'on multiplie deux puissances, on additionne les exposants. Pour élever une puissance à une autre puissance, on multiplie les exposants. | 0.7 | Texte : aˣaʸ=aˣ⁺ʸ ; (aˣ)ʸ=aˣʸ ; aˣ/aʸ=aˣ⁻ʸ si x≥y≥0
+Le nombre a puissance un sur n, avec n entier strictement positif, est l'unique nombre strictement positif dont la puissance n vaut a. | 0.6 | Texte : cⁿ=a, c>0 ⇔ c=a^(1/n)
+Pour un coefficient global C sur n périodes, le coefficient moyen est C puissance un sur n. Le taux moyen se déduit en retranchant un, puis en l'exprimant en pourcentage. | 0.7 | Texte : c=C^(1/n) ; taux=c−1
+Une évolution continue à taux constant sur les mêmes durées se modélise par f de x égale k fois a puissance x, où k est la valeur initiale. | 0.6 | Texte : f(x)=kaˣ ; k>0 ; f(0)=k
+
+# Exemple corrigé
+Un prix augmente de quarante-quatre pour cent en deux années. Cherchons le taux annuel moyen constant qui produit la même évolution globale. | 0.6 | Texte : C=1,44 ; n=2
+Le coefficient moyen doit vérifier c au carré égale un virgule quarante-quatre. Sa valeur positive est un virgule deux. | 0.7 | Texte : c=1,44^(1/2)=1,2
+Le taux annuel moyen est donc vingt pour cent. Deux hausses successives de vingt pour cent produisent bien une hausse de quarante-quatre pour cent. | 0.7 | Texte : 1,2²=1,44 ; (1,2−1)×100=20 %
+
+# Le piège
+On ne divise pas le taux global par le nombre de périodes. Les pourcentages successifs se composent par multiplication des coefficients. | 0.6 | Texte : 44/2=22 ≠ 20
+
+# À toi
+Un écart de température de cinquante degrés diminue de dix pour cent par minute. Quelle est sa valeur estimée après une minute et demie ? | 5 | Texte : f(x)=50×0,9ˣ ; f(1,5)=?
+
+# La réponse
+Cinquante multiplié par zéro virgule neuf puissance un virgule cinq vaut environ quarante-deux virgule sept degrés. | 0.7 | Texte : f(1,5)=50×0,9^1,5≈42,7 ; Figure : courbe décroissante, point x=1,5
+
+# Conclusion
+Les puissances à exposants réels modélisent une évolution continue. Le coefficient moyen se détermine en prenant une racine positive. | 0.8 | Texte : kaˣ • C^(1/n) • Taux moyen
