@@ -1,0 +1,35 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 5e • Chapitre 18 : Pensée informatique
+Aujourd'hui, on transforme des calculs et des dessins en petits programmes informatiques. | 0.6 | Texte : Entrées • Instructions • Sorties • Boucles
+
+# L'idée
+Un programme peut recevoir des données : ce sont ses entrées. Il exécute des instructions et donne un résultat : sa sortie. | 0.6 | Figure : chaîne Entrées → Instructions → Sortie
+Par exemple, on peut demander la longueur et la largeur d'un rectangle, les ranger dans deux variables, puis afficher leur produit. | 0.7 | Figure : blocs Scratch : quand drapeau cliqué ; demander Longueur ? et attendre ; mettre L à réponse ; demander Largeur ? et attendre ; mettre l à réponse ; dire (L*l)
+
+# Ce qu'il faut retenir
+Dans Scratch, la multiplication s'écrit avec une étoile et la division avec une barre oblique. Pour lire un calcul, regarde bien l'imbrication des blocs : elle indique les parenthèses. | 0.7 | Texte : * signifie × ; / signifie ÷
+Pour prévoir la sortie, remplace la réponse par le nombre donné, puis effectue les opérations dans le bon ordre. | 0.6 | Figure : bloc dire ((réponse + 3) * 2) avec addition imbriquée dans multiplication
+Une boucle permet de répéter plusieurs fois les mêmes instructions. Pour dessiner un carré avec le stylo, avance puis tourne de quatre-vingt-dix degrés, quatre fois. | 0.7 | Figure : stylo en position d'écriture ; répéter 4 fois [avancer de 100 pas ; tourner à gauche de 90°] ; animation du carré exact
+
+# Exemple corrigé
+Reprenons le programme du rectangle. Il demande la longueur puis la largeur et affiche leur produit. On répond sept puis quatre, en centimètres. Que va-t-il afficher ? | 0.7 | Figure : réafficher le programme complet ; Texte : L = 7 cm ; l = 4 cm
+On sait que la longueur vaut sept et la largeur quatre. Les variables L et petit l reçoivent ces deux valeurs. | 0.6 | Figure : boîtes L = 7 et l = 4
+Le bloc dire contient le produit L fois petit l. La formule de l'aire du rectangle est longueur fois largeur. | 0.6 | Figure : surligner bloc dire (L*l) ; Texte : A = L × l
+On remplace par sept fois quatre, ce qui donne vingt-huit. | 0.6 | Texte : A = 7 × 4 = 28 cm²
+Le programme affiche donc vingt-huit. L'aire du rectangle est de vingt-huit centimètres carrés. | 0.7 | Figure : rectangle 7 cm × 4 cm en grille de 28 carreaux ; bulle du lutin « 28 »
+Si on veut afficher le périmètre à la place, on utilise deux fois la somme de la longueur et de la largeur. On garde les entrées, mais on modifie le calcul final. | 0.7 | Figure : remplacer dire (L*l) par dire ((L+l)*2) ; Texte : P = (L + l) × 2
+Avec les mêmes nombres, sept plus quatre, le tout multiplié par deux, donne vingt-deux. Le périmètre vaut vingt-deux centimètres. | 0.6 | Texte : P = (7 + 4) × 2 = 22 cm
+
+# Le piège
+Cinq plus trois, le tout multiplié par deux, donne seize. Mais cinq plus trois fois deux donne onze ! Il faut respecter l'ordre des opérations. | 0.7 | Figure : deux imbrications Scratch différentes ; Texte : (5 + 3) × 2 = 16 ; 5 + 3 × 2 = 11
+Pour un triangle équilatéral, le lutin doit tourner de cent vingt degrés, pas de soixante, et répéter trois fois. | 0.7 | Figure : triangle équilatéral, arc de rotation extérieur 120° et angle intérieur 60° ; Texte : répéter 3 fois [avancer de 100 ; tourner de 120°]
+
+# À toi
+Le programme demande un nombre, puis affiche la réponse moins deux, le tout multiplié par cinq. Que dit-il si on répond six ? | 5 | Figure : demander Nombre ? et attendre ; dire ((réponse − 2)*5) ; Texte : réponse = 6
+
+# La réponse
+On remplace réponse par six. Le bloc de soustraction est à l'intérieur du bloc de multiplication, on commence donc par six moins deux, soit quatre. | 0.6 | Texte : (6 − 2) × 5 = 4 × 5
+Quatre fois cinq égale vingt. Le programme affiche donc vingt. | 0.7 | Figure : bulle du lutin « 20 » ; Texte : 4 × 5 = 20
+
+# Conclusion
+Repère les données d'entrée, les instructions, puis la sortie. Et si un dessin se répète, pense à la boucle ! | 0.8 | Texte : Entrées → Instructions → Sortie
