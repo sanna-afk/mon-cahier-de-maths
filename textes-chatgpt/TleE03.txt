@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 3 : PGCD, Bézout et Gauss
+Trois outils essentiels pour travailler avec des entiers et résoudre des équations dans les entiers relatifs. | 0.6 | Texte : Euclide • Bézout • Gauss
+
+# L'idée
+Le PGCD de deux entiers non tous deux nuls est leur plus grand diviseur commun. Ils sont premiers entre eux si leur PGCD vaut un. | 0.6 | Texte : PGCD(a;b)=1 ⇔ a,b premiers entre eux
+
+# Ce qu'il faut retenir
+L'algorithme d'Euclide repose sur la propriété suivante : si a égale b q plus r, alors le PGCD de a et b est celui de b et r. On répète les divisions euclidiennes jusqu'au reste nul. | 0.7 | Texte : PGCD(a;b)=PGCD(b;r) ; dernier reste non nul, si a,b>0
+L'identité de Bézout affirme qu'il existe des entiers relatifs u et v tels que a u plus b v soit égal au PGCD de a et b. Les deux entiers sont premiers entre eux si et seulement si on peut obtenir un. | 0.7 | Texte : ∃u,v∈ℤ, au+bv=PGCD(a;b) ; PGCD=1 ⇔ au+bv=1 pour certains u,v
+D'après le théorème de Gauss, si a divise b c et si a et b sont premiers entre eux, alors a divise c. Autre conséquence : si deux entiers premiers entre eux divisent un même entier, leur produit le divise. | 0.7 | Texte : a∣bc et PGCD(a;b)=1 ⇒ a∣c
+Un coefficient de Bézout fournit un inverse modulo le second entier : si a u plus b v égale un, avec b au moins égal à deux, u est un inverse de a modulo b. | 0.6 | Texte : au≡1 [b]
+
+# Exemple corrigé
+Cherchons le PGCD de trente-cinq et douze, puis un inverse de trente-cinq modulo douze. | 0.6 | Texte : PGCD(35;12) ; 35u≡1 [12]
+Trente-cinq vaut deux fois douze plus onze. Douze vaut une fois onze plus un. Onze vaut onze fois un plus zéro. Le dernier reste non nul est un. | 0.7 | Texte : 35=2×12+11 ; 12=11+1 ; 11=11×1+0 ; PGCD=1
+Remontons les divisions : un vaut douze moins onze. Or onze vaut trente-cinq moins deux fois douze. | 0.7 | Texte : 1=12−(35−2×12)=3×12−35
+Les coefficients de Bézout sont moins un pour trente-cinq et trois pour douze. Un inverse de trente-cinq modulo douze est donc moins un, congru à onze. | 0.7 | Texte : −35+3×12=1 ; 35×(−1)≡1 [12]
+
+# Le piège
+On ne peut pas annuler un facteur dans une congruence sans condition. Si ce facteur est premier avec le modulo, le théorème de Gauss justifie la simplification. | 0.6 | Texte : ax≡ay [n], PGCD(a;n)=1 ⇒ x≡y [n]
+
+# À toi
+Résous cinq x congru à deux modulo sept. | 5 | Texte : 5x≡2 [7]
+
+# La réponse
+Cinq fois trois vaut quinze, congru à un modulo sept. On multiplie par trois : x est congru à six modulo sept. Réciproquement, cinq fois six vaut trente, congru à deux. | 0.7 | Texte : x≡6 [7] ; x=6+7k, k∈ℤ
+
+# Conclusion
+Euclide calcule le PGCD, Bézout fournit les coefficients, Gauss justifie les simplifications de divisibilité. | 0.8 | Texte : PGCD • Combinaison entière • Divisibilité
