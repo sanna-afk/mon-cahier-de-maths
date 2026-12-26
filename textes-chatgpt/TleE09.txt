@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 9 : Graphes et chaînes de Markov
+Les graphes décrivent des connexions ; les matrices permettent de compter les chemins et d'étudier les probabilités de transition. | 0.6 | Texte : Graphe • Adjacence • Transition
+
+# L'idée
+Un graphe non orienté simple est constitué de sommets reliés par des arêtes. Son ordre est son nombre de sommets et le degré d'un sommet est le nombre d'arêtes qui y aboutissent. | 0.7 | Figure : graphe A,B,C,D, arêtes AB,BC,CA,BD ; Texte : ordre 4 ; degrés 2,3,2,1
+La somme des degrés est égale au double du nombre d'arêtes. Un graphe est connexe si tout couple de sommets est relié par une chaîne. | 0.6 | Texte : Σ degrés=2×nombre d'arêtes
+
+# Ce qu'il faut retenir
+La matrice d'adjacence M d'un graphe simple contient un lorsque deux sommets sont adjacents, zéro sinon. Le coefficient de ligne i et colonne j de M puissance n compte les chaînes de longueur n allant de i à j, répétitions autorisées. | 0.7 | Texte : Mᵢⱼ=1 si i,j adjacents, sinon 0 ; (Mⁿ)ᵢⱼ=nombre de chaînes de longueur n
+Une chaîne de Markov homogène décrit un système dont la probabilité de transition dépend seulement de l'état actuel et reste la même à chaque étape. | 0.6 | Texte : État actuel → État suivant ; pas de dépendance au passé
+Dans la matrice de transition P, la ligne i indique les probabilités de passer de l'état i à chacun des états. Chaque ligne totalise un. | 0.7 | Figure : deux états A,B, boucles et flèches ; Texte : P=[[0,8;0,2],[0,3;0,7]] (afficher une matrice 2×2)
+La matrice ligne pi indice n décrit la distribution après n étapes. Elle vérifie pi indice n plus un égale pi indice n fois P. On en déduit pi indice n égale pi zéro fois P puissance n. | 0.7 | Texte : πₙ₊₁=πₙP ; πₙ=π₀Pⁿ
+Une distribution invariante vérifie pi égale pi P. Si les distributions convergent, leur limite est invariante. | 0.6 | Texte : π=πP ; coefficients ≥0 de somme 1
+
+# Exemple corrigé
+Pour la matrice de transition affichée, supposons que l'état initial soit A avec certitude. | 0.6 | Figure : A→A 0,8 ; A→B 0,2 ; B→A 0,3 ; B→B 0,7 ; Texte : π₀=(1;0)
+Après une étape, la distribution est zéro virgule huit, zéro virgule deux. Après deux étapes, la probabilité de A vaut zéro virgule huit fois zéro virgule huit plus zéro virgule deux fois zéro virgule trois, soit zéro virgule sept. | 0.7 | Texte : π₁=(0,8;0,2) ; π₂=(0,70;0,30)
+Pour une distribution invariante x et y, x vaut zéro virgule huit x plus zéro virgule trois y. Donc deux x égale trois y. Avec x plus y égal un, on obtient trois cinquièmes et deux cinquièmes. | 0.7 | Texte : 0,2x=0,3y ; x+y=1 ⇒ π=(0,6;0,4)
+
+# Le piège
+Une distribution invariante n'est pas forcément la limite de n'importe quelle chaîne. La convergence doit être justifiée séparément. | 0.6 | Texte : Invariance ≠ convergence automatique
+
+# À toi
+Un graphe a des sommets de degrés deux, deux, trois et un. Combien possède-t-il d'arêtes ? | 5 | Texte : somme des degrés=2+2+3+1
+
+# La réponse
+La somme vaut huit. Comme chaque arête est comptée deux fois, il y a quatre arêtes. | 0.7 | Texte : 8/2=4
+
+# Conclusion
+Utilise la matrice d'adjacence pour compter et la matrice de transition pour faire évoluer une distribution de probabilités. | 0.8 | Texte : Mⁿ • π₀Pⁿ • π=πP
