@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 5 : Produit scalaire
+Le produit scalaire permet notamment de calculer des angles et des longueurs, et de démontrer une orthogonalité. | 0.6 | Texte : Angles • Longueurs • Orthogonalité
+
+# L'idée
+Le produit scalaire de deux vecteurs est un nombre réel, et non un vecteur. Avec les vecteurs non nuls A B et A C, on peut le calculer grâce à une projection orthogonale. | 0.6 | Figure : A(0 ; 0), B(5 ; 0), C(2 ; 3), H(2 ; 0) projeté de C sur (AB) ; coder l'angle droit en H ; flèches sur les vecteurs
+Si le projeté H est distinct de A, on multiplie A B par A H, avec un signe plus lorsque les vecteurs A B et A H ont même sens et un signe moins sinon. Si H est A, le produit scalaire est nul. | 0.7 | Figure : deux configurations, C(2 ; 3) et C(−2 ; 3), même A(0 ; 0) et B(5 ; 0) ; Texte : AB·AC (vecteurs) = ± AB × AH
+
+# Ce qu'il faut retenir
+Pour deux vecteurs non nuls, le produit scalaire vaut le produit des normes multiplié par le cosinus de leur angle. Avec un vecteur nul, il vaut zéro. | 0.7 | Texte : u⃗ · v⃗ = ‖u⃗‖ × ‖v⃗‖ × cos(u⃗,v⃗)
+Dans une base orthonormée, on multiplie les abscisses entre elles et les ordonnées entre elles, puis on additionne. | 0.6 | Texte : u⃗(x ; y), v⃗(x′ ; y′) ⇒ u⃗ · v⃗ = xx′ + yy′ ; condition : base orthonormée
+Deux vecteurs sont orthogonaux si et seulement si leur produit scalaire est nul. | 0.6 | Figure : deux vecteurs non nuls formant un angle droit ; Texte : u⃗ ⟂ v⃗ ⇔ u⃗ · v⃗ = 0
+Le produit scalaire est symétrique et bilinéaire. Le carré scalaire d'un vecteur est le carré de sa norme. | 0.6 | Texte : u⃗·v⃗ = v⃗·u⃗ ; u⃗·(v⃗+w⃗) = u⃗·v⃗ + u⃗·w⃗ ; (ku⃗)·v⃗ = k(u⃗·v⃗) ; u⃗·u⃗ = ‖u⃗‖²
+Avec les trois longueurs d'un triangle, le produit scalaire des vecteurs A B et A C vaut la moitié de A B au carré plus A C au carré moins B C au carré. | 0.7 | Texte : AB⃗ · AC⃗ = (AB² + AC² − BC²)/2
+Dans une base orthonormée, les coordonnées d'un vecteur s'obtiennent aussi par ses produits scalaires avec les deux vecteurs unitaires de la base. | 0.6 | Texte : u⃗(x ; y) ; x = u⃗·i⃗ ; y = u⃗·j⃗
+
+# Exemple corrigé
+Dans un repère orthonormé, prenons A de coordonnées un, un ; B de coordonnées quatre, deux ; C de coordonnées zéro, quatre. Les droites A B et A C sont-elles perpendiculaires ? | 0.6 | Figure : placer A(1 ; 1), B(4 ; 2), C(0 ; 4) dans un repère à échelles identiques
+Les coordonnées du vecteur A B sont trois et un. Celles du vecteur A C sont moins un et trois. | 0.6 | Texte : AB⃗(4 − 1 ; 2 − 1) = AB⃗(3 ; 1) ; AC⃗(0 − 1 ; 4 − 1) = AC⃗(−1 ; 3)
+Le produit scalaire vaut trois fois moins un, plus un fois trois, soit zéro. Les deux vecteurs sont non nuls et orthogonaux : les droites sont perpendiculaires. | 0.7 | Figure : tracer les droites (AB) et (AC), coder l'angle droit en A ; Texte : AB⃗·AC⃗ = −3 + 3 = 0 ⇒ (AB) ⟂ (AC)
+
+# Le piège
+Ne confonds pas le produit scalaire, qui peut être négatif, avec une longueur, toujours positive ou nulle. Et la formule avec les coordonnées exige une base orthonormée. | 0.7 | Texte : u⃗·v⃗ peut être négatif ; ‖u⃗‖ ≥ 0
+
+# À toi
+A B vaut six, A C vaut quatre, et l'angle B A C mesure soixante degrés. Calcule le produit scalaire des vecteurs A B et A C. | 5 | Figure : triangle exact A(0 ; 0), B(6 ; 0), C(2 ; 2√3), angle 60° en A ; Texte : AB⃗·AC⃗ = ?
+
+# La réponse
+Six fois quatre fois le cosinus de soixante degrés : cela donne douze, puisque ce cosinus vaut un demi. | 0.7 | Texte : AB⃗·AC⃗ = 6 × 4 × cos(60°) = 24 × 1/2 = 12
+
+# Conclusion
+Choisis la formule en fonction des données : projection, angle, coordonnées ou longueurs. | 0.8 | Texte : Quatre méthodes • Un seul produit scalaire
