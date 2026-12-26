@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 5 : Matrices
+Les matrices organisent les coefficients de systèmes et permettent de modéliser plusieurs grandeurs qui évoluent ensemble. | 0.6 | Texte : Opérations • Inverse • Suites
+
+# L'idée
+Une matrice de taille n fois p possède n lignes et p colonnes. Son coefficient a indice i j est situé à la ligne i et à la colonne j. | 0.6 | Figure : matrice 2×3, surligner coefficient (2,3)
+
+# Ce qu'il faut retenir
+Pour additionner deux matrices, elles doivent avoir la même taille. On additionne les coefficients correspondants. Pour multiplier par un réel, on multiplie chacun des coefficients. | 0.6 | Texte : (A+B)ᵢⱼ=aᵢⱼ+bᵢⱼ ; (kA)ᵢⱼ=kaᵢⱼ
+Le produit A B existe si le nombre de colonnes de A est égal au nombre de lignes de B. Chaque coefficient s'obtient en multipliant terme à terme une ligne de A par une colonne de B et en additionnant. | 0.7 | Figure : matrice 2×3 fois matrice 3×2 ; ligne 1 de A et colonne 2 de B surlignées, résultat 2×2
+La matrice identité possède des uns sur la diagonale et des zéros ailleurs. Une matrice carrée A est inversible si son produit avec son inverse, dans les deux ordres, donne l'identité. | 0.7 | Texte : I₂=[[1,0],[0,1]] ; AA⁻¹=A⁻¹A=I
+Pour une matrice carrée de taille deux, de coefficients a, b, c et d, le déterminant vaut a d moins b c. Elle est inversible si et seulement si ce déterminant est non nul. | 0.7 | Texte : A=[[a,b],[c,d]] ; det(A)=ad−bc ; A⁻¹=1/(ad−bc)×[[d,−b],[−c,a]]
+Un système linéaire écrit A X égale B possède une unique solution si A est inversible : X égale A inverse fois B. | 0.6 | Texte : X=A⁻¹B
+Pour une suite de matrices colonnes vérifiant U indice n plus un égale A U indice n, on a U indice n égale A puissance n fois U zéro. Dans le cas affine, si une matrice fixe U existe, on retranche cette matrice. | 0.7 | Texte : Uₙ₊₁=AUₙ+C ; U=AU+C ⇒ Uₙ=Aⁿ(U₀−U)+U ; A⁰=I
+
+# Exemple corrigé
+Résolvons le système deux x plus y égale cinq, et x plus y égale trois. | 0.6 | Texte : A=[[2,1],[1,1]] ; X=[[x],[y]] ; B=[[5],[3]]
+Le déterminant de A vaut deux moins un, soit un. A est inversible. | 0.7 | Texte : A⁻¹=[[1,−1],[−1,2]]
+En multipliant l'inverse par la colonne B, on obtient cinq moins trois, puis moins cinq plus six. | 0.7 | Texte : X=[[5−3],[−5+6]]=[[2],[1]]
+La solution unique est x égal deux et y égal un. | 0.6 | Texte : (x;y)=(2;1)
+
+# Le piège
+L'ordre du produit matriciel compte. En général, A B n'est pas B A, même lorsque les deux produits existent. | 0.6 | Texte : AB≠BA en général
+
+# À toi
+D est la matrice diagonale de coefficients deux et moins trois. Calcule D puissance trois. | 5 | Texte : D=[[2,0],[0,−3]]
+
+# La réponse
+Pour une matrice diagonale, on élève les coefficients diagonaux à la puissance demandée. | 0.7 | Texte : D³=[[8,0],[0,−27]]
+
+# Conclusion
+Vérifie les dimensions, multiplie ligne par colonne et vérifie l'inversibilité avant de résoudre un système. | 0.8 | Texte : Dimensions • Produit • Inverse
