@@ -1,0 +1,36 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 4e • Chapitre 18 : Pensée informatique – variables et conditions
+Aujourd'hui, on va lire et comprendre un programme Scratch comme un vrai programmeur. | 0.6 | Texte : Variables • Conditions • Boucles
+
+# L'idée
+Une variable est une boîte qui a un nom et contient une valeur. Cette valeur peut changer au cours du programme. | 0.6 | Figure : boîte nommée x contenant le nombre 5
+Mettre x à trois remplace le cinq par trois. Mais ajouter trois à x donne huit si x valait cinq au départ. | 0.7 | Figure : deux copies de x = 5, une devient 3, l'autre 8 ; Texte : mettre x à 3 / ajouter 3 à x
+
+# Ce qu'il faut retenir
+Le bloc si, alors, sinon choisit une seule des deux parties selon que la condition est vraie ou fausse. | 0.7 | Figure : organigramme, losange âge < 12, branche vraie vers prix = 5, fausse vers prix = 8
+Le bloc répéter cinq fois exécute cinq fois toutes les instructions situées à l'intérieur de la boucle, dans l'ordre. | 0.6 | Figure : bloc répéter 5 fois numéroté de 1 à 5
+Pour comprendre un programme, le plus simple est de suivre la valeur des variables dans un tableau à chaque instruction ou à chaque tour. | 0.7 | Texte : Instruction → valeurs des variables
+
+# Exemple corrigé
+Voici un programme qui utilise deux variables : n et somme. Au départ, n vaut un et somme vaut zéro. On répète cinq fois : ajouter n à somme, puis ajouter un à n. À la fin, on affiche somme. | 0.7 | Figure : blocs Scratch : quand drapeau cliqué ; mettre n à 1 ; mettre somme à 0 ; répéter 5 fois [ajouter n à somme ; ajouter 1 à n] ; dire somme
+On sait qu'au départ n vaut un et somme zéro. Écrivons nos valeurs initiales. | 0.6 | Figure : tableau Tour ; n avant ; somme après ; n après, ligne initiale séparée : n = 1 ; somme = 0
+Au premier tour, on ajoute un à zéro : somme vaut un. Ensuite n devient deux. | 0.6 | Figure : ligne 1 : 1, 1, 2 ; surligner les deux blocs successivement
+Au deuxième tour, on ajoute deux à somme, qui valait un. Somme vaut trois et n devient trois. | 0.6 | Figure : ligne 2 : 2, 3, 3 ; Texte : 1 + 2 = 3
+Au troisième tour, on obtient six, puis n devient quatre. | 0.6 | Figure : ligne 3 : 3, 6, 4 ; Texte : 3 + 3 = 6
+Au quatrième tour, somme vaut dix, et n devient cinq. Au cinquième, somme vaut quinze, et n devient six. | 0.7 | Figure : lignes 4 : 4, 10, 5 ; 5 : 5, 15, 6 ; Texte : 6 + 4 = 10 ; 10 + 5 = 15
+La boucle a effectué cinq tours. Le programme affiche donc quinze, la somme des entiers de un à cinq. | 0.7 | Texte : 1 + 2 + 3 + 4 + 5 = 15
+
+# Le piège
+Dans une condition, strictement inférieur à douze ne veut pas dire inférieur ou égal à douze. Si l'âge est exactement douze, le test âge inférieur à douze est faux. | 0.7 | Figure : bloc si âge < 12 alors mettre prix à 5 sinon mettre prix à 8 ; surligner sinon ; Texte : 12 < 12 : faux ; prix = 8 €
+Dans Scratch, la multiplication s'écrit avec une étoile et la division avec une barre oblique. | 0.6 | Texte : × → * ; ÷ → /
+
+# À toi
+Voici trois instructions : mettre a à quatre, mettre b à a plus trois, mettre a à b fois deux. Que valent a et b à la fin ? | 5 | Figure : blocs Scratch dans cet ordre ; Texte : a = ? ; b = ?
+
+# La réponse
+La première instruction donne a égal à quatre. La deuxième donne b égal à quatre plus trois, soit sept. | 0.6 | Texte : a = 4 ; b = a + 3 = 4 + 3 = 7
+La dernière met a à b fois deux, soit sept fois deux, donc quatorze. Elle ne modifie pas b. | 0.6 | Texte : a = 7 × 2 = 14 ; b = 7
+À la fin du programme, a vaut quatorze et b vaut sept. | 0.7 | Figure : deux boîtes a = 14 et b = 7
+
+# Conclusion
+Lis les instructions dans l'ordre, surveille les changements de variables et vérifie exactement la condition. Un tableau t'évite beaucoup d'erreurs ! | 0.8 | Texte : Lire → Exécuter → Vérifier
