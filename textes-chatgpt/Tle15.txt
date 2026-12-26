@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 15 : Sommes de variables aléatoires
+On peut calculer l'espérance et la variance de sommes sans construire toute leur loi de probabilité. | 0.6 | Texte : Espérance • Variance • Échantillon
+
+# L'idée
+Deux variables définies sur un même univers s'additionnent issue par issue. On peut aussi multiplier chaque valeur d'une variable par un réel. | 0.6 | Texte : (X+Y)(ω)=X(ω)+Y(ω)
+
+# Ce qu'il faut retenir
+L'espérance est linéaire : l'espérance de la somme est la somme des espérances, même si les variables ne sont pas indépendantes. Un facteur réel se conserve devant l'espérance. | 0.7 | Texte : E(X+Y)=E(X)+E(Y) ; E(aX+b)=aE(X)+b
+Deux variables sont indépendantes si, pour chaque couple de valeurs, la probabilité de leur réalisation conjointe est le produit des probabilités correspondantes. | 0.6 | Texte : P(X=x,Y=y)=P(X=x)P(Y=y)
+La variance de a X plus b vaut a au carré fois la variance de X. Pour deux variables indépendantes, les variances s'additionnent. Les écarts types, eux, ne s'additionnent pas en général. | 0.7 | Texte : V(aX+b)=a²V(X) ; X,Y indépendantes ⇒ V(X+Y)=V(X)+V(Y)
+Une variable binomiale est une somme de n variables de Bernoulli indépendantes de paramètre p. Son espérance vaut n p et sa variance n p fois un moins p. | 0.7 | Texte : X∼B(n;p) ; E(X)=np ; V(X)=np(1−p)
+Un échantillon de taille n est constitué de variables indépendantes de même loi. Pour la somme, l'espérance et la variance sont multipliées par n. Pour la moyenne, l'espérance est inchangée et la variance est divisée par n. | 0.7 | Texte : Sₙ=ΣXᵢ ; Mₙ=Sₙ/n ; E(Sₙ)=nμ ; V(Sₙ)=nV ; E(Mₙ)=μ ; V(Mₙ)=V/n ; σ(Mₙ)=σ/√n
+Dans une marche aléatoire avec n pas de longueur un, si X compte les pas en avant, la position finale depuis zéro est deux X moins n. | 0.6 | Figure : axe et pas +1 ou −1 ; Texte : X−(n−X)=2X−n
+
+# Exemple corrigé
+Une variable X a pour espérance dix et pour variance seize. On considère un échantillon indépendant de taille vingt-cinq de sa loi. | 0.6 | Texte : μ=10 ; V=16 ; n=25
+L'espérance de la somme vaut vingt-cinq fois dix, soit deux cent cinquante. Sa variance vaut vingt-cinq fois seize, soit quatre cents. | 0.7 | Texte : E(S₂₅)=250 ; V(S₂₅)=400
+L'espérance de la moyenne reste dix. Sa variance vaut seize sur vingt-cinq, et son écart type vaut quatre sur cinq, soit zéro virgule huit. | 0.7 | Texte : E(M₂₅)=10 ; V(M₂₅)=16/25 ; σ(M₂₅)=0,8
+
+# Le piège
+Pour la variance d'une somme, l'indépendance est une condition suffisante d'additivité. Elle n'est pas nécessaire pour additionner les espérances. | 0.6 | Texte : Espérance : toujours ; variance : si indépendance
+
+# À toi
+La variance de X vaut neuf. Calcule la variance et l'écart type de moins deux X plus cinq. | 5 | Texte : V(X)=9 ; Y=−2X+5
+
+# La réponse
+La variance est multipliée par quatre, soit trente-six. L'écart type est la racine carrée de trente-six, soit six. | 0.7 | Texte : V(Y)=4×9=36 ; σ(Y)=6
+
+# Conclusion
+Distingue bien espérance, variance et écart type. Pour les échantillons, la moyenne devient moins dispersée quand n augmente. | 0.8 | Texte : E(Mₙ)=μ ; σ(Mₙ)=σ/√n
