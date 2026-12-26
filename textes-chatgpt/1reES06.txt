@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re sans spécialité • Chapitre 6 : Suites géométriques
+Une évolution répétée au même taux se modélise par une suite géométrique. | 0.6 | Texte : Coefficient multiplicateur constant
+
+# L'idée
+Dans ce chapitre, les termes et la raison sont strictement positifs. Une suite géométrique s'obtient en multipliant chaque terme par le même nombre q, appelé raison. | 0.7 | Figure : 100 → 120 → 144 → 172,8, flèches ×1,2 ; Texte : u(n+1)=q×u(n)
+
+# Ce qu'il faut retenir
+Si la suite commence au rang zéro, u de n vaut u de zéro multiplié par q puissance n. Si le premier terme est au rang un, l'exposant est n moins un. | 0.7 | Texte : u(n)=u(0)qⁿ ; u(n)=u(1)qⁿ⁻¹
+Pour reconnaître une suite géométrique à termes positifs, on vérifie que les quotients entre deux termes consécutifs sont égaux. | 0.6 | Texte : u(n+1)/u(n)=q
+Augmenter de t pour cent, c'est multiplier par un plus t sur cent. Diminuer de t pour cent, c'est multiplier par un moins t sur cent. | 0.7 | Texte : hausse : q=1+t/100 ; baisse : q=1−t/100
+Avec un premier terme strictement positif, si q est supérieur à un, la suite est strictement croissante. Si q est compris strictement entre zéro et un, elle est strictement décroissante. Si q vaut un, elle est constante. | 0.7 | Figure : points isolés u(n)=2×1,5ⁿ et v(n)=10×0,7ⁿ, n de 0 à 5
+Une quantité qui double dix fois est multipliée par mille vingt-quatre, soit environ mille. | 0.6 | Texte : 2¹⁰=1024≈10³
+
+# Exemple corrigé
+Un appareil vaut mille euros au départ. Sa valeur diminue de vingt pour cent chaque année, selon ce modèle. | 0.6 | Texte : u(0)=1000 € ; taux −20 %
+Le coefficient multiplicateur vaut un moins vingt sur cent, soit zéro virgule huit. La suite est géométrique et décroissante. | 0.6 | Texte : q=0,8 ; u(n)=1000×0,8ⁿ
+Après trois ans, sa valeur est de mille fois zéro virgule huit au cube, soit cinq cent douze euros. Après quatre ans, elle vaut quatre cent neuf euros soixante. | 0.7 | Texte : u(3)=512 ; u(4)=409,60
+La valeur passe donc sous cinq cents euros pour la première fois au bout de quatre ans. Une boucle permet aussi de trouver ce seuil. | 0.7 | Texte : code Python sur 5 lignes indentées : u=1000 ; n=0 ; while u>=500: ;     u=0.8*u ;     n=n+1 ; print(n) → 4
+
+# Le piège
+Une baisse de vingt pour cent suivie d'une autre baisse de vingt pour cent ne donne pas une baisse de quarante pour cent. On multiplie les coefficients. | 0.6 | Texte : 0,8×0,8=0,64 : baisse totale 36 %
+
+# À toi
+Une population de deux mille habitants augmente de cinq pour cent par an. Donne le modèle puis la population estimée au bout de deux ans. | 5 | Texte : u(0)=2000 ; +5 % par an
+
+# La réponse
+La raison vaut un virgule zéro cinq. Deux mille fois un virgule zéro cinq au carré donne deux mille deux cent cinq. | 0.7 | Texte : u(n)=2000×1,05ⁿ ; u(2)=2205
+
+# Conclusion
+Une quantité ajoutée constante correspond à une suite arithmétique. Un coefficient multiplicateur constant correspond à une suite géométrique. | 0.8 | Texte : Ajouter r • Multiplier q
