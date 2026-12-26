@@ -1,0 +1,36 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 4e • Chapitre 12 : Équations (1)
+Aujourd'hui, tu vas apprendre à résoudre une équation en gardant les deux membres en équilibre. | 0.6 | Texte : Résoudre une équation
+# L'idée
+Imagine une balance en équilibre : à gauche, trois masses identiques et deux grammes, à droite, onze grammes. | 0.7 | Figure : balance horizontale ; plateau gauche, trois blocs identiques x et un poids 2 g ; plateau droit, poids 11 g.
+Appelons x la masse inconnue, exprimée en grammes. La balance traduit une égalité : trois x plus deux égale onze. | 0.6 | Texte : 3x + 2 = 11
+Une équation est une égalité qui contient une inconnue. Une solution est une valeur de cette inconnue qui rend l'égalité vraie. | 0.7 | Texte : Équation = égalité avec une inconnue ; solution = valeur qui rend l'égalité vraie.
+Essayons trois : trois fois trois plus deux donne onze. Trois est donc solution. | 0.6 | Texte : 3 × 3 + 2 = 11 ; x = 3 est solution.
+Essayons quatre : trois fois quatre plus deux donne quatorze, et pas onze. Quatre n'est pas solution. | 0.6 | Texte : 3 × 4 + 2 = 14 ≠ 11
+# Ce qu'il faut retenir
+Une égalité reste vraie si on ajoute ou si on soustrait le même nombre à ses deux membres. | 0.7 | Figure : retirer 2 g de chaque plateau ; conserver la balance horizontale. Texte : même opération des deux côtés.
+On peut également multiplier ou diviser les deux membres par un même nombre non nul. | 0.7 | Texte : Multiplier ou diviser les deux membres par un même nombre non nul.
+Pour résoudre une équation du type a x plus b égale c, avec a non nul, commence par isoler le terme qui contient x. | 0.7 | Texte : ax + b = c ; a ≠ 0 ; étape 1 : isoler ax.
+Puis divise les deux membres par le coefficient de x, et vérifie ta solution dans l'équation de départ. | 0.6 | Texte : Étape 2 : diviser par a ; étape 3 : vérifier.
+# Exemple corrigé
+Dans le cours, Inès achète trois cahiers identiques et un stylo à deux euros. Elle paie onze euros. Quel est le prix d'un cahier ? | 0.7 | Figure : trois cahiers identiques, stylo étiqueté 2 €, accolade « Total : 11 € ».
+Soit x le prix d'un cahier, en euros. | 0.6 | Texte : x : prix d'un cahier en euros.
+On sait que trois cahiers coûtent trois x euros et que le stylo coûte deux euros. On traduit le total par l'équation trois x plus deux égale onze. | 0.7 | Texte : 3x + 2 = 11
+Pour isoler trois x, je soustrais deux aux deux membres. | 0.6 | Texte : 3x + 2 − 2 = 11 − 2
+J'obtiens trois x égale neuf. Je divise ensuite les deux membres par trois. | 0.6 | Texte : 3x = 9 ; sur la ligne suivante, 3x/3 = 9/3 (fractions verticales).
+La solution de l'équation est x égale trois. | 0.6 | Texte : x = 3
+Je vérifie : trois fois trois plus deux égale bien onze. | 0.5 | Texte : Vérification : 3 × 3 + 2 = 11
+Un cahier coûte donc trois euros. | 0.7 | Texte : Un cahier coûte 3 €.
+# Le piège
+Attention, si le coefficient de x est négatif, il ne disparaît pas au moment de la division. | 0.6 | Texte : −3x = 12
+On divise les deux membres par moins trois, et non par trois. | 0.6 | Texte : (−3x)/(−3) = 12/(−3) (fractions verticales).
+Douze divisé par moins trois égale moins quatre. | 0.6 | Texte : x = −4
+Vérifie : moins trois fois moins quatre donne bien douze. | 0.6 | Texte : (−3) × (−4) = 12
+# À toi
+À toi de jouer : résous cinq x moins quatre égale vingt et un. | 5 | Texte : 5x − 4 = 21
+# La réponse
+J'ajoute quatre aux deux membres, ce qui donne cinq x égale vingt-cinq. | 0.6 | Texte : 5x − 4 + 4 = 21 + 4 ; 5x = 25
+Je divise les deux membres par cinq : j'obtiens x égale cinq. | 0.6 | Texte : 5x/5 = 25/5 ; x = 5
+Je vérifie : cinq fois cinq moins quatre égale vingt et un. Cinq est la solution. | 0.7 | Texte : 5 × 5 − 4 = 21 ; solution : 5.
+# Conclusion
+Retiens : la même opération des deux côtés, on isole l'inconnue et on vérifie. À bientôt ! | 0.8 | Texte : Même opération • Isoler x • Vérifier
