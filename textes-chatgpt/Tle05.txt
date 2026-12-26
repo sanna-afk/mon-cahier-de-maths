@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 5 : Vecteurs, droites et plans de l'espace
+Dans l'espace, les vecteurs permettent de décrire les droites, les plans et leurs positions relatives. | 0.6 | Figure : cube ABCDEFGH, ABCD face inférieure, EFGH face supérieure, arêtes correspondantes verticales
+
+# L'idée
+Comme dans le plan, on peut additionner des vecteurs et les multiplier par des réels. Une combinaison linéaire de vecteurs est une somme de multiples de ces vecteurs. | 0.6 | Texte : a·u⃗+b·v⃗+c·w⃗
+
+# Ce qu'il faut retenir
+La droite passant par A, de vecteur directeur non nul u, est l'ensemble des points M tels que le vecteur A M soit égal à t fois le vecteur u, avec t réel. | 0.7 | Figure : droite, A, plusieurs points M, vecteur directeur ; Texte : AM⃗=t u⃗
+Pour un plan passant par A, il faut deux vecteurs directeurs non colinéaires u et v. Le vecteur A M est alors une combinaison linéaire de ces deux vecteurs. | 0.7 | Figure : plan matérialisé par un parallélogramme, u et v non colinéaires depuis A ; Texte : AM⃗=a u⃗+b v⃗
+Deux droites sont parallèles si leurs vecteurs directeurs sont colinéaires. Elles peuvent aussi être sécantes ou non coplanaires. Deux plans non parallèles sont sécants selon une droite. | 0.7 | Figure : trois configurations de droites dans un cube ; deux plans sécants
+Trois vecteurs sont coplanaires si l'un peut s'écrire comme combinaison linéaire des deux autres. Si trois vecteurs ne sont pas coplanaires, ils forment une base de l'espace. Chaque vecteur possède alors trois coordonnées dans cette base. | 0.7 | Texte : w⃗=a u⃗+b v⃗ si u⃗,v⃗ non colinéaires ; repère (O;i⃗,j⃗,k⃗)
+Pour obtenir les coordonnées du vecteur A B, on soustrait celles de A à celles de B. Pour le milieu du segment, on calcule les moyennes des coordonnées correspondantes. | 0.6 | Texte : AB⃗=(x_B−x_A;y_B−y_A;z_B−z_A) ; I=((x_A+x_B)/2;(y_A+y_B)/2;(z_A+z_B)/2)
+
+# Exemple corrigé
+Étudions la coplanarité des vecteurs u de coordonnées un, deux, zéro, v de coordonnées zéro, un, un, et w de coordonnées trois, huit, deux. | 0.6 | Texte : u⃗=(1;2;0), v⃗=(0;1;1), w⃗=(3;8;2)
+Les deux premiers ne sont pas colinéaires. Cherchons deux réels a et b tels que w soit égal à a fois u plus b fois v. | 0.6 | Texte : a u⃗+b v⃗=(a;2a+b;b)
+La première coordonnée impose a égal trois, la troisième impose b égal deux. Vérifions la deuxième : deux fois trois plus deux vaut bien huit. | 0.7 | Texte : a=3 ; b=2 ; 2×3+2=8
+La combinaison existe : les trois vecteurs sont coplanaires. | 0.6 | Texte : w⃗=3u⃗+2v⃗
+
+# Le piège
+Dans l'espace, deux droites non parallèles ne sont pas forcément sécantes. Elles peuvent ne pas être dans un même plan. | 0.7 | Figure : cube standard, droites (AB) et (CG) non coplanaires
+
+# À toi
+A a pour coordonnées un, moins deux, trois et B quatre, zéro, un. Calcule les coordonnées du vecteur A B. | 5 | Texte : A(1;−2;3), B(4;0;1)
+
+# La réponse
+Quatre moins un vaut trois ; zéro moins moins deux vaut deux ; un moins trois vaut moins deux. | 0.7 | Texte : AB⃗=(3;2;−2)
+
+# Conclusion
+Utilise la colinéarité pour les droites, les combinaisons linéaires pour les plans, et les trois coordonnées dans une base de l'espace. | 0.8 | Texte : Droite • Plan • Base
