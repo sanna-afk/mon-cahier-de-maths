@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 12 : Primitives et équations différentielles
+Chercher une primitive revient à retrouver une fonction à partir de sa dérivée. | 0.6 | Texte : F′=f
+
+# L'idée
+Une primitive de f sur un intervalle I est une fonction F dérivable sur cet intervalle telle que F prime égale f. Toute fonction continue sur un intervalle possède des primitives. | 0.6 | Texte : F′=f sur I
+Deux primitives d'une même fonction sur un intervalle diffèrent d'une constante. Si on impose une valeur en un point, il existe une unique primitive correspondante. | 0.7 | Texte : F(x)+C ; C∈ℝ
+
+# Ce qu'il faut retenir
+Une primitive de x puissance n, avec n entier différent de moins un, est x puissance n plus un, divisé par n plus un, sur un intervalle adapté. Une primitive de un sur x, pour x strictement positif, est le logarithme de x. | 0.7 | Texte : xⁿ → xⁿ⁺¹/(n+1), n≠−1 ; x≠0 si n<0 ; 1/x → ln(x), x>0
+Une primitive de l'exponentielle est elle-même. Une primitive du cosinus est le sinus, et une primitive du sinus est l'opposé du cosinus. | 0.6 | Texte : eˣ → eˣ ; cos x → sin x ; sin x → −cos x
+Avec une composée, reconnais le facteur dérivé à l'intérieur. Par exemple, u prime fois exponentielle de u a pour primitive exponentielle de u. | 0.7 | Texte : u′eᵘ → eᵘ ; u′/u → ln(u), u>0 ; u′uⁿ → uⁿ⁺¹/(n+1)
+Pour résoudre y prime égale a y, les solutions sont les fonctions C fois exponentielle de a x, où C est un réel. | 0.7 | Texte : y′=ay ⇒ y(x)=Ceᵃˣ
+Si l'équation devient y prime égale a y plus b, avec a non nul, la solution constante particulière vaut moins b sur a. Les solutions sont C fois exponentielle de a x moins b sur a. | 0.7 | Texte : y′=ay+b ; a≠0 ; y(x)=Ceᵃˣ−b/a
+
+# Exemple corrigé
+Résolvons y prime égale moins trois y plus douze avec la condition initiale y de zéro égale deux. | 0.6 | Texte : y′=−3y+12 ; y(0)=2
+La solution constante particulière vaut moins douze sur moins trois, soit quatre. Toutes les solutions s'écrivent C fois exponentielle de moins trois x plus quatre. | 0.7 | Texte : y(x)=Ce⁻³ˣ+4
+En zéro, l'exponentielle vaut un, donc C plus quatre vaut deux : C vaut moins deux. | 0.6 | Texte : C=−2 ; y(x)=4−2e⁻³ˣ
+Vérifions : sa dérivée vaut six fois exponentielle de moins trois x. Le membre moins trois y plus douze donne le même résultat. | 0.7 | Texte : y′=6e⁻³ˣ ; −3(4−2e⁻³ˣ)+12=6e⁻³ˣ
+
+# Le piège
+N'oublie pas la constante arbitraire lorsque toutes les primitives ou toutes les solutions sont demandées. | 0.6 | Texte : Une primitive ≠ toutes les primitives
+
+# À toi
+Trouve la primitive de quatre x au cube plus deux qui vaut cinq en zéro. | 5 | Texte : f(x)=4x³+2 ; F(0)=5
+
+# La réponse
+Une primitive est x puissance quatre plus deux x. On ajoute la constante cinq pour respecter la condition. | 0.7 | Texte : F(x)=x⁴+2x+5 ; F′(x)=4x³+2
+
+# Conclusion
+Reconnais une formule de dérivation à l'envers, puis utilise la condition initiale pour déterminer la constante. | 0.8 | Texte : Primitive • Solution générale • Condition initiale
