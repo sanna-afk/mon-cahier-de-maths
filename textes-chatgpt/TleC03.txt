@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 3 : Statistique à deux variables
+Les moindres carrés permettent d'ajuster une droite à un nuage de points et de quantifier le lien affine. | 0.6 | Texte : Covariance • Régression • Corrélation
+
+# L'idée
+On observe deux caractères quantitatifs x et y sur n individus. Le point moyen G a pour coordonnées les moyennes des deux séries. | 0.7 | Figure : nuage de points ; Texte : G(mₓ;mᵧ)
+
+# Ce qu'il faut retenir
+La covariance de x et y est la moyenne des produits des écarts aux moyennes correspondantes. La variance de x est la moyenne des carrés de ses écarts à sa moyenne. | 0.7 | Texte : cov(x;y)=(1/n)Σ(xᵢ−mₓ)(yᵢ−mᵧ) ; V(x)=(1/n)Σ(xᵢ−mₓ)²
+Si la variance de x est non nulle, la droite des moindres carrés de y en x minimise la somme des carrés des écarts verticaux. Elle passe par le point moyen. | 0.7 | Figure : droite ajustée, segments verticaux vers chaque point ; Texte : y=ax+b ; a=cov(x;y)/V(x) ; b=mᵧ−amₓ
+Le coefficient de corrélation linéaire est la covariance divisée par le produit des écarts types, lorsque ces derniers sont non nuls. Il est compris entre moins un et un. | 0.7 | Texte : r=cov(x;y)/(σₓσᵧ) ; −1≤r≤1 ; σₓ=√V(x)
+Lorsque sa valeur absolue est proche de un, le lien affine est fort. Si elle est proche de zéro, le lien affine est faible, mais un autre type de relation peut exister. | 0.6 | Figure : nuage aligné ascendant, descendant, puis nuage en U
+Si les points suivent plutôt une courbe, un changement de variable, comme z égale un sur x, peut donner un nuage presque aligné. On ajuste la nouvelle variable, puis on revient à la variable initiale. | 0.7 | Figure : y=12/x pour x=1,2,3,4,6 ; puis y=12z avec z=1/x
+
+# Exemple corrigé
+Considérons les points de coordonnées un, trois ; deux, cinq ; trois, sept. | 0.6 | Figure : points (1;3),(2;5),(3;7) ; Texte : G(2;5)
+La covariance vaut deux plus zéro plus deux, divisé par trois, soit quatre tiers. La variance de x vaut un plus zéro plus un, divisé par trois, soit deux tiers. | 0.7 | Texte : cov=((-1)(-2)+0+1×2)/3=4/3 ; V(x)=2/3
+Le coefficient directeur vaut quatre tiers divisé par deux tiers, soit deux. L'ordonnée à l'origine vaut cinq moins deux fois deux, soit un. | 0.7 | Texte : a=2 ; b=1 ; y=2x+1
+Les points sont exactement alignés et le coefficient de corrélation vaut un. | 0.6 | Figure : droite y=2x+1 et trois points ; Texte : r=1
+
+# Le piège
+Une forte corrélation ne prouve pas une causalité. Observe toujours la forme du nuage et sois prudent lorsque tu extrapoles. | 0.6 | Texte : Corrélation ≠ causalité
+
+# À toi
+La covariance vaut moins six, les écarts types valent deux et trois. Quel est le coefficient de corrélation ? | 5 | Texte : cov=−6 ; σₓ=2 ; σᵧ=3
+
+# La réponse
+Moins six divisé par deux fois trois vaut moins un. Les points sont exactement alignés sur une droite décroissante. | 0.7 | Texte : r=−6/(2×3)=−1
+
+# Conclusion
+Calcule les moyennes, la covariance et la variance, puis interprète le modèle avec le nuage de points. | 0.8 | Texte : G • a • b • r
