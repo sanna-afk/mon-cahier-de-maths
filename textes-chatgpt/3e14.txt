@@ -1,0 +1,37 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 3e • Chapitre 14 : Probabilités
+Aujourd'hui, on apprend à calculer des probabilités, même quand l'expérience se déroule en deux étapes. | 0.6 | Figure : deux pièces équilibrées, un dé ; Texte : Une ou deux épreuves
+
+# L'idée
+Une expérience aléatoire est une expérience dont on connaît les résultats possibles, mais dont on ne peut pas prévoir le résultat à l'avance. | 0.6 | Figure : dé équilibré à 6 faces ; Texte : Issues : 1, 2, 3, 4, 5, 6
+Chaque résultat possible est une issue. Un événement regroupe des issues. Obtenir un nombre pair, par exemple, regroupe deux, quatre et six. | 0.7 | Figure : six faces numérotées, 2, 4 et 6 surlignées ; Texte : A = « obtenir un nombre pair »
+
+# Ce qu'il faut retenir
+Lorsque toutes les issues ont la même probabilité, elles sont équiprobables. La probabilité d'un événement est alors le nombre d'issues favorables divisé par le nombre total d'issues. | 0.6 | Texte : Équiprobabilité : P(A) = nombre d'issues favorables / nombre total d'issues
+Une probabilité est comprise entre zéro et un. Zéro signifie impossible ; un signifie certain. | 0.6 | Figure : axe de 0 à 1 ; Texte : 0 = impossible ; 1 = certain
+L'événement contraire de A se réalise exactement quand A ne se réalise pas. Sa probabilité est un moins la probabilité de A. | 0.7 | Figure : partage des six issues du dé en A = {2,4,6} et non A = {1,3,5} ; Texte : P(non A) = 1 − P(A)
+
+# Exemple corrigé
+On lance deux fois une pièce équilibrée, de façon indépendante. Quelle est la probabilité d'obtenir au moins une fois pile ? | 0.7 | Figure : pièce P = pile, F = face ; Texte : A = « au moins un pile »
+On sait que la pièce est équilibrée : à chaque lancer, pile et face ont chacun une probabilité d'un demi. | 0.6 | Figure : première séparation de l'arbre en P et F, branches notées 1/2
+Au deuxième lancer, chacune des deux branches se sépare encore en pile et face, avec les mêmes probabilités. | 0.6 | Figure : arbre complet, chaque branche notée 1/2, feuilles PP, PF, FP, FF
+Les quatre résultats ordonnés sont équiprobables : chaque chemin a pour probabilité un demi fois un demi, soit un quart. | 0.7 | Figure : afficher 1/4 à chacune des quatre feuilles ; Texte : (1/2) × (1/2) = 1/4
+Les issues favorables à A sont pile-pile, pile-face et face-pile. Il y en a trois sur quatre. | 0.6 | Figure : surligner PP, PF, FP ; Texte : 3 issues favorables sur 4
+D'après la formule en situation d'équiprobabilité, P de A vaut trois quarts, soit soixante-quinze pour cent. | 0.6 | Texte : P(A) = 3/4 = 0,75 = 75 %
+La probabilité d'obtenir au moins un pile est donc de trois quarts. | 0.7 | Texte : P(A) = 3/4
+On pouvait aussi utiliser le contraire : aucun pile, c'est face-face. Sa probabilité vaut un quart, donc un moins un quart donne trois quarts. | 0.7 | Figure : surligner FF dans une autre couleur ; Texte : P(A) = 1 − P(FF) = 1 − 1/4 = 3/4
+
+# Le piège
+Attention, dans une expérience avec deux dés, toutes les sommes ne sont pas équiprobables ! Sept peut s'obtenir de six façons, mais douze d'une seule façon. | 0.7 | Figure : tableau 6 × 6 des sommes des dés 1 à 6, six cases de somme 7 et case (6,6) de somme 12 surlignées différemment ; Texte : 36 couples équiprobables, pas 11 sommes équiprobables
+La fréquence est ce qu'on observe réellement. Quand on répète indépendamment une expérience un très grand nombre de fois, elle tend à se rapprocher de la probabilité, sans être forcément égale. | 0.7 | Texte : 171 six sur 1000 : f = 0,171 ; P(6) = 1/6 ≈ 0,167
+
+# À toi
+On lance indépendamment deux dés équilibrés à six faces. Calcule la probabilité que leur somme soit égale à neuf. | 5 | Figure : tableau des 36 couples, sommes affichées sans surlignage ; Texte : B = « somme = 9 »
+
+# La réponse
+On sait que les dés sont équilibrés et les lancers indépendants. Les trente-six couples de résultats sont équiprobables. | 0.6 | Texte : 6 × 6 = 36 issues
+Pour obtenir neuf, on a trois et six, quatre et cinq, cinq et quatre, six et trois. Quatre issues favorables. | 0.6 | Figure : surligner les cases (3,6), (4,5), (5,4), (6,3)
+D'après la formule, P de B vaut quatre sur trente-six, soit un neuvième. La probabilité d'obtenir une somme égale à neuf est donc un neuvième. | 0.7 | Texte : P(B) = 4/36 = 1/9
+
+# Conclusion
+Avant de compter, vérifie l'équiprobabilité. Utilise un arbre ou un tableau pour ne rien oublier, et pense à l'événement contraire ! | 0.8 | Texte : Issues • Équiprobabilité • Arbre • Contraire
