@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 3 : Combinatoire et dénombrement
+Comment compter les possibilités sans les écrire une par une ? Tout dépend de l'ordre et de la possibilité de répéter un choix. | 0.6 | Texte : Ordre ? Répétitions ?
+
+# L'idée
+Le cardinal d'un ensemble fini est son nombre d'éléments. Pour des cas disjoints, on additionne les cardinaux. Pour des choix successifs indépendants au sens du dénombrement, on multiplie les nombres de possibilités. | 0.6 | Texte : A∩B=∅ ⇒ Card(A∪B)=Card(A)+Card(B) ; Card(A×B)=Card(A)×Card(B)
+
+# Ce qu'il faut retenir
+Dans un ensemble de n éléments, une liste ordonnée de k éléments avec répétitions possibles est un k-uplet. Il y en a n puissance k. | 0.6 | Figure : 3 cases, 4 choix à chaque case ; Texte : nᵏ
+Si l'ordre compte mais que les éléments sont tous distincts, c'est un arrangement. Il y en a n fois n moins un, et ainsi de suite jusqu'à n moins k plus un, pour k compris entre un et n. | 0.7 | Texte : n!/(n−k)! ; k facteurs
+Une permutation range tous les n éléments distincts. Il y en a factorielle n, le produit des entiers de un à n. Par convention, factorielle zéro vaut un. | 0.6 | Texte : n!=n×(n−1)×…×1 ; 0!=1
+Lorsque l'ordre ne compte pas, choisir k éléments distincts parmi n revient à choisir une combinaison. On divise le nombre d'arrangements par factorielle k. | 0.7 | Texte : C(n,k)=n!/[k!(n−k)!] ; afficher notation binomiale verticale « k parmi n » ; 0≤k≤n
+Dans le triangle de Pascal, chaque ligne commence et finit par un. Les nombres intérieurs s'obtiennent en additionnant les deux nombres correspondants de la ligne précédente. | 0.7 | Figure : lignes 0 à 5 du triangle ; Texte : C(n,k)=C(n−1,k−1)+C(n−1,k)
+Un ensemble à n éléments possède deux puissance n parties, y compris l'ensemble vide. Pour chaque élément, on décide s'il appartient à la partie ou non. | 0.6 | Texte : Σ de k=0 à n de C(n,k)=2ⁿ
+
+# Exemple corrigé
+Dix élèves se présentent pour trois places. Si les trois rôles sont différents, président, secrétaire et trésorier, l'ordre compte. On a dix choix, puis neuf, puis huit. | 0.7 | Figure : trois cases de rôles, 10 → 9 → 8 ; Texte : 10×9×8=720
+Si on forme un groupe de trois élèves sans rôles particuliers, chaque groupe a été compté factorielle trois fois, soit six fois. On divise donc sept cent vingt par six. | 0.7 | Texte : C(10,3)=10×9×8/(3×2×1)=120
+Il y a cent vingt groupes possibles. | 0.6 | Texte : 720 arrangements ; 120 combinaisons
+
+# Le piège
+Une combinaison n'est pas une liste ordonnée. Les groupes A B C et C B A désignent la même partie, mais deux arrangements différents. | 0.6 | Figure : mêmes trois cartes dans deux ordres ; Texte : même combinaison, arrangements différents
+
+# À toi
+Combien de codes de quatre chiffres peut-on former, si les répétitions sont autorisées et que zéro peut être le premier chiffre ? | 5 | Texte : 4 cases ; 10 chiffres possibles par case
+
+# La réponse
+Chaque case offre dix choix. Il y a donc dix puissance quatre codes, soit dix mille. | 0.7 | Texte : 10×10×10×10=10 000
+
+# Conclusion
+Ordre et répétitions décident de la formule. Choisis ensuite entre k-uplet, arrangement, permutation et combinaison. | 0.8 | Texte : nᵏ • n!/(n−k)! • n! • C(n,k)
