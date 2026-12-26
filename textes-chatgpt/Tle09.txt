@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 9 : Logarithme népérien
+Le logarithme permet notamment de retrouver un exposant et de résoudre des équations exponentielles. | 0.6 | Texte : ln et exp : fonctions réciproques
+
+# L'idée
+Pour tout réel a strictement positif, l'équation exponentielle de x égale a possède une solution unique, appelée logarithme népérien de a. On la note l n de a. | 0.7 | Texte : a>0 ; eˣ=a ⇔ x=ln(a)
+La fonction logarithme est définie sur l'intervalle des réels strictement positifs. Ses courbes et celle de l'exponentielle sont symétriques par rapport à la droite y égale x dans un repère orthonormé. | 0.7 | Figure : y=exp(x), y=ln(x), y=x, échelles identiques ; marquer (0;1), (1;0)
+
+# Ce qu'il faut retenir
+Le logarithme de un vaut zéro, celui de e vaut un. Le logarithme d'une exponentielle de x vaut x pour tout réel x. | 0.6 | Texte : ln(1)=0 ; ln(e)=1 ; ln(eˣ)=x ; e^(ln(a))=a si a>0
+Le logarithme d'un produit de deux réels strictement positifs est la somme de leurs logarithmes. Pour un quotient, c'est leur différence. Pour une puissance entière, on multiplie le logarithme par l'exposant. | 0.7 | Texte : ln(ab)=ln(a)+ln(b) ; ln(a/b)=ln(a)−ln(b) ; ln(aⁿ)=n ln(a) ; ln(√a)=ln(a)/2
+La dérivée du logarithme vaut un sur x. Pour une fonction u dérivable et strictement positive, la dérivée de l n de u est u prime sur u. | 0.6 | Texte : ln′(x)=1/x, x>0 ; (ln(u))′=u′/u
+Le logarithme est strictement croissant et concave. Sa limite en zéro par valeurs positives est moins l'infini ; sa limite en plus l'infini est plus l'infini. | 0.7 | Figure : courbe exacte ln(x), asymptote x=0, tableau de variations ; Texte : ln″(x)=−1/x²<0
+Pour tout entier n strictement positif, les puissances de x l'emportent sur le logarithme : le quotient de l n de x par x puissance n tend vers zéro à l'infini ; x puissance n fois l n de x tend vers zéro en zéro par valeurs positives. | 0.7 | Texte : lim en +∞ ln(x)/xⁿ=0 ; lim en 0⁺ xⁿln(x)=0
+
+# Exemple corrigé
+Résolvons l'équation l n de x plus deux égale trois. Elle n'est définie que lorsque x plus deux est strictement positif. | 0.6 | Texte : ln(x+2)=3 ; x>−2
+On applique l'exponentielle aux deux membres. On obtient x plus deux égale exponentielle de trois, puis x égale exponentielle de trois moins deux. | 0.7 | Texte : x+2=e³ ⇔ x=e³−2
+Cette valeur appartient bien au domaine. Il s'agit de l'unique solution. | 0.6 | Texte : S={e³−2}
+
+# Le piège
+Le logarithme d'une somme n'est pas la somme des logarithmes. Et l n de zéro n'existe pas. | 0.6 | Texte : ln(a+b)≠ln(a)+ln(b) en général ; argument >0
+
+# À toi
+Dérive l n de x au carré plus un, sur l'ensemble des réels. | 5 | Texte : f(x)=ln(x²+1)
+
+# La réponse
+L'argument est strictement positif. Sa dérivée vaut deux x ; on divise par l'argument. | 0.7 | Texte : f′(x)=2x/(x²+1)
+
+# Conclusion
+Vérifie le domaine, utilise les propriétés algébriques et profite de la stricte croissance du logarithme. | 0.8 | Texte : Domaine • Propriétés • Dérivation
