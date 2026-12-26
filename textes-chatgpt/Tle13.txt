@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 13 : Représentations paramétriques et équations de plans
+Dans un repère orthonormé de l'espace, on traduit les problèmes de géométrie par des équations. | 0.6 | Texte : Droite • Plan • Intersection
+
+# L'idée
+Une droite est caractérisée par un point et un vecteur directeur non nul. Un plan est caractérisé par un point et un vecteur normal non nul. | 0.7 | Figure : droite d et plan P, flèches de vecteurs directeur et normal
+
+# Ce qu'il faut retenir
+La droite passant par A, de vecteur directeur u de coordonnées a, b et c, possède une représentation paramétrique. On ajoute aux coordonnées de A les coordonnées de u multipliées par un même réel t. | 0.7 | Texte : x=x_A+at ; y=y_A+bt ; z=z_A+ct ; t∈ℝ
+Un point appartient à la droite si ses trois coordonnées correspondent à une même valeur du paramètre. | 0.6 | Texte : M∈d ⇔ ∃t∈ℝ vérifiant les trois égalités
+Un plan de vecteur normal n de coordonnées a, b, c a une équation cartésienne de la forme a x plus b y plus c z plus d égale zéro. Pour déterminer d, remplace x, y et z par les coordonnées d'un point du plan. | 0.7 | Texte : P: ax+by+cz+d=0 ; (a;b;c)≠(0;0;0)
+Deux plans sont parallèles si et seulement si leurs vecteurs normaux sont colinéaires. Sinon, ils se coupent selon une droite. Ils sont perpendiculaires lorsque leurs vecteurs normaux sont orthogonaux. | 0.7 | Figure : trois configurations de plans
+Pour déterminer une intersection entre une droite et un plan, on substitue les expressions paramétriques dans l'équation du plan, puis on résout l'équation obtenue. | 0.6 | Texte : substitution → équation en t
+Pour un projeté orthogonal sur un plan, on choisit comme direction de la perpendiculaire un vecteur normal au plan. | 0.6 | Figure : M, H∈P, droite (MH) dirigée par n
+
+# Exemple corrigé
+Le plan P a pour équation x plus y plus z moins six égale zéro. La droite d passe par A de coordonnées un, zéro, deux, avec un vecteur directeur de coordonnées deux, un, moins un. | 0.6 | Texte : P:x+y+z−6=0 ; A(1;0;2), u⃗(2;1;−1)
+Écrivons les coordonnées d'un point de la droite : un plus deux t, t, deux moins t. | 0.6 | Texte : x=1+2t ; y=t ; z=2−t
+En remplaçant dans l'équation du plan, on obtient deux t moins trois égale zéro. Le paramètre vaut trois demis. | 0.7 | Texte : (1+2t)+t+(2−t)−6=0 ⇔ t=3/2
+Le point d'intersection a donc pour coordonnées quatre, trois demis et un demi. | 0.7 | Texte : H(4;3/2;1/2) ; vérifier 4+1,5+0,5=6
+
+# Le piège
+Dans une représentation paramétrique, le même t doit convenir aux trois coordonnées. Si l'équation en t est impossible, il n'y a pas d'intersection. Si elle est toujours vraie, la droite est incluse dans le plan. | 0.6 | Texte : unique solution • aucune • tous les t
+
+# À toi
+Écris une équation du plan passant par B de coordonnées deux, un, zéro et de vecteur normal trois, moins un, deux. | 5 | Texte : B(2;1;0), n⃗(3;−1;2)
+
+# La réponse
+L'équation est trois x moins y plus deux z plus d égale zéro. En B, six moins un plus d vaut zéro ; donc d vaut moins cinq. | 0.7 | Texte : P:3x−y+2z−5=0
+
+# Conclusion
+Une droite se paramètre, un plan s'écrit avec un vecteur normal, et une substitution permet de trouver leur intersection. | 0.8 | Texte : Paramètre • Équation • Système
