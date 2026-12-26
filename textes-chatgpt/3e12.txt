@@ -1,0 +1,36 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 3e • Chapitre 12 : Fonctions linéaires et affines
+Aujourd'hui, tu vas apprendre à reconnaître une fonction affine et à retrouver son expression à partir de deux points. | 0.6 | Texte : Fonctions linéaires et affines
+# L'idée
+Une salle de sport propose deux tarifs : huit euros par séance, ou trente euros d'abonnement puis cinq euros par séance. | 0.6 | Figure : deux cartes « Tarif 1 : 8 €/séance » et « Tarif 2 : 30 € + 5 €/séance ».
+Si x désigne le nombre de séances, le prix du premier tarif est huit fois x. | 0.6 | Texte : f(x) = 8x
+Le deuxième prix est cinq fois x plus trente. | 0.6 | Texte : g(x) = 5x + 30
+Dans le premier cas, zéro séance coûte zéro euro ; dans le second, on paie déjà trente euros. | 0.7 | Texte : f(0) = 0 ; g(0) = 30
+La première fonction est linéaire et la deuxième est affine. | 0.6 | Figure : repère x horizontal « séances » de 0 à 14, y vertical « prix (€) » de 0 à 120 ; tracer f par (0;0) et (10;80), g par (0;30) et (10;80) ; nommer les deux droites.
+# Ce qu'il faut retenir
+Une fonction linéaire s'écrit f de x égale a fois x. Elle traduit une situation de proportionnalité, et sa droite passe par l'origine. | 0.7 | Texte : f(x) = ax ; Figure : exemples de droites passant par (0;0).
+Une fonction affine s'écrit f de x égale a fois x plus b. Sa courbe représentative est une droite. | 0.7 | Texte : f(x) = ax + b
+Le nombre b est l'ordonnée à l'origine : c'est l'image de zéro. | 0.6 | Figure : nouveau repère orthonormé, f(x)=2x+1, points (0;1), (1;3), (2;5) ; mettre en évidence (0;1). Texte : b = f(0) = 1.
+Le nombre a est le coefficient directeur. Lorsque x augmente d'une unité, l'image augmente de a. | 0.7 | Figure : flèche horizontale de (0;1) à (1;1) « +1 », flèche verticale jusqu'à (1;3) « +2 ». Texte : a = 2.
+Si a est négatif, la droite descend de gauche à droite. Si a est nul, elle est horizontale. | 0.7 | Figure : deux petits repères distincts, droites y = −x + 3 et y = 2.
+# Exemple corrigé
+On sait que f est une fonction affine et que l'image de un est trois, tandis que l'image de quatre est neuf. Cherchons son expression. | 0.7 | Texte : f(1) = 3 ; f(4) = 9 ; f(x) = ?
+Puisque f est affine, elle s'écrit a x plus b. Pour déterminer a, on divise la différence des images par la différence des antécédents, dans le même ordre. | 0.7 | Texte : a = (f(4) − f(1))/(4 − 1) (fraction verticale).
+On remplace par les nombres : neuf moins trois, divisé par quatre moins un. | 0.6 | Texte : a = (9 − 3)/(4 − 1)
+Cela donne six divisé par trois, donc deux. | 0.6 | Texte : a = 6/3 = 2
+Il reste à trouver b. On utilise f de un égale trois. | 0.6 | Texte : f(1) = 2 × 1 + b = 3
+On soustrait deux aux deux membres, et on obtient b égale un. | 0.6 | Texte : b = 3 − 2 = 1
+La fonction cherchée est donc f de x égale deux x plus un. | 0.7 | Texte : f(x) = 2x + 1
+On vérifie avec l'autre valeur : deux fois quatre plus un égale neuf. | 0.6 | Texte : f(4) = 2 × 4 + 1 = 9
+On peut tracer la droite en plaçant les deux points de coordonnées un, trois et quatre, neuf. | 0.6 | Figure : repère gradué, axes x et y, placer A(1;3), B(4;9), tracer la droite entière passant par A, B et (0;1).
+# Le piège
+Attention, pour calculer le coefficient directeur, il faut garder le même ordre au numérateur et au dénominateur. | 0.7 | Texte : (9 − 3)/(4 − 1) = 2 ; barrer (9 − 3)/(1 − 4).
+L'ordonnée à l'origine n'est pas forcément le premier nombre lu dans un tableau : c'est toujours l'image de zéro. | 0.7 | Figure : tableau x : 1, 4 ; f(x) : 3, 9 ; puis point (0;1). Texte : b = f(0).
+# À toi
+À toi : une fonction affine vérifie f de deux égale un et f de six égale neuf. Quelle est son expression ? | 5 | Texte : f(2) = 1 ; f(6) = 9 ; f(x) = ?
+# La réponse
+Le coefficient directeur vaut neuf moins un, divisé par six moins deux, soit huit sur quatre, donc deux. | 0.6 | Texte : a = (9 − 1)/(6 − 2) = 8/4 = 2
+Puisque f de deux égale un, deux fois deux plus b égale un. Donc b égale moins trois. | 0.6 | Texte : 2 × 2 + b = 1 ; b = 1 − 4 = −3
+La fonction est donc f de x égale deux x moins trois. Vérifions : deux fois six moins trois égale neuf. | 0.7 | Texte : f(x) = 2x − 3 ; f(6) = 12 − 3 = 9
+# Conclusion
+Retiens : a donne la pente, b donne l'image de zéro, et deux points distincts permettent de retrouver une fonction affine. À bientôt ! | 0.8 | Texte : a : coefficient directeur • b : ordonnée à l'origine
