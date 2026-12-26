@@ -1,0 +1,38 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 3e • Chapitre 13 : Transformations
+Aujourd'hui, on revoit les transformations du plan et on découvre l'homothétie. | 0.6 | Texte : Symétries • Translation • Rotation • Homothétie
+
+# L'idée
+Une symétrie axiale, c'est comme un reflet dans un miroir. Une symétrie centrale, c'est un demi-tour autour d'un point. | 0.7 | Figure : deux panneaux : triangle et son reflet exact par rapport à la droite d ; triangle et image par demi-tour autour de O, segments reliant sommets correspondants passant par O, milieux codés
+La translation fait glisser la figure, et la rotation la fait tourner autour d'un centre d'un angle donné. | 0.7 | Figure : triangle translaté de 4 carreaux à droite et 1 vers le haut, puis panneau distinct de rotation de 90° sens inverse des aiguilles d'une montre autour de C
+Ces quatre transformations conservent les longueurs, les angles et les aires. Les images sont superposables à la figure initiale. | 0.7 | Texte : Longueurs, angles et aires conservés
+
+# Ce qu'il faut retenir
+L'homothétie a un centre O et un rapport non nul k. Elle peut agrandir ou réduire une figure en conservant sa forme. | 0.6 | Figure : deux triangles homothétiques, rapport 2, centre O extérieur ; Texte : Centre O ; rapport k
+Si k est positif, M et son image M prime se trouvent du même côté de O et leur distance à O est multipliée par k. | 0.6 | Figure : O(0,0), M(2,0), M'(4,0), sans axes ; Texte : k = 2 ; OM' = 2 × OM
+Si k est négatif, M et M prime se trouvent de part et d'autre de O. La distance est multipliée par la valeur absolue de k. | 0.7 | Figure : O(0,0), M(2,0), M'(−4,0), sans axes ; Texte : k = −2 ; OM' = 2 × OM
+Une homothétie de rapport k multiplie les longueurs par la valeur absolue de k, les aires par k au carré, et conserve les angles, l'alignement et le parallélisme. | 0.7 | Texte : Longueurs × |k| ; aires × k²
+Si la valeur absolue de k est supérieure à un, on agrandit ; si elle est inférieure à un, on réduit. Le rapport moins un donne une symétrie centrale. | 0.7 | Texte : |k| > 1 : agrandissement ; 0 < |k| < 1 : réduction ; k = −1 : symétrie centrale
+
+# Exemple corrigé
+Un triangle ABC est rectangle en A, avec AB égal à trois centimètres et AC égal à quatre centimètres. On construit l'image A prime B prime C prime par l'homothétie de centre O et de rapport moins deux. | 0.7 | Figure : coordonnées techniques O(0,0), A(1,1), B(4,1), C(1,5), A'(−2,−2), B'(−8,−2), C'(−2,−10), même échelle sans axes ; tracer ABC, puis rayons passant par O et image de chaque sommet avec labels ; code angle droit en A et A' ; Texte : AB = 3 cm ; AC = 4 cm ; k = −2
+On sait que les longueurs sont multipliées par la valeur absolue du rapport. Ici, la valeur absolue de moins deux vaut deux. | 0.6 | Texte : |−2| = 2
+Ainsi A prime B prime vaut deux fois AB, soit six centimètres. A prime C prime vaut deux fois AC, soit huit centimètres. | 0.6 | Figure : afficher mesures aux côtés correspondants ; Texte : A'B' = 2 × AB = 2 × 3 = 6 cm ; A'C' = 2 × AC = 2 × 4 = 8 cm
+Le triangle ABC est rectangle en A. Son aire vaut AB fois AC divisé par deux, soit six centimètres carrés. | 0.6 | Texte : A(ABC) = (AB × AC)/2 = (3 × 4)/2 = 6 cm²
+D'après la propriété de l'homothétie, son aire est multipliée par le carré du rapport. | 0.6 | Texte : A(A'B'C') = k² × A(ABC)
+On calcule moins deux entre parenthèses au carré, fois six : quatre fois six égale vingt-quatre. | 0.6 | Texte : A(A'B'C') = (−2)² × 6 = 4 × 6 = 24 cm²
+L'image a donc une aire de vingt-quatre centimètres carrés. | 0.7 | Figure : colorer les deux triangles ; Texte : Aire image : 24 cm²
+
+# Le piège
+Un rapport négatif ne donne jamais une longueur négative ! Et doubler les longueurs multiplie l'aire par quatre, pas par deux. | 0.7 | Texte : |−2| = 2 ; (−2)² = 4
+
+# À toi
+Un carré a un côté de six centimètres. Il subit une homothétie de rapport zéro virgule cinq. Quel est le côté de son image ? Et son aire ? | 5 | Figure : carré ABCD de côté 6 cm ; Texte : k = 0,5 ; côté ? Aire ?
+
+# La réponse
+On sait que le carré a un côté de six centimètres. D'après la propriété de l'homothétie, la longueur est multipliée par zéro virgule cinq. Le côté de l'image mesure donc trois centimètres. | 0.6 | Texte : A'B' = |k| × AB = 0,5 × 6 = 3 cm
+L'aire du carré de départ vaut six fois six, soit trente-six centimètres carrés. On multiplie cette aire par zéro virgule cinq au carré. | 0.6 | Texte : A(ABCD) = 6² = 36 cm² ; A(A'B'C'D') = k² × A(ABCD)
+Trente-six fois zéro virgule vingt-cinq égale neuf. L'image est donc un carré de trois centimètres de côté, d'aire neuf centimètres carrés. | 0.7 | Figure : carré initial et carré image deux fois plus petit en dimensions ; Texte : 36 × 0,5² = 9 cm²
+
+# Conclusion
+Pour une homothétie, le signe indique le côté du centre, la valeur absolue donne le facteur de longueur, et le carré donne le facteur d'aire. | 0.8 | Texte : Signe → position ; |k| → longueurs ; k² → aires
