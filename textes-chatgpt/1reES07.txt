@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re sans spécialité • Chapitre 7 : Répéter une épreuve de Bernoulli
+Avec un arbre, on calcule les probabilités d'obtenir plusieurs succès lors de répétitions indépendantes. | 0.6 | Texte : Succès • Échec • Répétitions
+
+# L'idée
+Une épreuve de Bernoulli possède exactement deux issues : le succès, de probabilité p, et l'échec, de probabilité un moins p. Le mot succès désigne simplement l'événement choisi. | 0.7 | Figure : dé équilibré, face 6 en couleur ; Texte : S=obtenir 6 ; P(S)=1/6 ; P(échec)=5/6
+
+# Ce qu'il faut retenir
+Lorsqu'on répète la même épreuve de façon indépendante, les résultats précédents ne changent pas la probabilité de succès à l'étape suivante. | 0.6 | Figure : arbre binaire de deux niveaux, branches p et 1−p à chaque nœud
+Sur un chemin, on multiplie les probabilités des branches. Pour un événement composé de plusieurs chemins, on additionne leurs probabilités. | 0.7 | Texte : P(S puis E)=p(1−p)
+Pour exactement k succès, on compte les chemins comportant k succès. Chaque chemin a la même probabilité si les épreuves sont identiques et indépendantes. | 0.6 | Texte : pᵏ(1−p)ⁿ⁻ᵏ par chemin
+L'événement contraire de « au moins un succès » est « aucun succès ». Pour n épreuves, la probabilité de cet événement contraire est un moins p, élevé à la puissance n. | 0.7 | Texte : P(au moins 1 succès)=1−(1−p)ⁿ
+
+# Exemple corrigé
+Un joueur lance trois fois, de façon indépendante, une pièce pour laquelle la probabilité de pile est zéro virgule six. Pile est le succès. | 0.6 | Figure : arbre à trois niveaux, S 0,6 et E 0,4 sur chaque branche
+Pour exactement deux succès, il y a trois chemins : succès succès échec, succès échec succès, échec succès succès. | 0.7 | Figure : surligner les chemins SSE, SES et ESS
+Chacun a pour probabilité zéro virgule six fois zéro virgule six fois zéro virgule quatre, soit zéro virgule cent quarante-quatre. | 0.6 | Texte : 0,6×0,6×0,4=0,144
+Les trois chemins étant disjoints, on additionne : la probabilité vaut zéro virgule quatre cent trente-deux. | 0.7 | Texte : P(exactement 2 succès)=3×0,144=0,432
+On peut simuler cette expérience avec Python, en répétant trois fois un tirage uniforme et en comptant les nombres inférieurs à zéro virgule six. | 0.7 | Texte : code Python indenté : from random import random ; def serie(): ;     return sum(random()<0.6 for k in range(3))
+
+# Le piège
+Exactement deux succès et au moins deux succès sont deux événements différents. Au moins deux inclut également trois succès. | 0.6 | Texte : P(au moins 2)=0,432+0,216=0,648
+
+# À toi
+Quelle est la probabilité d'obtenir au moins un succès lors de trois épreuves, avec p égal à zéro virgule six ? | 5 | Texte : P(au moins 1)=?
+
+# La réponse
+La probabilité de trois échecs vaut zéro virgule quatre puissance trois, soit zéro virgule zéro soixante-quatre. On soustrait à un : zéro virgule neuf cent trente-six. | 0.7 | Texte : 1−0,4³=0,936
+
+# Conclusion
+Vérifie l'indépendance, compte les chemins utiles et utilise le contraire pour « au moins un ». | 0.8 | Texte : Produits • Sommes • Contraire
