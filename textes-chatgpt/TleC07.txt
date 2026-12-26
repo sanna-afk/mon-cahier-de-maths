@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 7 : Lois discrètes et échantillonnage
+Choisir une loi de probabilité permet de modéliser un phénomène et parfois de prendre une décision. | 0.6 | Texte : Uniforme • Bernoulli • Binomiale
+
+# L'idée
+Une loi uniforme sur les entiers de un à n attribue à chaque valeur la même probabilité, un sur n. Son espérance vaut n plus un, le tout divisé par deux. | 0.7 | Figure : dé équilibré et barres de hauteur 1/6 ; Texte : P(X=k)=1/n ; E(X)=(n+1)/2
+
+# Ce qu'il faut retenir
+Une variable de Bernoulli vaut un en cas de succès, de probabilité p, et zéro sinon. Son espérance vaut p et son écart type est racine carrée de p fois un moins p. | 0.6 | Texte : E(X)=p ; σ(X)=√(p(1−p))
+Lorsque l'on répète n épreuves de Bernoulli identiques et indépendantes, le nombre X de succès suit la loi binomiale de paramètres n et p. | 0.6 | Texte : X∼B(n;p)
+La probabilité de k succès est k parmi n fois p puissance k fois un moins p puissance n moins k. L'espérance vaut n p et l'écart type vaut racine carrée de n p fois un moins p. | 0.7 | Texte : P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ ; E(X)=np ; σ(X)=√(np(1−p))
+Le triangle de Pascal donne les coefficients binomiaux. Pour « au moins k », utilise un moins la probabilité cumulée jusqu'à k moins un. | 0.7 | Figure : triangle de Pascal, lignes 0 à 5 ; Texte : P(X≥k)=1−P(X≤k−1)
+Pour tester une hypothèse sur p, on détermine, sous cette hypothèse, un intervalle de fluctuation contenant au moins quatre-vingt-quinze pour cent des probabilités de X. Si la valeur observée est extérieure, on rejette l'hypothèse au seuil de cinq pour cent. | 0.7 | Texte : P(a≤X≤b)≥0,95 ; sous H₀
+
+# Exemple corrigé
+Supposons une pièce équilibrée lancée de manière indépendante vingt fois. Le nombre de piles suit la loi binomiale de paramètres vingt et un demi. | 0.6 | Texte : X∼B(20;0,5)
+À la calculatrice, cherchons la première borne a dont la probabilité cumulée dépasse zéro virgule zéro vingt-cinq, et la première borne b dont la probabilité cumulée atteint zéro virgule neuf cent soixante-quinze. | 0.7 | Texte : P(X≤5)≈0,0207 ; P(X≤6)≈0,0577 ; P(X≤13)≈0,9423 ; P(X≤14)≈0,9793
+On obtient l'intervalle de six à quatorze inclus. Si l'on observe quinze piles, la valeur est extérieure : on rejette l'hypothèse au seuil choisi. | 0.7 | Figure : loi B(20;0,5), barres de 6 à 14 colorées, 15 hors zone
+
+# Le piège
+Ne pas rejeter une hypothèse ne signifie pas la prouver. Une valeur exceptionnelle peut aussi survenir si l'hypothèse est vraie. | 0.6 | Texte : risque de rejet à tort ≤5 %
+
+# À toi
+X suit une loi binomiale de paramètres quatre et zéro virgule deux. Calcule la probabilité d'au moins un succès. | 5 | Texte : P(X≥1) ?
+
+# La réponse
+Le contraire est aucun succès, de probabilité zéro virgule huit puissance quatre. On obtient zéro virgule cinq mille neuf cent quatre. | 0.7 | Texte : 1−0,8⁴=0,5904
+
+# Conclusion
+Identifie la loi, calcule les probabilités et interprète toute décision avec son niveau de risque. | 0.8 | Texte : Modèle • Calcul • Décision
