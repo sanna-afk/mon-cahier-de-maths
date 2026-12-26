@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re sans spécialité • Chapitre 5 : Nuages de points et ajustement affine
+On peut étudier le lien entre deux grandeurs à partir d'un nuage de points, puis proposer un modèle pour faire des estimations. | 0.6 | Texte : Nuage • Point moyen • Ajustement
+
+# L'idée
+On mesure deux grandeurs x et y sur les mêmes individus. Chaque paire de valeurs correspond à un point du repère. L'ensemble constitue le nuage de points. | 0.7 | Figure : placer seulement les points (1;4),(2;7),(3;8),(4;11),(5;14),(6;15)
+Le point moyen G a pour abscisse la moyenne des valeurs de x et pour ordonnée la moyenne des valeurs de y. | 0.6 | Texte : G(x̄;ȳ)
+
+# Ce qu'il faut retenir
+Quand les points sont presque alignés, une droite peut modéliser leur tendance. Son équation est de la forme y égale m x plus p. On parle d'ajustement affine. | 0.7 | Figure : nuage précédent, droite indicative y=2,2x+2,1
+Il existe plusieurs méthodes. On peut tracer une droite au jugé. Avec la méthode de Mayer, on range les points selon leurs abscisses et on les partage en deux groupes de même taille. On trace la droite passant par les deux points moyens, s'ils sont distincts et d'abscisses distinctes. | 0.7 | Figure : distinguer les deux groupes de trois points
+Avec la méthode des moindres carrés, on minimise la somme des carrés des écarts verticaux entre les points et la droite. La calculatrice ou le tableur fournit son équation. | 0.7 | Figure : droite ajustée, segments verticaux des points vers la droite
+Une interpolation estime une valeur à l'intérieur du domaine mesuré. Une extrapolation estime une valeur en dehors de ce domaine : elle est plus risquée. | 0.6 | Figure : abscisses de 1 à 6, zone interpolation, au-delà zone extrapolation
+
+# Exemple corrigé
+Reprenons les six points précédents. Le premier groupe a pour point moyen G un de coordonnées deux et dix-neuf sur trois. | 0.6 | Texte : G₁(2;19/3), car (4+7+8)/3=19/3
+Le second a pour point moyen G deux de coordonnées cinq et quarante sur trois. | 0.6 | Texte : G₂(5;40/3), car (11+14+15)/3=40/3
+Le coefficient directeur vaut la différence des ordonnées divisée par celle des abscisses, soit sept tiers. L'ordonnée à l'origine vaut cinq tiers. | 0.7 | Texte : m=(40/3−19/3)/(5−2)=7/3 ; p=19/3−(7/3)×2=5/3
+La droite de Mayer a pour équation y égale sept tiers x plus cinq tiers. | 0.7 | Figure : tracer la droite exacte et les points G₁,G₂ ; Texte : y=(7/3)x+5/3
+
+# Le piège
+Une corrélation ne prouve pas une causalité : deux grandeurs peuvent évoluer ensemble à cause d'un troisième facteur. Un ajustement reste un modèle. | 0.6 | Texte : Corrélation ≠ causalité
+
+# À toi
+Avec le modèle y égale trois x plus deux et des données mesurées entre un et dix, estime y pour x égal à huit. | 5 | Texte : y=3x+2 ; x=8
+
+# La réponse
+Trois fois huit plus deux donne vingt-six. C'est une interpolation, car huit appartient au domaine des mesures. | 0.7 | Texte : y≈26 pour x=8
+
+# Conclusion
+Observe le nuage, choisis un ajustement, puis estime avec prudence sans confondre modèle et réalité. | 0.8 | Texte : Observer • Ajuster • Estimer
