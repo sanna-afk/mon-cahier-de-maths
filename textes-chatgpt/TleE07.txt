@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 7 : Équations polynomiales
+Dans les complexes, le discriminant permet de résoudre une équation du second degré à coefficients réels, même lorsqu'il est négatif. | 0.6 | Texte : Racines complexes • Factorisation
+
+# L'idée
+Pour a, b et c réels et a non nul, considérons a z au carré plus b z plus c égale zéro. Son discriminant vaut b au carré moins quatre a c. | 0.6 | Texte : az²+bz+c=0 ; Δ=b²−4ac
+
+# Ce qu'il faut retenir
+Si delta est strictement positif, on obtient deux solutions réelles : moins b plus ou moins racine carrée de delta, le tout divisé par deux a. Si delta est nul, on a une racine double, moins b sur deux a. | 0.7 | Texte : Δ>0 : z₁,₂=(−b±√Δ)/(2a) ; Δ=0 : z₀=−b/(2a)
+Si delta est strictement négatif, on obtient deux solutions complexes conjuguées : moins b plus ou moins i fois racine carrée de l'opposé de delta, le tout divisé par deux a. | 0.7 | Texte : Δ<0 : z₁,₂=(−b±i√(−Δ))/(2a)
+Dans tous les cas, le polynôme se factorise par a fois z moins z un, fois z moins z deux, les racines pouvant être égales. Leur somme vaut moins b sur a et leur produit c sur a. | 0.7 | Texte : P(z)=a(z−z₁)(z−z₂) ; z₁+z₂=−b/a ; z₁z₂=c/a
+Plus généralement, si P est un polynôme de degré n supérieur ou égal à un et si alpha est une racine, alors P se factorise par z moins alpha, le quotient étant de degré n moins un. | 0.6 | Texte : P(α)=0 ⇒ P(z)=(z−α)Q(z) ; deg Q=n−1
+Un polynôme non nul de degré n possède au plus n racines distinctes. | 0.6 | Texte : Nombre de racines distinctes ≤ degré
+
+# Exemple corrigé
+Résolvons dans les complexes z au cube moins trois z au carré plus quatre z moins deux égale zéro. | 0.6 | Texte : P(z)=z³−3z²+4z−2
+On remarque que l'image de un vaut un moins trois plus quatre moins deux, soit zéro. On peut factoriser par z moins un. | 0.7 | Texte : P(1)=0 ; P(z)=(z−1)(z²+bz+c)
+En développant et en identifiant les coefficients, on trouve b égal moins deux et c égal deux. | 0.7 | Texte : (z−1)(z²−2z+2)=z³−3z²+4z−2
+Le facteur du second degré a pour discriminant moins quatre. Ses racines sont deux plus ou moins deux i, divisées par deux, soit un plus i et un moins i. | 0.7 | Texte : Δ=(−2)²−4×1×2=−4 ; z=1±i
+Les trois solutions sont donc un, un plus i et un moins i. | 0.6 | Texte : S={1;1+i;1−i}
+
+# Le piège
+Pour un discriminant négatif, ne prends pas la racine carrée réelle de delta. Utilise i fois racine carrée de moins delta. | 0.6 | Texte : (i√(−Δ))²=Δ
+
+# À toi
+Trouve les solutions de z au carré plus quatre z plus cinq égale zéro. | 5 | Texte : z²+4z+5=0
+
+# La réponse
+Delta vaut seize moins vingt, soit moins quatre. Les solutions sont moins quatre plus ou moins deux i, divisés par deux : moins deux plus i et moins deux moins i. | 0.7 | Texte : Δ=−4 ; S={−2+i;−2−i}
+
+# Conclusion
+Cherche une racine, factorise, puis résous chaque facteur. Le degré borne le nombre de racines distinctes. | 0.8 | Texte : Δ • Racines • Facteurs
