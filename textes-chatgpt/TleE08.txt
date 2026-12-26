@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 8 : Exponentielle complexe et trigonométrie
+La notation exponentielle relie les calculs complexes aux formules trigonométriques. | 0.6 | Texte : e^(iθ) • Euler • Moivre
+
+# L'idée
+Pour tout réel thêta, on note exponentielle de i thêta le nombre complexe cosinus de thêta plus i sinus de thêta. Il appartient au cercle unité. | 0.7 | Figure : cercle unité, point d'affixe e^(iθ), coordonnées cos θ et sin θ ; Texte : e^(iθ)=cos θ+i sin θ
+
+# Ce qu'il faut retenir
+Le cosinus d'une somme vaut le produit des cosinus moins le produit des sinus. Le sinus d'une somme vaut le sinus du premier angle fois le cosinus du second, plus le cosinus du premier fois le sinus du second. | 0.7 | Texte : cos(a+b)=cos a cos b−sin a sin b ; sin(a+b)=sin a cos b+cos a sin b
+En remplaçant b par son opposé, on obtient les formules de différence. Pour les angles doubles, on prend b égal a. | 0.7 | Texte : cos(a−b)=cos a cos b+sin a sin b ; sin(a−b)=sin a cos b−cos a sin b ; cos(2a)=2cos²a−1=1−2sin²a ; sin(2a)=2sin a cos a
+Un complexe non nul de module r et d'argument thêta s'écrit r fois exponentielle de i thêta. Pour multiplier deux complexes non nuls, on multiplie les modules et on additionne les arguments. Pour diviser, on divise les modules et on soustrait les arguments. | 0.7 | Texte : z=re^(iθ) ; e^(iθ)e^(iφ)=e^(i(θ+φ)) ; e^(iθ)/e^(iφ)=e^(i(θ−φ))
+La formule de Moivre indique que cosinus de thêta plus i sinus de thêta, élevé à une puissance entière n, vaut cosinus de n thêta plus i sinus de n thêta. | 0.7 | Texte : (cos θ+i sin θ)ⁿ=cos(nθ)+i sin(nθ)
+Les formules d'Euler permettent notamment de linéariser des puissances de sinus ou de cosinus. | 0.7 | Texte : cos θ=[e^(iθ)+e^(−iθ)]/2 ; sin θ=[e^(iθ)−e^(−iθ)]/(2i)
+
+# Exemple corrigé
+Calculons un moins i élevé à la puissance six. Son module est racine carrée de deux et un argument vaut moins pi sur quatre. | 0.6 | Figure : plan complexe, (1;−1), arc −π/4 ; Texte : 1−i=√2 e^(−iπ/4)
+On élève le module à la puissance six et on multiplie l'argument par six. | 0.7 | Texte : (1−i)⁶=(√2)⁶ e^(−6iπ/4)=8e^(−3iπ/2)
+L'angle moins trois pi sur deux est congru à pi sur deux modulo deux pi. L'exponentielle correspondante vaut i. Le résultat est huit i. | 0.7 | Texte : (1−i)⁶=8i
+
+# Le piège
+Pour un produit complexe, on additionne les arguments mais on multiplie les modules. On ne fait pas les deux mêmes opérations. | 0.6 | Texte : |zz′|=|z||z′| ; arg(zz′)=arg z+arg z′ [2π]
+
+# À toi
+Linéarise le carré du sinus de x. | 5 | Texte : sin²(x)=?
+
+# La réponse
+La formule du cosinus double donne cosinus de deux x égale un moins deux sinus au carré de x. On isole le carré du sinus. | 0.7 | Texte : sin²(x)=[1−cos(2x)]/2
+
+# Conclusion
+Utilise la forme exponentielle pour simplifier les produits et les puissances, Euler et Moivre pour les identités trigonométriques. | 0.8 | Texte : Forme exponentielle • Euler • Moivre
