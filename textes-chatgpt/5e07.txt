@@ -1,0 +1,41 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 5e • Chapitre 7 : Symétrie centrale
+Aujourd'hui, tu vas apprendre à construire le symétrique d'un point et celui d'une figure par rapport à un centre. | 0.6 | Texte : Symétrie centrale
+# L'idée
+Observe cette figure en forme de lettre L, avec le point O à côté. | 0.6 | Figure : quadrillage carré ; prendre O comme origine technique, sans axes ni coordonnées affichées, 1 carreau par unité ; polygone ① de sommets successifs (-6;4), (-2;4), (-2;2), (-4;2), (-4;-1), (-6;-1), fermer le contour.
+Faisons tourner cette figure d'un demi-tour autour du point O, sans la déformer. | 0.7 | Figure : animer la rotation rigide de 180° autour de O, en conservant le contour de départ en pointillés.
+Elle se retrouve de l'autre côté du centre. | 0.6 | Figure : afficher ② de sommets (6;-4), (2;-4), (2;-2), (4;-2), (4;1), (6;1), fermer le contour.
+Voici le sommet A et le sommet qui lui correspond après le demi-tour. | 0.6 | Figure : nommer A le sommet (-6;4), A' le sommet (6;-4).
+Le segment joignant ces deux points passe exactement par le centre du demi-tour. | 0.6 | Figure : tracer [AA'] en pointillés, avec O visible au milieu.
+Les deux points sont à la même distance du centre, de part et d'autre. | 0.6 | Figure : coder [AO] et [OA'] identiquement.
+# Ce qu'il faut retenir
+Le symétrique du point A par rapport au point O est le point A prime tel que le point O est le milieu du segment joignant ces deux points. | 0.8 | Texte : A' symétrique de A par rapport à O ⇔ O milieu de [AA'].
+Cela signifie que les trois points sont alignés et que les deux distances au centre sont égales. | 0.6 | Figure : mettre en évidence l'alignement ; Texte : OA' = OA.
+Le centre lui-même ne bouge pas. | 0.6 | Figure : mettre en évidence O ; Texte : Le symétrique de O est O.
+La symétrie centrale conserve aussi les longueurs et les angles. | 0.7 | Figure : coder de façon identique une paire de côtés correspondants et leurs angles droits sur ① et ②.
+Elle conserve également les aires et l'alignement des points. | 0.6 | Texte : Longueurs • Angles • Aires • Alignement
+# Exemple corrigé
+Construisons maintenant le symétrique du point A par rapport au point O, en utilisant une règle et un compas. | 0.6 | Figure : nouveau dessin sans quadrillage, A=(-4;-2), O=(0;0), 1 unité graphique commune, A' encore masqué.
+Le symétrique recherché doit se trouver sur la droite passant par les deux points donnés. | 0.6 | Figure : mettre en évidence A et O.
+Je place ma règle le long des deux points, puis je trace la demi-droite d'origine A passant par le centre O. | 0.6 | Figure : tracer [AO) depuis A et prolonger au-delà de O ; Texte : [AO).
+J'ouvre ensuite mon compas pour prendre exactement la distance qui sépare le point A du centre. | 0.6 | Figure : compas, pointe en O, mine en A.
+Sans changer l'ouverture du compas, je place sa pointe sur le centre et je reporte cette distance de l'autre côté. | 0.7 | Figure : compas centré en O, tracer un arc bref coupant [AO) au-delà de O en (4;2).
+J'obtiens le point A prime à l'intersection de la demi-droite tracée et de l'arc de cercle. | 0.6 | Figure : marquer le point d'intersection (4;2), légendé A'.
+Les points sont alignés, le centre est situé entre les deux et les distances au centre sont égales. | 0.6 | Figure : coder [AO] et [OA'] avec le même trait ; Texte : OA' = OA.
+Le point O est donc bien le milieu du segment, et la construction du symétrique est terminée. | 0.6 | Texte : O milieu de [AA'].
+Pour construire le symétrique d'une figure, tu peux répéter cette méthode pour chacun de ses sommets. | 0.6 | Figure : reprendre le polygone ① du début ; nommer ses sommets A, B, C, D, E, F dans l'ordre donné.
+Puis tu relies les sommets obtenus dans le même ordre que ceux de la figure de départ. | 0.6 | Figure : afficher les points symétriques A' à F' aux coordonnées de ② dans le même ordre ; les relier et fermer le contour.
+# Le piège
+Attention, il ne suffit pas de placer un point à la bonne distance du centre pour qu'il soit le bon symétrique. | 0.7 | Figure : nouveau quadrillage, O=(0;0), A=(-3;2), point candidat sans nom (3;2).
+Pour aller du point A au centre, déplace-toi de trois carreaux vers la droite et de deux vers le bas. | 0.5 | Figure : flèche de A vers (0;2), puis de (0;2) vers O.
+Poursuis le même déplacement à partir du centre pour placer le symétrique. | 0.6 | Figure : flèche de O vers (3;0), puis vers (3;-2) ; barrer le point candidat (3;2).
+Ainsi, le centre est le milieu du segment, et pas simplement un point à la même distance de ses deux extrémités. | 0.6 | Figure : nommer A' le point (3;-2), tracer [AA'] et coder les deux moitiés.
+# À toi
+À toi : on donne un point A situé deux carreaux à gauche et un carreau sous le centre O. | 0.6 | Figure : nouveau quadrillage, O=(0;0), A=(-2;-1), aucun autre point ; conserver O comme origine technique sans axes.
+Où faut-il placer son symétrique par rapport au point O ? | 5 | Texte : Où placer A' ?
+# La réponse
+Pour passer du point A au centre, on se déplace de deux carreaux vers la droite et d'un vers le haut. | 0.6 | Figure : flèche de A vers (0;-1), puis de (0;-1) vers O.
+On poursuit de deux carreaux vers la droite et d'un vers le haut, ce qui donne le point A prime. | 0.6 | Figure : flèches de O vers (2;0), puis (2;1) ; marquer A' en (2;1).
+Le point O est bien le milieu du segment reliant les deux points. | 0.6 | Figure : tracer [AA'], coder les deux moitiés ; Texte : OA' = OA.
+# Conclusion
+Retiens bien qu'une symétrie centrale correspond à un demi-tour et qu'il faut toujours vérifier le milieu du segment. À bientôt ! | 0.8 | Texte : Demi-tour • Milieu
