@@ -1,0 +1,51 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 6e • Chapitre 13 : Fractions (2) et pourcentages
+Aujourd'hui, tu vas apprendre à calculer une fraction ou un pourcentage d'une quantité, sans mélanger les différentes étapes du calcul. | 0.6 | Texte : Fraction ou pourcentage d'une quantité
+
+# L'idée
+Imagine que tu disposes de soixante euros et que tu souhaites en utiliser seulement les trois quarts. | 0.6 | Figure : Barre horizontale entière avec accolade au-dessus « 60 € » ; afficher « 3/4 » en fraction verticale.
+Pour comprendre ce que cela représente, dessinons une barre entière. | 0.5 | Figure : Faire apparaître la barre entière et mettre en évidence l'accolade « 60 € ».
+Le dénominateur de la fraction nous indique en combien de parts égales nous devons partager cette barre. | 0.6 | Figure : Mettre en évidence le 4 de 3/4 ; partager la barre en 4 rectangles identiques.
+Chaque part représente donc quinze euros, car on divise la somme totale par quatre pour obtenir une seule part. | 0.6 | Figure : inscrire « 15 € » dans chacune des 4 parts ; Texte : 60 ÷ 4 = 15.
+Le numérateur indique ensuite combien de ces parts il faut prendre. | 0.6 | Figure : Mettre en évidence le 3 de 3/4 ; hachurer les 3 premières parts.
+On prend trois parts de quinze euros chacune, ce qui fait quarante-cinq euros. | 0.6 | Figure : accolade sous les 3 parts hachurées « 45 € » ; Texte : 15 × 3 = 45.
+
+# Ce qu'il faut retenir
+Pour calculer une fraction d'un nombre, tu peux donc commencer par diviser ce nombre par le dénominateur. | 0.6 | Texte : Fraction d'un nombre : diviser par le dénominateur
+Ensuite, tu multiplies le résultat obtenu par le numérateur de la fraction. | 0.6 | Texte : Puis multiplier par le numérateur
+Un pourcentage est lui aussi une fraction, mais dont le dénominateur est toujours cent. | 0.6 | Texte : p % = p/100
+Par exemple, vingt-cinq pour cent correspond à vingt-cinq centièmes, c'est-à-dire au quart de la quantité de départ. | 0.6 | Texte : 25 % = 25/100 = 1/4
+Cinquante pour cent correspond à la moitié, et soixante-quinze pour cent correspond aux trois quarts. | 0.6 | Texte : 50 % = 1/2 ; 75 % = 3/4
+Enfin, dix pour cent correspond à un dixième, pour calculer de tête. | 0.6 | Texte : 10 % = 1/10
+
+# Exemple corrigé
+On cherche maintenant à calculer trente pour cent de quatre-vingts euros. | 0.6 | Texte : Calculer 30 % de 80 €.
+On sait que trente pour cent correspond à la fraction trente centièmes. | 0.6 | Texte : 30 % = 30/100
+On peut donc multiplier la somme de quatre-vingts euros par cette fraction pour calculer le montant recherché. | 0.6 | Texte : 30/100 × 80
+Mais ici, une autre façon de faire est de commencer par calculer dix pour cent de la somme. | 0.6 | Figure : Barre « 80 € » divisée en 10 parts égales ; hachurer la première.
+Pour obtenir ce dixième, il suffit de diviser quatre-vingts par dix. | 0.6 | Texte : 80 ÷ 10 = 8
+Dix pour cent de quatre-vingts euros représente donc huit euros. | 0.5 | Figure : sous la première part, « 10 % : 8 € ».
+Or, trente pour cent correspond à trois fois dix pour cent. | 0.6 | Figure : hachurer les 3 premières parts de la barre ; chacune porte « 8 € ».
+On multiplie alors huit par trois, ce qui fait vingt-quatre. | 0.6 | Texte : 8 × 3 = 24
+On peut conclure que trente pour cent de quatre-vingts euros représente vingt-quatre euros. | 0.6 | Texte : 30 % de 80 € = 24 €
+
+# Le piège
+Attention, lorsqu'un magasin propose une réduction, le montant de la réduction n'est pas le nouveau prix de l'article. | 0.6 | Texte : Montant de la réduction ≠ Prix après réduction
+Imagine un jean qui coûte quarante euros, sur lequel le magasin applique une réduction de vingt-cinq pour cent. | 0.6 | Figure : Étiquette « 40 € » et mention « Réduction : 25 % ».
+On sait que vingt-cinq pour cent correspond à un quart, donc on divise quarante par quatre, ce qui fait dix. | 0.6 | Texte : 40 ÷ 4 = 10
+Ces dix euros représentent le montant de la réduction, et non le prix que tu vas payer pour ce jean. | 0.6 | Texte : Réduction : 10 €
+Pour trouver le nouveau prix, on doit encore soustraire la réduction au prix de départ. | 0.6 | Texte : Prix de départ − Réduction
+On calcule donc quarante moins dix, ce qui fait trente. | 0.6 | Texte : 40 − 10 = 30
+Le jean coûte finalement trente euros après la réduction. | 0.6 | Texte : Prix après réduction : 30 €
+
+# À toi
+Tu peux utiliser le même raisonnement que dans notre premier exemple de pourcentage, en calculant d'abord dix pour cent. | 0.6 | Texte : Indice : commencer par 10 %.
+À toi de jouer maintenant : combien vaut vingt pour cent de cent cinquante euros ? | 5 | Texte : Calculer 20 % de 150 €.
+
+# La réponse
+Dix pour cent correspond à un dixième de la somme, donc on divise cent cinquante par dix, ce qui fait quinze. | 0.6 | Texte : 150 ÷ 10 = 15
+Comme vingt pour cent correspond à deux fois dix pour cent, on multiplie quinze par deux, ce qui fait trente. | 0.6 | Texte : 15 × 2 = 30
+Vingt pour cent de cent cinquante euros représente donc trente euros. | 0.6 | Texte : 20 % de 150 € = 30 €
+
+# Conclusion
+Retiens bien cette méthode : comprendre quelle fraction représente le pourcentage demandé peut te permettre de simplifier ton calcul. À bientôt ! | 0.8 | Texte : Pourcentage = fraction de dénominateur 100
