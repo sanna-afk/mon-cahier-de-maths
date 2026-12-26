@@ -1,0 +1,35 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 1 : Second degré, formes et variations
+Développée, canonique, factorisée : trois formes, une même fonction. Apprenons à choisir la forme qui convient. | 0.6 | Texte : Forme développée • Forme canonique • Forme factorisée
+
+# L'idée
+Une fonction polynôme du second degré est définie sur l'ensemble des réels par f de x égale a x au carré plus b x plus c, avec a non nul. | 0.6 | Texte : f(x) = ax² + bx + c ; a, b, c ∈ ℝ ; a ≠ 0
+Sa courbe est une parabole. La forme développée permet de lire les coefficients a, b, c, et l'image de zéro, qui vaut c. | 0.6 | Figure : parabole f(x) = 2x² − 8x + 6 dans un repère, marquer (0 ; 6) ; Texte : f(0) = c
+
+# Ce qu'il faut retenir
+La forme canonique s'écrit a fois le carré de la différence x moins alpha, plus bêta. Alpha vaut moins b sur deux a ; bêta est l'image d'alpha. | 0.7 | Texte : f(x) = a(x − α)² + β ; α = −b/(2a) ; β = f(α)
+Le sommet de la parabole a pour coordonnées alpha et bêta. Son axe de symétrie est la droite d'équation x égale alpha. | 0.6 | Figure : parabole, sommet S(α ; β), axe vertical x = α en pointillés
+Si a est positif, la fonction décroît jusqu'à alpha, puis croît. Son minimum est bêta. Si a est négatif, c'est l'inverse : bêta est son maximum. | 0.7 | Figure : deux paraboles exactes, l'une ouverte vers le haut et l'autre vers le bas, tableaux de variations correspondants sur ℝ, bornes −∞ ; α ; +∞, β au milieu
+Lorsque le polynôme possède des racines réelles x un et x deux, éventuellement égales, il s'écrit sous forme factorisée : a fois le produit des deux facteurs x moins x un et x moins x deux. | 0.6 | Texte : f(x) = a(x − x₁)(x − x₂)
+La somme des racines vaut moins b sur a et leur produit vaut c sur a. L'abscisse du sommet est leur moyenne. | 0.7 | Texte : x₁ + x₂ = −b/a ; x₁x₂ = c/a ; α = (x₁ + x₂)/2
+
+# Exemple corrigé
+Étudions f de x égale deux x au carré moins huit x plus six. On veut sa forme canonique, ses variations et ses racines. | 0.6 | Texte : f(x) = 2x² − 8x + 6
+On identifie a égal à deux, b égal à moins huit et c égal à six. D'après la formule, alpha vaut l'opposé de moins huit, divisé par deux fois deux, soit deux. | 0.6 | Texte : a = 2 ; b = −8 ; c = 6 ; α = −b/(2a) = −(−8)/(2 × 2) = 2
+Bêta vaut f de deux : deux fois deux au carré moins huit fois deux plus six, soit moins deux. | 0.6 | Texte : β = f(2) = 2 × 2² − 8 × 2 + 6 = −2
+Ainsi, la forme canonique est deux fois le carré de x moins deux, puis moins deux. Puisque a est positif, f décroît puis croît, avec un minimum de moins deux atteint en deux. | 0.7 | Figure : tableau x : −∞ ; 2 ; +∞, ligne f(x) : +∞ flèche descendante vers −2 puis ascendante vers +∞ ; Texte : f(x) = 2(x − 2)² − 2
+Pour factoriser, on met deux en facteur, puis on reconnaît une différence de deux carrés. | 0.6 | Texte : f(x) = 2[(x − 2)² − 1²] = 2(x − 3)(x − 1)
+Un produit est nul si et seulement si l'un de ses facteurs est nul. Comme deux est non nul, les racines sont un et trois. | 0.7 | Figure : tracer la parabole exacte sur x de −1 à 5, repère gradué ; marquer S(2 ; −2), (1 ; 0), (3 ; 0), (0 ; 6), (4 ; 6), axe x = 2 ; Texte : f(x) = 0 ⇔ x = 1 ou x = 3
+
+# Le piège
+Ne confonds pas les racines et l'abscisse du sommet ! Ici, les racines sont un et trois, tandis que le sommet a pour abscisse deux. Une parabole n'a pas toujours de racine réelle. | 0.7 | Figure : surligner les deux intersections puis S, montrer séparément y = x² + 1 sans intersection avec l'axe des abscisses
+
+# À toi
+Donne le sommet et les variations de g de x égale moins trois x au carré plus six x plus deux. | 5 | Texte : g(x) = −3x² + 6x + 2 ; S ? Variations ?
+
+# La réponse
+On a a égal à moins trois, b égal à six. Alpha donne moins six sur moins six, soit un. Bêta vaut g de un, soit cinq. | 0.6 | Texte : α = −6/[2 × (−3)] = 1 ; β = g(1) = −3 + 6 + 2 = 5
+Comme a est négatif, g est croissante jusqu'à un, puis décroissante. Son maximum est cinq, atteint en un. Le sommet est le point de coordonnées un, cinq. | 0.7 | Figure : tableau x : −∞ ; 1 ; +∞, g(x) : −∞ flèche ascendante vers 5 puis descendante vers −∞ ; parabole exacte g(x) = −3(x − 1)² + 5 ; Texte : S(1 ; 5)
+
+# Conclusion
+Développée pour les coefficients, canonique pour les variations, factorisée pour les racines et le signe. À chaque question, sa forme ! | 0.8 | Texte : Développée → coefficients ; Canonique → sommet et variations ; Factorisée → racines et signe
