@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 2 : Limites de suites
+Étudier la limite d'une suite, c'est comprendre le comportement de ses termes quand leur rang devient très grand. | 0.6 | Figure : points isolés de uₙ = 2+1/(n+1), asymptote y=2
+
+# L'idée
+Une suite converge vers un réel l si tout intervalle ouvert contenant l contient tous ses termes à partir d'un certain rang. Une suite de limite plus l'infini dépasse tout réel fixé à partir d'un certain rang. | 0.7 | Texte : uₙ → ℓ ; uₙ → +∞
+Une suite divergente peut avoir une limite infinie ou ne pas avoir de limite, comme la suite moins un puissance n. | 0.6 | Figure : uₙ=(−1)ⁿ, points alternant 1 et −1
+
+# Ce qu'il faut retenir
+On utilise les règles d'opérations sur les limites. Mais quatre formes sont indéterminées : infini moins infini, zéro fois infini, infini sur infini et zéro sur zéro. Il faut transformer l'expression. | 0.7 | Texte : ∞−∞ ; 0×∞ ; ∞/∞ ; 0/0
+Pour une puissance q puissance n, si q est strictement compris entre moins un et un, la limite vaut zéro. Si q est supérieur à un, elle vaut plus l'infini. Si q vaut un, la suite est constante ; si q est inférieur ou égal à moins un, elle n'a pas de limite. | 0.7 | Texte : −1<q<1 : qⁿ→0 ; q>1 : qⁿ→+∞ ; q=1 : qⁿ=1
+Le théorème de comparaison permet de prouver une limite infinie. Le théorème des gendarmes permet de prouver une limite finie quand la suite est encadrée, à partir d'un certain rang, par deux suites de même limite finie. | 0.7 | Texte : vₙ ≤ uₙ ≤ wₙ ; vₙ→ℓ et wₙ→ℓ ⇒ uₙ→ℓ
+Une suite croissante et majorée converge. Une suite décroissante et minorée converge aussi. Cela garantit l'existence de la limite, mais pas sa valeur. | 0.6 | Figure : points croissants de 3−1/(n+1), majorant 5 en pointillés, limite 3
+
+# Exemple corrigé
+Calculons la limite de la suite dont le terme général est trois n au carré plus deux, divisé par deux n au carré moins un. Les deux expressions tendent vers plus l'infini. | 0.6 | Texte : uₙ=(3n²+2)/(2n²−1)
+Pour lever l'indétermination, on factorise le numérateur et le dénominateur par n au carré, pour n non nul, puis on simplifie. | 0.7 | Texte : uₙ=(3+2/n²)/(2−1/n²)
+Les termes inverses de n au carré tendent vers zéro. Le dénominateur tend vers deux, un réel non nul. Par quotient, la limite vaut trois demis. | 0.7 | Texte : lim uₙ=3/2
+
+# Le piège
+Une suite convergente est bornée. Être bornée est donc une condition nécessaire, mais pas suffisante, pour converger. La réciproque est fausse. | 0.6 | Texte : Convergente ⇒ bornée ; contre-exemple : (−1)ⁿ
+Pour nier « il existe un majorant pour tous les rangs », on inverse les quantificateurs et on nie l'inégalité. | 0.6 | Texte : ¬(∃M∈ℝ, ∀n, uₙ≤M) ⇔ ∀M∈ℝ, ∃n, uₙ>M
+
+# À toi
+Trouve la limite de deux plus le cosinus de n divisé par n, pour n supérieur ou égal à un. | 5 | Texte : vₙ=2+cos(n)/n
+
+# La réponse
+Le cosinus est compris entre moins un et un. Les deux suites d'encadrement tendent vers deux. Par le théorème des gendarmes, la limite vaut deux. | 0.7 | Texte : 2−1/n ≤ vₙ ≤ 2+1/n ⇒ vₙ→2
+
+# Conclusion
+Identifie la forme, transforme si nécessaire, et cite le théorème qui justifie la limite. | 0.8 | Texte : Opérations • Comparaison • Convergence monotone
