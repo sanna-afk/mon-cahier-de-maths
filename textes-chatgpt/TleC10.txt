@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 10 : Intégration
+L'intégrale permet de calculer une aire, une moyenne et même un indicateur d'inégalités économiques. | 0.6 | Texte : Aires • Valeur moyenne • Gini
+
+# L'idée
+Pour une fonction continue positive ou nulle sur un intervalle de a à b, avec a inférieur ou égal à b, son intégrale représente l'aire sous la courbe, en unités d'aire. | 0.7 | Figure : y=x²+1 entre x=0 et x=2, aire colorée ; Texte : ∫ₐᵇ f(x)dx
+
+# Ce qu'il faut retenir
+Si F est une primitive de f, l'intégrale de a à b vaut F de b moins F de a. La fonction qui à x associe l'intégrale de a à x de f est la primitive qui s'annule en a, lorsque f est continue. | 0.7 | Texte : ∫ₐᵇf=F(b)−F(a) ; F(x)=∫ₐˣf(t)dt ⇒ F′=f
+Si la fonction est négative sous l'axe, son intégrale est l'opposé de l'aire. Pour l'aire entre deux courbes, on intègre la fonction supérieure moins la fonction inférieure. | 0.6 | Figure : aire sous y=−x² ; aire entre y=x et y=x² sur [0;1]
+La relation de Chasles permet de découper une intégrale en plusieurs parties. La linéarité permet d'intégrer une somme terme à terme. | 0.6 | Texte : ∫ₐᵇf+∫ᵇᶜf=∫ₐᶜf ; ∫(f+kg)=∫f+k∫g
+La valeur moyenne d'une fonction est son intégrale divisée par la longueur de l'intervalle. | 0.6 | Texte : m=1/(b−a) × ∫ₐᵇf(x)dx ; a<b
+Lorsqu'une primitive n'est pas facilement disponible, on peut approcher l'aire par des rectangles, des trapèzes ou des simulations de Monte-Carlo. | 0.7 | Figure : même courbe positive sur [0;2], rectangles puis trapèzes, puis points uniformes dans un rectangle contenant le domaine ; Texte : Trapèze : h(f(xₖ)+f(xₖ₊₁))/2
+L'indice de Gini est le double de l'aire comprise entre la diagonale et la courbe de Lorenz sur l'intervalle de zéro à un. Il est compris entre zéro et un dans le modèle usuel. | 0.7 | Figure : L(x)=x² et y=x, domaine coloré ; Texte : G=1−2∫₀¹L(x)dx
+
+# Exemple corrigé
+Calculons la valeur moyenne de f de x égale deux x plus un entre un et trois. | 0.6 | Texte : f(x)=2x+1 ; [1;3]
+Une primitive est x au carré plus x. L'intégrale vaut neuf plus trois, moins un plus un entre parenthèses : dix. | 0.7 | Texte : ∫₁³(2x+1)dx=[x²+x]₁³=12−2=10
+La longueur de l'intervalle est deux. La valeur moyenne vaut donc cinq. | 0.7 | Figure : domaine sous y=2x+1 de 1 à 3 ; rectangle de base 2 et hauteur 5 ; Texte : m=10/2=5
+
+# Le piège
+L'intégrale n'est ni toujours une aire positive, ni la valeur moyenne : il faut vérifier le signe et la longueur de l'intervalle. | 0.6 | Texte : Aire ≠ intégrale en général ; moyenne=I/(b−a)
+
+# À toi
+L'intégrale d'une fonction de Lorenz entre zéro et un vaut zéro virgule quatre. Calcule l'indice de Gini. | 5 | Texte : ∫₀¹L(x)dx=0,4 ; G=?
+
+# La réponse
+Un moins deux fois zéro virgule quatre vaut zéro virgule deux. | 0.7 | Texte : G=1−2×0,4=0,2
+
+# Conclusion
+Calcule avec une primitive lorsque c'est possible. Sinon utilise une méthode d'approximation et donne une interprétation adaptée. | 0.8 | Texte : Primitive • Approximation • Aire
