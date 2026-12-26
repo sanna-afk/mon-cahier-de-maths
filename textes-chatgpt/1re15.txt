@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 15 : Exponentielle : étude et modèles
+Utilisons l'exponentielle pour dériver des fonctions et pour modéliser des évolutions au cours du temps. | 0.6 | Texte : Dérivée • Variations • Modèles
+
+# L'idée
+Pour des réels a et b, la fonction qui à x associe exponentielle de a x plus b est dérivable sur l'ensemble des réels. Sa dérivée est a multiplié par cette même exponentielle. | 0.7 | Texte : f(x) = eᵃˣ⁺ᵇ ⇒ f′(x) = aeᵃˣ⁺ᵇ
+Par exemple, la dérivée de exponentielle de moins trois x est moins trois fois exponentielle de moins trois x. | 0.6 | Texte : (e⁻³ˣ)′ = −3e⁻³ˣ
+
+# Ce qu'il faut retenir
+Pour k strictement positif, exponentielle de k t est strictement croissante, tandis que exponentielle de moins k t est strictement décroissante. Leurs deux courbes passent par le point de coordonnées zéro et un. | 0.7 | Figure : y = eᵗ et y = e⁻ᵗ dans un repère orthogonal, symétrie par rapport à l'axe des ordonnées, point (0 ; 1)
+Une évolution exponentielle peut être modélisée par f de t égale C fois exponentielle de k t. La valeur initiale est C, et la dérivée est k fois la valeur de la fonction. | 0.7 | Texte : f(t) = Ceᵏᵗ ; f(0) = C ; f′(t) = kf(t)
+Si C est strictement positif, k strictement positif correspond à une croissance et k strictement négatif à une décroissance. | 0.6 | Figure : deux fonctions sur t ≥ 0, f(t) = 100e^(0,2t) et g(t) = 100e^(−0,2t), même point initial (0 ; 100)
+Sur des durées égales T, le coefficient multiplicateur est toujours exponentielle de k T. En relevant la grandeur à intervalles réguliers, on obtient une suite géométrique : c'est le modèle discret. | 0.7 | Texte : f(t + T) = eᵏᵀ f(t) ; uₙ = f(nT) = C(eᵏᵀ)ⁿ
+
+# Exemple corrigé
+Une grandeur positive est modélisée par f de t égale deux cents fois exponentielle de moins zéro virgule un t, où t est exprimé en heures. | 0.6 | Texte : f(t) = 200e^(−0,1t) ; t ≥ 0
+Sa valeur initiale est deux cents. Sa dérivée est moins zéro virgule un fois f de t. La fonction est donc strictement décroissante. | 0.6 | Texte : f(0) = 200 ; f′(t) = −20e^(−0,1t) < 0
+Au bout de dix heures, on obtient deux cents fois exponentielle de moins un, soit environ soixante-treize virgule six. | 0.6 | Figure : courbe exacte f(t) = 200 exp(−0,1t), repère t en h, marqueurs (0 ; 200) et (10 ; 200/e) ; Texte : f(10) = 200/e ≈ 73,6
+En une heure, le coefficient multiplicateur vaut exponentielle de moins zéro virgule un, soit environ zéro virgule neuf zéro cinq. Le taux de baisse est donc proche de neuf virgule cinq pour cent. | 0.7 | Texte : q = e^(−0,1) ≈ 0,9048 ; (1 − q) × 100 ≈ 9,5 %
+
+# Le piège
+Le coefficient k n'est pas directement le taux d'évolution sur une unité de temps. Le taux exact est exponentielle de k moins un. | 0.6 | Texte : taux = eᵏ − 1 ; ici k = −0,1 mais taux ≈ −9,52 %
+
+# À toi
+Dérive g de x égale x multiplié par exponentielle de moins deux x. En quel point atteint-elle son maximum sur les réels ? | 5 | Texte : g(x) = xe⁻²ˣ ; g′(x) ? Maximum ?
+
+# La réponse
+La règle du produit donne exponentielle de moins deux x, multipliée par un moins deux x. L'exponentielle est positive, donc la dérivée change de signe de plus à moins en un demi. | 0.7 | Texte : g′(x) = e⁻²ˣ − 2xe⁻²ˣ = (1 − 2x)e⁻²ˣ ; tableau +, 0, −
+Le maximum est atteint pour x égal à un demi. Il vaut un sur deux e. | 0.6 | Figure : tableau x : −∞ ; 1/2 ; +∞, g : flèche montante vers 1/(2e) puis descendante ; Texte : g(1/2) = 1/(2e)
+
+# Conclusion
+Dérive en conservant le facteur a. Pour les évolutions, retiens la valeur initiale et le coefficient multiplicateur sur une durée donnée. | 0.8 | Texte : (eᵃˣ⁺ᵇ)′ = aeᵃˣ⁺ᵇ ; f(t+T)/f(t) = eᵏᵀ si f(t) ≠ 0
