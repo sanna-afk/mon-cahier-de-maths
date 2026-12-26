@@ -1,0 +1,37 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 4e • Chapitre 20 : Pyramides et cônes
+Aujourd'hui, on apprend à reconnaître ces solides, à les représenter et à calculer leur volume. | 0.6 | Figure : pyramide régulière à base carrée et cône de révolution ; Texte : Base • Hauteur • Volume
+
+# L'idée
+Une pyramide possède une base polygonale et des faces latérales triangulaires qui se rejoignent en un sommet S. | 0.6 | Figure : pyramide droite SABCD, base carrée ABCD, arêtes cachées en pointillés, sommet S, centre O de la base
+Le cône de révolution possède une base en forme de disque. Son sommet S se trouve sur la perpendiculaire au disque passant par son centre O. | 0.6 | Figure : cône droit, disque de centre O et rayon OM, sommet S, angle SOM droit
+Dans les deux cas, la hauteur est la distance du sommet à la base, mesurée perpendiculairement à celle-ci. | 0.7 | Figure : surligner [SO] et coder l'angle droit avec la base ; Texte : h = SO
+
+# Ce qu'il faut retenir
+Le patron d'une pyramide régulière à base carrée comporte un carré et quatre triangles isocèles identiques. | 0.6 | Figure : patron exact d'un carré de côté 3 cm avec quatre triangles isocèles attachés aux côtés, arêtes latérales de 4 cm ; codes d'égalité
+Le patron du cône comporte un disque et une portion de disque. | 0.6 | Figure : patron d'un cône de rayon 3 cm et génératrice 6 cm : disque de rayon 3 cm, demi-disque de rayon 6 cm ; arc de longueur 6π cm
+Le volume d'une pyramide ou d'un cône est le tiers du produit de l'aire de sa base par sa hauteur. | 0.7 | Figure : prisme et pyramide de même base et hauteur, cylindre et cône de même base et hauteur ; Texte : V = (B × h)/3
+Pour le cône, la base est un disque de rayon r. On remplace donc B par pi fois r au carré. | 0.7 | Texte : V(cône) = (π × r² × h)/3
+
+# Exemple corrigé
+Une pyramide SABCD a une base carrée de côté six centimètres et une hauteur SO de dix centimètres. Calcule son volume. | 0.7 | Figure : pyramide régulière SABCD, base carrée codée, AB = 6 cm, SO = 10 cm, O centre, hauteur perpendiculaire codée, arêtes cachées en pointillés
+On sait que la base ABCD est un carré de côté six centimètres. L'aire d'un carré est le carré de son côté. | 0.6 | Texte : B = AB²
+Six au carré égale trente-six. L'aire de la base vaut trente-six centimètres carrés. | 0.6 | Texte : B = 6² = 36 cm²
+On sait également que la hauteur SO vaut dix centimètres. D'après la formule du volume d'une pyramide, V égale l'aire de la base multipliée par la hauteur, le tout divisé par trois. | 0.6 | Texte : V = (B × SO)/3
+On remplace : trente-six fois dix divisé par trois égale cent vingt. | 0.6 | Texte : V = (36 × 10)/3 = 120 cm³
+Cette pyramide a donc un volume de cent vingt centimètres cubes. | 0.7 | Texte : V = 120 cm³
+
+# Le piège
+Ne confonds pas la hauteur et une arête latérale. La hauteur est perpendiculaire à la base. Et n'oublie jamais de diviser par trois ! | 0.7 | Figure : [SO] en vert, [SA] en orange, angle droit à O ; Texte : h = SO, pas SA
+Un centimètre cube correspond à un millilitre. Un décimètre cube correspond à un litre. | 0.6 | Texte : 1 cm³ = 1 mL ; 1 dm³ = 1 L
+
+# À toi
+Un cône a un rayon de deux centimètres et une hauteur de six centimètres. Calcule son volume exact puis son arrondi au dixième. | 5 | Figure : cône de révolution, OM = 2 cm, SO = 6 cm, code angle droit en O ; Texte : V = ?
+
+# La réponse
+On sait que OM vaut deux centimètres et SO vaut six centimètres. Le volume du cône est l'aire du disque de base multipliée par la hauteur et divisée par trois. | 0.6 | Texte : V = (π × OM² × SO)/3
+Pi fois deux au carré fois six, divisé par trois, donne huit pi. | 0.6 | Texte : V = (π × 2² × 6)/3 = 8π cm³
+Le volume de ce cône vaut donc huit pi centimètres cubes, soit environ vingt-cinq virgule un centimètres cubes au dixième. | 0.7 | Texte : V = 8π cm³ ≈ 25,1 cm³
+
+# Conclusion
+Repère la base et la hauteur, écris la formule, remplace les lettres par les nombres, puis termine avec l'unité au cube. | 0.8 | Texte : Base → Hauteur → Formule → Unité
