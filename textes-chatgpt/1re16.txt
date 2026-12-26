@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 16 : Simulation et échantillons
+Simuler le hasard avec Python permet d'observer les fluctuations des échantillons et de comprendre comment leur taille influence la précision. | 0.6 | Texte : Simulation • Moyenne • Fluctuation
+
+# L'idée
+Avec le module random de Python, la fonction randint permet de tirer un entier uniformément entre deux bornes incluses. La fonction random simule un nombre uniforme entre zéro inclus et un exclu. | 0.6 | Texte : randint(1, 6) : 1, 2, 3, 4, 5 ou 6 ; random() : [0 ; 1[
+Dans le modèle uniforme continu, la probabilité d'obtenir un nombre strictement inférieur à p vaut p pour p compris entre zéro et un. On peut ainsi simuler une variable aléatoire en découpant cet intervalle. | 0.7 | Figure : segment [0 ; 1[, graduations 0, 0,3, 1, colorer longueur 0,3 pour succès ; Texte : random() < 0.3
+
+# Ce qu'il faut retenir
+Un échantillon de taille n est obtenu en répétant n fois, de façon indépendante, la même expérience aléatoire. La moyenne de ses valeurs peut varier d'un échantillon à l'autre : c'est la fluctuation d'échantillonnage. | 0.7 | Texte : m = (x₁ + … + xₙ)/n ; μ = E(X)
+Quand n augmente, la moyenne de l'échantillon est plus souvent proche de l'espérance. Pour une variable d'écart type sigma strictement positif et une taille d'échantillon suffisamment grande, on observe environ quatre-vingt-quinze pour cent des moyennes dans l'intervalle centré sur l'espérance, de demi-largeur deux sigma sur racine carrée de n. | 0.7 | Texte : |m − μ| ≤ 2σ/√n ; environ 95 % pour n assez grand, dans le cadre du modèle ; intervalle [μ − 2σ/√n ; μ + 2σ/√n]
+Pour diviser cette demi-largeur par deux, il faut multiplier la taille de l'échantillon par quatre. | 0.6 | Texte : 2σ/√(4n) = (2σ/√n)/2
+
+# Exemple corrigé
+Simulons une variable qui vaut moins un avec une probabilité zéro virgule trois, zéro avec une probabilité zéro virgule cinq, et deux avec une probabilité zéro virgule deux. | 0.6 | Texte : tableau xᵢ : −1 ; 0 ; 2 ; pᵢ : 0,3 ; 0,5 ; 0,2
+Les seuils sont zéro virgule trois et zéro virgule huit. Un seul tirage de random suffit à déterminer la valeur retournée. | 0.7 | Figure : segment [0 ; 1[, zones [0 ; 0,3[ → −1, [0,3 ; 0,8[ → 0, [0,8 ; 1[ → 2 ; Texte : code Python correctement indenté sur 6 lignes : from random import random ; def X(): ;     r = random() ;     if r < 0.3: return -1 ;     if r < 0.8: return 0 ;     return 2
+L'espérance vaut moins un fois zéro virgule trois, plus zéro, plus deux fois zéro virgule deux, soit zéro virgule un. | 0.6 | Texte : μ = −1 × 0,3 + 0 × 0,5 + 2 × 0,2 = 0,1
+Pour observer les moyennes, on répète cette simulation n fois et on divise la somme par n. | 0.7 | Texte : def moyenne(n): sur deux lignes ; indentation : return sum(X() for _ in range(n))/n ; n ≥ 1
+
+# Le piège
+La moyenne observée n'est pas forcément égale à l'espérance, même avec un grand échantillon. L'intervalle des quatre-vingt-quinze pour cent est une approximation statistique, pas une certitude pour chaque échantillon. | 0.6 | Texte : m ≠ μ possible ; « environ 95 % » ≠ « toujours »
+
+# À toi
+L'écart type d'une variable vaut cinq. Pour un échantillon de taille cent, quelle est la demi-largeur deux sigma sur racine carrée de n ? Et pour une taille quatre cents ? | 5 | Texte : σ = 5 ; n = 100 puis 400 ; 2σ/√n = ?
+
+# La réponse
+Pour cent, dix divisé par dix vaut un. Pour quatre cents, dix divisé par vingt vaut un demi. | 0.7 | Texte : n = 100 : 10/√100 = 1 ; n = 400 : 10/√400 = 0,5
+
+# Conclusion
+La méthode de Monte-Carlo utilise aussi de nombreux tirages uniformes pour approcher des grandeurs, par exemple pi grâce à un quart de disque. Le hasard fluctue, mais les grands échantillons permettent des estimations plus stables. | 0.8 | Figure : carré unité, quart de disque de rayon 1 centré en O, points uniformes simulés, distinguer dedans/dehors ; Texte : π ≈ 4 × fréquence des points dans le quart de disque
