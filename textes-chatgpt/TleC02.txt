@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 2 : Fonctions : limites, continuité, dérivation
+Pour étudier une fonction et résoudre une équation, on combine limites, dérivée et continuité. | 0.6 | Texte : Limites • Dérivation • Solutions
+
+# L'idée
+Une limite décrit le comportement de la fonction près d'une valeur ou à l'infini. Une limite finie l à l'infini correspond à une asymptote horizontale. Une limite infinie près de a correspond à une asymptote verticale. | 0.7 | Figure : y=2+1/(x−1), asymptotes y=2 et x=1 ; Texte : limites à gauche et à droite
+
+# Ce qu'il faut retenir
+Pour une forme indéterminée, transforme l'expression, souvent en factorisant. À l'infini, l'exponentielle l'emporte sur les puissances : x puissance n divisé par exponentielle de x tend vers zéro quand x tend vers plus l'infini. | 0.6 | Texte : lim en +∞ xⁿ/eˣ=0 ; n entier naturel
+Pour dériver une composée d'une fonction g avec une expression affine a x plus b, on multiplie g prime de a x plus b par a. | 0.7 | Texte : [g(ax+b)]′=ag′(ax+b)
+La dérivée de u au carré vaut deux u prime fois u. La dérivée de exponentielle de u vaut u prime fois exponentielle de u. | 0.6 | Texte : (u²)′=2u′u ; (eᵘ)′=u′eᵘ
+La continuité permet d'appliquer le théorème des valeurs intermédiaires. Si k est entre les images des bornes d'un intervalle fermé et si f est continue, f de x égale k a au moins une solution. Si f est en plus strictement monotone, cette solution est unique. | 0.7 | Texte : Continue + encadrement ⇒ existence ; stricte monotonie ⇒ unicité
+Trois méthodes d'approximation : le balayage avec un pas régulier, la dichotomie en divisant l'intervalle par deux, et, dans des conditions adaptées, la méthode de Newton qui utilise les tangentes. | 0.7 | Texte : Newton : xₙ₊₁=xₙ−f(xₙ)/f′(xₙ), si f′(xₙ)≠0
+
+# Exemple corrigé
+Montrons que x au cube plus x égale trois possède une solution unique dans l'intervalle de un à deux. Posons f de x égale x au cube plus x moins trois. | 0.6 | Texte : f(x)=x³+x−3
+La fonction est continue car polynomiale. Sa dérivée vaut trois x au carré plus un, strictement positive. Elle est donc strictement croissante. | 0.6 | Texte : f′(x)=3x²+1>0
+L'image de un vaut moins un, celle de deux vaut sept. Le théorème des valeurs intermédiaires donne une unique solution alpha. | 0.7 | Figure : courbe f sur [1;2], racine ; Texte : f(1)=−1 ; f(2)=7
+Par balayage, on calcule f de un virgule deux, négatif, et f de un virgule trois, positif. On obtient un encadrement d'amplitude zéro virgule un. | 0.6 | Texte : f(1,2)=−0,072 ; f(1,3)=0,497 ; 1,2<α<1,3
+
+# Le piège
+Une fonction continue n'est pas forcément strictement monotone. Il faut vérifier cette dernière condition pour conclure à l'unicité. | 0.6 | Texte : existence ≠ unicité
+
+# À toi
+Quelle est la fonction réciproque de f de x égale deux x plus trois ? | 5 | Texte : y=2x+3 ; x=?
+
+# La réponse
+En isolant x, on trouve y moins trois divisé par deux. Les deux courbes sont symétriques par rapport à y égale x dans un repère orthonormé. | 0.7 | Figure : y=2x+3, y=(x−3)/2, y=x ; Texte : f⁻¹(y)=(y−3)/2
+
+# Conclusion
+Calcule la dérivée et les limites, puis exploite la continuité et la monotonie pour résoudre une équation. | 0.8 | Texte : Étudier • Prouver • Approcher
