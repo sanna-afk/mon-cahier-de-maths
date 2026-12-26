@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 11 : Variables aléatoires
+Comment résumer une expérience aléatoire par des nombres ? On construit sa loi de probabilité, puis on calcule son espérance et sa dispersion. | 0.6 | Texte : Loi • Espérance • Variance • Écart type
+
+# L'idée
+Sur un univers fini, une variable aléatoire réelle est une fonction qui associe un nombre réel à chaque issue. La loi de probabilité indique les valeurs distinctes prises par cette variable et la probabilité de chacune. | 0.7 | Texte : X : Ω → ℝ ; pᵢ = P(X = xᵢ)
+La somme des probabilités d'une loi vaut toujours un. Plusieurs issues peuvent donner la même valeur de X. | 0.6 | Figure : dé équilibré : issues 1, 2, 3, 4 → gain −2 € ; issues 5, 6 → gain 4 € ; Texte : P(X = −2) = 4/6 ; P(X = 4) = 2/6
+
+# Ce qu'il faut retenir
+L'espérance est la moyenne des valeurs pondérées par leurs probabilités. Lors de nombreuses répétitions indépendantes d'une même expérience, la moyenne des résultats observés tend à se rapprocher de l'espérance. | 0.7 | Texte : E(X) = p₁x₁ + … + pₙxₙ
+La variance est l'espérance du carré de l'écart à l'espérance. Pour la calculer, on peut utiliser la formule de König-Huygens : l'espérance de X au carré, moins le carré de l'espérance de X. | 0.7 | Texte : V(X) = Σ pᵢ(xᵢ − E(X))² = E(X²) − [E(X)]²
+L'écart type est la racine carrée de la variance. Il est exprimé dans la même unité que X et mesure sa dispersion autour de l'espérance. | 0.6 | Texte : σ(X) = √V(X)
+Si on transforme X en a X plus b, l'espérance devient a fois l'espérance de X plus b. La variance est multipliée par a au carré, et l'écart type par la valeur absolue de a. | 0.7 | Texte : E(aX + b) = aE(X) + b ; V(aX + b) = a²V(X) ; σ(aX + b) = |a|σ(X)
+
+# Exemple corrigé
+Reprenons le dé. Pour les résultats de un à quatre, on perd deux euros. Pour cinq ou six, on gagne quatre euros. X désigne le gain algébrique. | 0.6 | Texte : tableau xᵢ : −2 ; 4 ; P(X = xᵢ) : 2/3 ; 1/3
+L'espérance vaut moins deux fois deux tiers, plus quatre fois un tiers : zéro. Le jeu est équitable au sens de l'espérance du gain. | 0.7 | Texte : E(X) = (−2) × 2/3 + 4 × 1/3 = 0 €
+Calculons l'espérance de X au carré. On multiplie quatre par deux tiers et seize par un tiers. On obtient huit. | 0.7 | Texte : E(X²) = (−2)² × 2/3 + 4² × 1/3 = 8
+La variance vaut huit moins zéro au carré, soit huit. L'écart type vaut racine carrée de huit, environ deux euros quatre-vingt-trois. | 0.7 | Texte : V(X) = 8 €² ; σ(X) = √8 € ≈ 2,83 €
+
+# Le piège
+Une espérance nulle ne signifie pas que le gain est toujours nul. Dans cet exemple, on gagne quatre euros ou on perd deux euros. Ne confonds pas variance et écart type. | 0.6 | Texte : E(X) = 0 ; P(X = 0) = 0 ; σ(X) = √V(X)
+
+# À toi
+Une variable Y vaut deux avec une probabilité un quart, et six avec une probabilité trois quarts. Calcule son espérance, puis sa variance. | 5 | Texte : tableau yᵢ : 2 ; 6 ; P(Y = yᵢ) : 1/4 ; 3/4
+
+# La réponse
+L'espérance vaut deux fois un quart plus six fois trois quarts, soit cinq. L'espérance de Y au carré vaut vingt-huit. La variance est donc vingt-huit moins vingt-cinq, soit trois. | 0.7 | Texte : E(Y) = 2/4 + 18/4 = 5 ; E(Y²) = 4/4 + 108/4 = 28 ; V(Y) = 28 − 5² = 3
+
+# Conclusion
+Vérifie la loi, calcule l'espérance, puis la variance et éventuellement l'écart type. | 0.8 | Texte : Σpᵢ = 1 ; E(X) ; V(X) ; σ(X)
