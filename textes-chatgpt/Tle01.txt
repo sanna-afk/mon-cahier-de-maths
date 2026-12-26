@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 1 : Raisonnement par récurrence et suites
+Pour démontrer une propriété à tous les rangs, même une infinité de rangs, on utilise le raisonnement par récurrence. | 0.6 | Figure : dominos numérotés 0, 1, 2, 3, puis points de suspension
+
+# L'idée
+On définit une propriété P de n, qui dépend d'un entier naturel n. On veut la démontrer pour tout n à partir d'un rang initial n zéro. | 0.6 | Texte : Pour tout n ≥ n₀, P(n)
+
+# Ce qu'il faut retenir
+L'initialisation consiste à vérifier que la propriété est vraie au premier rang. | 0.6 | Texte : Initialisation : P(n₀) vraie
+Pour l'hérédité, on fixe un entier n supérieur ou égal au rang initial. On suppose que P de n est vraie : c'est l'hypothèse de récurrence. On démontre alors P de n plus un. | 0.7 | Texte : P(n) ⇒ P(n+1), pour tout n ≥ n₀
+Si ces deux étapes sont établies, on conclut que la propriété est vraie pour tous les entiers à partir du rang initial. | 0.6 | Figure : dominos successifs ; Texte : Conclusion : ∀ n ≥ n₀, P(n)
+Le symbole sigma désigne une somme. Du rang p au rang n inclus, elle compte n moins p plus un termes. | 0.6 | Texte : Σ de k=p à n de uₖ = uₚ + … + uₙ ; n−p+1 termes
+L'inégalité de Bernoulli affirme que, pour a positif ou nul et n entier naturel, un plus a puissance n est supérieur ou égal à un plus n a. | 0.7 | Texte : (1+a)ⁿ ≥ 1+na ; a ≥ 0, n ∈ ℕ
+Une suite est majorée si tous ses termes sont inférieurs ou égaux à un même réel. Elle est minorée s'ils sont supérieurs ou égaux à un même réel. Elle est bornée si ces deux conditions sont réunies. | 0.7 | Figure : points isolés entre deux horizontales m et M ; Texte : m ≤ uₙ ≤ M
+
+# Exemple corrigé
+Soit la suite de premier terme deux et de relation de récurrence : le terme suivant vaut trois fois le précédent plus deux. Montrons que u indice n vaut trois puissance n plus un, moins un. | 0.6 | Texte : u₀ = 2 ; uₙ₊₁ = 3uₙ+2 ; P(n) : uₙ = 3ⁿ⁺¹−1
+Initialisation : trois puissance un moins un vaut deux, donc la propriété est vraie au rang zéro. | 0.6 | Texte : 3¹−1 = 2 = u₀
+Hérédité : supposons la formule vraie au rang n. On remplace u indice n par trois puissance n plus un moins un. Après développement, on obtient trois puissance n plus deux, moins un. | 0.7 | Texte : uₙ₊₁ = 3(3ⁿ⁺¹−1)+2 = 3ⁿ⁺²−1
+C'est exactement la formule au rang n plus un. Par récurrence, elle est vraie pour tout entier naturel n. | 0.6 | Texte : P(n+1) vraie ; ∀ n ∈ ℕ, uₙ = 3ⁿ⁺¹−1
+
+# Le piège
+L'hérédité seule ne suffit pas. Sans initialisation, on n'a pas établi que la propriété est vraie à un rang quelconque. | 0.6 | Texte : Initialisation ET hérédité
+
+# À toi
+Combien de termes contient la somme de k égal à trois jusqu'à k égal à sept ? | 5 | Texte : Σ de k=3 à 7 de uₖ
+
+# La réponse
+Sept moins trois plus un vaut cinq : les rangs trois, quatre, cinq, six et sept. | 0.6 | Texte : 7−3+1 = 5 ; u₃+u₄+u₅+u₆+u₇
+
+# Conclusion
+Initialise, démontre l'hérédité, puis conclus. Ne suppose jamais ce que tu dois démontrer au rang suivant. | 0.8 | Texte : Initialisation → Hérédité → Conclusion
