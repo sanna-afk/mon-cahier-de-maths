@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 3 : Équations et inéquations du second degré
+Le discriminant permet de trouver les racines, de factoriser et d'étudier le signe d'un polynôme du second degré. | 0.6 | Texte : Discriminant • Racines • Signe
+
+# L'idée
+On considère le polynôme a x au carré plus b x plus c, avec a non nul. Son discriminant, noté delta, vaut b au carré moins quatre a c. | 0.6 | Texte : P(x) = ax² + bx + c ; a ≠ 0 ; Δ = b² − 4ac
+
+# Ce qu'il faut retenir
+Si delta est strictement négatif, l'équation n'a aucune solution réelle. Si delta est nul, elle a une seule solution : moins b divisé par deux a. | 0.6 | Texte : Δ < 0 : S = ∅ ; Δ = 0 : x₀ = −b/(2a)
+Si delta est strictement positif, elle a deux solutions. Au numérateur : moins b, moins ou plus racine carrée de delta. Au dénominateur : deux a. | 0.7 | Texte : Δ > 0 : x₁ = (−b − √Δ)/(2a) ; x₂ = (−b + √Δ)/(2a)
+Avec deux racines, la forme factorisée est a fois x moins la première racine, fois x moins la seconde. Avec une racine double, on obtient a fois le carré de x moins cette racine. Sans racine réelle, cette factorisation en facteurs du premier degré est impossible sur les réels. | 0.7 | Texte : Δ > 0 : P(x) = a(x − x₁)(x − x₂) ; Δ = 0 : P(x) = a(x − x₀)²
+Pour deux racines distinctes, le polynôme est du signe de a à l'extérieur des racines et du signe opposé entre elles. Aux racines, il vaut zéro. Dans les deux autres cas, il garde le signe de a partout sauf à l'éventuelle racine double. | 0.7 | Figure : tableaux de signes génériques, racines ordonnées r₁ < r₂ ; signe(a), 0, signe(−a), 0, signe(a) ; Δ = 0 : signe(a), 0, signe(a) ; Δ < 0 : signe(a) partout
+
+# Exemple corrigé
+Résolvons moins x au carré plus x plus six, supérieur ou égal à zéro. | 0.6 | Texte : −x² + x + 6 ≥ 0
+Le discriminant vaut un au carré moins quatre fois moins un fois six, soit vingt-cinq. | 0.6 | Texte : a = −1 ; b = 1 ; c = 6 ; Δ = 1² − 4 × (−1) × 6 = 25
+Les deux racines sont moins un moins cinq, divisé par moins deux, soit trois ; et moins un plus cinq, divisé par moins deux, soit moins deux. | 0.7 | Texte : x₁ = (−1−5)/(−2) = 3 ; x₂ = (−1+5)/(−2) = −2
+Rangeons les racines dans l'ordre croissant. Le coefficient a est négatif, donc le polynôme est positif entre les racines. L'inégalité est large : on inclut les bornes. | 0.7 | Figure : tableau x : −∞ ; −2 ; 3 ; +∞, P(x) : − ; 0 ; + ; 0 ; − ; tracer y = −x² + x + 6, sommet (0,5 ; 6,25), surligner l'intervalle [−2 ; 3] ; Texte : S = [−2 ; 3]
+
+# Le piège
+La formule avec moins racine de delta ne donne pas toujours la plus petite racine. Et si l'inéquation est stricte, les racines sont exclues. | 0.6 | Texte : Ici x₁ = 3 > x₂ = −2 ; P(x) > 0 ⇔ x ∈ ]−2 ; 3[
+
+# À toi
+Résous l'équation quatre x au carré plus quatre x plus un égale zéro. | 5 | Texte : 4x² + 4x + 1 = 0 ; S = ?
+
+# La réponse
+Delta vaut seize moins seize, soit zéro. La solution unique est moins quatre sur huit, c'est-à-dire moins un demi. | 0.7 | Texte : Δ = 4² − 4 × 4 × 1 = 0 ; x₀ = −4/8 = −1/2 ; S = {−1/2}
+On pouvait aussi reconnaître le carré de deux x plus un. | 0.6 | Texte : 4x² + 4x + 1 = (2x + 1)²
+
+# Conclusion
+Pour une inéquation, ramène tout dans un membre, calcule les racines si elles existent, puis lis le tableau de signes. | 0.8 | Texte : Δ → Racines → Tableau de signes → Ensemble solution
