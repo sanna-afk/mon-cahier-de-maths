@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 4 : Limites de fonctions
+Les limites décrivent le comportement d'une fonction à l'infini ou près d'une valeur particulière. | 0.6 | Texte : Limites • Asymptotes • Croissances comparées
+
+# L'idée
+Lorsque x tend vers plus l'infini, une fonction peut se rapprocher d'un réel ou devenir aussi grande que l'on veut. On étudie aussi les limites en moins l'infini et au voisinage d'un réel. | 0.6 | Figure : courbes y=1+1/x sur x>0 et y=x² sur x>0
+
+# Ce qu'il faut retenir
+Une limite finie l en plus ou moins l'infini donne une asymptote horizontale d'équation y égale l. | 0.7 | Figure : y=2+1/x, x>0, droite horizontale pointillée y=2 ; Texte : lim f(x)=2 quand x→+∞
+Une limite infinie en un réel a, à gauche ou à droite, donne une asymptote verticale d'équation x égale a. | 0.7 | Figure : y=1/(x−2), deux branches, droite x=2 ; Texte : lim en 2⁺ = +∞ ; lim en 2⁻ = −∞
+Les règles d'opérations s'appliquent comme pour les suites. Face à une forme indéterminée, on transforme l'expression, souvent en factorisant. | 0.6 | Texte : ∞−∞ ; 0×∞ ; 0/0 ; ∞/∞
+Pour une fonction composée, on étudie d'abord la limite de l'expression intérieure, puis celle de la fonction extérieure au point correspondant, en tenant compte du côté d'approche si nécessaire. | 0.6 | Texte : u(x)→b ; g(X)→ℓ quand X→b ⇒ g(u(x))→ℓ (conditions de domaine)
+Le théorème des gendarmes s'utilise avec un encadrement par deux fonctions de même limite finie. Le théorème de comparaison permet notamment de démontrer une limite infinie. | 0.6 | Texte : g≤f≤h ; g,h→ℓ ⇒ f→ℓ
+L'exponentielle tend vers zéro en moins l'infini et vers plus l'infini en plus l'infini. Pour tout entier n strictement positif, elle l'emporte sur les puissances : en plus l'infini, exponentielle de x sur x puissance n tend vers plus l'infini ; en moins l'infini, x puissance n fois exponentielle de x tend vers zéro. | 0.7 | Texte : lim en +∞ eˣ/xⁿ=+∞ ; lim en −∞ xⁿeˣ=0
+
+# Exemple corrigé
+Soit f de x égale quatre x moins un, le tout divisé par x plus deux. Calculons ses limites en plus l'infini puis près de moins deux. | 0.6 | Texte : f(x)=(4x−1)/(x+2)
+À l'infini, on divise le numérateur et le dénominateur par x. Le quotient tend vers quatre. | 0.6 | Texte : f(x)=(4−1/x)/(1+2/x) → 4
+Près de moins deux, le numérateur tend vers moins neuf. Le dénominateur tend vers zéro, positivement à droite, négativement à gauche. | 0.7 | Texte : x→−2⁺ : f(x)→−∞ ; x→−2⁻ : f(x)→+∞
+On obtient deux asymptotes. | 0.7 | Figure : tracer f(x)=(4x−1)/(x+2), droites pointillées y=4, x=−2, branches exactes
+
+# Le piège
+Une forme indéterminée n'est pas une limite : tu dois poursuivre le calcul. Attention aussi au signe du dénominateur qui tend vers zéro. | 0.6 | Texte : 0/0 : indéterminée ; a/0 de signe fixé : limite infinie si a≠0
+
+# À toi
+Calcule la limite en plus l'infini de exponentielle de moins x au carré. | 5 | Texte : lim quand x→+∞ de e^(−x²)
+
+# La réponse
+Moins x au carré tend vers moins l'infini. Par composition, son exponentielle tend vers zéro. | 0.7 | Texte : −x²→−∞ ⇒ e^(−x²)→0
+
+# Conclusion
+Repère le point d'approche, applique les théorèmes et interprète graphiquement les limites. | 0.8 | Texte : Limite → Asymptote éventuelle
