@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 8 : Fonctions dérivées
+Apprenons à calculer la dérivée d'une fonction à partir des dérivées usuelles et des règles de calcul. | 0.6 | Texte : Dérivées usuelles • Opérations
+
+# L'idée
+Une fonction dérivable sur un intervalle possède un nombre dérivé en chaque point de cet intervalle. Sa fonction dérivée associe à chaque x le nombre dérivé en x. | 0.6 | Texte : f′ : x ↦ f′(x)
+
+# Ce qu'il faut retenir
+La dérivée d'une constante est la fonction nulle. Celle de x est un. Celle de m x plus p est m. | 0.6 | Texte : k → 0 ; x → 1 ; mx + p → m (dérivables sur ℝ)
+Pour un entier n supérieur ou égal à un, la dérivée de x puissance n est n multiplié par x puissance n moins un. Par exemple, la dérivée de x au cube est trois x au carré. | 0.6 | Texte : (xⁿ)′ = nxⁿ⁻¹ ; n ≥ 1 ; (x³)′ = 3x² ; sur ℝ
+La fonction inverse a pour dérivée moins un sur x au carré, pour x non nul. Plus généralement, la dérivée de un sur x puissance n est moins n sur x puissance n plus un. | 0.7 | Texte : (1/x)′ = −1/x² ; (1/xⁿ)′ = −n/xⁿ⁺¹ ; x ≠ 0 et n ≥ 1
+La dérivée de la racine carrée de x vaut un divisé par deux fois racine carrée de x, pour x strictement positif. | 0.7 | Texte : (√x)′ = 1/(2√x), x > 0
+Soient deux fonctions u et v dérivables sur un intervalle. On dérive une somme terme à terme. Un facteur constant k se conserve. | 0.6 | Texte : (u + v)′ = u′ + v′ ; (ku)′ = ku′
+Pour un produit, la dérivée vaut u prime fois v, plus u fois v prime. Pour un quotient, c'est u prime fois v moins u fois v prime, le tout divisé par v au carré, à condition que v ne s'annule pas. | 0.7 | Texte : (uv)′ = u′v + uv′ ; (u/v)′ = (u′v − uv′)/v² ; (1/v)′ = −v′/v² ; v ≠ 0
+
+# Exemple corrigé
+Dérivons f de x égale deux x plus un, le tout divisé par x moins trois. Le dénominateur s'annule en trois : on travaille sur les deux intervalles séparés par trois. | 0.7 | Texte : f(x) = (2x + 1)/(x − 3) ; D_f = ℝ  {3} ; intervalles ]−∞ ; 3[ et ]3 ; +∞[
+Posons u de x égale deux x plus un, et v de x égale x moins trois. Leurs dérivées sont respectivement deux et un. | 0.6 | Texte : u(x) = 2x + 1 ; u′(x) = 2 ; v(x) = x − 3 ; v′(x) = 1
+Appliquons la règle du quotient. Au numérateur : deux fois x moins trois, moins deux x plus un entre parenthèses. Après réduction, il reste moins sept. | 0.7 | Texte : f′(x) = [2(x − 3) − (2x + 1) × 1]/(x − 3)² = −7/(x − 3)² ; x ≠ 3
+
+# Le piège
+La dérivée d'un produit n'est pas le produit des dérivées. Par exemple, x fois x donne x au carré, dont la dérivée vaut deux x et non un. | 0.7 | Texte : (x × x)′ = 2x ≠ 1 × 1 en général
+
+# À toi
+Dérive g de x égale le produit de x au carré plus un par trois x. | 5 | Texte : g(x) = (x² + 1) × 3x ; g′(x) = ?
+
+# La réponse
+Avec la règle du produit, on obtient deux x fois trois x, plus x au carré plus un multiplié par trois. Après réduction, cela donne neuf x au carré plus trois. | 0.7 | Texte : g′(x) = 2x × 3x + (x² + 1) × 3 = 9x² + 3 ; x ∈ ℝ
+
+# Conclusion
+Vérifie d'abord où la fonction est dérivable. Identifie ensuite sa structure : somme, produit ou quotient. | 0.8 | Texte : Domaine de dérivabilité → Règle → Simplification
