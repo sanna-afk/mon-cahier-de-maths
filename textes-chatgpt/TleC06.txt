@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 6 : Convexité
+La convexité décrit la façon dont la courbe d'une fonction se courbe, indépendamment de son sens de variation. | 0.6 | Texte : Cordes • Tangentes • Dérivée seconde
+
+# L'idée
+Une fonction est convexe sur un intervalle lorsque chaque corde reste au-dessus de la courbe entre les deux points considérés. Pour une fonction concave, c'est l'inverse. | 0.7 | Figure : y=x² et y=−x² ; cordes entre x=−1 et x=2
+
+# Ce qu'il faut retenir
+Si la fonction est dérivable, la convexité équivaut au fait que sa courbe est au-dessus de toutes ses tangentes. Pour une fonction concave, elle est au-dessous de toutes ses tangentes. | 0.7 | Figure : y=x² et tangente y=0 en 0 ; y=−x² et tangente y=0
+La dérivée seconde est la dérivée de la fonction dérivée. Sur un intervalle où f est deux fois dérivable, f est convexe si et seulement si sa dérivée seconde est positive ou nulle partout. Elle est concave si et seulement si sa dérivée seconde est négative ou nulle partout. | 0.7 | Texte : f″=(f′)′ ; f″≥0 ⇔ convexe ; f″≤0 ⇔ concave
+Une dérivée seconde qui s'annule en changeant de signe indique un point d'inflexion, où la convexité change. | 0.6 | Figure : y=x³, tangente horizontale en zéro
+La fonction exponentielle est convexe. Sa tangente en zéro a pour équation y égale x plus un. On en déduit une inégalité valable pour tout réel x. | 0.7 | Texte : eˣ≥x+1 ; Figure : y=eˣ et droite y=x+1
+La courbe de Lorenz représente une part cumulée de richesse pour une population rangée de la moins riche à la plus riche, en supposant les richesses non négatives et le total positif. La courbe est croissante, convexe, sous la diagonale. | 0.7 | Figure : carré unité, diagonale y=x, courbe L(x)=x² ; Texte : L(0)=0, L(1)=1
+
+# Exemple corrigé
+Étudions la convexité de f de x égale x au cube moins six x au carré. La dérivée première est trois x au carré moins douze x. | 0.6 | Texte : f(x)=x³−6x² ; f′(x)=3x²−12x
+Sa dérivée seconde vaut six x moins douze. Elle est négative avant deux, nulle en deux et positive après. | 0.6 | Texte : f″(x)=6(x−2) ; tableau −,0,+ en 2
+La fonction est concave jusqu'à deux, puis convexe. L'image de deux vaut huit moins vingt-quatre, soit moins seize. | 0.7 | Figure : courbe exacte f(x), point I(2;−16), tangente y=−12x+8 ; Texte : I(2;−16)
+
+# Le piège
+Ne confonds pas croissance et convexité. La dérivée première donne les variations et la dérivée seconde la convexité. | 0.6 | Texte : f′ ≠ f″
+
+# À toi
+Une courbe de Lorenz est donnée par L de x égale x au carré. Quelle part des richesses détiennent les trente pour cent les moins riches ? | 5 | Texte : L(0,3)=?
+
+# La réponse
+Zéro virgule trois au carré vaut zéro virgule zéro neuf. Ils détiennent neuf pour cent de la richesse totale. | 0.7 | Figure : L(x)=x², projections du point (0,3;0,09) ; Texte : L(0,3)=0,09=9 %
+
+# Conclusion
+Étudie le signe de la dérivée seconde et interprète les cordes et tangentes selon le problème. | 0.8 | Texte : Convexe • Concave • Inflexion
