@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re sans spécialité • Chapitre 2 : Suites arithmétiques et fonctions affines
+Quand une grandeur augmente ou diminue toujours de la même quantité, le modèle est linéaire au sens des accroissements constants. | 0.6 | Texte : Accroissements constants
+
+# L'idée
+Une suite associe un terme à chaque entier naturel de son domaine. Une suite arithmétique s'obtient en ajoutant toujours le même nombre, appelé raison. | 0.7 | Texte : u(n+1)=u(n)+r ; Figure : 30 → 38 → 46 → 54, flèches +8
+
+# Ce qu'il faut retenir
+Si la suite commence au rang zéro, son terme de rang n vaut le terme initial plus n fois la raison. Si elle commence au rang un, on utilise n moins un passages. | 0.7 | Texte : u(n)=u(0)+nr ; u(n)=u(1)+(n−1)r
+Si la raison est strictement positive, la suite est strictement croissante. Si elle est strictement négative, elle est strictement décroissante. Si elle est nulle, la suite est constante. | 0.6 | Figure : trois suites de points isolés, croissante, décroissante et constante
+Une fonction affine s'écrit m x plus p. Sa courbe est une droite. Le nombre p est l'ordonnée à l'origine et m le coefficient directeur. | 0.7 | Figure : y=2x+3, marquer (0;3), triangle de pente de (1;5) à (3;9)
+Pour deux abscisses distinctes a et b, m vaut la différence de leurs images divisée par la différence des abscisses. | 0.6 | Texte : m=[f(b)−f(a)]/(b−a)
+Le signe de m donne le sens de variation de la fonction affine. Les points représentant une suite arithmétique sont alignés : la suite correspond au modèle affine évalué aux rangs entiers. | 0.7 | Figure : u(n)=30+8n, points n=0 à 5 et droite affine en pointillés
+
+# Exemple corrigé
+Une personne a économisé quarante euros. Elle ajoute quinze euros chaque mois. Au bout de combien de mois aura-t-elle au moins cent soixante euros ? | 0.6 | Texte : u(0)=40 € ; r=15 € par mois
+La somme disponible au bout de n mois vaut quarante plus quinze n. On résout l'inéquation quarante plus quinze n supérieur ou égal à cent soixante. | 0.7 | Texte : u(n)=40+15n ; 40+15n≥160
+En soustrayant quarante, puis en divisant par quinze, on obtient n supérieur ou égal à huit. | 0.6 | Texte : 15n≥120 ⇔ n≥8
+Après sept mois, la somme est de cent quarante-cinq euros ; après huit mois, elle atteint cent soixante euros. | 0.7 | Texte : u(7)=145 ; u(8)=160 ; 8 mois
+
+# Le piège
+Le rang zéro compte comme une valeur, mais pas comme un passage supplémentaire. Si un seuil donne n supérieur à sept virgule deux, le premier rang possible est huit. | 0.6 | Texte : rang entier ; nombre de passages
+
+# À toi
+Une fonction affine vérifie f de un égale cinq, et f de trois égale onze. Détermine son expression. | 5 | Texte : f(1)=5 ; f(3)=11
+
+# La réponse
+Le coefficient directeur vaut onze moins cinq sur trois moins un, soit trois. Puis trois fois un plus p vaut cinq : p vaut deux. | 0.7 | Texte : m=(11−5)/(3−1)=3 ; p=2 ; f(x)=3x+2
+
+# Conclusion
+Reconnais les accroissements constants. Utilise une suite si les rangs sont entiers, une fonction affine pour une grandeur continue. | 0.8 | Texte : Suite arithmétique • Fonction affine
