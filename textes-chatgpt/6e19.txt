@@ -1,0 +1,38 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 6e • Chapitre 19 : Volumes
+Aujourd'hui, on va mesurer la place occupée par un solide. | 0.6 | Figure : cube, pavé droit, cylindre, pyramide, cône, boule ; Texte : Le volume
+
+# L'idée
+Un volume mesure la place qu'occupe un objet. Deux objets de formes différentes peuvent avoir exactement le même volume. | 0.6 | Figure : deux assemblages de quatre cubes unités, une barre 4 × 1 × 1 et une couche 2 × 2 × 1 ; Texte : Même volume
+Pour comparer des volumes, on peut compter combien de petits cubes de même taille il faut pour remplir chaque objet. | 0.6 | Figure : assemblage de 4 cubes et assemblage de 6 cubes bien distincts ; Texte : 4 cubes < 6 cubes
+Un centimètre cube est le volume d'un cube qui mesure un centimètre sur chacune de ses arêtes. | 0.7 | Figure : cube, trois arêtes perpendiculaires étiquetées 1 cm ; Texte : 1 cm³
+
+# Ce qu'il faut retenir
+Le pavé droit a six faces rectangulaires. Le cube est un pavé droit particulier : ses six faces sont des carrés. | 0.6 | Figure : pavé et cube, arêtes cachées en pointillés
+Pour calculer le volume d'un pavé droit, on multiplie sa longueur par sa largeur, puis par sa hauteur. | 0.7 | Figure : pavé de dimensions L, ℓ, h ; Texte : V = longueur × largeur × hauteur
+Si toutes les mesures sont en centimètres, le résultat s'exprime en centimètres cubes. | 0.6 | Texte : cm × cm × cm → cm³
+Un litre correspond au volume d'un cube de dix centimètres d'arête, soit mille centimètres cubes. Un millilitre correspond à un centimètre cube. | 0.7 | Figure : cube 10 cm × 10 cm × 10 cm, bouteille graduée 1 L ; Texte : 1 L = 1 000 cm³ ; 1 mL = 1 cm³
+
+# Exemple corrigé
+Une boîte a la forme d'un pavé droit de longueur quatre centimètres, de largeur deux centimètres et de hauteur trois centimètres. Quel est son volume ? | 0.7 | Figure : pavé droit 4 × 2 × 3, dimensions étiquetées, subdivisé exactement en cubes de 1 cm d'arête
+On sait que la longueur vaut quatre centimètres, la largeur deux centimètres, et la hauteur trois centimètres. | 0.6 | Texte : L = 4 cm ; ℓ = 2 cm ; h = 3 cm
+Dans une couche, on compte quatre rangées de deux cubes. Quatre fois deux égale huit cubes. | 0.6 | Figure : surligner exactement la couche inférieure 4 × 2 ; Texte : 4 × 2 = 8
+Puisqu'il y a trois couches identiques, on calcule huit fois trois. On obtient vingt-quatre cubes. | 0.6 | Figure : ajouter progressivement les deux autres couches ; Texte : 8 × 3 = 24
+C'est la formule du volume du pavé droit : longueur fois largeur fois hauteur. | 0.6 | Texte : V = L × ℓ × h
+On remplace par quatre fois deux fois trois, soit vingt-quatre. | 0.6 | Texte : V = 4 × 2 × 3 = 24 cm³
+Le volume de la boîte est donc de vingt-quatre centimètres cubes. | 0.7 | Texte : V = 24 cm³
+
+# Le piège
+Ne compte pas seulement les cubes visibles sur les faces ! Le pavé est rempli, même à l'intérieur. | 0.7 | Figure : pavé translucide 3 × 3 × 3 avec cube central caché surligné ; Texte : 27 cubes au total
+Ne confonds pas les unités : une longueur se mesure en centimètres, une aire en centimètres carrés, un volume en centimètres cubes. | 0.7 | Figure : segment, carré unité, cube unité ; Texte : cm ; cm² ; cm³
+
+# À toi
+Un petit aquarium a des dimensions intérieures de dix centimètres, dix centimètres et quinze centimètres. Quelle est sa contenance en litres ? | 5 | Figure : aquarium en forme de pavé droit, dimensions intérieures 10 × 10 × 15 cm ; Texte : V = ? L
+
+# La réponse
+On sait que l'aquarium a la forme d'un pavé droit. D'après la formule du volume, on multiplie longueur, largeur et hauteur. | 0.6 | Texte : V = L × ℓ × h
+Dix fois dix fois quinze égale mille cinq cents centimètres cubes. | 0.6 | Texte : V = 10 × 10 × 15 = 1 500 cm³
+Un litre vaut mille centimètres cubes. On divise mille cinq cents par mille : un virgule cinq. L'aquarium peut donc contenir un virgule cinq litre. | 0.7 | Texte : 1 500 cm³ = 1,5 L
+
+# Conclusion
+Pour calculer le volume d'un pavé droit, multiplie ses trois dimensions. N'oublie pas les cubes cachés et l'unité au cube. | 0.8 | Texte : V = L × ℓ × h ; 1 L = 1 000 cm³
