@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 14 : Calcul intégral
+Une intégrale permet de calculer des aires, des valeurs moyennes et des sommes continues. | 0.6 | Texte : Aires • Primitives • Intégration par parties
+
+# L'idée
+Si f est continue et positive ou nulle sur un intervalle de a à b, avec a inférieur ou égal à b, son intégrale représente l'aire comprise entre la courbe, l'axe des abscisses et les deux droites verticales. | 0.7 | Figure : y=x²+1 entre x=0 et x=2, domaine coloré ; Texte : ∫ₐᵇ f(x) dx en unités d'aire
+
+# Ce qu'il faut retenir
+La fonction qui à x associe l'intégrale de a à x de f est une primitive de f, qui s'annule en a. Pour calculer une intégrale, prends une primitive F : l'intégrale de a à b de f vaut F de b moins F de a. | 0.7 | Texte : ∫ₐᵇ f(x)dx=[F(x)]ₐᵇ=F(b)−F(a)
+L'intégrale est linéaire : une somme s'intègre terme à terme et les constantes multiplicatives se conservent. La relation de Chasles permet de couper un intervalle. Changer l'ordre des bornes change le signe de l'intégrale. | 0.7 | Texte : ∫(f+g)=∫f+∫g ; ∫kf=k∫f ; ∫ₐᵇf+∫ᵇᶜf=∫ₐᶜf ; ∫ᵇₐf=−∫ₐᵇf
+Si la fonction est négative sous l'axe, son intégrale est négative ou nulle ; l'aire correspond à son opposé. Pour l'aire entre deux courbes, on intègre la fonction supérieure moins la fonction inférieure. | 0.7 | Figure : domaine sous y=−x² ; puis entre y=x et y=x² sur [0;1] ; Texte : Aire=∫ₐᵇ(g−f) si f≤g
+La valeur moyenne sur un intervalle non réduit à un point est l'intégrale divisée par la longueur de l'intervalle. | 0.6 | Texte : m=(1/(b−a))∫ₐᵇf(x)dx ; a<b
+L'intégration par parties découle de la dérivation d'un produit : l'intégrale de u fois v prime égale le produit u v évalué aux bornes, moins l'intégrale de u prime fois v. | 0.7 | Texte : ∫ₐᵇuv′=[uv]ₐᵇ−∫ₐᵇu′v ; u,v de classe C¹
+
+# Exemple corrigé
+Calculons l'intégrale de zéro à deux de x fois exponentielle de x. Choisissons u de x égale x et v prime de x égale exponentielle de x. | 0.6 | Texte : I=∫₀² xeˣ dx ; u=x, u′=1 ; v′=eˣ,v=eˣ
+Par intégration par parties, on obtient x exponentielle de x évalué entre zéro et deux, moins l'intégrale de zéro à deux de exponentielle de x. | 0.7 | Texte : I=[xeˣ]₀²−∫₀²eˣ dx
+Le premier terme vaut deux e au carré. Le second vaut e au carré moins un. La différence vaut e au carré plus un. | 0.7 | Texte : I=2e²−(e²−1)=e²+1
+
+# Le piège
+Une intégrale peut être négative, contrairement à une aire géométrique. Si la fonction change de signe, découpe le calcul pour obtenir l'aire totale. | 0.6 | Texte : Aire=∫ₐᵇ|f(x)|dx
+
+# À toi
+Calcule l'intégrale de zéro à trois de deux x. | 5 | Texte : ∫₀³ 2x dx
+
+# La réponse
+Une primitive est x au carré. Trois au carré moins zéro au carré vaut neuf. | 0.7 | Texte : [x²]₀³=9 ; Figure : triangle sous y=2x entre 0 et 3
+
+# Conclusion
+Trouve une primitive, évalue aux bornes et vérifie le signe. Pour un produit, pense à l'intégration par parties. | 0.8 | Texte : F(b)−F(a) • Aire • Parties
