@@ -1,0 +1,35 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 5e • Chapitre 19 : Probabilités
+Aujourd'hui, on va parler de hasard, mais avec des calculs précis. | 0.6 | Figure : dé, pièce, roue ; Texte : Issues • Chances • Fréquences
+
+# L'idée
+Quand on lance un dé, on connaît les résultats possibles, mais on ne sait pas à l'avance lequel sortira. C'est une expérience aléatoire. | 0.6 | Figure : six faces d'un dé ; Texte : issues : 1, 2, 3, 4, 5, 6
+Une issue est un résultat possible. Un événement peut être réalisé par plusieurs issues. Par exemple, obtenir un nombre pair correspond à deux, quatre ou six. | 0.7 | Figure : faces 2, 4, 6 surlignées
+
+# Ce qu'il faut retenir
+La probabilité d'un événement est un nombre compris entre zéro et un. Zéro correspond à un événement impossible, un à un événement certain. | 0.6 | Figure : axe de 0 à 1, gradué à 1/2 ; Texte : impossible ; une chance sur deux ; certain
+Lorsque toutes les issues ont la même chance, on dit qu'elles sont équiprobables. On peut alors diviser le nombre d'issues favorables par le nombre total d'issues. | 0.7 | Texte : P = nombre d'issues favorables / nombre total d'issues
+
+# Exemple corrigé
+Regarde cette roue à six secteurs égaux. Trois secteurs portent le numéro un, deux portent le numéro deux et un porte le numéro trois. Quelle est la probabilité d'obtenir un nombre impair ? | 0.7 | Figure : roue de 6 secteurs exactement égaux, numéros dans l'ordre circulaire 1,1,2,3,1,2, flèche fixe ; Texte : A = « obtenir un nombre impair »
+On sait que la roue est équilibrée et que ses six secteurs sont de même taille. Chaque secteur a donc la même chance d'être désigné. | 0.6 | Figure : identifier les 6 secteurs distincts ; Texte : 6 secteurs équiprobables
+Les nombres impairs de la roue sont un et trois. Trois secteurs portent un et un secteur porte trois : cela fait quatre secteurs favorables. | 0.6 | Figure : colorer les trois secteurs 1 et le secteur 3 ; Texte : 3 + 1 = 4
+D'après la formule, la probabilité de A vaut quatre sur six. | 0.6 | Texte : P(A) = 4/6
+On simplifie en divisant le numérateur et le dénominateur par deux : deux tiers. | 0.6 | Texte : 4/6 = 2/3
+La probabilité d'obtenir un nombre impair est donc de deux tiers. | 0.7 | Texte : P(A) = 2/3
+
+# Le piège
+Attention : il y a trois numéros différents, mais ils n'ont pas la même chance. Ce sont les six secteurs égaux qui sont équiprobables ! | 0.7 | Texte : P(1) = 3/6 ; P(2) = 2/6 ; P(3) = 1/6
+La fréquence, c'est ce qu'on observe. Si une face apparaît dix fois sur cinquante lancers, sa fréquence vaut dix divisé par cinquante, soit zéro virgule deux. | 0.6 | Texte : fréquence = effectif / effectif total = 10/50 = 0,2
+Pour un dé équilibré, la probabilité de cette face est un sixième. Avec beaucoup de lancers indépendants, la fréquence tend à s'en rapprocher sans être toujours égale. | 0.7 | Texte : probabilité = 1/6 ≈ 0,167 ; fréquence observée = 0,2
+
+# À toi
+On lance un dé équilibré à six faces. Quelle est la probabilité d'obtenir un nombre strictement supérieur à quatre ? | 5 | Figure : six faces numérotées ; Texte : B = « obtenir plus de 4 »
+
+# La réponse
+On sait que le dé est équilibré : les six issues sont équiprobables. Les seuls nombres strictement supérieurs à quatre sont cinq et six. | 0.6 | Figure : surligner 5 et 6 ; Texte : 2 issues favorables
+D'après la formule, P de B vaut deux sur six, soit un tiers. | 0.6 | Texte : P(B) = 2/6 = 1/3
+La probabilité d'obtenir plus de quatre est donc d'un tiers. | 0.7 | Texte : P(B) = 1/3
+
+# Conclusion
+Compte d'abord toutes les issues équiprobables, puis seulement celles qui réalisent l'événement. Et n'oublie pas : fréquence observée et probabilité ne sont pas la même chose. | 0.8 | Texte : Favorables / Possibles
