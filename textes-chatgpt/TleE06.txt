@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 6 : Nombres premiers
+La décomposition en facteurs premiers est la clé de nombreux calculs de divisibilité et de congruence. | 0.6 | Texte : Primalité • Décomposition • Fermat
+
+# L'idée
+Un entier naturel est premier lorsqu'il possède exactement deux diviseurs positifs distincts : un et lui-même. Zéro et un ne sont pas premiers. | 0.6 | Texte : 2,3,5,7,11,13,…
+Tout entier supérieur ou égal à deux possède un diviseur premier. Si cet entier n'est pas premier, il a un diviseur premier inférieur ou égal à sa racine carrée. | 0.7 | Texte : n composé ⇒ ∃p premier, p∣n et p≤√n
+
+# Ce qu'il faut retenir
+Il existe une infinité de nombres premiers. En supposant une liste finie, on multiplie tous ses éléments et on ajoute un : aucun nombre premier de la liste ne peut diviser ce nouvel entier. | 0.7 | Texte : N=p₁p₂…pᵣ+1 ; N≡1 [pᵢ]
+Tout entier naturel supérieur ou égal à deux possède une décomposition en facteurs premiers, unique à l'ordre près. Ses diviseurs positifs s'obtiennent en choisissant pour chaque facteur un exposant compris entre zéro et celui de la décomposition. | 0.7 | Texte : n=pᵃqᵇ… ⇒ diviseurs pⁱqʲ… ; nombre=(a+1)(b+1)…
+Le PGCD de deux entiers positifs est le produit des facteurs premiers communs pris avec leur plus petit exposant. | 0.6 | Texte : PGCD(2⁴×3²;2²×3³)=2²×3²=36
+Le petit théorème de Fermat affirme que si p est premier, a puissance p est congru à a modulo p. Si p ne divise pas a, alors a puissance p moins un est congru à un modulo p. | 0.7 | Texte : aᵖ≡a [p] ; p∤a ⇒ aᵖ⁻¹≡1 [p]
+Le crible d'Ératosthène permet de lister les nombres premiers jusqu'à N. On élimine les multiples des nombres premiers, sauf eux-mêmes, jusqu'à la racine carrée de N. | 0.7 | Figure : grille 2 à 30, rayer multiples de 2,3,5 sauf 2,3,5, surligner les nombres premiers
+
+# Exemple corrigé
+Cherchons le reste de deux puissance cinquante dans la division par sept. Sept est premier et ne divise pas deux. | 0.6 | Texte : 2⁵⁰ modulo 7
+D'après Fermat, deux puissance six est congru à un modulo sept. La division euclidienne de cinquante par six donne huit et un reste de deux. | 0.7 | Texte : 2⁶≡1 [7] ; 50=6×8+2
+On écrit deux puissance cinquante comme deux puissance six, élevé à huit, fois deux au carré. Le reste est donc quatre. | 0.7 | Texte : 2⁵⁰≡1⁸×2²≡4 [7]
+
+# Le piège
+Pour appliquer la version a puissance p moins un, il faut que p soit premier et que p ne divise pas a. Ne suppose pas qu'un entier impair est premier. | 0.6 | Texte : 9=3×3 ; impair mais composé
+
+# À toi
+Décompose soixante-douze et calcule son nombre de diviseurs positifs. | 5 | Texte : 72=? ; nombre de diviseurs ?
+
+# La réponse
+Soixante-douze vaut deux puissance trois fois trois au carré. Les choix d'exposants sont quatre pour deux et trois pour trois. Il y a douze diviseurs positifs. | 0.7 | Texte : 72=2³×3² ; (3+1)(2+1)=12
+
+# Conclusion
+Teste les diviseurs jusqu'à la racine carrée, décompose en facteurs premiers et utilise Fermat pour simplifier les grandes puissances. | 0.8 | Texte : Primalité • Facteurs • Congruences
