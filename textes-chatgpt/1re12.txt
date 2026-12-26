@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 12 : Applications du produit scalaire
+Calculer une longueur ou un angle dans un triangle quelconque, puis caractériser un cercle grâce au produit scalaire. | 0.6 | Texte : Al-Kashi • Triangle • Cercle
+
+# L'idée
+La formule d'Al-Kashi généralise le théorème de Pythagore. Dans un triangle A B C, on note a la longueur B C, b la longueur A C et c la longueur A B. | 0.6 | Figure : triangle quelconque non rectangle, côtés a opposé à A, b opposé à B, c opposé à C
+A au carré vaut b au carré plus c au carré, moins deux b c multiplié par le cosinus de l'angle B A C. | 0.7 | Texte : a² = b² + c² − 2bc cos(∠BAC)
+Si l'angle B A C est droit, son cosinus est nul : on retrouve Pythagore. | 0.6 | Figure : triangle rectangle en A, a hypoténuse ; Texte : a² = b² + c²
+
+# Ce qu'il faut retenir
+Si on connaît deux longueurs et l'angle compris entre elles, on peut calculer la troisième longueur. Si on connaît les trois longueurs, on peut calculer le cosinus d'un angle puis sa mesure. | 0.7 | Texte : cos(∠BAC) = (b² + c² − a²)/(2bc)
+L'aire du triangle vaut un demi fois b fois c fois le sinus de l'angle B A C. Dans un triangle non aplati, la loi des sinus relie les longueurs aux sinus des angles opposés. | 0.7 | Texte : Aire = bc sin(∠BAC)/2 ; a/sin(∠BAC) = b/sin(∠ABC) = c/sin(∠ACB)
+Soient maintenant deux points distincts A et B, et I le milieu de leur segment. Pour tout point M, le produit scalaire des vecteurs M A et M B vaut M I au carré moins le quart de A B au carré. | 0.7 | Figure : A(−3 ; 0), B(3 ; 0), I(0 ; 0), M(1 ; 4) ; tracer les flèches M→A et M→B ; Texte : MA⃗·MB⃗ = MI² − AB²/4
+Ce produit scalaire est donc nul si et seulement si M appartient au cercle de diamètre A B, extrémités comprises. | 0.7 | Figure : cercle de centre I et de rayon AB/2 ; M sur cercle hors A, B ; coder angle AMB droit ; signaler A et B inclus ; Texte : MA⃗·MB⃗ = 0 ⇔ MI = AB/2
+
+# Exemple corrigé
+Dans un triangle, A B vaut sept, A C vaut trois et l'angle B A C mesure soixante degrés. Calculons B C. | 0.6 | Figure : A(0 ; 0), B(7 ; 0), C(1,5 ; 3√3/2), angle 60° en A ; Texte : BC = ?
+D'après Al-Kashi, B C au carré vaut sept au carré plus trois au carré moins deux fois sept fois trois fois un demi. | 0.7 | Texte : BC² = 7² + 3² − 2 × 7 × 3 × cos(60°) = 49 + 9 − 21 = 37
+Une longueur est positive ou nulle. B C vaut racine carrée de trente-sept, soit environ six virgule zéro huit. | 0.6 | Texte : BC = √37 ≈ 6,08
+
+# Le piège
+Dans la formule d'Al-Kashi, utilise l'angle compris entre les deux côtés connus. Le côté calculé est opposé à cet angle. | 0.6 | Figure : mettre AB et AC en bleu, angle BAC en bleu, BC en vert ; Texte : angle compris entre AB et AC
+
+# À toi
+A B vaut huit. Décris l'ensemble des points M pour lesquels le produit scalaire des vecteurs M A et M B vaut neuf. | 5 | Texte : AB = 8 ; MA⃗·MB⃗ = 9 ; ensemble des M ?
+
+# La réponse
+Si I est le milieu du segment A B, M I au carré moins seize vaut neuf. Donc M I au carré vaut vingt-cinq, et M I vaut cinq. L'ensemble recherché est le cercle de centre I et de rayon cinq. | 0.7 | Figure : A(−4 ; 0), B(4 ; 0), I(0 ; 0), cercle de rayon 5 ; Texte : MI² − 8²/4 = 9 ⇔ MI² = 25 ⇔ MI = 5
+
+# Conclusion
+Al-Kashi relie angles et longueurs. La formule avec le milieu transforme un produit scalaire en une condition sur une distance. | 0.8 | Texte : Triangle • Distance au milieu • Cercle
