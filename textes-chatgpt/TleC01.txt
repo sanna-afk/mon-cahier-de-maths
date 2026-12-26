@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 1 : Suites et modèles discrets
+Les suites permettent de modéliser une évolution par étapes, puis de prévoir son comportement à long terme. | 0.6 | Texte : Limites • Suites géométriques • Modèles
+
+# L'idée
+Une suite converge vers un réel l lorsque ses termes deviennent aussi proches de l que l'on veut, à partir d'un certain rang. Une suite de limite plus l'infini dépasse tout réel fixé à partir d'un certain rang. | 0.7 | Figure : points uₙ=2−1/(n+1), limite 2 ; vₙ=n², croissance non bornée
+
+# Ce qu'il faut retenir
+Les suites de terme général n, n au carré et racine carrée de n tendent vers plus l'infini. Leurs inverses tendent vers zéro. Face à une forme indéterminée, on transforme souvent en factorisant. | 0.6 | Texte : ∞−∞ ; 0×∞ ; ∞/∞ ; 0/0
+Pour une raison q strictement comprise entre zéro et un, q puissance n tend vers zéro. Si q est supérieur à un, q puissance n tend vers plus l'infini. | 0.7 | Texte : 0<q<1 ⇒ qⁿ→0 ; q>1 ⇒ qⁿ→+∞
+La somme des puissances de q de zéro à n vaut un moins q puissance n plus un, le tout divisé par un moins q, si q diffère de un. | 0.7 | Texte : 1+q+…+qⁿ=(1−qⁿ⁺¹)/(1−q) ; q≠1
+Une suite arithmético-géométrique vérifie u indice n plus un égale a fois u indice n plus b. Si a diffère de un, cherche d'abord c tel que c égale a c plus b. | 0.6 | Texte : uₙ₊₁=auₙ+b ; c=b/(1−a)
+Ensuite, pose v indice n égale u indice n moins c. Cette nouvelle suite est géométrique de raison a. On revient à u grâce à u indice n égale v indice n plus c. | 0.7 | Texte : vₙ₊₁=avₙ ; uₙ=c+(u₀−c)aⁿ (pour a≠0)
+
+# Exemple corrigé
+Un réservoir contient vingt litres. Chaque jour, il conserve la moitié de son contenu, puis on ajoute quinze litres. | 0.6 | Texte : u₀=20 ; uₙ₊₁=0,5uₙ+15
+Cherchons c. L'équation c égale zéro virgule cinq c plus quinze donne c égal trente. | 0.6 | Texte : c−0,5c=15 ⇔ c=30
+Posons v indice n égale u indice n moins trente. Le terme suivant vaut zéro virgule cinq fois u indice n moins trente, soit zéro virgule cinq fois v indice n. | 0.7 | Texte : vₙ₊₁=0,5uₙ+15−30=0,5(uₙ−30)
+Le premier terme de v vaut moins dix. Donc u indice n vaut trente moins dix fois zéro virgule cinq puissance n. La limite est trente litres. | 0.7 | Figure : points uₙ=30−10×0,5ⁿ et horizontale y=30 ; Texte : uₙ→30
+
+# Le piège
+Pour une suite définie par une fonction, une construction graphique avec la courbe et la droite y égale x permet de conjecturer une limite, mais pas de la démontrer. | 0.7 | Figure : escalier graphique pour f(x)=0,5x+15, u₀=20
+
+# À toi
+Calcule la limite de quatre plus deux fois zéro virgule neuf puissance n. | 5 | Texte : lim (4+2×0,9ⁿ)
+
+# La réponse
+La puissance tend vers zéro car la raison est comprise strictement entre zéro et un. La limite vaut quatre. | 0.7 | Texte : 0,9ⁿ→0 ⇒ 4+2×0,9ⁿ→4
+
+# Conclusion
+Reconnais le modèle, trouve l'expression du terme général et justifie la limite par les résultats sur les suites géométriques. | 0.8 | Texte : Modèle → Expression → Limite
