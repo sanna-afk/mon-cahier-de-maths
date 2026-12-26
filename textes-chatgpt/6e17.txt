@@ -1,0 +1,34 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 6e • Chapitre 17 : Pensée informatique
+Aujourd'hui, on va guider un robot en lui donnant des instructions précises. | 0.6 | Figure : petit robot sous forme de triangle orienté vers la droite, quadrillage ; Texte : Instructions • Boucles
+
+# L'idée
+Un algorithme est une suite d'instructions qui permet de résoudre un problème. Un programme est écrit dans un langage que la machine comprend, par exemple avec les blocs Scratch. | 0.7 | Figure : trois blocs d'instructions empilés ; Texte : Algorithme : instructions dans un ordre précis
+Le robot suit les instructions dans l'ordre. Tourner à gauche signifie faire un quart de tour sur place ; il ne change pas de case. | 0.7 | Figure : robot sur une case, orienté vers la droite puis vers le haut, sans bouger ; Texte : Tourner à gauche = quart de tour
+
+# Ce qu'il faut retenir
+Pour prévoir le résultat, on suit le robot avec son doigt, instruction après instruction. On vérifie à chaque fois sa position et sa direction. | 0.6 | Figure : robot et flèche directionnelle sur une grille
+Si les mêmes instructions se répètent plusieurs fois, on peut utiliser le bloc répéter. | 0.6 | Figure : quatre blocs « avancer de 1 case » remplacés par répéter 4 fois [avancer de 1 case] ; Texte : Une boucle
+Une case se repère par sa colonne, puis sa ligne. Et une variable est une boîte dont le programme peut changer le nombre. | 0.7 | Figure : grille colonnes 1 à 5 de gauche à droite, lignes 1 à 4 de bas en haut, case (3 ; 2) colorée ; boîte n = 3, instruction ajouter 4, puis n = 7
+
+# Exemple corrigé
+Le robot part de la case un, un, et regarde vers la droite. L'étoile se trouve sur la case trois, quatre. Quel programme permet de rejoindre l'étoile ? | 0.7 | Figure : grille 5 colonnes × 5 lignes numérotées depuis 1 à gauche et en bas, robot en (1 ; 1) orienté droite, étoile en (3 ; 4)
+On sait que la colonne de départ est un et la colonne de l'étoile est trois. Le robot doit avancer de deux cases vers la droite. | 0.6 | Figure : déplacement animé (1 ; 1) → (2 ; 1) → (3 ; 1) ; Texte : avancer de 2 cases
+Maintenant, il doit monter. Il tourne à gauche d'un quart de tour, sur place, vers le haut de la grille. | 0.6 | Figure : à la case (3 ; 1), robot pivote à gauche vers le haut ; Texte : tourner à gauche
+On avance ensuite de trois cases pour passer de la ligne un à la ligne quatre. | 0.6 | Figure : déplacement (3 ; 1) → (3 ; 2) → (3 ; 3) → (3 ; 4) ; Texte : avancer de 3 cases
+Le robot arrive donc sur l'étoile. Voici le programme complet. | 0.7 | Figure : blocs dans l'ordre : avancer de 2 cases ; tourner à gauche ; avancer de 3 cases, trajet sur la grille ; Texte : Arrivée (3 ; 4)
+
+# Le piège
+Si on avance de trois cases au début au lieu de deux, on arrive en colonne quatre, une case trop à droite. | 0.7 | Figure : tracer le trajet incorrect en orange : (1 ; 1) → (4 ; 1) → (4 ; 4) ; étoile en (3 ; 4)
+On corrige uniquement la première instruction, puis on teste de nouveau le programme. | 0.6 | Figure : remplacer avancer de 3 cases par avancer de 2 cases, retracer le trajet correct
+
+# À toi
+Écris un programme court pour faire parcourir au robot un carré de trois cases de côté. Le robot commence en bas à gauche et regarde vers la droite. | 5 | Figure : grille 6 × 6, départ (1 ; 1), carré cible aux sommets (1 ; 1),(4 ; 1),(4 ; 4),(1 ; 4), pointillés ; Texte : Utilise « répéter »
+
+# La réponse
+Pour chaque côté, le robot avance de trois cases, puis tourne à gauche d'un quart de tour. Un carré possède quatre côtés de même longueur. | 0.6 | Texte : avancer de 3 cases ; tourner à gauche
+Il suffit de répéter ces deux instructions quatre fois. | 0.6 | Figure : bloc répéter 4 fois [avancer de 3 cases ; tourner à gauche]
+Après quatre tours de boucle, il a parcouru les quatre côtés du carré. Il revient à son point de départ, dans la même direction. | 0.7 | Figure : trajet animé exact (1 ; 1) → (4 ; 1) → (4 ; 4) → (1 ; 4) → (1 ; 1), orientation finale droite ; Texte : Carré de 3 cases de côté
+
+# Conclusion
+Écris les instructions dans le bon ordre, teste le programme, corrige les erreurs et utilise les boucles pour éviter de te répéter. | 0.8 | Texte : Écrire → Tester → Corriger
