@@ -1,0 +1,36 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 5e • Chapitre 17 : Grandeurs en fonction d'autres
+Aujourd'hui, on va relier des grandeurs grâce à des formules, des tableaux et des graphiques. | 0.6 | Texte : Formules • Tableaux • Graphiques
+
+# L'idée
+Le périmètre d'un carré dépend de la longueur de son côté. Si le côté mesure deux centimètres, son périmètre vaut huit centimètres. | 0.7 | Figure : carré de côté 2 cm, quatre côtés codés égaux ; Texte : 4 × 2 = 8 cm
+Quand une grandeur dépend d'une autre, on dit qu'elle est fonction de cette autre grandeur. | 0.6 | Texte : Périmètre P en cm ; côté c en cm ; P = 4 × c
+
+# Ce qu'il faut retenir
+Pour remplir un tableau de valeurs, on remplace la lettre de la formule par chaque valeur de départ et on calcule le résultat. | 0.6 | Figure : tableau à deux lignes c et P, valeurs 1,2,3 avec seconde ligne à compléter
+Pour tracer un graphique, on place la grandeur de départ sur l'axe horizontal, celui des abscisses, et la grandeur obtenue sur l'axe vertical, celui des ordonnées. | 0.7 | Figure : axes orientés, c en cm horizontal, P en cm vertical ; Texte : Abscisse = départ ; ordonnée = résultat
+Les points d'une situation de proportionnalité sont alignés avec l'origine du repère. | 0.6 | Figure : droite passant par (0 ; 0) et (2 ; 8) ; Texte : proportionnalité
+
+# Exemple corrigé
+On veut représenter le périmètre d'un carré en fonction de son côté. On sait qu'un carré a quatre côtés de même longueur. | 0.6 | Figure : carré de côté c, quatre codes égaux ; Texte : P = 4 × c
+Pour un côté d'un centimètre, le périmètre vaut quatre fois un, soit quatre centimètres. | 0.6 | Texte : c = 1 ; P = 4 × 1 = 4 cm
+Pour trois centimètres, quatre fois trois donne douze centimètres. Pour six, quatre fois six donne vingt-quatre centimètres. | 0.6 | Texte : c = 3 ; P = 4 × 3 = 12 cm ; c = 6 ; P = 4 × 6 = 24 cm
+On complète le tableau avec les côtés de un à six centimètres. | 0.7 | Figure : tableau c (cm) : 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; P (cm) : 4 ; 8 ; 12 ; 16 ; 20 ; 24
+Sur le repère, le point de coordonnées trois et douze signifie : un côté de trois centimètres donne un périmètre de douze centimètres. | 0.6 | Figure : repère c gradué de 0 à 6 par 1, P gradué de 0 à 24 par 4 ; placer (3 ; 12) avec projections pointillées
+On place de la même façon les autres points. Ils sont alignés sur une droite qui passe par l'origine : le périmètre est proportionnel au côté. | 0.7 | Figure : placer les six points, tracer le segment de (0 ; 0) à (6 ; 24) ; Texte : Coefficient de proportionnalité : 4
+On peut lire le graphique dans l'autre sens : un périmètre de vingt centimètres correspond à un côté de cinq centimètres. | 0.7 | Figure : projections de (5 ; 20) depuis l'ordonnée 20 vers abscisse 5 ; Texte : P = 20 cm → c = 5 cm
+
+# Le piège
+Des points alignés ne suffisent pas pour dire qu'il y a proportionnalité : il faut qu'ils soient alignés avec l'origine. | 0.7 | Figure : repère n séances, P en €, points (0 ; 20),(2 ; 30),(4 ; 40),(6 ; 50) et origine distincte, ne pas relier car nombre entier de séances ; Texte : P = 20 + 5n ; non proportionnel
+Et l'aire d'un carré n'est pas proportionnelle à son côté : la formule est côté fois côté, pas quatre fois le côté. | 0.6 | Texte : A = c² ; P = 4c
+
+# À toi
+Calcule les aires des carrés de côtés un, deux, trois et quatre centimètres. Les points correspondants sont-ils alignés avec l'origine ? | 5 | Figure : tableau c (cm) : 1 ; 2 ; 3 ; 4 ; A (cm²) : ? ; ? ; ? ; ?
+
+# La réponse
+On sait que l'aire d'un carré est égale au côté multiplié par lui-même. A égale c au carré. | 0.6 | Texte : A = c × c
+Un fois un donne un, deux fois deux donne quatre, trois fois trois donne neuf, quatre fois quatre donne seize centimètres carrés. | 0.6 | Figure : compléter ligne A (cm²) : 1 ; 4 ; 9 ; 16 ; Texte : 1² = 1 ; 2² = 4 ; 3² = 9 ; 4² = 16
+Quand on place ces quatre points, on voit qu'ils ne sont pas alignés avec l'origine. L'aire n'est donc pas proportionnelle au côté. | 0.7 | Figure : axes c (cm), A (cm²), points exacts (1 ; 1),(2 ; 4),(3 ; 9),(4 ; 16), origine et droite de référence passant par origine et (1 ; 1) ; Texte : Non proportionnel
+
+# Conclusion
+Écris la formule, complète le tableau, place les points dans le repère. Tu peux ensuite lire le graphique dans les deux sens. | 0.8 | Texte : Formule → Tableau → Graphique
