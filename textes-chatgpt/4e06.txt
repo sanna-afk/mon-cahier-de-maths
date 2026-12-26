@@ -1,0 +1,43 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 4e • Chapitre 6 : Proportionnalité et ratios
+Aujourd'hui, tu vas découvrir comment partager une quantité en respectant un ratio. | 0.6 | Texte : Partager selon un ratio
+# L'idée
+Dans l'activité du cours, Ana et Bilal ont acheté ensemble un billet qui leur rapporte quarante euros. | 0.6 | Figure : afficher les deux noms « Ana » et « Bilal », une étiquette « Gain total : 40 € ».
+Ana avait payé deux euros et Bilal trois euros, et ils souhaitent partager le gain proportionnellement à leur mise. | 0.7 | Texte : Ana : 2 € ; Bilal : 3 €
+Il ne s'agit pas de donner la même somme à chacun, mais de tenir compte des proportions de départ. | 0.6 | Texte : Ratio Ana : Bilal = 2 : 3
+On représente le partage par une barre partagée en deux parts égales pour Ana et trois parts identiques pour Bilal. | 0.6 | Figure : barre de 5 rectangles de largeur identique ; accolade « Ana » sous les 2 premiers, « Bilal » sous les 3 derniers ; accolade « 40 € » au-dessus de toute la barre.
+On additionne deux et trois, ce qui fait cinq parts en tout. | 0.6 | Texte : 2 + 3 = 5
+On calcule la valeur d'une part en divisant quarante par cinq, ce qui fait huit. | 0.5 | Texte : 40 ÷ 5 = 8 ; Figure : inscrire « 8 € » dans chaque rectangle.
+Ana reçoit deux fois huit euros, ce qui fait seize euros. | 0.6 | Figure : mettre en évidence les 2 parts d'Ana ; Texte : 2 × 8 = 16.
+Bilal reçoit trois fois huit euros, ce qui fait vingt-quatre euros. | 0.6 | Figure : mettre en évidence les 3 parts de Bilal ; Texte : 3 × 8 = 24.
+# Ce qu'il faut retenir
+Deux nombres sont dans le ratio deux pour trois lorsqu'ils sont proportionnels aux nombres deux et trois. | 0.6 | Texte : Ratio 2 : 3
+Si on appelle ces deux nombres a et b, on peut traduire la proportionnalité par une égalité de rapports. | 0.6 | Texte : a/2 = b/3 (fractions verticales)
+Dans notre exemple, seize divisé par deux et vingt-quatre divisé par trois donnent tous deux huit. | 0.6 | Texte : 16/2 = 24/3 = 8
+Les deux sommes obtenues sont donc bien dans le ratio demandé. | 0.6 | Texte : 16 : 24 = 2 : 3
+Pour partager une quantité selon un ratio, commence par additionner les nombres du ratio pour connaître le nombre total de parts. | 0.6 | Texte : Nombre total de parts = somme des nombres du ratio
+Puis divise la quantité totale par ce nombre de parts, pour savoir combien représente une seule part. | 0.6 | Texte : Une part = total ÷ nombre de parts
+Enfin, multiplie la valeur d'une part par le nombre de parts attribué à chaque quantité. | 0.6 | Texte : Quantité = valeur d'une part × nombre de parts
+# Exemple corrigé
+Un cocktail d'un virgule deux litre contient du sirop, du jus et de l'eau dans le ratio un pour deux pour trois. | 0.6 | Figure : barre de 6 rectangles égaux ; accolades sous le premier « Sirop », les 2 suivants « Jus », les 3 derniers « Eau » ; accolade totale au-dessus « 1,2 L » ; Texte : 1 : 2 : 3
+On cherche le volume de chacun de ces trois ingrédients en respectant le ratio. | 0.6 | Texte : Calculer les 3 volumes.
+On commence par additionner un, deux et trois, ce qui fait six parts égales. | 0.6 | Texte : 1 + 2 + 3 = 6
+On divise le volume total d'un virgule deux litre par six, ce qui fait zéro virgule deux litre par part. | 0.6 | Texte : 1,2 ÷ 6 = 0,2
+Le sirop correspond à une seule part, c'est donc zéro virgule deux litre de sirop. | 0.6 | Figure : premier rectangle « 0,2 L » ; Texte : Sirop : 0,2 L.
+Le jus correspond à deux parts, donc on multiplie zéro virgule deux par deux, ce qui fait zéro virgule quatre. | 0.6 | Texte : 0,2 × 2 = 0,4 ; Figure : accolade « Jus : 0,4 L » sous les 2 parts.
+L'eau correspond à trois parts, donc on multiplie zéro virgule deux par trois, ce qui fait zéro virgule six. | 0.6 | Texte : 0,2 × 3 = 0,6 ; Figure : accolade « Eau : 0,6 L » sous les 3 parts.
+Vérifions que leur somme représente bien le volume de départ, un virgule deux litre. | 0.6 | Texte : 0,2 + 0,4 + 0,6 = 1,2
+# Le piège
+Attention, dans un ratio deux pour trois, il serait faux de dire que la première quantité représente deux tiers du total. | 0.6 | Figure : nouvelle barre de 5 parts égales, 2 hachurées « Première quantité », 3 non hachurées « Seconde quantité » ; Texte : 2/3 du total ? barrer.
+En effet, le total est constitué de cinq parts, et la première quantité comprend deux de ces cinq parts. | 0.6 | Figure : accolade « 5 parts » au-dessus, « 2 parts » sous les 2 premiers rectangles.
+La première quantité représente donc deux cinquièmes de l'ensemble, et non deux tiers. | 0.6 | Texte : Part de la première quantité = 2/5
+# À toi
+À toi : on souhaite partager soixante bonbons dans le ratio trois pour sept. | 0.6 | Texte : 60 bonbons ; ratio 3 : 7
+Combien de bonbons doit contenir chacun des deux lots ? | 5 | Texte : Combien de bonbons dans chaque lot ?
+# La réponse
+On additionne trois et sept, ce qui fait dix parts égales. | 0.6 | Texte : 3 + 7 = 10
+On divise soixante par dix, ce qui fait six bonbons par part. | 0.6 | Texte : 60 ÷ 10 = 6
+On multiplie trois par six, ce qui fait dix-huit bonbons dans le premier lot. | 0.6 | Texte : 3 × 6 = 18
+On multiplie sept par six, ce qui fait quarante-deux bonbons dans le second lot. | 0.6 | Texte : 7 × 6 = 42
+# Conclusion
+Retiens bien ces trois étapes : additionner, diviser, puis multiplier pour obtenir un partage proportionnel. À bientôt ! | 0.8 | Texte : Additionner → Diviser → Multiplier
