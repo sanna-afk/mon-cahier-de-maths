@@ -1,0 +1,44 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 6e • Chapitre 14 : Aires
+Aujourd'hui, tu vas apprendre à mesurer une surface, à calculer l'aire d'un rectangle et à choisir la bonne unité pour ta réponse. | 0.7 | Texte : Mesurer une surface
+# L'idée
+Observe ces deux figures tracées sur un quadrillage, dont les carreaux ont tous exactement la même taille. | 0.6 | Figure : quadrillage de carreaux carrés identiques ; figure ① rectangle horizontal de 4 carreaux sur 3, figure ② rectangle vertical de 2 carreaux sur 6 ; quatre angles droits pour chacun ; laisser une séparation entre les figures.
+La première figure est plus large que la seconde, mais elle est aussi moins haute : laquelle occupe le plus de place ? | 0.8 | Figure : conserver les figures ① et ②, mettre successivement en évidence leur largeur puis leur hauteur.
+La première contient trois rangées de quatre carreaux, ce qui fait douze carreaux. | 0.5 | Figure : mettre en évidence les 3 rangées de 4 dans ① ; Texte : 3 × 4 = 12.
+La seconde contient six rangées de deux carreaux, encore douze carreaux. | 0.5 | Figure : mettre en évidence les 6 rangées de 2 dans ② ; Texte : 6 × 2 = 12.
+Elles ont donc la même aire, mais pas la même forme. | 0.7 | Texte : Même aire, formes différentes ; figures ① et ② avec 12 carreaux chacune.
+L'aire d'une surface, c'est la mesure de son étendue dans une unité choisie, ici le carreau. | 0.8 | Texte : Aire = mesure d'une surface
+# Ce qu'il faut retenir
+Un carré d'un centimètre de côté a une aire d'un centimètre carré. | 0.6 | Figure : un carré isolé du quadrillage, 1 cm sur chaque côté adjacent, quatre angles droits, côtés égaux codés ; Texte : 1 cm².
+De même, un carré d'un mètre de côté a une aire d'un mètre carré. | 0.6 | Figure : carré, côtés adjacents 1 m et 1 m, quatre angles droits et côtés égaux codés ; Texte : 1 m².
+Si tu connais les dimensions d'un rectangle, tu peux calculer son aire sans compter les carreaux. | 0.5 | Figure : nouveau rectangle horizontal avec longueur L et largeur ℓ, quatre angles droits, sans quadrillage.
+Retiens bien cette règle : l'aire d'un rectangle est égale à sa longueur multipliée par sa largeur. | 0.8 | Figure : conserver le rectangle de dimensions L et ℓ ; Texte : A = L × ℓ.
+Avant de faire la multiplication, vérifie que les deux longueurs sont exprimées dans la même unité. | 0.6 | Texte : Même unité pour les deux longueurs.
+Si les longueurs sont en centimètres, le résultat est en centimètres carrés. | 0.7 | Figure : conserver le rectangle, annoter L (cm) et ℓ (cm) ; Texte : Aire en cm².
+Pour un carré, on multiplie le côté par lui-même, car les côtés sont égaux. | 0.7 | Figure : carré, côté c, quatre angles droits, quatre côtés codés égaux ; Texte : A = c × c.
+# Exemple corrigé
+Prenons le rectangle du cours, de longueur deux mètres et de largeur cinquante centimètres. | 0.7 | Figure : rectangle horizontal de longueur 2 m et de largeur 50 cm, proportions 4 pour 1, quatre angles droits ; Texte : Calculer son aire.
+Avant de faire le calcul de l'aire, regarde les unités : elles sont différentes, il faut d'abord les convertir. | 0.5 | Figure : mettre en évidence les deux unités sur le rectangle.
+Je convertis deux mètres en centimètres, ce qui fait deux cents centimètres. | 0.6 | Figure : remplacer 2 m par 200 cm, conserver 50 cm ; Texte : 2 m = 200 cm.
+On sait que la figure est un rectangle et que ses deux dimensions sont en centimètres. | 0.5 | Figure : conserver le rectangle, mettre en évidence ses quatre angles droits et ses deux dimensions 200 cm et 50 cm.
+Donc, d'après la formule de l'aire du rectangle, on multiplie la longueur par la largeur. | 0.8 | Texte : A = L × ℓ
+On remplace les lettres par les nombres : deux cents fois cinquante. | 0.6 | Texte : A = 200 × 50
+Je calcule deux cents fois cinquante, ce qui fait dix mille centimètres carrés. | 0.8 | Texte : A = 10 000 cm².
+L'aire de ce rectangle est de dix mille centimètres carrés, ce qui fait un mètre carré. | 0.8 | Texte : 10 000 cm² = 1 m².
+# Le piège
+Attention, pour convertir des aires, on ne procède pas exactement comme lorsqu'on convertit des longueurs ! | 0.7 | Texte : Longueurs ≠ aires
+Un mètre vaut dix décimètres, mais un mètre carré ne vaut pas dix décimètres carrés. | 0.7 | Texte : 1 m = 10 dm ; 1 m² ≠ 10 dm².
+Découpe un carré d'un mètre de côté en petits carrés d'un décimètre de côté. | 0.5 | Figure : carré extérieur de 1 m de côté, quatre angles droits, quadrillage intérieur de 10 × 10 carrés identiques ; petit carré de 1 dm sur 1 dm mis en évidence.
+Tu as dix rangées de dix petits carrés, ce qui fait cent petits carrés. | 0.6 | Figure : mettre en évidence une rangée de 10 puis l'ensemble des 100 petits carrés ; Texte : 10 × 10 = 100.
+Un mètre carré est donc égal à cent décimètres carrés. | 0.8 | Texte : 1 m² = 100 dm².
+Vers l'unité d'aire immédiatement plus petite, multiplie par cent, et dans l'autre sens, divise par cent. | 0.8 | Figure : aligner m², dm², cm² ; entre chaque paire, dessiner deux flèches inverses, vers la droite annotée × 100 et vers la gauche annotée ÷ 100.
+# À toi
+À toi de jouer : quelle est l'aire d'un rectangle de neuf centimètres sur trois virgule cinq centimètres ? | 5 | Figure : rectangle horizontal de longueur 9 cm et largeur 3,5 cm, quatre angles droits ; Texte : A = ?
+# La réponse
+On sait que la figure est un rectangle de longueur neuf centimètres et de largeur trois virgule cinq centimètres. | 0.5 | Figure : mettre en évidence les dimensions 9 cm et 3,5 cm.
+Les longueurs sont en centimètres, donc, d'après la formule de l'aire du rectangle, on multiplie longueur et largeur. | 0.6 | Texte : A = L × ℓ
+On remplace les lettres par les nombres : neuf fois trois virgule cinq. | 0.6 | Texte : A = 9 × 3,5
+Je calcule neuf fois trois virgule cinq, ce qui fait trente et un virgule cinq. | 0.7 | Texte : A = 31,5 cm².
+L'aire du rectangle est donc de trente et un virgule cinq centimètres carrés. | 0.8 | Texte : L'aire est 31,5 cm².
+# Conclusion
+Souviens-toi : avant de calculer une aire, mets les longueurs dans la même unité, puis pense à l'unité d'aire dans ta réponse. | 1.0 | Texte : Même unité avant le calcul • Aire en cm², dm² ou m².
