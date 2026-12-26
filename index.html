@@ -758,7 +758,7 @@ const VID={
 "3e-10":{f:"3e/ch10/essentiel",d:"4 min"}
 };
 const vidLink=id=>VID[id]?`<a class="vidl" href="#${id}-essentiel"><span aria-hidden="true">▶</span> Voir l'essentiel en vidéo (${VID[id].d})</a>`:"";
-const vidBox=id=>{const p=VID[id];return p?`<section class="vid" aria-labelledby="vidh"><h2 id="vidh">L'essentiel en vidéo (${p.d})</h2><video controls playsinline preload="metadata" poster="${p.f}.jpg" src="${p.f}.mp4" width="1280" height="720"></video><button type="button" class="hbt" onclick="const a=this.parentNode.querySelector('video');a.currentTime=Math.max(0,a.currentTime-10)">Reculer de 10 secondes</button></section>`:""};
+const vidBox=id=>{const p=VID[id];return p?`<section class="vid" aria-labelledby="vidh"><h2 id="vidh">L'essentiel en vidéo (${p.d})</h2><video controls playsinline preload="metadata" poster="${p.f}.jpg" src="${p.f}.mp4?v=2" width="1280" height="720"></video><button type="button" class="hbt" onclick="const a=this.parentNode.querySelector('video');a.currentTime=Math.max(0,a.currentTime-10)">Reculer de 10 secondes</button></section>`:""};
 /* L'essentiel : fiche de révision fabriquée à partir des savoir-faire de « Je fais le point ». */
 function essentiel(k,n){
   const id=`${k}-${pad(n)}`,it=AE[id],v=LV[k],c=DATA[k].find(x=>x[0]===n);if(!it||!c)return false;
