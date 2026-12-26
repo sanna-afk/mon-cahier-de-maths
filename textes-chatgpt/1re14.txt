@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 14 : Géométrie repérée
+Dans un repère orthonormé, les coordonnées permettent de travailler sur les droites, les projections orthogonales et les cercles. | 0.6 | Texte : Vecteur normal • Projeté orthogonal • Cercle
+
+# L'idée
+Un vecteur normal à une droite est un vecteur non nul orthogonal à un vecteur directeur de cette droite. | 0.6 | Figure : droite oblique d, vecteur directeur u fléché sur d, vecteur normal n fléché à partir du même point, coder l'angle droit (échelles identiques)
+
+# Ce qu'il faut retenir
+Dans un repère orthonormé, si la droite a pour équation a x plus b y plus c égale zéro, avec a et b non tous deux nuls, un vecteur normal a pour coordonnées a et b. Un vecteur directeur a pour coordonnées moins b et a. | 0.7 | Texte : d : ax + by + c = 0 ; n⃗(a ; b) ; u⃗(−b ; a)
+Réciproquement, si un vecteur non nul de coordonnées a et b est normal à une droite, celle-ci admet une équation de cette forme. Pour trouver c, utilise les coordonnées d'un point de la droite. | 0.6 | Texte : A(x_A ; y_A) ∈ d ⇒ c = −ax_A − by_A
+Deux droites sont perpendiculaires si et seulement si leurs vecteurs normaux sont orthogonaux. | 0.6 | Figure : deux droites perpendiculaires avec leurs deux vecteurs normaux et un angle droit ; Texte : n⃗₁ · n⃗₂ = 0
+Le projeté orthogonal H d'un point A sur une droite d est l'intersection de d avec la perpendiculaire à d passant par A. La distance de A à d est la longueur A H. | 0.7 | Figure : droite d, A hors d, H sur d, segment [AH], angle droit ; Texte : Distance(A,d) = AH
+Un cercle de centre A et de rayon r strictement positif est l'ensemble des points M dont la distance à A vaut r. En coordonnées, cela donne le carré de x moins l'abscisse de A, plus le carré de y moins son ordonnée, égale r au carré. | 0.7 | Texte : (x − x_A)² + (y − y_A)² = r² ; Figure : cercle avec rayon [AM]
+
+# Exemple corrigé
+Cherchons le projeté orthogonal du point A de coordonnées quatre et trois sur la droite d d'équation x plus y moins un égale zéro. | 0.6 | Figure : repère orthonormé, A(4 ; 3), d : y = 1 − x ; Texte : H ?
+Un vecteur normal à d a pour coordonnées un et un. La perpendiculaire passant par A a donc ce vecteur pour directeur et admet une équation x moins y plus c égale zéro. | 0.6 | Texte : n⃗(1 ; 1) ; perpendiculaire : x − y + c = 0
+En remplaçant x par quatre et y par trois, on trouve c égal à moins un. | 0.6 | Texte : 4 − 3 + c = 0 ⇒ c = −1
+Résolvons le système formé par les deux équations de droites. En additionnant, deux x égale deux, donc x vaut un et y vaut zéro. | 0.7 | Figure : d : x+y−1=0 et perpendiculaire x−y−1=0, intersection H(1 ; 0), coder angle droit, tracer [AH] ; Texte : x+y=1 ; x−y=1 ⇒ H(1 ; 0)
+
+# Le piège
+Le vecteur normal n'est pas parallèle à la droite. Il est perpendiculaire à sa direction. Et dans l'équation du cercle, le second membre est le carré du rayon, non le rayon. | 0.7 | Texte : n⃗ ⟂ u⃗ ; AM² = r²
+
+# À toi
+Donne le centre et le rayon du cercle d'équation x moins deux au carré, plus y plus trois au carré, égale seize. | 5 | Texte : (x − 2)² + (y + 3)² = 16
+
+# La réponse
+Le centre a pour coordonnées deux et moins trois. Le rayon vaut racine carrée de seize, soit quatre. | 0.7 | Figure : cercle exact de centre (2 ; −3), rayon 4, repère à échelles identiques, marquer (6 ; −3) ; Texte : A(2 ; −3) ; r = 4
+
+# Conclusion
+Le vecteur normal aide à écrire une équation de droite. Le projeté se trouve en résolvant un système. L'équation du cercle traduit une distance fixée. | 0.8 | Texte : Équation • Intersection • Distance
