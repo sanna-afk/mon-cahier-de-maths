@@ -1,0 +1,35 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 5e • Chapitre 20 : Espace et volumes
+Aujourd'hui, on va représenter des solides, calculer leur volume et convertir les unités. | 0.6 | Figure : cube, pavé droit, prisme droit et cylindre
+
+# L'idée
+Un solide occupe une place dans l'espace. On peut le dessiner en perspective cavalière : les arêtes cachées sont en pointillés, les arêtes fuyantes sont parallèles et raccourcies. | 0.7 | Figure : pavé droit de dimensions 4 cm, 3 cm, 2 cm ; face avant rectangulaire 4 × 2, profondeur fuyante à 45° raccourcie de moitié, arêtes cachées en pointillés
+Un patron est une figure plane qui, une fois pliée, donne le solide. Pour un pavé droit, il est composé de six rectangles, égaux deux à deux. | 0.7 | Figure : patron exact d'un pavé 4 × 3 × 2 : bande de quatre rectangles de hauteur 2 cm, largeurs 4,3,4,3 cm ; deux rectangles 4 × 3 attachés au-dessus et dessous du premier rectangle
+
+# Ce qu'il faut retenir
+Le volume d'un pavé droit vaut longueur fois largeur fois hauteur. Pour un cube d'arête a, on obtient a fois a fois a, soit a au cube. | 0.7 | Figure : pavé étiqueté L, ℓ, h et cube étiqueté a ; Texte : V(pavé) = L × ℓ × h ; V(cube) = a³
+Pour un prisme droit, le volume est égal à l'aire de la base multipliée par la hauteur. | 0.6 | Figure : prisme droit à base triangulaire, bases identiques colorées, hauteur h perpendiculaire ; Texte : V = B × h
+La base du cylindre est un disque de rayon r. L'aire du disque vaut pi fois r au carré. Le volume du cylindre est donc pi fois r au carré fois la hauteur. | 0.7 | Figure : cylindre droit, rayon r du disque et hauteur h ; Texte : B = πr² ; V = πr²h
+Un décimètre cube vaut mille centimètres cubes, mais aussi un litre. Un centimètre cube vaut un millilitre. | 0.7 | Texte : 1 dm³ = 1 000 cm³ = 1 L ; 1 cm³ = 1 mL
+
+# Exemple corrigé
+Un prisme droit a pour base un triangle ABC rectangle en A, avec AB égal à trois centimètres et AC égal à quatre centimètres. Sa hauteur est dix centimètres. Calcule son volume. | 0.7 | Figure : prisme droit ABCDEF avec bases ABC et DEF correspondantes, AD = BE = CF = 10 cm ; AB = 3 cm, AC = 4 cm, code angle droit BAC, arêtes cachées pointillées
+On sait que le triangle ABC est rectangle en A. Son aire est égale au produit des deux côtés de l'angle droit, divisé par deux. | 0.6 | Texte : B = (AB × AC)/2
+On remplace : trois fois quatre divisé par deux égale six. L'aire de la base vaut six centimètres carrés. | 0.6 | Texte : B = (3 × 4)/2 = 6 cm²
+On sait que la hauteur du prisme mesure dix centimètres. D'après la formule du volume d'un prisme droit, on multiplie l'aire de la base par la hauteur. | 0.6 | Texte : V = B × AD
+Six fois dix égale soixante. Le volume du prisme est donc soixante centimètres cubes. | 0.7 | Texte : V = 6 × 10 = 60 cm³
+
+# Le piège
+Pour le volume, les unités sont au cube, pas au carré ! Et à chaque changement d'unité de volume vers l'unité immédiatement plus petite, on multiplie par mille. | 0.7 | Texte : × 1 000 : m³ → dm³ → cm³
+Dans un empilement de cubes, il faut compter aussi les cubes cachés. Sur une vue de face, on voit la plus haute colonne de chaque file. | 0.7 | Figure : empilement sur grille de 3 colonnes × 2 profondeurs, rangée arrière hauteurs 3,2,1 et avant 1,1,0 ; vue de face hauteurs 3,2,1 ; Texte : 3 + 2 + 1 + 1 + 1 = 8 cubes
+
+# À toi
+Un cylindre de révolution a un rayon de deux centimètres et une hauteur de sept centimètres. Calcule son volume, arrondi au dixième. | 5 | Figure : cylindre droit avec rayon OM = 2 cm et hauteur h = 7 cm ; Texte : V = ?
+
+# La réponse
+On sait que le rayon mesure deux centimètres et la hauteur sept centimètres. Pour un cylindre, le volume vaut pi fois le rayon au carré fois la hauteur. | 0.6 | Texte : V = π × r² × h
+On remplace : pi fois deux au carré fois sept, soit vingt-huit pi. | 0.6 | Texte : V = π × 2² × 7 = 28π cm³
+Le volume du cylindre vaut donc environ quatre-vingt-sept virgule neuf centimètres cubes, au dixième près. | 0.7 | Texte : V = 28π cm³ ≈ 87,9 cm³
+
+# Conclusion
+Reconnais le solide, repère sa base et sa hauteur, puis choisis la bonne formule. Termine toujours avec l'unité ! | 0.8 | Texte : Solide → Formule → Calcul → Unité
