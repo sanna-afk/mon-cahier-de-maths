@@ -1,0 +1,37 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 2de • Chapitre 3 : Vecteurs, translations et sommes
+Aujourd'hui, on apprend à représenter les vecteurs et à les additionner grâce à la relation de Chasles. | 0.6 | Texte : Translation • Égalité • Somme • Chasles
+
+# L'idée
+La translation de vecteur A B transforme A en B. Tous les points de la figure se déplacent de la même façon : même direction, même sens, même longueur. | 0.7 | Figure : triangle AEF avec A(0,0), E(2,0), F(0,1), translation de vecteur AB avec B(3,1), images G(5,1) et H(3,2) ; coordonnées techniques sans axes, trois flèches rectilignes de A vers B, E vers G, F vers H ; Texte : A → B ; E → G ; F → H
+Si A et B sont distincts, le vecteur A B a pour direction celle de la droite A B, pour sens de A vers B, et pour norme la longueur A B. | 0.6 | Figure : flèche droite de A vers B, origine A, extrémité B, trait de direction en pointillés ; Texte : direction ; sens ; norme ‖AB‖ (placer une flèche vectorielle sur AB entre les barres)
+
+# Ce qu'il faut retenir
+Deux vecteurs non nuls sont égaux si et seulement s'ils ont la même direction, le même sens et la même norme. | 0.6 | Figure : deux flèches droites parallèles identiques de A(0,0) à B(3,1), puis de C(1,2) à D(4,3) ; Texte : AB = CD (flèches vectorielles au-dessus de chaque paire de lettres ; utiliser cette notation pour toutes les égalités de vecteurs suivantes)
+Si A B est égal à C D, le quadrilatère A B D C est un parallélogramme, éventuellement aplati. Réciproquement, c'est aussi vrai. Attention à l'ordre des lettres. | 0.7 | Figure : relier A, B, D, C dans cet ordre sur la figure précédente ; Texte : AB = CD ⇔ ABDC est un parallélogramme (écriture vectorielle pour AB et CD)
+La relation de Chasles dit que le vecteur A B plus le vecteur B C égale le vecteur A C. On place les deux flèches bout à bout. | 0.7 | Figure : A(0,0), B(3,0), C(4,2) ; flèches rectilignes AB, BC, AC, chacune de son origine vers son extrémité, AC en couleur distincte ; Texte : AB + BC = AC (flèches vectorielles)
+Avec deux vecteurs de même origine, leur somme est représentée par la diagonale du parallélogramme. | 0.7 | Figure : A(0,0), B(3,0), C(1,2), D(4,2), parallélogramme ABDC ; flèches rectilignes AB, AC et AD ; Texte : AB + AC = AD (flèches vectorielles)
+Le vecteur opposé de A B est B A. Leur somme est le vecteur nul, de norme zéro. Soustraire un vecteur, c'est ajouter son opposé. | 0.7 | Figure : flèches de A vers B puis de B vers A superposées, en deux couleurs ; Texte : −AB = BA ; AB + BA = 0 ; u − v = u + (−v) (flèches sur les vecteurs, y compris 0, u et v)
+
+# Exemple corrigé
+A B C D est un parallélogramme. E est l'image de C par la translation de vecteur A B. Démontrons que C est le milieu du segment D E. | 0.7 | Figure : coordonnées techniques A(0,0), B(3,0), C(4,2), D(1,2), E(7,2), relier ABCD et [DE], sans afficher les axes ; Texte : ABCD parallélogramme ; C → E par la translation de vecteur AB (flèche)
+On sait que A B C D est un parallélogramme. D'après la propriété des vecteurs égaux, le vecteur A B est égal au vecteur D C. | 0.6 | Figure : flèches droites de A vers B et D vers C ; Texte : AB = DC (flèches vectorielles)
+De plus, E est l'image de C par la translation de vecteur A B. Par définition, le vecteur C E est égal au vecteur A B. | 0.6 | Figure : flèche droite de C vers E ; Texte : CE = AB (flèches vectorielles)
+On en déduit que le vecteur D C est égal au vecteur C E. | 0.6 | Texte : DC = CE (flèches vectorielles)
+Or un point est le milieu d'un segment si et seulement si les deux vecteurs qui vont de la première extrémité au point, puis du point à la deuxième extrémité, sont égaux. | 0.6 | Texte : I milieu de [UV] ⇔ UI = IV (flèches vectorielles)
+Donc C est le milieu du segment D E. | 0.7 | Figure : coder [DC] et [CE] de même longueur, D C E alignés ; Texte : C est le milieu de [DE]
+Autre caractérisation du milieu : le vecteur C D et le vecteur C E sont opposés. Leur somme est le vecteur nul. | 0.6 | Figure : flèches droites de C vers D et de C vers E ; Texte : CD + CE = 0 (flèches vectorielles)
+
+# Le piège
+Dans la relation de Chasles, l'extrémité du premier vecteur doit être l'origine du deuxième. On ne peut pas simplifier directement le vecteur A B plus le vecteur C D si B et C sont distincts. | 0.7 | Texte : AB + BC = AC ; AB + CD : pas d'application directe de Chasles (flèches vectorielles)
+On peut cependant changer l'ordre des termes dans une somme de vecteurs. | 0.6 | Texte : u + v = v + u (flèches vectorielles)
+
+# À toi
+Simplifie le vecteur P Q moins le vecteur R Q. | 5 | Texte : PQ − RQ = ? (flèches vectorielles)
+
+# La réponse
+Soustraire le vecteur R Q revient à ajouter son opposé, le vecteur Q R. | 0.6 | Texte : PQ − RQ = PQ + QR (flèches vectorielles)
+D'après la relation de Chasles, le vecteur P Q plus le vecteur Q R égale le vecteur P R. L'expression vaut donc le vecteur P R. | 0.7 | Figure : P(0,0), Q(3,0), R(4,2), flèches rectilignes PQ, QR et PR ; Texte : PQ − RQ = PQ + QR = PR (flèches vectorielles)
+
+# Conclusion
+Même direction, même sens, même norme : les vecteurs sont égaux. Pour additionner, pense à Chasles ; pour soustraire, commence par l'opposé. | 0.8 | Texte : Égalité • Chasles • Opposé
