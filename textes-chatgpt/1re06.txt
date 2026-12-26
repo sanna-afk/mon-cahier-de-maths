@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 6 : Suites arithmétiques et géométriques
+Ajouter toujours la même quantité ou multiplier toujours par le même nombre : deux modèles à distinguer. | 0.6 | Texte : Addition → arithmétique ; Multiplication → géométrique
+
+# L'idée
+Une suite arithmétique a une différence constante entre deux termes consécutifs. Cette différence est sa raison r. Une suite géométrique s'obtient en multipliant chaque terme par une constante q, sa raison. | 0.7 | Figure : 4 → 7 → 10 → 13 (flèches +3) ; 4 → 8 → 16 → 32 (flèches ×2) ; Texte : uₙ₊₁ = uₙ + r ; vₙ₊₁ = qvₙ
+
+# Ce qu'il faut retenir
+Pour une suite arithmétique qui commence au rang zéro, le terme de rang n vaut le terme initial plus n fois la raison. Son sens de variation dépend du signe de r : positif, elle est strictement croissante ; négatif, strictement décroissante ; nul, constante. | 0.7 | Texte : uₙ = u₀ + nr ; uₙ = uₚ + (n − p)r
+Pour une suite géométrique de raison non nulle, le terme de rang n vaut le terme initial multiplié par q puissance n. | 0.6 | Texte : vₙ = v₀qⁿ ; plus généralement vₙ = vₚqⁿ⁻ᵖ si q ≠ 0
+Si le premier terme et la raison sont strictement positifs, une raison supérieure à un donne une suite strictement croissante ; comprise strictement entre zéro et un, elle donne une suite strictement décroissante vers zéro. Si q vaut un, la suite est constante. | 0.7 | Figure : points isolés pour vₙ = 2 × 1,5ⁿ et wₙ = 8 × 0,5ⁿ, n de 0 à 5 ; Texte : v₀ > 0 et q > 0
+La somme des entiers de un à n vaut n fois n plus un, le tout divisé par deux. Pour des termes consécutifs d'une suite arithmétique, multiplie leur nombre par la moyenne du premier et du dernier. | 0.7 | Texte : 1 + … + n = n(n + 1)/2 ; S = nombre de termes × (premier + dernier)/2
+La somme des puissances de q, de l'exposant zéro à n, vaut un moins q puissance n plus un, divisé par un moins q, si q est différent de un. Si q vaut un, la somme vaut n plus un. | 0.7 | Texte : 1 + q + … + qⁿ = (1 − qⁿ⁺¹)/(1 − q), q ≠ 1 ; si q = 1 : n + 1
+
+# Exemple corrigé
+Un capital de mille euros augmente de dix pour cent chaque année. Après n années, quel est son montant ? | 0.6 | Texte : C₀ = 1 000 € ; hausse de 10 % par an
+Le coefficient multiplicateur est un virgule un. La suite est géométrique, de raison un virgule un. | 0.6 | Texte : q = 1 + 10/100 = 1,1 ; Cₙ₊₁ = 1,1Cₙ
+Après trois ans, le capital vaut mille fois un virgule un au cube, soit mille trois cent trente et un euros. | 0.7 | Texte : Cₙ = 1 000 × 1,1ⁿ ; C₃ = 1 331 € ; frise : 1 000 → 1 100 → 1 210 → 1 331
+
+# Le piège
+De rang zéro à rang n inclus, il y a n plus un termes, mais seulement n passages d'un terme au suivant. Une hausse de dix pour cent n'est pas une addition constante. | 0.7 | Texte : C₀ à C₃ : 4 termes, 3 évolutions
+
+# À toi
+Calcule la somme un plus trois plus trois au carré plus trois au cube. | 5 | Texte : S = 1 + 3 + 3² + 3³
+
+# La réponse
+On applique la formule avec q égal à trois et n égal à trois. Un moins trois puissance quatre, divisé par un moins trois, vaut quarante. | 0.7 | Texte : S = (1 − 3⁴)/(1 − 3) = (−80)/(−2) = 40 ; vérifier : 1 + 3 + 9 + 27 = 40
+
+# Conclusion
+Une évolution absolue constante donne une suite arithmétique. Un coefficient multiplicateur constant donne une suite géométrique. | 0.8 | Texte : Différence constante : r ; Facteur constant : q
