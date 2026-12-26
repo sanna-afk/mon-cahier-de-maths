@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 6 : Dérivation et convexité
+La dérivée première indique les variations ; la dérivée seconde renseigne sur la convexité. | 0.6 | Texte : f′ : variations ; f″ : convexité
+
+# L'idée
+Pour dériver une composée, on dérive la fonction extérieure en l'expression intérieure, puis on multiplie par la dérivée de cette expression. | 0.7 | Texte : (v∘u)′(x)=u′(x)v′(u(x)) ; u et v dérivables sur les intervalles adaptés
+
+# Ce qu'il faut retenir
+La dérivée de u puissance n est n fois u prime fois u puissance n moins un. Celle de exponentielle de u est u prime fois exponentielle de u. Pour la racine carrée de u strictement positive, on divise u prime par deux fois racine de u. | 0.7 | Texte : (uⁿ)′=nu′uⁿ⁻¹ (n entier non nul, u≠0 si n<0) ; (eᵘ)′=u′eᵘ ; (√u)′=u′/(2√u), u>0 ; (1/u)′=−u′/u², u≠0
+La dérivée seconde, notée f seconde, est la dérivée de f prime, lorsqu'elle existe. | 0.6 | Texte : f″=(f′)′
+Une fonction convexe possède une courbe située sous ses cordes. Pour une fonction deux fois dérivable sur un intervalle, cela équivaut à une dérivée seconde positive ou nulle partout. Sa courbe est alors au-dessus de ses tangentes. | 0.7 | Figure : y=x², corde entre (−1;1) et (2;4), tangente y=0 en 0 ; Texte : f″≥0 ⇔ f convexe
+Pour la concavité, c'est l'inverse : la courbe est au-dessus des cordes, sous les tangentes, et la dérivée seconde est négative ou nulle. | 0.7 | Figure : y=−x² ; Texte : f″≤0 ⇔ f concave
+Si la dérivée seconde s'annule en changeant de signe, la courbe a un point d'inflexion. La convexité change à ce point. | 0.7 | Figure : y=x³ et tangente y=0, point O ; Texte : changement de signe de f″
+
+# Exemple corrigé
+Étudions la convexité de f de x égale x au cube plus trois x au carré. La dérivée première vaut trois x au carré plus six x. | 0.6 | Texte : f(x)=x³+3x² ; f′(x)=3x²+6x
+La dérivée seconde vaut six x plus six, soit six fois x plus un. Elle s'annule en moins un, négative avant, positive après. | 0.6 | Texte : f″(x)=6(x+1) ; tableau −,0,+ au point −1
+La fonction est concave sur l'intervalle de moins l'infini à moins un, puis convexe. L'image de moins un vaut deux. | 0.7 | Figure : courbe exacte y=x³+3x², point I(−1;2), tangente en I y=−3x−1 ; Texte : I(−1;2)
+
+# Le piège
+Une dérivée seconde nulle en un point ne suffit pas à garantir un point d'inflexion. Pour la fonction puissance quatre, elle s'annule en zéro mais ne change pas de signe. | 0.6 | Texte : f(x)=x⁴ ; f″(x)=12x²≥0
+
+# À toi
+Dérive exponentielle de trois x au carré moins un. | 5 | Texte : g(x)=e^(3x²−1)
+
+# La réponse
+La dérivée de l'exposant vaut six x. On obtient six x multiplié par l'exponentielle initiale. | 0.7 | Texte : g′(x)=6x e^(3x²−1)
+
+# Conclusion
+Pour esquisser une courbe, utilise les variations, les points remarquables, les tangentes et la convexité. | 0.8 | Texte : f′ → variations ; f″ → convexité
