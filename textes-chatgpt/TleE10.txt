@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths expertes • Chapitre 10 : Nombres complexes et géométrie
+Les complexes permettent de caractériser des figures, des angles et des ensembles de points. | 0.6 | Texte : Racines de l'unité • Angles • Cercles
+
+# L'idée
+Pour n entier supérieur ou égal à deux, les racines n-ièmes de l'unité sont les solutions complexes de z puissance n égale un. Leur module vaut un. | 0.7 | Texte : zⁿ=1 ⇒ |z|=1
+En écrivant z sous forme exponentielle, on trouve que n fois son argument est un multiple entier de deux pi. Il y a exactement n solutions distinctes. | 0.7 | Texte : Uₙ={e^(2ikπ/n), k=0,…,n−1}
+
+# Ce qu'il faut retenir
+Pour n supérieur ou égal à trois, les points associés aux racines n-ièmes de l'unité forment un polygone régulier inscrit dans le cercle unité. Leur somme vaut zéro. | 0.7 | Figure : racines sixièmes, hexagone régulier, angles kπ/3 ; Texte : Σ de k=0 à n−1 de e^(2ikπ/n)=0
+Soient A, B et C d'affixes a, b et c, avec A distinct de B et de C. La longueur A B est le module de b moins a. Le quotient de c moins a par b moins a a pour module le rapport A C sur A B. L'un de ses arguments est une mesure de l'angle orienté des vecteurs A B et A C. | 0.7 | Texte : q=(c−a)/(b−a) ; |q|=AC/AB ; arg(q)=(AB⃗;AC⃗) [2π]
+Le quotient est réel si et seulement si les trois points sont alignés. Il est imaginaire pur non nul si et seulement si les droites sont perpendiculaires. | 0.6 | Texte : q∈ℝ ⇒ alignement ; q∈iℝ, q≠0 ⇒ perpendicularité (équivalences)
+Si q vaut i ou moins i, le triangle est rectangle isocèle en A. Si q vaut exponentielle de i pi sur trois ou de moins i pi sur trois, le triangle est équilatéral. | 0.7 | Figure : triangles rectangle isocèle et équilatéral ; Texte : q=±i ; q=e^(±iπ/3)
+L'égalité du module de z moins a à r strictement positif caractérise le cercle de centre A et de rayon r. L'égalité des modules de z moins a et z moins b caractérise la médiatrice du segment A B, pour A et B distincts. | 0.7 | Figure : cercle de centre A, puis médiatrice de [AB] ; Texte : |z−a|=r ; |z−a|=|z−b|
+
+# Exemple corrigé
+A a pour affixe un plus i, B trois plus i, et C un plus trois i. Étudions la nature du triangle. | 0.6 | Figure : A(1;1), B(3;1), C(1;3), échelles égales
+Le quotient de c moins a par b moins a vaut deux i divisé par deux, soit i. | 0.7 | Texte : q=[(1+3i)−(1+i)]/[(3+i)−(1+i)]=i
+Son module vaut un et son argument pi sur deux. Les longueurs A B et A C sont égales, et l'angle en A est droit. Le triangle est rectangle isocèle en A. | 0.7 | Figure : triangle exact, codages AB=AC et angle droit ; Texte : q=i
+
+# Le piège
+Le quotient exige un dénominateur non nul. Pour lire son argument, il faut aussi un numérateur non nul. | 0.6 | Texte : A≠B ; A≠C
+
+# À toi
+Donne les quatre racines quatrièmes de l'unité. | 5 | Texte : z⁴=1
+
+# La réponse
+Les arguments sont zéro, pi sur deux, pi et trois pi sur deux. Les solutions sont un, i, moins un et moins i. | 0.7 | Figure : cercle unité et carré inscrit ; Texte : U₄={1;i;−1;−i}
+
+# Conclusion
+Le module traduit les distances, le quotient traduit un rapport de longueurs et un angle, les racines de l'unité décrivent les polygones réguliers. | 0.8 | Texte : Distance • Angle • Figure
