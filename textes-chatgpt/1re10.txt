@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 10 : Dérivée, variations et extremums
+La dérivée permet de déterminer les variations d'une fonction et de résoudre des problèmes d'optimisation. | 0.6 | Texte : Signe → Variations → Extremums
+
+# L'idée
+Pour une fonction dérivable sur un intervalle, le signe de sa dérivée renseigne sur son sens de variation. | 0.6 | Figure : trois petites courbes exactes y = x² sur [0 ; 2], y = −x² sur [0 ; 2], y = 1 sur [0 ; 2], tangentes illustratives
+
+# Ce qu'il faut retenir
+Sur un intervalle, une fonction dérivable est croissante si et seulement si sa dérivée est positive ou nulle partout. Elle est décroissante si et seulement si sa dérivée est négative ou nulle partout. Elle est constante si et seulement si sa dérivée est nulle partout. | 0.7 | Texte : f′ ≥ 0 ⇔ f croissante ; f′ ≤ 0 ⇔ f décroissante ; f′ = 0 ⇔ f constante, sur I
+Pour étudier les variations, calcule la dérivée, détermine son signe, puis construis le tableau de variations en calculant les images utiles. | 0.6 | Texte : 1. Dérivée ; 2. Signe ; 3. Variations ; 4. Images
+Si la dérivée s'annule en changeant de signe, la fonction présente un extremum local. Le passage du positif au négatif donne un maximum local ; le passage inverse donne un minimum local. | 0.7 | Figure : tableaux +, 0, − avec flèches montante puis descendante ; −, 0, + avec flèches descendante puis montante
+Pour démontrer une inégalité entre deux fonctions, étudie leur différence. Si cette différence a un minimum positif ou nul, alors la première fonction est supérieure ou égale à la seconde sur l'intervalle étudié. | 0.6 | Texte : d(x) = f(x) − g(x) ; d ≥ 0 ⇒ f ≥ g
+Si l'ensemble de définition est symétrique par rapport à zéro, une fonction paire vérifie f de moins x égale f de x. Une fonction impaire vérifie f de moins x égale moins f de x. | 0.7 | Figure : y = x², symétrie d'axe des ordonnées dans un repère orthogonal ; y = x³, symétrie centrale de centre O
+
+# Exemple corrigé
+Un rectangle de périmètre vingt-quatre centimètres a un côté de longueur x. Son autre côté mesure douze moins x. Cherchons son aire maximale. | 0.6 | Figure : rectangle de côtés x et 12 − x ; Texte : 0 < x < 12 ; longueurs en cm
+L'aire vaut x fois douze moins x, soit douze x moins x au carré. Sa dérivée vaut douze moins deux x. | 0.6 | Texte : A(x) = x(12 − x) = 12x − x² ; A′(x) = 12 − 2x
+La dérivée est strictement positive avant six, nulle en six et strictement négative après six. | 0.7 | Figure : tableau x : 0 (borne exclue), 6, 12 (borne exclue) ; A′ : +, 0, − ; A : flèche montante vers 36 puis descendante ; aux bornes, limites 0
+L'aire maximale est donc trente-six centimètres carrés, atteinte pour x égal à six. Le rectangle optimal est un carré. | 0.6 | Figure : carré 6 cm × 6 cm ; Texte : A(6) = 36 cm²
+
+# Le piège
+En un point intérieur où la fonction est dérivable, avoir un extremum local implique une dérivée nulle. C'est une condition nécessaire, mais pas suffisante. La réciproque est fausse. | 0.7 | Texte : Extremum local ⇒ f′(a) = 0 ; réciproque fausse
+Contre-exemple : la fonction cube. Sa dérivée est nulle en zéro mais la fonction reste strictement croissante. | 0.7 | Figure : y = x³, tangente horizontale en O ; Texte : f′(x) = 3x² ; f′(0) = 0 ; pas d'extremum en 0
+
+# À toi
+Sur l'ensemble des réels, la dérivée de g de x égale x au carré moins quatre x plus cinq vaut deux x moins quatre. Donne le minimum de g. | 5 | Texte : g(x) = x² − 4x + 5 ; g′(x) = 2x − 4
+
+# La réponse
+La dérivée change de signe de moins à plus en deux. La fonction décroît puis croît. Son minimum vaut g de deux, soit un. | 0.7 | Figure : tableau x : −∞ ; 2 ; +∞ ; g′ : −, 0, + ; g : décroît vers 1 puis croît ; Texte : g(2) = 4 − 8 + 5 = 1
+
+# Conclusion
+Le signe de la dérivée donne les variations. Pour un extremum, raisonne avec le changement de signe, pas seulement avec une dérivée nulle. | 0.8 | Texte : Dérivée • Signe • Variation • Extremum
