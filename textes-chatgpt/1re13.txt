@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 13 : Fonction exponentielle
+L'exponentielle est une fonction fondamentale : elle est égale à sa propre dérivée. | 0.6 | Texte : exp′ = exp
+
+# L'idée
+La fonction exponentielle est l'unique fonction dérivable sur l'ensemble des réels qui est égale à sa dérivée et dont l'image de zéro vaut un. | 0.6 | Texte : exp′ = exp ; exp(0) = 1
+Le nombre e est l'image de un, environ deux virgule sept cent dix-huit. On note exponentielle de x, e puissance x. | 0.6 | Texte : e = exp(1) ≈ 2,718 ; exp(x) = eˣ
+
+# Ce qu'il faut retenir
+L'exponentielle est strictement positive sur l'ensemble des réels. Sa dérivée aussi : elle est donc strictement croissante sur cet ensemble. | 0.7 | Figure : courbe exacte y = eˣ sur [−3 ; 2], repère, marquer (0 ; 1), (1 ; e), tangente y = x + 1 en (0 ; 1) ; Texte : eˣ > 0
+L'exponentielle d'une somme est le produit des exponentielles. L'exponentielle de l'opposé de x est l'inverse de l'exponentielle de x. L'exponentielle d'une différence est le quotient des exponentielles. | 0.7 | Texte : eˣ⁺ʸ = eˣeʸ ; e⁻ˣ = 1/eˣ ; eˣ⁻ʸ = eˣ/eʸ
+Élever exponentielle de x à une puissance entière n revient à multiplier l'exposant x par n. | 0.6 | Texte : (eˣ)ⁿ = eⁿˣ ; n ∈ ℤ
+L'exponentielle étant strictement croissante, deux exponentielles sont égales si et seulement si leurs exposants sont égaux. Une inégalité entre les exponentielles est équivalente à la même inégalité entre les exposants. | 0.7 | Texte : eᵃ = eᵇ ⇔ a = b ; eᵃ < eᵇ ⇔ a < b ; a,b ∈ ℝ
+La suite de terme général exponentielle de n a, avec a réel fixé, est géométrique : son premier terme au rang zéro est un, et sa raison est exponentielle de a. | 0.6 | Texte : uₙ = eⁿᵃ ; u₀ = 1 ; uₙ₊₁ = eᵃuₙ
+
+# Exemple corrigé
+Résolvons sur les réels l'inéquation exponentielle de deux x moins trois, supérieure ou égale à exponentielle de x plus un. | 0.6 | Texte : e²ˣ⁻³ ≥ eˣ⁺¹
+Puisque l'exponentielle est strictement croissante, l'inéquation équivaut à deux x moins trois, supérieur ou égal à x plus un. | 0.7 | Texte : e²ˣ⁻³ ≥ eˣ⁺¹ ⇔ 2x − 3 ≥ x + 1
+En soustrayant x puis en ajoutant trois, on obtient x supérieur ou égal à quatre. | 0.6 | Figure : droite graduée, point plein en 4 et demi-droite vers +∞ ; Texte : S = [4 ; +∞[
+
+# Le piège
+L'exponentielle d'une somme est un produit, pas une somme. Et une exponentielle ne s'annule jamais. | 0.6 | Texte : eˣ⁺ʸ = eˣeʸ ; eˣ⁺ʸ ≠ eˣ + eʸ en général ; eˣ = 0 : aucune solution
+
+# À toi
+Simplifie exponentielle de cinq x multipliée par exponentielle de moins deux x, le tout divisé par exponentielle de x plus un. | 5 | Texte : (e⁵ˣ × e⁻²ˣ)/eˣ⁺¹ = ?
+
+# La réponse
+Au numérateur, on additionne les exposants. Puis, pour le quotient, on soustrait l'exposant du dénominateur, sans oublier les parenthèses. | 0.7 | Texte : (e⁵ˣ × e⁻²ˣ)/eˣ⁺¹ = e⁵ˣ⁻²ˣ⁻⁽ˣ⁺¹⁾ = e²ˣ⁻¹
+On obtient exponentielle de deux x moins un. | 0.6 | Texte : Résultat : e²ˣ⁻¹
+
+# Conclusion
+La positivité et la stricte croissance donnent le signe et permettent de comparer les exponentielles. Les règles algébriques permettent de simplifier les expressions. | 0.8 | Texte : eˣ > 0 • exp croissante • Somme des exposants ↔ produit
