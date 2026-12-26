@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale spécialité • Chapitre 11 : Fonctions sinus et cosinus
+Retrouvons leurs symétries, leurs dérivées et les solutions des équations trigonométriques. | 0.6 | Figure : graphes sin et cos sur [−2π;2π], graduations en multiples de π/2
+
+# L'idée
+Sur le cercle trigonométrique, le cosinus d'un réel est l'abscisse de son point image, et le sinus son ordonnée. Leurs carrés ont pour somme un. | 0.7 | Figure : cercle unité, M(cos x;sin x) ; Texte : cos²x+sin²x=1
+
+# Ce qu'il faut retenir
+Le cosinus est pair : cosinus de moins x égale cosinus de x. Le sinus est impair : sinus de moins x égale l'opposé du sinus de x. | 0.7 | Figure : y=cos(x) symétrique par rapport à l'axe vertical ; y=sin(x) symétrique par rapport à l'origine
+Les deux fonctions sont périodiques de période deux pi : ajouter deux pi à x ne change ni son sinus ni son cosinus. Elles sont comprises entre moins un et un. | 0.6 | Texte : cos(x+2π)=cos x ; sin(x+2π)=sin x
+En radians, la dérivée du sinus est le cosinus ; la dérivée du cosinus est l'opposé du sinus. Pour une composée, on multiplie aussi par la dérivée de l'expression intérieure. | 0.7 | Texte : sin′=cos ; cos′=−sin ; (sin u)′=u′cos u ; (cos u)′=−u′sin u
+Le cosinus décroît de un à moins un sur l'intervalle de zéro à pi. Le sinus croît de zéro à un jusqu'à pi sur deux, puis décroît jusqu'à zéro en pi. | 0.7 | Figure : tableaux de variations sur [0;π] des deux fonctions
+Pour résoudre cosinus de x égale cosinus de a, x vaut a ou moins a, à un multiple entier de deux pi près. Pour sinus de x égale sinus de a, x vaut a ou pi moins a, toujours à un multiple de deux pi près. | 0.7 | Texte : cos x=cos a ⇔ x=±a+2kπ ; sin x=sin a ⇔ x=a+2kπ ou π−a+2kπ ; k∈ℤ
+
+# Exemple corrigé
+Résolvons sinus de x égale un demi sur l'intervalle de moins pi exclu à pi inclus. | 0.6 | Texte : sin(x)=1/2 ; x∈]−π;π]
+Le sinus de pi sur six vaut un demi. Le deuxième point image est associé à pi moins pi sur six, soit cinq pi sur six. | 0.7 | Figure : cercle unité, droite horizontale y=1/2, M aux angles π/6 et 5π/6
+Dans l'intervalle demandé, seules ces deux mesures conviennent. | 0.6 | Texte : S={π/6;5π/6}
+Pour sinus de x supérieur ou égal à un demi, on prend l'arc situé au-dessus de la droite d'ordonnée un demi. | 0.7 | Figure : arc du cercle entre π/6 et 5π/6 inclus ; Texte : S=[π/6;5π/6] dans ]−π;π]
+
+# Le piège
+Ne garde pas seulement la solution principale donnée par la calculatrice. Les équations trigonométriques peuvent avoir plusieurs solutions. | 0.6 | Texte : tenir compte de la symétrie et de la période
+
+# À toi
+Dérive f de x égale cosinus de quatre x moins un. | 5 | Texte : f(x)=cos(4x−1)
+
+# La réponse
+On multiplie l'opposé du sinus de quatre x moins un par quatre, la dérivée de l'expression intérieure. | 0.7 | Texte : f′(x)=−4sin(4x−1)
+
+# Conclusion
+Retrouve les solutions grâce au cercle, vérifie l'intervalle demandé et n'oublie pas la règle de dérivation composée. | 0.8 | Texte : Symétrie • Période • Dérivée
