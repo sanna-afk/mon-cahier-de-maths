@@ -1,0 +1,32 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : 1re spécialité • Chapitre 9 : Trigonométrie
+Le cercle trigonométrique permet de définir le cosinus et le sinus de n'importe quel réel. | 0.6 | Figure : cercle unité, axes gradués, O, I(1 ; 0), J(0 ; 1), sens direct antihoraire
+
+# L'idée
+Le cercle trigonométrique a pour rayon un et pour sens direct celui qui est contraire aux aiguilles d'une montre. En enroulant la droite des réels depuis I, à chaque réel x correspond un point M du cercle. | 0.6 | Figure : cercle unité, arcs orientés positifs et négatifs à partir de I
+Un tour complet vaut deux pi radians, et un demi-tour vaut pi radians, soit cent quatre-vingts degrés. | 0.7 | Texte : 2π rad = 360° ; π rad = 180° ; 1 rad = longueur d'arc 1 sur le cercle unité
+
+# Ce qu'il faut retenir
+Pour convertir des degrés en radians, multiplie par pi sur cent quatre-vingts. Pour un angle de mesure alpha radians positive ou nulle, la longueur de l'arc correspondant sur un cercle de rayon R vaut R fois alpha. | 0.7 | Texte : α_rad = α_deg × π/180 ; ℓ = Rα ; α en radians
+Le cosinus de x est l'abscisse de M, son sinus est l'ordonnée de M. Ils sont compris entre moins un et un, et la somme de leurs carrés vaut un. | 0.7 | Figure : M(1/2 ; √3/2), projections pointillées sur les axes ; Texte : M(cos x ; sin x) ; cos²(x) + sin²(x) = 1
+Ajouter ou retirer un multiple entier de deux pi ne change pas le point image, donc ni le cosinus ni le sinus. | 0.6 | Texte : cos(x + 2kπ) = cos x ; sin(x + 2kπ) = sin x ; k ∈ ℤ
+Apprends les valeurs remarquables. Pour zéro, pi sur six, pi sur quatre, pi sur trois et pi sur deux, le sinus augmente de zéro à un, tandis que le cosinus diminue de un à zéro. | 0.7 | Figure : cercle unité, marquer 0, π/6, π/4, π/3, π/2 ; Texte : tableau x : 0 ; π/6 ; π/4 ; π/3 ; π/2 ; cos x : 1 ; √3/2 ; √2/2 ; 1/2 ; 0 ; sin x : 0 ; 1/2 ; √2/2 ; √3/2 ; 1
+Pour les angles associés, utilise les symétries. Changer x en son opposé conserve le cosinus et change le signe du sinus. Pour pi moins x, c'est l'inverse. Pour pi plus x, les deux signes changent. | 0.7 | Figure : points images de x, −x, π − x et π + x, x = π/6 choisi ; Texte : (cos x ; sin x), (cos x ; −sin x), (−cos x ; sin x), (−cos x ; −sin x)
+Le point associé à pi sur deux moins x échange les coordonnées du point associé à x. | 0.6 | Figure : symétrie par rapport à y = x ; Texte : cos(π/2 − x) = sin x ; sin(π/2 − x) = cos x
+
+# Exemple corrigé
+Convertissons cent vingt degrés en radians. On multiplie cent vingt par pi sur cent quatre-vingts et on simplifie : deux pi sur trois. | 0.6 | Texte : 120° = 120π/180 rad = 2π/3 rad
+Deux pi sur trois est égal à pi moins pi sur trois. Le point image se trouve dans le deuxième quadrant. | 0.6 | Figure : cercle unité, arc 2π/3, point M(−1/2 ; √3/2)
+Le cosinus vaut moins un demi ; le sinus vaut racine carrée de trois sur deux. | 0.7 | Texte : cos(2π/3) = −1/2 ; sin(2π/3) = √3/2
+
+# Le piège
+Vérifie le mode radians ou degrés de ta calculatrice. Et ne confonds pas le cosinus, qui est l'abscisse, avec le sinus, qui est l'ordonnée. | 0.6 | Texte : RAD ≠ DEG ; cos → abscisse ; sin → ordonnée
+
+# À toi
+Donne la valeur exacte du cosinus et du sinus de moins pi sur quatre. | 5 | Texte : cos(−π/4) ? sin(−π/4) ?
+
+# La réponse
+Le cosinus est racine carrée de deux sur deux. Le sinus est son opposé. Le point se trouve dans le quatrième quadrant. | 0.7 | Figure : cercle unité, arc orienté −π/4, point (√2/2 ; −√2/2) ; Texte : cos(−π/4) = √2/2 ; sin(−π/4) = −√2/2
+
+# Conclusion
+Place le point sur le cercle : tu retrouves les signes, les symétries et les valeurs exactes. | 0.8 | Texte : Radians • Cercle • Coordonnées
