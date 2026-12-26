@@ -1,0 +1,30 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 5 : Inférence bayésienne
+La formule de Bayes permet de réviser la probabilité d'une hypothèse après avoir obtenu une nouvelle information. | 0.6 | Texte : A priori → Observation → A posteriori
+
+# L'idée
+La probabilité de B sachant A est la probabilité de leur intersection divisée par celle de A, si cette dernière est non nulle. Dans un arbre, on multiplie le long d'un chemin et on additionne les chemins qui réalisent un événement. | 0.7 | Texte : P_A(B)=P(A∩B)/P(A) ; P(A)>0
+
+# Ce qu'il faut retenir
+La formule des probabilités totales permet de calculer la probabilité de B en distinguant A et son contraire, lorsqu'ils ont des probabilités non nulles. | 0.7 | Texte : P(B)=P(A)P_A(B)+P(Ā)P_Ā(B)
+La formule de Bayes inverse le conditionnement. Pour A et B de probabilités non nulles, la probabilité de A sachant B est la probabilité de A multipliée par celle de B sachant A, divisée par la probabilité de B. | 0.7 | Texte : P_B(A)=P(A)P_A(B)/P(B)
+Si H est une hypothèse et F une observation, la probabilité de H avant l'observation est appelée a priori. La probabilité de H sachant F est appelée a posteriori. Elle peut devenir le nouvel a priori lors d'une observation suivante. | 0.6 | Texte : P(H) → P_F(H)
+Dans un test de dépistage, la sensibilité est la probabilité d'un résultat positif sachant que la personne est malade. La spécificité est la probabilité d'un résultat négatif sachant qu'elle ne l'est pas. | 0.7 | Texte : Sensibilité=P_M(T) ; Spécificité=P_M̄(T̄)
+La valeur prédictive positive est la probabilité d'être malade sachant que le test est positif. Elle dépend aussi de la fréquence de la maladie dans la population. | 0.6 | Texte : VPP=P_T(M) ; VPN=P_T̄(M̄)
+
+# Exemple corrigé
+Dans une production fictive, trente pour cent des objets viennent d'une machine A, les autres d'une machine B. Deux pour cent des objets de A et cinq pour cent des objets de B présentent un défaut. | 0.6 | Figure : arbre A 0,3 ; B 0,7 ; depuis A : D 0,02, D̄ 0,98 ; depuis B : D 0,05, D̄ 0,95
+La probabilité d'un défaut venant de A vaut zéro virgule trois fois zéro virgule zéro deux, soit zéro virgule zéro zéro six. Celle d'un défaut venant de B vaut zéro virgule zéro trente-cinq. | 0.7 | Texte : P(A∩D)=0,006 ; P(B∩D)=0,035 ; P(D)=0,041
+Sachant que l'objet est défectueux, la probabilité qu'il provienne de A vaut zéro virgule zéro zéro six divisé par zéro virgule zéro quarante et un, soit environ quatorze virgule six pour cent. | 0.7 | Texte : P_D(A)=0,006/0,041≈0,146
+
+# Le piège
+Ne confonds jamais la probabilité d'un résultat sachant une hypothèse avec celle de l'hypothèse sachant le résultat. | 0.6 | Texte : P_A(D)=0,02 ; P_D(A)≈0,146
+
+# À toi
+Une hypothèse H a une probabilité initiale zéro virgule quatre. La probabilité de F sachant H vaut zéro virgule cinq, et celle de F vaut zéro virgule vingt-cinq. Calcule la probabilité de H sachant F. | 5 | Texte : P(H)=0,4 ; P_H(F)=0,5 ; P(F)=0,25
+
+# La réponse
+Par Bayes, zéro virgule quatre fois zéro virgule cinq, divisé par zéro virgule vingt-cinq, vaut zéro virgule huit. | 0.7 | Texte : P_F(H)=0,4×0,5/0,25=0,8
+
+# Conclusion
+Calcule l'intersection et la probabilité totale de l'observation, puis applique la formule de Bayes. | 0.8 | Texte : A priori • Vraisemblance • A posteriori
