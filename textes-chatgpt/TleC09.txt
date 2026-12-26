@@ -1,0 +1,31 @@
+# Bonjour
+Salut, et bienvenue dans L'essentiel du chapitre ! | 0.6 | Texte : Terminale maths complémentaires • Chapitre 9 : Loi géométrique et temps d'attente
+La loi géométrique permet de modéliser le nombre d'essais nécessaires avant le premier succès. | 0.6 | Figure : E, E, E, S, rang du premier succès 4
+
+# L'idée
+On répète une épreuve de Bernoulli identique et indépendante, de probabilité de succès p strictement comprise entre zéro et un. X désigne le rang du premier succès, en commençant à un. | 0.6 | Texte : X∼G(p) ; k=1,2,… ; 0<p<1
+
+# Ce qu'il faut retenir
+Obtenir le premier succès au rang k signifie avoir k moins un échecs suivis d'un succès. Par indépendance, la probabilité vaut un moins p puissance k moins un, multiplié par p. | 0.7 | Texte : P(X=k)=(1−p)ᵏ⁻¹p ; k≥1
+La probabilité d'attendre plus de n essais est la probabilité d'avoir n échecs consécutifs. Elle vaut un moins p puissance n. La probabilité du contraire, réussir en n essais au plus, est un moins cette quantité. | 0.7 | Texte : P(X>n)=(1−p)ⁿ ; P(X≤n)=1−(1−p)ⁿ ; n≥0
+L'espérance de X est l'inverse de p. Cela représente le nombre moyen d'essais nécessaires au premier succès. | 0.6 | Texte : E(X)=1/p
+Cette loi est sans mémoire : après m échecs, la probabilité d'attendre encore plus de n essais est la même qu'au départ. | 0.7 | Texte : P_(X>m)(X>m+n)=P(X>n) ; m,n∈ℕ
+Il faut distinguer la loi géométrique de la loi binomiale. La première compte le rang du premier succès ; la seconde le nombre de succès en un nombre d'épreuves fixé. | 0.6 | Texte : Rang du premier succès → géométrique ; nombre de succès → binomiale
+
+# Exemple corrigé
+Un essai a une probabilité de succès de zéro virgule deux, identique et indépendante à chaque répétition. Quelle est la probabilité de réussir pour la première fois au quatrième essai ? | 0.6 | Figure : trois branches E puis S, probabilités 0,8 ; 0,8 ; 0,8 ; 0,2
+Les trois premiers essais sont des échecs, et le quatrième est un succès. Zéro virgule huit puissance trois multiplié par zéro virgule deux vaut zéro virgule mille vingt-quatre. | 0.7 | Texte : P(X=4)=0,8³×0,2=0,1024
+La probabilité de réussir en quatre essais au plus est un moins zéro virgule huit puissance quatre, soit zéro virgule cinq mille neuf cent quatre. | 0.7 | Texte : P(X≤4)=1−0,8⁴=0,5904
+Le nombre moyen d'essais est un sur zéro virgule deux, soit cinq. | 0.6 | Texte : E(X)=5
+
+# Le piège
+« Au quatrième essai » n'est pas « en quatre essais au plus ». Et cinq essais en moyenne ne signifie pas que le succès arrive toujours au cinquième essai. | 0.6 | Texte : X=4 ≠ X≤4 ; E(X)≠résultat garanti
+
+# À toi
+Avec p égal à zéro virgule deux, combien d'essais faut-il prévoir pour une probabilité de succès d'au moins quatre-vingt-dix pour cent ? | 5 | Texte : P(X≤n)≥0,9
+
+# La réponse
+On résout zéro virgule huit puissance n inférieur ou égal à zéro virgule un. En utilisant le logarithme et en inversant l'inégalité lors de la division par un nombre négatif, on trouve n supérieur ou égal à environ dix virgule trente-deux. Onze essais suffisent. | 0.7 | Texte : n≥ln(0,1)/ln(0,8)≈10,32 ; n=11
+
+# Conclusion
+Premier succès, n échecs consécutifs ou attente moyenne : choisis la formule en fonction de l'événement. | 0.8 | Texte : P(X=k) • P(X>n) • E(X)
