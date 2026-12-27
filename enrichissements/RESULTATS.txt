@@ -1,0 +1,6 @@
+Audit : 169 HTML ; 1 277 URL uniques ; 3 915 href relevés dans les pages du site.
+Nouvelles pages : {'liens': 2162, 'notions': 202, 'ressources': 156, 'parcours': 4, 'seances': 56, 'fiches_definition': 202}
+156/156 chapitres reliés au glossaire. Liens, ID, métadonnées, CSP, ressources : OK.
+Fonctions et interface simulée : recherche accent-insensible, filtres combinés, filtre par niveau exact, sélection multi-chapitres, copie, impression, progression, remise à zéro : OK.
+Proposition de libellés accessibles : appliquée à une copie du véritable index.html de référence avec les liens complémentaires, puis scripts JavaScript extraits et vérifiés syntaxiquement : OK. Le fichier index original du dépôt n’est pas modifié.
+Relecture 6e (branche chatgpt-generateurs, commit 0eda12fd95f2767b4d1e615f363f9baabd1e45c2) : relance depuis les fichiers GitHub corrigés — 117 000/117 000 tirages, 117/117 parcours simulés, 195/195 solutions de relecture concordantes.
