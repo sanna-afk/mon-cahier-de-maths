@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Entraîne-toi en mathématiques en 6e, chapitre par chapitre : exercices renouvelables, indices et corrections détaillées.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Je m’entraîne en 6e – Mon cahier de maths</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap top"><a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a><nav aria-label="Navigation principale"><a href="../#6e">Cahier de 6e</a><a href="../">Accueil</a></nav></div></header>
+<main id="contenu" tabindex="-1">
+<section class="hero"><div class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Je m’entraîne en 6e</span></nav><h1>Je m’entraîne en 6e</h1><p>Choisis un chapitre et un savoir-faire. Cherche sur ton cahier, puis vérifie ta réponse.</p></div></section>
+<noscript><div class="wrap"><p>Le générateur nécessite JavaScript. Tu peux toujours accéder aux cours, fiches et corrigés <a href="../#6e">dans le cahier de 6e</a>.</p></div></noscript>
+<div class="wrap workspace">
+<aside class="controls" aria-label="Choix de l’entraînement">
+<h2>Mon entraînement</h2>
+<label for="chapter">Chapitre</label><select id="chapter" name="chapter"></select>
+<label for="skill">Savoir-faire</label><select id="skill" name="skill"></select>
+<fieldset><legend>Difficulté</legend><div class="difficulty" id="difficulty-list"></div></fieldset>
+<a id="course-link" class="course-link" href="../#6e">Revoir le chapitre</a>
+</aside>
+<section class="training" aria-labelledby="skill-title">
+<div class="training-head"><div><p class="level-kicker" id="chapter-label"></p><h2 id="skill-title">Choisis un savoir-faire</h2></div><div class="session" aria-label="Bilan de cette session"><span><b id="count-correct">0</b> réussis</span><span><b id="count-revealed">0</b> corrigés consultés</span></div></div>
+<article class="exercise" aria-labelledby="question-title">
+<p class="exercise-count" id="exercise-count">Exercice 1</p>
+<h3 id="question-title" tabindex="-1"></h3>
+<div id="formula" class="formula" hidden></div>
+<form id="answer-form" novalidate><div id="answer-fields"></div><p class="help" id="format-help"></p><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="actions"><button class="primary" type="submit" id="verify">Vérifier</button><button type="button" class="secondary" id="hint" aria-expanded="false" aria-controls="hint-box">Un indice</button></div></form>
+<div class="hint-box" id="hint-box" hidden><strong>Indice</strong><p id="hint-text"></p></div>
+<div class="after-actions"><button class="link-button" type="button" id="reveal" aria-expanded="false" aria-controls="solution">Voir le corrigé</button><button type="button" class="secondary next" id="next">Nouvel exercice <span aria-hidden="true">→</span></button></div>
+<section class="solution" id="solution" aria-labelledby="solution-title" hidden><h3 id="solution-title">Correction détaillée</h3><ol id="solution-steps"></ol><div class="result" id="result"></div></section>
+</article>
+<p class="note">Le bilan compte les exercices réussis avant l’affichage du corrigé. Les réponses et le bilan restent dans cette page : aucun compte, aucune réponse envoyée.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><p>Mon cahier de maths · Sanae GASMI, professeure certifiée de mathématiques.</p><p><a href="../#a-propos">À propos de l’autrice et contact</a> · <a href="../">Retour à l’accueil</a></p></div></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

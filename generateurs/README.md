@@ -1,0 +1,119 @@
+# Générateurs d’exercices — 6e
+
+**Lot de relecture pour Claude, 27 décembre 2026. Non publié.**
+
+- Branche : `chatgpt-generateurs` ; dossier autonome `generateurs/`.
+- Référence de la progression : `index.html` de la branche main, relu au commit `8cf94427a9ac72cde6b8d9d659bf857fa6a03ad7`, programme 2027–2028 tel qu'organisé par Mon cahier de maths. Les 19 titres et numéros correspondent à cette version. Pas de modification dans les pages du site.
+- Périmètre : 39 générateurs, 19 chapitres, 3 difficultés. Les exercices sont complémentaires aux cours et fiches, pas un remplacement de toutes les compétences (notamment les constructions instrumentées et les représentations graphiques).
+- Pour chaque tirage : consigne, réponse mathématique exacte, indice, correction rédigée en plusieurs étapes, paramètres de test. Entrée numérique par virgule, point ou fraction, y compris écritures équivalentes. Les unités sont indiquées, sans exiger que l’élève les ressaisisse.
+- Aucun énoncé ne fait appel à une couleur. Les expressions mathématiques marquées `[[...]]` sont rendues en blocs insécables ; en cas de largeur insuffisante elles défilent horizontalement, sans couper les calculs. Les listes de données et les instructions de programmation peuvent se répartir sur plusieurs lignes.
+- L’interface reprend les couleurs, la mise en page façon cahier, le logo du site et le mode sombre. Elle utilise Lexend si la police est installée localement, sinon une police système : aucun appel à Google Fonts.
+- Les modules n’utilisent ni API, ni IA, ni compte, ni stockage navigateur, ni publicité, ni appel réseau (CSP `connect-src 'none'`). Les fichiers statiques sont naturellement chargés depuis l'hébergeur ; les réponses, choix et compteurs ne sont pas transmis. Les compteurs disparaissent au rechargement.
+
+## Prévisualisation locale
+
+Depuis le dossier parent qui contient `generateurs/` :
+
+```sh
+python3 -m http.server 8000
+```
+
+Ouvrir http://localhost:8000/generateurs/ dans le navigateur. Les liens de retour au cahier nécessitent la racine du dépôt. Un chapitre peut être présélectionné avec `?chapitre=5` ; la notion peut être ajoutée avec `&notion=partage`, la difficulté avec `&difficulte=0` (0, 1, 2).
+
+## Tests reproductibles
+
+```sh
+node generateurs/test-generateurs.mjs
+node generateurs/test-interface.mjs
+```
+
+Le premier script exécute **1 000 tirages POUR CHAQUE DIFFICULTÉ de chaque générateur**, avec une graine reproductible. Il vérifie la réponse en recalculant à partir des paramètres (oracles par notion avec comparaisons rationnelles exactes), les contraintes de domaine et plusieurs contrôles de plausibilité, l’unicité des choix, l’acceptation des fractions équivalentes et des décimaux finis avec virgule ou point, le rejet des valeurs erronées, des entrées invalides et de la division par zéro. Il vérifie également la présence de corrections en plusieurs étapes, l'absence de couleurs dans les énoncés et des marqueurs de calcul équilibrés. Pour les réponses libres, une unique valeur rationnelle est acceptée sous plusieurs écritures ; pour les paires, il faut que les deux valeurs soient correctes. Voir `RESULTATS.txt` pour les comptes par générateur.
+
+Le second script utilise un DOM simulé, sans dépendance, et parcourt les 39 × 3 combinaisons. Il contrôle la sélection, la validation, les indices, les corrections, le renouvellement et les compteurs. Il ne rend pas les pages ni la CSS.
+
+## Relecture avant mise en ligne (Claude)
+
+- Vérifier mathématiquement et pédagogiquement les exercices et l'alignement fin avec les cours/fiches actualisés (notamment les constructions, les notations et la progression des difficultés). Les tests ne constituent pas une preuve exhaustive de la justesse de tous les textes ou de chaque étape de correction. La référence fraîche consultée pour les chapitres est la liste du site ; les PDF n'ont pas tous été relus intégralement pour ce développement.
+- Vérifier l’apparence réelle à 320, 375, 768 et 1280 px, avec mode sombre et agrandissement du texte. Le navigateur Chromium n’était pas exécutable dans l’environnement de développement : aucun test visuel réel ni test de lecteur d’écran n’a été réalisé. Les contrôles CSS, HTML et DOM sont statiques/simulés. Vérifier surtout les expressions longues, leur défilement et l’affichage des fractions, ainsi que l’accessibilité des boutons.
+- Vérifier l’ouverture sur téléphone iOS et Android, ainsi que sur Safari/Firefox/Chrome. Aucun accès réseau applicatif prévu ; vérifier également l’onglet Réseau du navigateur.
+- Les tirages sont renouvelables, non exhaustifs et peuvent se répéter. Certaines notions ont un espace de variation réduit et les trois niveaux ne correspondent pas tous à des activités entièrement différentes.
+- Claude décide seul de relier ensuite la page aux menus et chapitres existants, puis de publier. Aucun changement de `main`, de sitemap, de page existante ou d'autre niveau ne fait partie de ce lot.
+
+## Catalogue
+
+**Chapitre 1 — Nombres entiers et décimaux**
+- Comparer deux nombres décimaux (`comparer`)
+- Arrondir un nombre décimal (`arrondir`)
+- Connaître la valeur d’un chiffre (`rang`)
+
+**Chapitre 2 — Distances, milieu, cercles**
+- Calculer une longueur connaissant un milieu (`milieu`)
+- Passer du rayon au diamètre (`cercle`)
+
+**Chapitre 3 — Additionner, soustraire, problèmes**
+- Additionner des nombres décimaux (`somme`)
+- Soustraire des nombres décimaux (`difference`)
+
+**Chapitre 4 — Données**
+- Calculer un effectif total (`effectif`)
+- Sélectionner les données qui répondent à un critère (`filtre`)
+
+**Chapitre 5 — Fractions (1)**
+- Écrire la fraction correspondant à un partage (`partage`)
+- Passer d’une fraction à une écriture décimale (`quotient-fraction`)
+
+**Chapitre 6 — Multiplier des nombres décimaux**
+- Multiplier des nombres décimaux (`produit`)
+- Multiplier par 10, 100, 0,1 ou 0,01 (`puissance-dix`)
+
+**Chapitre 7 — Angles**
+- Reconnaître le type d’un angle (`type-angle`)
+- Utiliser la bissectrice d’un angle (`bissectrice`)
+
+**Chapitre 8 — Longueurs et périmètres**
+- Calculer le périmètre d’un rectangle (`perimetre`)
+- Convertir des mètres en centimètres (`longueur-conversion`)
+
+**Chapitre 9 — Diviser**
+- Effectuer une division euclidienne (`division-euclidienne`)
+- Diviser un nombre décimal par un entier (`division-decimale`)
+
+**Chapitre 10 — Résoudre des problèmes**
+- Résoudre un problème somme et différence (`somme-difference`)
+- Trouver le nombre d’éléments d’un motif évolutif (`motif`)
+
+**Chapitre 11 — Médiatrice et symétrie axiale**
+- Utiliser la propriété de la médiatrice (`mediatrice`)
+- Utiliser la conservation des longueurs par symétrie axiale (`symetrie`)
+
+**Chapitre 12 — Durées et horaires**
+- Calculer une durée entre deux horaires (`duree`)
+- Calculer un horaire d’arrivée (`horaire`)
+
+**Chapitre 13 — Fractions (2) et pourcentages**
+- Additionner des fractions de même dénominateur (`somme-fractions`)
+- Calculer une fraction d’un nombre (`fraction-nombre`)
+- Calculer un pourcentage d’une quantité (`pourcentage`)
+
+**Chapitre 14 — Aires**
+- Calculer l’aire d’un rectangle (`aire`)
+- Convertir des mètres carrés en décimètres carrés (`aire-conversion`)
+
+**Chapitre 15 — Proportionnalité**
+- Résoudre un problème par retour à l’unité (`proportionnalite`)
+- Utiliser une échelle donnée (`echelle`)
+
+**Chapitre 16 — Triangles**
+- Calculer le troisième angle d’un triangle (`triangle-angles`)
+- Vérifier si un triangle non aplati est constructible (`triangle-existence`)
+
+**Chapitre 17 — Pensée informatique**
+- Exécuter des instructions répétées (`boucle`)
+
+**Chapitre 18 — Probabilités**
+- Calculer une probabilité en situation d’équiprobabilité (`probabilite`)
+- Calculer une fréquence observée (`frequence`)
+
+**Chapitre 19 — Volumes**
+- Calculer le volume d’un pavé droit (`volume`)
+- Convertir un volume en contenance (`contenance`)
