@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 function buildSEO(index, paths) {
-  const base="https://sanna-afk.github.io/mon-cahier-de-maths/";
+  const base="https://moncahierdemaths.fr/";
   const pages={}, toc=[], existing=new Set(paths);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const js=(o)=>JSON.stringify(o).replace(/</g,"\\u003c");
