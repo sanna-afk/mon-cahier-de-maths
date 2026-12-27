@@ -25,9 +25,9 @@ add('arrondir',1,'Arrondir un nombre décimal',(r,d)=>{
  'Le chiffre qui suit le rang demandé est '+digit+'.',digit<5?'On conserve le chiffre du rang demandé.':'On augmente le chiffre du rang demandé d’une unité, avec une retenue si nécessaire.',
  'L’arrondi est '+M(fmt(z,t))+'.'],N(q(z,t)),{v,t},fmt(v,100*t));});
 add('rang',1,'Connaître la valeur d’un chiffre',(r,d)=>{
- const t=10**(d+1),v=10*t*r.int(1,8)+t*r.int(1,9)+r.int(t/10,t-1),digit=Math.floor(v/(t/10))%10;
- return ex('Dans le nombre '+M(fmt(v,t))+', quelle valeur représente le chiffre des dixièmes (et non le chiffre lui-même) ?','Un dixième vaut '+M('1/10')+'.',[
- 'Le premier chiffre après la virgule est '+digit+'.','Il représente '+digit+' dixième(s), soit '+M(digit+'/10 = '+fmt(digit,10))+'.'],N(q(digit,10)),{v,t,digit});});
+ const t=10**(d+1),v=10*t*r.int(1,8)+t*r.int(1,9)+r.int(0,t-1),digit=v%10,rank=['dixièmes','centièmes','millièmes'][d],den=10**(d+1),shown=fmt(v,t).includes(',')?fmt(v,t).padEnd(fmt(v,t).indexOf(',')+d+2,'0'):fmt(v,t)+','+'0'.repeat(d+1);
+ return ex('Dans le nombre '+M(shown)+', quelle valeur représente le chiffre des '+rank+' (et non le chiffre lui-même) ?','Un '+rank.slice(0,-1)+' vaut '+M('1/'+den)+'.',[
+ 'Le '+['premier','deuxième','troisième'][d]+' chiffre après la virgule est '+digit+'.','Il représente '+digit+' '+rank+', soit '+M(digit+'/'+den+' = '+fmt(digit,den))+'.'],N(q(digit,den)),{v,t,digit,den});});
 add('milieu',2,'Calculer une longueur connaissant un milieu',(r,d)=>{
  const a=r.int(3,18+d*5),t=d===2?10:1;
  return ex('M est le milieu du segment [AB]. '+M('AB = '+fmt(2*a,t)+' cm')+'. Calcule AM.','Le milieu appartient au segment et est à égale distance de ses extrémités.',[
@@ -49,16 +49,16 @@ add('effectif',4,'Calculer un effectif total',(r,d)=>{
  return ex('Chaque élève de la classe a indiqué un seul moyen de transport principal. Combien d’élèves ont répondu ?','Additionne les trois effectifs : un élève ne figure que dans une catégorie.',[
  M(a+' + '+b+' = '+(a+b))+'.',M((a+b)+' + '+c+' = '+(a+b+c))+'.','L’effectif total est de '+(a+b+c)+' élèves.'],N(a+b+c,'Nombre d’élèves'),{a,b,c},'À pied : '+a+'\nEn bus : '+b+'\nÀ vélo : '+c);});
 add('filtre',4,'Sélectionner les données qui répondent à un critère',(r,d)=>{
- const rows=[r.int(8,15),r.int(8,15),r.int(8,15),r.int(8,15)],threshold=r.int(10,13);
- const n=rows.filter(v=>v>=threshold).length;
- return ex('Voici les durées, en minutes, de quatre trajets vers le collège. Combien de trajets ont duré au moins '+threshold+' minutes ?','« Au moins » signifie supérieur ou égal.',[
- 'On conserve les durées supérieures ou égales à '+threshold+' minutes.',n?'Durées retenues : '+rows.filter(v=>v>=threshold).map(x=>M(x+' min')).join(', ')+'.':'Aucune durée ne satisfait ce critère.','Il y a '+n+' trajet(s) qui conviennent.'],N(n,'Nombre de trajets'),{rows,threshold},rows.map((x,i)=>'Trajet '+(i+1)+' : '+x+' min').join('\n'));});
+ const lo=d===0?8:5,hi=d===0?15:25,rows=Array.from({length:4},()=>r.int(lo,hi)),threshold=r.int(d===0?10:12,d===0?13:18);
+ const criterion=d===0?'au moins':d===1?'strictement plus de':'au plus',keep=v=>d===0?v>=threshold:d===1?v>threshold:v<=threshold,n=rows.filter(keep).length;
+ return ex('Voici les durées, en minutes, de quatre trajets vers le collège. Combien de trajets ont duré '+criterion+' '+threshold+' minutes ?','« '+criterion.charAt(0).toUpperCase()+criterion.slice(1)+' » : '+['supérieur ou égal','strictement supérieur','inférieur ou égal'][d]+'.',[
+ 'On conserve les durées '+['supérieures ou égales à','strictement supérieures à','inférieures ou égales à'][d]+' '+threshold+' minutes.',n?'Durées retenues : '+rows.filter(keep).map(x=>M(x+' min')).join(', ')+'.':'Aucune durée ne satisfait ce critère.','Il y a '+n+' trajet(s) qui conviennent.'],N(n,'Nombre de trajets'),{rows,threshold,criterion},rows.map((x,i)=>'Trajet '+(i+1)+' : '+x+' min').join('\n'));});
 add('partage',5,'Écrire la fraction correspondant à un partage',(r,d)=>{
  const b=r.int(3,8+d*4),a=r.int(1,b-1);
  return ex('Une tablette de chocolat est partagée en '+b+' parts égales. On en mange '+a+'. Quelle fraction de la tablette a été mangée ?','Le dénominateur est le nombre total de parts égales ; le numérateur est le nombre de parts mangées.',[
  'Le dénominateur est '+b+'.','Le numérateur est '+a+'.','La fraction cherchée est '+M(a+'/'+b)+'.',...simplify(a,b)],N(q(a,b),'Fraction de la tablette','fraction'),{a,b});});
 add('quotient-fraction',5,'Passer d’une fraction à une écriture décimale',(r,d)=>{
- const b=r.pick(d===0?[2,5,10]:[2,4,5,8,10,20,25]),a=r.int(1,b*2);
+ const b=r.pick(d===0?[2,5,10]:d===1?[2,4,5,10]:[4,8,20,25]),a=r.int(1,b*2);
  const base=[10,100,1000].find(x=>x%b===0),factor=base/b;
  return ex('Donne une écriture décimale de cette fraction.','Une fraction représente le quotient du numérateur par le dénominateur.',[
  'Le numérateur est '+a+' et le dénominateur est '+b+'.',M(a+'/'+b+' = '+a+' ÷ '+b)+'.',...(factor===1?[]:['On multiplie le numérateur et le dénominateur par '+factor+' : '+M(a+'/'+b+' = '+a*factor+'/'+base)+'.']),M(a*factor+'/'+base+' = '+fmt(a,b))+'.'],N(q(a,b)),{a,b},a+'/'+b);});
@@ -73,10 +73,10 @@ add('puissance-dix',6,'Multiplier par 10, 100, 1 000, 0,1, 0,01 ou 0,001',(r,d)=
  k>0?'Chaque chiffre prend une valeur '+10**k+' fois plus grande : il change de '+k+' rang(s) vers la gauche.':'Multiplier par '+M(fmt(u,w))+' revient à diviser par '+10**(-k)+'. Chaque chiffre prend une valeur '+10**(-k)+' fois plus petite.',
  M(fmt(a,t)+' × '+fmt(u,w)+' = '+fmt(a*u,t*w))+'.'],N(q(a*u,t*w)),{a,t,k},fmt(a,t)+' × '+fmt(u,w));});
 add('type-angle',7,'Reconnaître le type d’un angle',(r,d)=>{
- const types=['Aigu','Droit','Obtus','Plat'],k=r.int(0,d===0?2:3),a=[r.int(1,89),90,r.int(91,179),180][k];
- return ex('Un angle mesure '+M(a+'°')+'. Quel est son type ?','Compare sa mesure à 90° et à 180°.',[
- ['Sa mesure est strictement comprise entre 0° et 90°.','Sa mesure est exactement 90°.','Sa mesure est strictement comprise entre 90° et 180°.','Sa mesure est exactement 180°.'][k],
- 'C’est un angle '+types[k].toLowerCase()+'.'],C(types[k],types),{a});});
+ const types=['Aigu','Droit','Obtus','Plat','Nul','Plein'],k=r.int(0,d===0?2:d===1?4:5),a=[r.int(1,89),90,r.int(91,179),180,0,360][k];
+ return ex('Un angle mesure '+M(a+'°')+'. Quel est son type ?','Compare sa mesure à 0°, 90°, 180° et 360°.',[
+ ['Sa mesure est strictement comprise entre 0° et 90°.','Sa mesure est exactement 90°.','Sa mesure est strictement comprise entre 90° et 180°.','Sa mesure est exactement 180°.','Sa mesure est exactement 0°.','Sa mesure est exactement 360° : un tour complet.'][k],
+ 'C’est un angle '+types[k].toLowerCase()+'.'],C(types[k],types.slice(0,d===0?3:d===1?5:6)),{a});});
 add('bissectrice',7,'Utiliser la bissectrice d’un angle',(r,d)=>{
  const a=r.int(12,40+d*15);
  return ex('Un angle AOB mesure '+M(2*a+'°')+'. La demi-droite [OC) est sa bissectrice. Quelle est la mesure de l’angle AOC ?','La bissectrice partage un angle en deux angles de même mesure.',[
@@ -100,7 +100,7 @@ add('division-decimale',9,'Diviser un nombre décimal par un entier',(r,d)=>{
 add('somme-difference',10,'Résoudre un problème somme et différence',(r,d)=>{
  const a=r.int(6,25+d*20),b=r.int(2,12+d*6),sum=2*a+b;
  return ex('Lina et Sami ont ensemble '+sum+' cartes. Lina a '+b+' cartes de plus que Sami. Combien Lina a-t-elle de cartes ?','Retire les cartes de plus à Lina : les deux parts restantes sont égales.',[
- M(sum+' − '+b+' = '+2*a)+'.','Le nombre restant est le double du nombre de cartes de Sami.',M(2*a+' ÷ 2 = '+a)+'.','Lina a '+M(a+' + '+b+' = '+(a+b))+' cartes.'],N(a+b,'Nombre de cartes de Lina'),{a,b,sum});});
+ M(sum+' − '+b+' = '+2*a)+'.','Le nombre restant est le double du nombre de cartes de Sami.',M(2*a+' ÷ 2 = '+a)+'.','Lina a '+M(a+' + '+b+' = '+(a+b))+' cartes.','Vérification : '+M(a+' + '+(a+b)+' = '+sum)+' cartes au total et '+M((a+b)+' − '+a+' = '+b)+' cartes d’écart.'],N(a+b,'Nombre de cartes de Lina'),{a,b,sum});});
 add('motif',10,'Trouver le nombre d’éléments d’un motif évolutif',(r,d)=>{
  const a=r.int(2,7),b=r.int(1,4+d),k=r.int(3,7+d*3);
  return ex('Le motif numéro 1 contient '+a+' carrés. Pour passer au motif suivant, on ajoute toujours '+b+' carrés. Combien de carrés contient le motif numéro '+k+' ?','Compte combien de passages sont nécessaires pour aller du motif 1 au motif demandé.',[
@@ -149,9 +149,9 @@ add('proportionnalite',15,'Résoudre un problème par retour à l’unité',(r,d
  return ex(a+' cahiers identiques coûtent '+M(fmt(a*u,100)+' €')+'. Quel est le prix de '+b+' cahiers au même prix unitaire ?','Calcule d’abord le prix d’un cahier.',[
  M(fmt(a*u,100)+' ÷ '+a+' = '+fmt(u,100)+' €')+' pour un cahier.',M(b+' × '+fmt(u,100)+' = '+fmt(b*u,100)+' €')+' pour '+b+' cahiers.'],N(q(b*u,100),'Prix en euros'),{a,u,b});});
 add('echelle',15,'Utiliser une échelle donnée',(r,d)=>{
- const a=r.int(2,8+d),k=r.pick([100,200,500,1000]);
- return ex('Sur un plan à l’échelle '+M('1/'+k)+', un segment mesure '+M(a+' cm')+'. Quelle longueur réelle représente-t-il, en mètres ?','À l’échelle '+M('1/'+k)+', '+M('1 cm')+' sur le plan représente '+M(k+' cm')+' dans la réalité.',[
- M(a+' × '+k+' = '+a*k+' cm')+'.',M(a*k+' ÷ 100 = '+a*k/100+' m')+'.'],N(a*k/100,'Longueur réelle en m'),{a,k});});
+ const t=d===2?10:1,a=r.int(d===2?15:2,d===2?95:8+d),k=r.pick(d===0?[100]:d===1?[50,100,200,500]:[200,500,1000,2500]);
+ return ex('Sur un plan à l’échelle '+M('1/'+k)+', un segment mesure '+M(fmt(a,t)+' cm')+'. Quelle longueur réelle représente-t-il, en mètres ?','À l’échelle '+M('1/'+k)+', '+M('1 cm')+' sur le plan représente '+M(k+' cm')+' dans la réalité.',[
+ M(fmt(a,t)+' × '+k+' = '+fmt(a*k,t)+' cm')+'.',M(fmt(a*k,t)+' ÷ 100 = '+fmt(a*k,100*t)+' m')+'.'],N(q(a*k,100*t),'Longueur réelle en m'),{a,k,t});});
 add('triangle-angles',16,'Calculer le troisième angle d’un triangle',(r,d)=>{
  const a=r.int(25,75+d*10),b=r.int(20,Math.min(95,160-a)),c=180-a-b;
  return ex('Dans le triangle ABC, l’angle en A mesure '+M(a+'°')+' et l’angle en B mesure '+M(b+'°')+'. Calcule la mesure de l’angle en C.','La somme des mesures des trois angles d’un triangle est égale à 180°.',[
@@ -167,21 +167,21 @@ add('boucle',17,'Exécuter des instructions répétées',(r,d)=>{
  return ex('Quel nombre obtient-on à la fin de ce programme ?','À chaque répétition, le nombre augmente de la même valeur.',[
  'On ajoute '+b+' à chaque répétition.',M(n+' × '+b+' = '+n*b)+'.',M(a+' + '+n*b+' = '+(a+n*b))+'.'],N(a+n*b),{a,b,n},'Nombre de départ : '+a+'\nRépéter '+n+' fois : ajouter '+b+'.');});
 add('probabilite',18,'Calculer une probabilité en situation d’équiprobabilité',(r,d)=>{
- const n=r.pick(d===0?[6]:d===1?[6,8]:[6,8,10]),k=r.int(2,n);
+ const n=r.pick(d===0?[6]:d===1?[6,8]:[6,8,10]),k=r.int(d===0?2:1,d===2?n+1:n);
  return ex('On lance un dé équilibré à '+n+' faces, numérotées de 1 à '+n+'. Quelle est la probabilité d’obtenir un nombre strictement inférieur à '+k+' ?','Toutes les faces ont la même probabilité d’être obtenues.',[
- 'Les issues favorables sont les nombres de 1 à '+(k-1)+'. Il y en a '+(k-1)+'.','Il y a '+n+' issues possibles, équiprobables.',M('P = '+(k-1)+'/'+n)+'.',...simplify(k-1,n)],N(q(k-1,n),'Probabilité','fraction'),{n,k});});
+ k===1?'Aucun nombre de 1 à '+n+' n’est strictement inférieur à 1 : l’événement est impossible.':k===n+1?'Toutes les faces conviennent : l’événement est certain.':'Les issues favorables sont les nombres de 1 à '+(k-1)+'. Il y en a '+(k-1)+'.','Il y a '+n+' issues possibles, équiprobables.',M('P = '+(k-1)+'/'+n)+'.',...simplify(k-1,n)],N(q(k-1,n),'Probabilité','fraction'),{n,k});});
 add('frequence',18,'Calculer une fréquence observée',(r,d)=>{
- const n=r.pick([20,40,50,100]),a=r.int(1,n-1);
- return ex('On lance une pièce '+n+' fois. Elle tombe '+a+' fois sur pile. Quelle est la fréquence d’apparition de pile, exprimée par un nombre entre 0 et 1 ?','Une fréquence est le quotient de l’effectif observé par le nombre total d’essais.',[
- 'Le nombre de résultats pile est '+a+'.','Le nombre total de lancers est '+n+'.',M('f = '+a+'/'+n+' = '+fmt(a,n))+'.','Cette fréquence est observée expérimentalement ; elle ne fixe pas la probabilité théorique.'],N(q(a,n),'Fréquence'),{a,n});});
+ const n=r.pick(d===0?[10,20]:d===1?[20,40,50]:[40,50,100]),spread=d===0?0.4:d===1?0.3:0.2,a=r.int(Math.ceil(n*(0.5-spread)),Math.floor(n*(0.5+spread)));
+ return ex('On lance une pièce équilibrée '+n+' fois. Elle tombe '+a+' fois sur pile. Quelle est la fréquence d’apparition de pile, exprimée par un nombre entre 0 et 1 ?','Une fréquence est le quotient de l’effectif observé par le nombre total d’essais.',[
+ 'Le nombre de résultats pile est '+a+'.','Le nombre total de lancers est '+n+'.',M('f = '+a+'/'+n+' = '+fmt(a,n))+'.','La probabilité théorique de pile est '+M('1/2 = 0,5')+'. La fréquence observée peut être différente, surtout sur peu de lancers.'],N(q(a,n),'Fréquence'),{a,n});});
 add('volume',19,'Calculer le volume d’un pavé droit',(r,d)=>{
  const a=r.int(3,8+d*3),b=r.int(2,7+d*2),c=r.int(2,6+d*2);
  return ex('Un pavé droit mesure '+M(a+' cm')+' de longueur, '+M(b+' cm')+' de largeur et '+M(c+' cm')+' de hauteur. Calcule son volume.','Multiplie l’aire de la base par la hauteur.',[
  'Imaginons des cubes de 1 cm d’arête, chacun de volume '+M('1 cm³')+'.','Une couche contient '+M(a+' × '+b+' = '+a*b)+' cubes.','Il y a '+c+' couches : '+M(a*b+' × '+c+' = '+a*b*c)+' cubes.','Le volume est '+M(a*b*c+' cm³')+'.'],N(a*b*c,'Volume en cm³'),{a,b,c});});
 add('contenance',19,'Convertir un volume en contenance',(r,d)=>{
- const n=r.int(1,18+d*8);
- return ex('Un récipient contient '+M(n+' dm³')+' d’eau. Sachant que '+M('1 dm³ = 1 L')+', combien de litres d’eau contient-il ?','Utilise la correspondance donnée dans l’énoncé.',[
- M('1 dm³ = 1 L')+'.','Le nombre de décimètres cubes est identique au nombre de litres.',M(n+' dm³ = '+n+' L')+'.'],N(n,'Volume en litres'),{n});});
+ const n=r.int(d===0?1:2,d===0?18:d===1?150:9500)*(d===0?1000:d===1?100:1);
+ return ex('Un récipient contient '+M(n+' cm³')+' d’eau. Sachant que '+M('1 000 cm³ = 1 L')+', combien de litres d’eau contient-il ?','Divise le nombre de centimètres cubes par 1 000.',[
+ M('1 000 cm³ = 1 L')+'.','On divise le nombre de centimètres cubes par 1 000.',M(n+' ÷ 1 000 = '+fmt(n,1000))+'.',M(n+' cm³ = '+fmt(n,1000)+' L')+'.'],N(q(n,1000),'Volume en litres'),{n});});
 export const SKILLS=Object.freeze(records.map(({make,...info})=>Object.freeze(info)));
 const lookup=new Map(records.map(x=>[x.id,x]));
 export function generate(id,difficulty=1,random=Math.random){

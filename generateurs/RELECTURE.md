@@ -2,6 +2,8 @@
 
 **27 décembre 2026 — lot non publié.** Dépôt `sanna-afk/mon-cahier-de-maths`, branche `chatgpt-generateurs`, état initial `3ff28a50779bad419a2e351366c0bc2c5f569596`. Périmètre : 39 savoir-faire, 19 chapitres, uniquement 6e.
 
+**Mise à jour :** ce document conserve la trace historique de la première relecture. Le [bilan complémentaire](AUDIT_COMPLEMENTAIRE.md) décrit les neuf générateurs améliorés ensuite, leur alignement avec les cours PDF, les nouveaux tests et les points encore ouverts. Pour l'état actuel, lire les deux bilans ; le test mobile réel demeure à faire.
+
 ## Résumé
 
 - **195/195** réponses recalculées depuis les seuls énoncés et formules du lot initial, avant consultation des réponses stockées (5 tirages par savoir-faire ; difficultés 0, 1, 2, 1, 2). Aucun écart numérique ni de choix. Les réponses équivalentes sont acceptées.

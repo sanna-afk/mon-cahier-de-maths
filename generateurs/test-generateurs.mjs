@@ -20,18 +20,18 @@ function verify(ex){
  switch(ex.id){
  case 'comparer':integer(m.t,10,1000);assert(m.a>0&&m.b>0);opt(ex,m.a<m.b?'<':m.a===m.b?'=':'>');break;
  case 'arrondir':integer(m.v,1,100000);integer(m.t,1,100);val(ex,Math.round(m.v/100),m.t);break;
- case 'rang':integer(m.t,10,1000);integer(m.v,1,1000000);val(ex,Math.floor(m.v/(m.t/10))%10,10);break;
+ case 'rang':integer(m.t,10,1000);integer(m.v,1,1000000);val(ex,m.v%10,m.den);break;
  case 'milieu':assert(m.a>0&&m.t>0);val(ex,m.a,m.t);break;
  case 'cercle':assert(m.a>0&&m.t>0);val(ex,m.a+m.a,m.t);break;
  case 'somme':assert(m.a>0&&m.b>0&&m.t>0);val(ex,m.b+m.a,m.t);break;
  case 'difference':assert(m.a>=m.b&&m.b>0&&m.t>0);val(ex,m.a-m.b,m.t);break;
  case 'effectif':{const total=m.a+m.b+m.c;integer(total,1,35);assert(m.a>0&&m.b>0&&m.c>0);val(ex,total);break;}
- case 'filtre':assert.equal(m.rows.length,4);m.rows.forEach(v=>integer(v,8,15));integer(m.threshold,10,13);val(ex,m.rows.reduce((s,v)=>s+Number(v>=m.threshold),0));break;
+ case 'filtre':assert.equal(m.rows.length,4);m.rows.forEach(v=>integer(v,5,25));integer(m.threshold,10,18);val(ex,m.rows.reduce((s,v)=>s+Number(m.criterion==='au moins'?v>=m.threshold:m.criterion==='strictement plus de'?v>m.threshold:v<=m.threshold),0));break;
  case 'partage':assert(m.a>0&&m.a<m.b);val(ex,m.a,m.b);break;
  case 'quotient-fraction':assert(m.a>0&&m.b>0);val(ex,m.a,m.b);break;
  case 'produit':assert(m.a>0&&m.b>0);val(ex,m.a*m.b,10**m.p*10**m.s);break;
  case 'puissance-dix':assert(m.a>0&&m.t>0);val(ex,m.k>=0?m.a*10**m.k:m.a,m.t*(m.k<0?10**(-m.k):1));break;
- case 'type-angle':integer(m.a,1,180);opt(ex,m.a===180?'Plat':m.a===90?'Droit':m.a<90?'Aigu':'Obtus');break;
+ case 'type-angle':integer(m.a,0,360);opt(ex,m.a===0?'Nul':m.a===360?'Plein':m.a===180?'Plat':m.a===90?'Droit':m.a<90?'Aigu':'Obtus');break;
  case 'bissectrice':integer(m.a,1,89);val(ex,2*m.a,2);break;
  case 'perimetre':assert(m.a>m.b&&m.b>0&&m.t>0);val(ex,m.a+m.b+m.a+m.b,m.t);break;
  case 'longueur-conversion':assert(m.a>0&&m.t>0);val(ex,m.a*100,m.t);break;
@@ -49,14 +49,14 @@ function verify(ex){
  case 'aire':assert(m.a>m.b&&m.b>0&&m.t>0);val(ex,m.a*m.b,m.t*m.t);break;
  case 'aire-conversion':assert(m.a>0&&m.t>0);val(ex,10*10*m.a,m.t);break;
  case 'proportionnalite':assert(m.a>0&&m.b>m.a);integer(m.u,100,500);val(ex,m.b*m.u,100);break;
- case 'echelle':assert(m.a>0&&m.k>0);val(ex,m.a*m.k,100);break;
+ case 'echelle':assert(m.a>0&&m.k>0);val(ex,m.a*m.k,100*m.t);break;
  case 'triangle-angles':assert(m.a>0&&m.b>0&&m.a+m.b<180);val(ex,180-(m.a+m.b));break;
  case 'triangle-existence':assert(m.a>0&&m.b>=m.a&&m.c>=m.b);opt(ex,m.a+m.b>m.c&&m.a+m.c>m.b&&m.b+m.c>m.a?'Oui':'Non');break;
  case 'boucle':assert(m.a>=0&&m.b>0&&m.n>0);{let x=m.a;for(let i=0;i<m.n;i++)x+=m.b;val(ex,x);}break;
- case 'probabilite':integer(m.n,6,10);integer(m.k,2,m.n);{const outcomes=Array.from({length:m.n},(_,i)=>i+1);val(ex,outcomes.filter(v=>v<m.k).length,outcomes.length);}break;
+ case 'probabilite':integer(m.n,6,10);integer(m.k,1,m.n+1);{const outcomes=Array.from({length:m.n},(_,i)=>i+1);val(ex,outcomes.filter(v=>v<m.k).length,outcomes.length);}break;
  case 'frequence':assert(m.a>0&&m.a<m.n);val(ex,m.a,m.n);break;
  case 'volume':assert(m.a>0&&m.b>0&&m.c>0);val(ex,m.a*m.b*m.c);break;
- case 'contenance':assert(m.n>0);val(ex,m.n);break;
+ case 'contenance':assert(m.n>0);val(ex,m.n,1000);break;
  default:throw Error('Oracle absent : '+ex.id);
  }
 }

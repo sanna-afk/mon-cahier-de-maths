@@ -1,18 +1,18 @@
 Générateur | Découverte | Standard | Approfondissement | Total | Énoncés distincts
 comparer | 1000 | 1000 | 1000 | 3000 | 2876
 arrondir | 1000 | 1000 | 1000 | 3000 | 2988
-rang | 1000 | 1000 | 1000 | 3000 | 2323
+rang | 1000 | 1000 | 1000 | 3000 | 2471
 milieu | 1000 | 1000 | 1000 | 3000 | 47
 cercle | 1000 | 1000 | 1000 | 3000 | 36
 somme | 1000 | 1000 | 1000 | 3000 | 2993
 difference | 1000 | 1000 | 1000 | 3000 | 2996
 effectif | 1000 | 1000 | 1000 | 3000 | 433
-filtre | 1000 | 1000 | 1000 | 3000 | 2746
+filtre | 1000 | 1000 | 1000 | 3000 | 2960
 partage | 1000 | 1000 | 1000 | 3000 | 119
 quotient-fraction | 1000 | 1000 | 1000 | 3000 | 148
 produit | 1000 | 1000 | 1000 | 3000 | 2257
 puissance-dix | 1000 | 1000 | 1000 | 3000 | 2046
-type-angle | 1000 | 1000 | 1000 | 3000 | 180
+type-angle | 1000 | 1000 | 1000 | 3000 | 182
 bissectrice | 1000 | 1000 | 1000 | 3000 | 59
 perimetre | 1000 | 1000 | 1000 | 3000 | 544
 longueur-conversion | 1000 | 1000 | 1000 | 3000 | 137
@@ -30,12 +30,15 @@ pourcentage | 1000 | 1000 | 1000 | 3000 | 82
 aire | 1000 | 1000 | 1000 | 3000 | 428
 aire-conversion | 1000 | 1000 | 1000 | 3000 | 97
 proportionnalite | 1000 | 1000 | 1000 | 3000 | 2682
-echelle | 1000 | 1000 | 1000 | 3000 | 36
+echelle | 1000 | 1000 | 1000 | 3000 | 328
 triangle-angles | 1000 | 1000 | 1000 | 3000 | 2223
 triangle-existence | 1000 | 1000 | 1000 | 3000 | 773
 boucle | 1000 | 1000 | 1000 | 3000 | 977
-probabilite | 1000 | 1000 | 1000 | 3000 | 21
-frequence | 1000 | 1000 | 1000 | 3000 | 206
+probabilite | 1000 | 1000 | 1000 | 3000 | 27
+frequence | 1000 | 1000 | 1000 | 3000 | 123
 volume | 1000 | 1000 | 1000 | 3000 | 838
-contenance | 1000 | 1000 | 1000 | 3000 | 34
+contenance | 1000 | 1000 | 1000 | 3000 | 1093
 TOTAL : 39 générateurs ; 117000 tirages vérifiés ; 0 échec.
+195 réponses indépendantes concordent après correction.
+4 tirages distincts de remplacement concordent : 5 énoncés distincts par savoir-faire.
+Interface simulée : 117 parcours générateur × difficulté ; sélection, indice, validation, corrigé, nouvel exercice et compteurs : OK.

@@ -26,17 +26,20 @@ Ouvrir http://localhost:8000/generateurs/ dans le navigateur. Les liens de retou
 node generateurs/test-generateurs.mjs
 node generateurs/test-interface.mjs
 node generateurs/test-relecture.mjs
+node generateurs/test-bornes.mjs
 ```
 
 Le premier script exécute **1 000 tirages POUR CHAQUE DIFFICULTÉ de chaque générateur**, avec une graine reproductible. Il vérifie la réponse en recalculant à partir des paramètres (oracles par notion avec comparaisons rationnelles exactes), les contraintes de domaine et plusieurs contrôles de plausibilité, l’unicité des choix, l’acceptation des fractions équivalentes et des décimaux finis avec virgule ou point, le rejet des valeurs erronées, des entrées invalides et de la division par zéro. Il vérifie également la présence de corrections en plusieurs étapes, l'absence de couleurs dans les énoncés et des marqueurs de calcul équilibrés. Pour les réponses libres, une unique valeur rationnelle est acceptée sous plusieurs écritures ; pour les paires, il faut que les deux valeurs soient correctes. Voir `RESULTATS.txt` pour les comptes par générateur.
 
 Le second script utilise un DOM simulé, sans dépendance, et parcourt les 39 × 3 combinaisons. Il contrôle la sélection, la validation, les indices, les corrections, le renouvellement et les compteurs. Il ne rend pas les pages ni la CSS.
 
+Le troisième compare les réponses établies indépendamment sur cinq énoncés distincts par notion. Le quatrième recalcule les résultats à partir du texte affiché, sans paramètres internes, et explore 19 221 combinaisons déterministes avec contrôle des cas limites et des étapes numériques. Voir [RESULTATS_BORNES.txt](RESULTATS_BORNES.txt).
+
 ## Relecture avant mise en ligne (Claude)
 
-Voir [RELECTURE.md](RELECTURE.md) pour le bilan indépendant du 27 décembre 2026 et le détail des tirages ; [test-mobile.mjs](test-mobile.mjs) fournit le contrôle en navigateur réel à lancer avant publication.
+Voir [RELECTURE.md](RELECTURE.md) pour le bilan indépendant initial du 27 décembre 2026 et le détail des tirages, puis [AUDIT_COMPLEMENTAIRE.md](AUDIT_COMPLEMENTAIRE.md) pour les améliorations, la confrontation aux 19 PDF de cours, les 62 exercices des fiches refaits et les contrôles supplémentaires. [test-mobile.mjs](test-mobile.mjs) fournit le contrôle en navigateur réel à lancer avant publication.
 
-- Vérifier mathématiquement et pédagogiquement les exercices et l'alignement fin avec les cours/fiches actualisés (notamment les constructions, les notations et la progression des difficultés). Les tests ne constituent pas une preuve exhaustive de la justesse de tous les textes ou de chaque étape de correction. La référence fraîche consultée pour les chapitres est la liste du site ; les PDF n'ont pas tous été relus intégralement pour ce développement.
+- Poursuivre la validation pédagogique, notamment les constructions et les représentations graphiques. Les 19 cours ont été confrontés aux générateurs et les fiches échantillonnées ; les PDF d'exercices n'ont pas tous été refaits intégralement. Les tests ne constituent pas une preuve exhaustive de la justesse de tous les textes ou de chaque étape de correction.
 - Vérifier l’apparence réelle à 320, 375, 768 et 1280 px, avec mode sombre et agrandissement du texte. Le navigateur Chromium n’était pas exécutable dans l’environnement de développement : aucun test visuel réel ni test de lecteur d’écran n’a été réalisé. Les contrôles CSS, HTML et DOM sont statiques/simulés. Vérifier surtout les expressions longues, leur défilement et l’affichage des fractions, ainsi que l’accessibilité des boutons.
 - Vérifier l’ouverture sur téléphone iOS et Android, ainsi que sur Safari/Firefox/Chrome. Aucun accès réseau applicatif prévu ; vérifier également l’onglet Réseau du navigateur.
 - Les tirages sont renouvelables, non exhaustifs et peuvent se répéter. Certaines notions ont un espace de variation réduit et les trois niveaux ne correspondent pas tous à des activités entièrement différentes.
