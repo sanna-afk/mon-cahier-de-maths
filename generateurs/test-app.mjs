@@ -1,27 +1,34 @@
-import {CHAPTERS,DIFFICULTIES} from './sixieme.mjs';
+import {LEVELS,DIFFICULTIES,curriculum} from './catalogue.mjs';
 import {createTest,emptyResponse,evaluateTest,responseState,TEST_SIZES,MIXED} from './moteur-test.mjs';
 import {element,option,math,rich,renderFormula,renderFields,readFields,renderSteps,renderExpected} from './rendu.mjs';
 const $=id=>document.getElementById(id);
-const chapterSelect=$('test-chapter'),levelSelect=$('test-level'),sizeSelect=$('test-size'),fields=$('test-answer-fields');
+const gradeSelect=$('test-grade'),chapterSelect=$('test-chapter'),levelSelect=$('test-level'),sizeSelect=$('test-size'),fields=$('test-answer-fields');
 const params=new URLSearchParams(location.search);
 let test=null,responses=[],position=0,phase='config',confirmIntent=null,detailNodes=[];
-chapterSelect.append(option(0,'Tous les chapitres'),...CHAPTERS.map((name,i)=>option(i+1,(i+1)+' · '+name)));
+gradeSelect.append(...LEVELS.map(l=>option(l,l)));gradeSelect.value=LEVELS.includes(params.get('niveau'))?params.get('niveau'):'6e';
+function fillChapters(preferred=0){
+ const level=gradeSelect.value,{chapters}=curriculum[level];
+ chapterSelect.replaceChildren(option(0,'Tous les chapitres'),...chapters.map((name,i)=>option(i+1,(i+1)+' · '+name)));
+ chapterSelect.value=String(Number.isInteger(preferred)&&preferred>=1&&preferred<=chapters.length?preferred:0);
+ $('test-hero-title').textContent='Je me teste en '+level;$('test-crumb').textContent='Test de '+level;$('test-cahier-link').textContent='Cahier de '+level;$('test-cahier-link').href='../#'+level;
+ document.title='Je me teste en '+level+' – Mon cahier de maths';
+}
 levelSelect.append(option(MIXED,'Variée (les trois niveaux)'),...DIFFICULTIES.map((name,i)=>option(i,name)));
-const chapterParam=Number(params.get('chapitre'));
-chapterSelect.value=String(Number.isInteger(chapterParam)&&chapterParam>=1&&chapterParam<=CHAPTERS.length?chapterParam:0);
+fillChapters(Number(params.get('chapitre')));
 levelSelect.value=MIXED;
 function fillSizes(preferred=10){
  const all=chapterSelect.value==='0',sizes=TEST_SIZES.filter(n=>all||n!==40);
- sizeSelect.replaceChildren(...sizes.map(n=>option(n,n===40?'40 questions (39 savoir-faire couverts)':n+' questions')));
+ sizeSelect.replaceChildren(...sizes.map(n=>option(n,n===40?'40 questions ('+curriculum[gradeSelect.value].skills.length+' savoir-faire couverts)':n+' questions')));
  sizeSelect.value=String(sizes.includes(Number(preferred))?preferred:20);
  scopeHint();
 }
 function scopeHint(){
- const n=Number(sizeSelect.value),all=chapterSelect.value==='0';
- $('scope-help').textContent=all?(n===40?'Le test couvre les 39 savoir-faire, avec une notion supplémentaire répétée sous un autre énoncé.':'Le test sélectionne des notions parmi les 19 chapitres. Pour les couvrir tous, choisis 20 ou 40 questions.'):'Le test répartit les questions entre les savoir-faire de ce chapitre, selon les énoncés disponibles.';
+ const n=Number(sizeSelect.value),all=chapterSelect.value==='0',level=gradeSelect.value,c=curriculum[level];
+ const href='index.html?niveau='+level+(all?'':'&chapitre='+chapterSelect.value);$('train-link').href=href;$('result-train-link').href=href;
+ $('scope-help').textContent=all?(n===40?'Le test couvre les '+c.skills.length+' savoir-faire disponibles en '+level+'.':'Le test sélectionne des notions parmi les '+c.chapters.length+' chapitres. Pour les couvrir tous, choisis 20 ou 40 questions.'):'Le test répartit les questions entre les savoir-faire de ce chapitre, selon les énoncés disponibles.';
 }
-function choices(){const raw=levelSelect.value;return {chapter:Number(chapterSelect.value),difficulty:raw===MIXED?MIXED:Number(raw),size:Number(sizeSelect.value)};}
-function context(){return test.chapter?'6e · Chapitre '+test.chapter+' · '+CHAPTERS[test.chapter-1]:'6e · Tous les chapitres';}
+function choices(){const raw=levelSelect.value;return {level:gradeSelect.value,chapter:Number(chapterSelect.value),difficulty:raw===MIXED?MIXED:Number(raw),size:Number(sizeSelect.value)};}
+function context(){return test.chapter?test.level+' · Chapitre '+test.chapter+' · '+curriculum[test.level].chapters[test.chapter-1]:test.level+' · Tous les chapitres';}
 function difficultyText(d){return d===MIXED?'Difficulté variée':DIFFICULTIES[d];}
 function showPhase(name){phase=name;$('config').hidden=name!=='config';$('active-test').hidden=name!=='active';$('test-results').hidden=name!=='results';}
 function configure(focus=true){test=null;responses=[];detailNodes=[];confirmIntent=null;$('correction-list').replaceChildren();$('test-confirm').hidden=true;$('test-question-layout').hidden=false;$('config-feedback').textContent='';showPhase('config');if(focus)$('config-title').focus();}
@@ -79,7 +86,7 @@ function correction(item,index){
  const body=element('div',undefined,'correction-body'),question=element('p',undefined,'question'),formula=element('div',undefined,'formula');rich(question,ex.question);renderFormula(formula,ex.formula);body.append(question,formula);
  const pupil=element('div',undefined,'pupil-response');pupilAnswer(pupil,ex.answer,item.raw);body.append(pupil);
  const sol=element('section',undefined,'solution'),ol=element('ol'),expected=element('div',undefined,'result');sol.append(element('h3','Correction détaillée'));renderSteps(ol,ex.steps);renderExpected(expected,ex.answer,'Réponse attendue : ');sol.append(ol,expected);body.append(sol);
- const course=element('a','Revoir cette notion','test-course-link');course.href='index.html?chapitre='+ex.chapter+'&notion='+encodeURIComponent(ex.id)+'&difficulte='+ex.difficulty;body.append(course);details.append(body);return details;
+ const course=element('a','Revoir cette notion','test-course-link');course.href='index.html?niveau='+ex.level+'&chapitre='+ex.chapter+'&notion='+encodeURIComponent(ex.id)+'&difficulte='+ex.difficulty;body.append(course);details.append(body);return details;
 }
 function finish(){
  const result=evaluateTest(test,responses);confirmIntent=null;$('test-confirm').hidden=true;
@@ -89,14 +96,16 @@ function finish(){
  $('score-correct').textContent=result.correct;$('score-wrong').textContent=result.wrong;$('score-unanswered').textContent=result.unanswered;
  detailNodes=result.items.map(correction);$('correction-list').replaceChildren(...detailNodes);$('toggle-corrections').textContent='Tout afficher';showPhase('results');$('results-title').focus();
 }
+gradeSelect.addEventListener('change',()=>{if(phase==='config'){fillChapters();fillSizes(Number(sizeSelect.value));}});
 chapterSelect.addEventListener('change',()=>fillSizes(Number(sizeSelect.value)));sizeSelect.addEventListener('change',scopeHint);
 $('test-config-form').addEventListener('submit',e=>{e.preventDefault();if(phase==='config')begin(choices());});
 for(const type of ['input','change'])fields.addEventListener(type,()=>{if(phase==='active'&&!confirmIntent){save();updateProgress();}});
 $('test-answer-form').addEventListener('submit',e=>{e.preventDefault();if(phase==='active'&&!confirmIntent){if(position===test.size-1)ask('finish');else go(position+1);}});
 $('prev-question').addEventListener('click',()=>go(position-1));$('finish-test').addEventListener('click',()=>ask('finish'));$('quit-test').addEventListener('click',()=>ask('quit'));
 $('cancel-confirm').addEventListener('click',cancel);$('accept-confirm').addEventListener('click',()=>{if(confirmIntent==='quit')configure();else if(confirmIntent==='finish')finish();});
-$('new-config').addEventListener('click',()=>configure());$('retry-test').addEventListener('click',()=>{if(phase==='results')begin({chapter:test.chapter,difficulty:test.difficulty,size:test.size});});
+$('new-config').addEventListener('click',()=>configure());$('retry-test').addEventListener('click',()=>{if(phase==='results')begin({level:test.level,chapter:test.chapter,difficulty:test.difficulty,size:test.size});});
 $('toggle-corrections').addEventListener('click',()=>{const open=detailNodes.some(node=>!node.open);for(const node of detailNodes)node.open=open;$('toggle-corrections').textContent=open?'Tout masquer':'Tout afficher';});
 // Garder le libellé cohérent si l'élève ouvre ou ferme chaque corrigé.
 $('correction-list').addEventListener('toggle',()=>{$('toggle-corrections').textContent=detailNodes.every(node=>node.open)?'Tout masquer':'Tout afficher';},true);
 fillSizes();configure(false);
+

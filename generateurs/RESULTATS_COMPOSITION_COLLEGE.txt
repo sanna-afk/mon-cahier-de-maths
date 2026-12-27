@@ -1,0 +1,5 @@
+6e : 6100 tests, 74000 questions ; 207 substitutions de notion dans le périmètre ; aucun doublon.
+5e : 6400 tests, 77500 questions ; 50 substitutions de notion dans le périmètre ; aucun doublon.
+4e : 6400 tests, 77500 questions ; 150 substitutions de notion dans le périmètre ; aucun doublon.
+3e : 5200 tests, 63500 questions ; 328 substitutions de notion dans le périmètre ; aucun doublon.
+TOTAL : 24100 tests complets ; 292500 questions ; couverture, difficulté, barème : OK.

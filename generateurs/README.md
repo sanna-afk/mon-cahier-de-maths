@@ -1,6 +1,14 @@
-# Générateurs d’exercices — 6e
+# Générateurs d’exercices et tests — collège
 
-**Lot de relecture pour Claude, 27 décembre 2026. Non publié.**
+**Extension aux quatre niveaux, 27 décembre 2026. Non publiée.**
+
+La même interface permet désormais de s’entraîner et de faire un test noté en 6e, 5e, 4e ou 3e. Choisir le niveau, puis le chapitre ou l’ensemble de la classe. Total : **75 chapitres, 152 savoir-faire**, chacun avec trois difficultés. Le paramètre URL facultatif `?niveau=4e` fonctionne dans l’entraînement et le test ; sans paramètre, la 6e reste le niveau par défaut.
+
+Voir [EXTENSION_COLLEGE.md](EXTENSION_COLLEGE.md) pour le catalogue des nouvelles notions, le périmètre de programme, les résultats des contrôles et les limites (vérification mobile réelle à faire). Le contenu de la banque 6e n’a pas changé.
+
+## Historique du lot 6e
+
+Le texte qui suit décrit le lot initial, avant l’extension aux autres niveaux.
 
 - Branche : `chatgpt-generateurs` ; dossier autonome `generateurs/`.
 - Référence de la progression : `index.html` de la branche main, relu au commit `8cf94427a9ac72cde6b8d9d659bf857fa6a03ad7`, programme 2027–2028 tel qu'organisé par Mon cahier de maths. Les 19 titres et numéros correspondent à cette version. Pas de modification dans les pages du site.
@@ -45,7 +53,7 @@ Voir [RELECTURE.md](RELECTURE.md) pour le bilan indépendant initial du 27 déce
 - Vérifier l’apparence réelle à 320, 375, 768 et 1280 px, avec mode sombre et agrandissement du texte. Le navigateur Chromium n’était pas exécutable dans l’environnement de développement : aucun test visuel réel ni test de lecteur d’écran n’a été réalisé. Les contrôles CSS, HTML et DOM sont statiques/simulés. Vérifier surtout les expressions longues, leur défilement et l’affichage des fractions, ainsi que l’accessibilité des boutons.
 - Vérifier l’ouverture sur téléphone iOS et Android, ainsi que sur Safari/Firefox/Chrome. Aucun accès réseau applicatif prévu ; vérifier également l’onglet Réseau du navigateur.
 - Les tirages sont renouvelables, non exhaustifs et peuvent se répéter. Certaines notions ont un espace de variation réduit et les trois niveaux ne correspondent pas tous à des activités entièrement différentes.
-- Claude décide seul de relier ensuite la page aux menus et chapitres existants, puis de publier. Aucun changement de `main`, de sitemap, de page existante ou d'autre niveau ne fait partie de ce lot.
+- Claude décide seul de relier ensuite la page aux menus et chapitres existants, puis de publier. Le lot initial ne modifiait que la 6e ; l’extension aux autres classes reste elle aussi confinée à `generateurs/` sur la branche dédiée, sans changement de `main`.
 
 ## Catalogue
 
@@ -125,3 +133,4 @@ Voir [RELECTURE.md](RELECTURE.md) pour le bilan indépendant initial du 27 déce
 **Chapitre 19 — Volumes**
 - Calculer le volume d’un pavé droit (`volume`)
 - Convertir un volume en contenance (`contenance`)
+

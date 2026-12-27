@@ -1,0 +1,36 @@
+
+=== test-interface-college ===
+456 parcours d’entraînement (4 niveaux, 3 difficultés) : sélection du niveau, liens, réponse et corrigé OK.
+
+=== test-session-college ===
+4 sessions complètes de 40 questions, niveau et note 20/20 vérifiés, 160 corrigés affichables : OK.
+
+=== test-interface ===
+Interface simulée : 117 parcours générateur × difficulté ; sélection, indice, validation, corrigé, nouvel exercice et compteurs : OK.
+
+=== test-session ===
+Session simulée : paramètres, saisie, navigation, réponses conservées, formats, confirmation/annulation, notes 8/20 et 20/20, choix radio, corrigés, nouveau test et abandon : OK.
+
+=== test-generateurs ===
+probabilite | 1000 | 1000 | 1000 | 3000 | 27
+frequence | 1000 | 1000 | 1000 | 3000 | 123
+volume | 1000 | 1000 | 1000 | 3000 | 838
+contenance | 1000 | 1000 | 1000 | 3000 | 1093
+TOTAL : 39 générateurs ; 117000 tirages vérifiés ; 0 échec.
+
+=== test-relecture ===
+195 réponses indépendantes concordent après correction.
+4 tirages distincts de remplacement concordent : 5 énoncés distincts par savoir-faire.
+
+=== test-bornes ===
+frequence : 75 combinaisons
+volume : 375 combinaisons
+contenance : 15 combinaisons
+Cas limites couverts : comparer:< ; comparer:= ; comparer:> ; rang:0 ; arrondir:demi ; arrondir:bas ; arrondir:haut ; division:reste0 ; division:resteMax ; triangle:possible ; triangle:aplati ; triangle:impossible ; angle:Nul ; angle:Plein ; angle:Aigu ; angle:Droit ; angle:Obtus ; angle:Plat ; filtre:0 ; filtre:4 ; probabilite:0 ; probabilite:1 ; horaire:minute0
+TOTAL : 19221 énoncés vérifiés sans meta ; 15119 égalités et 4100 comparaisons numériques contrôlées ; 1155 paires non analysées (variables, unités, %).
+
+=== test-composition ===
+6100 tests complets, 74000 questions, aucune répétition d'énoncé dans un test ; 207 substitutions de notion dans le périmètre choisi. Couverture, équilibre des difficultés, notes (tout juste, tout vide, mélange), équivalences : OK.
+
+=== test-mobile-college (navigateur réel) ===
+Syntaxe Node : OK. Exécution bloquée avant ouverture de page : /usr/lib/chromium/chromium: not found. Aucun rendu réel contrôlé.

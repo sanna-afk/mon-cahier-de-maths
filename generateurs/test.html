@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Compose un test de maths de 6e, réponds à ton rythme puis découvre ton résultat et tes corrigés.">
+<meta name="description" content="Compose un test de maths du collège, réponds à ton rythme puis découvre ton résultat et tes corrigés.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-<title>Je me teste en 6e – Mon cahier de maths</title>
+<title>Je me teste au collège – Mon cahier de maths</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="test.css">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header"><div class="wrap top"><a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a><nav aria-label="Navigation principale"><a href="index.html">M’entraîner</a><a href="../#6e">Cahier de 6e</a></nav></div></header>
+<header class="site-header"><div class="wrap top"><a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a><nav aria-label="Navigation principale"><a id="train-link" href="index.html">M’entraîner</a><a id="test-cahier-link" href="../#6e">Cahier de 6e</a></nav></div></header>
 <main id="contenu" tabindex="-1">
-<section class="hero"><div class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><a href="index.html">Entraînement</a><span aria-hidden="true">›</span><span aria-current="page">Test de 6e</span></nav><h1>Je me teste en 6e</h1><p>Réponds aux questions à ton rythme, puis découvre ta note sur 20 et les corrections détaillées.</p></div></section>
-<noscript><div class="wrap"><p>Le test nécessite JavaScript. Tu peux toujours accéder aux <a href="../#6e">cours et fiches de 6e</a>.</p></div></noscript>
+<section class="hero"><div class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><a href="index.html">Entraînement</a><span aria-hidden="true">›</span><span aria-current="page" id="test-crumb">Test du collège</span></nav><h1 id="test-hero-title">Je me teste au collège</h1><p>Réponds aux questions à ton rythme, puis découvre ta note sur 20 et les corrections détaillées.</p></div></section>
+<noscript><div class="wrap"><p>Le test nécessite JavaScript. Tu peux toujours accéder aux <a href="../">cours et fiches du collège</a>.</p></div></noscript>
 <div class="wrap test-wrap">
 <section class="test-config" id="config" aria-labelledby="config-title">
  <div class="controls test-options"><h2 id="config-title" tabindex="-1">Préparer mon test</h2>
  <form id="test-config-form" novalidate>
+ <label for="test-grade">Niveau</label><select id="test-grade" name="niveau"></select>
  <label for="test-chapter">Chapitre</label><select id="test-chapter" name="chapitre"></select>
  <label for="test-level">Difficulté</label><select id="test-level" name="difficulte"></select>
  <label for="test-size">Nombre de questions</label><select id="test-size" name="questions"></select>
@@ -44,7 +45,7 @@
 </section>
 <section class="test-results" id="test-results" aria-labelledby="results-title" hidden>
  <div class="test-score"><div><p class="level-kicker" id="result-context"></p><h2 id="results-title" tabindex="-1">Ton résultat</h2><p class="score-number" id="test-score"></p><p id="score-message"></p></div><div class="score-stats"><p><strong id="score-correct">0</strong><span>Justes</span></p><p><strong id="score-wrong">0</strong><span>Fausses</span></p><p><strong id="score-unanswered">0</strong><span>Sans réponse valide</span></p></div></div>
- <div class="test-actions result-actions"><button class="primary" type="button" id="retry-test">Refaire un test</button><button class="secondary" type="button" id="new-config">Changer les choix</button><a class="secondary button-link" href="index.html">M’entraîner</a></div>
+ <div class="test-actions result-actions"><button class="primary" type="button" id="retry-test">Refaire un test</button><button class="secondary" type="button" id="new-config">Changer les choix</button><a id="result-train-link" class="secondary button-link" href="index.html">M’entraîner</a></div>
  <section id="review" aria-labelledby="review-title"><div class="test-top"><h2 id="review-title">Mes corrections</h2><button class="link-button" type="button" id="toggle-corrections">Tout afficher</button></div><div id="correction-list" class="correction-list"></div></section>
 </section>
 </div>
@@ -53,3 +54,4 @@
 <script type="module" src="test-app.mjs"></script>
 </body>
 </html>
+

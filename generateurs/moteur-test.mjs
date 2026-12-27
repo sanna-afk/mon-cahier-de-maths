@@ -1,5 +1,5 @@
-/* Composer et noter un test de 6e, sans DOM ni persistance. */
-import {CHAPTERS,SKILLS,generate} from './sixieme.mjs';
+/* Composer et noter un test du collège, sans DOM ni persistance. */
+import {LEVELS,curriculum,generateFor} from './catalogue.mjs';
 import {grade,parseNumber} from './moteur.mjs';
 export const TEST_SIZES=Object.freeze([5,10,20,40]);
 export const MIXED='mixte';
@@ -24,10 +24,12 @@ function plan(pool,size,random){
  }
  return result;
 }
-export function fingerprint(ex){return ex.id+'\0'+ex.question+'\0'+ex.formula;}
-export function createTest({chapter=0,difficulty=MIXED,size=10}={},random=Math.random){
- if(!Number.isInteger(chapter)||chapter<0||chapter>CHAPTERS.length||!TEST_SIZES.includes(size)||(chapter!==0&&size===40)||!(difficulty===MIXED||[0,1,2].includes(difficulty)))throw Error('Choix de test invalide.');
- const pool=SKILLS.filter(s=>chapter===0||s.chapter===chapter),targets=plan(pool,size,random),seen=new Set(),exercises=[];
+export function fingerprint(ex){return ex.question+'\0'+ex.formula;}
+export function createTest({level='6e',chapter=0,difficulty=MIXED,size=10}={},random=Math.random){
+ if(!LEVELS.includes(level))throw Error('Niveau inconnu.');
+ const {chapters,skills}=curriculum[level];
+ if(!Number.isInteger(chapter)||chapter<0||chapter>chapters.length||!TEST_SIZES.includes(size)||(chapter!==0&&size===40)||!(difficulty===MIXED||[0,1,2].includes(difficulty)))throw Error('Choix de test invalide.');
+ const pool=skills.filter(s=>chapter===0||s.chapter===chapter),targets=plan(pool,size,random),seen=new Set(),exercises=[];
  const levels=[];while(levels.length<size)levels.push(...(difficulty===MIXED?shuffle([0,1,2],random):[difficulty]));
  let substitutions=0;
  for(const [i,target] of targets.entries()){
@@ -38,7 +40,7 @@ export function createTest({chapter=0,difficulty=MIXED,size=10}={},random=Math.r
    const alternatives=[target,...shuffle(pool.filter(s=>s.id!==target.id),random)];
    for(const skill of alternatives){
      for(let attempt=0;attempt<48;attempt++){
-       const ex=generate(skill.id,d,random);if(!seen.has(fingerprint(ex))){chosen=ex;break;}
+       const ex=generateFor(level,skill.id,d,random);if(!seen.has(fingerprint(ex))){chosen=ex;break;}
      }
      if(chosen)break;
    }
@@ -46,7 +48,7 @@ export function createTest({chapter=0,difficulty=MIXED,size=10}={},random=Math.r
    if(chosen.id!==target.id)substitutions++;
    seen.add(fingerprint(chosen));exercises.push(chosen);
  }
- return {chapter,difficulty,size,exercises,substitutions};
+ return {level,chapter,difficulty,size,exercises,substitutions};
 }
 export function emptyResponse(ex){return Array(ex.answer.kind==='fields'?ex.answer.fields.length:1).fill('');}
 /* État de saisie SEULEMENT, ne donne aucun indice sur la justesse. */
@@ -68,3 +70,4 @@ export function evaluateTest(test,responses){
  const correct=items.filter(x=>x.status==='correct').length,wrong=items.filter(x=>x.status==='wrong').length,unanswered=items.length-correct-wrong;
  return {items,total:items.length,correct,wrong,unanswered,score:20*correct/items.length};
 }
+
