@@ -10,7 +10,9 @@ Depuis la racine du dépôt, après toute modification des chapitres, des savoir
 node tools/generate-seo.mjs
 ```
 
-Le générateur lit les données DATA, AE, ESS, ORDRE et la palette existantes dans index.html. Il construit les pages de niveau, de chapitre, l'index des chapitres, la page des sujets d'entraînement au bac et le sitemap. Il ajoute le lien au plan du site dans le pied de page de la page d'accueil s'il manque. Il ne modifie aucun PDF, aucune vidéo et aucune réponse interactive. En cas de suppression ou renumérotation, vérifier séparément que les anciennes pages ne subsistent pas ; ne pas effacer de ressources automatiquement.
+Le générateur lit les données DATA, AE, ESS, ORDRE, DZ, BAC, VID et les styles dans index.html. Il construit les pages de niveau, de chapitre, l'index des chapitres, la page des sujets d'entraînement au bac et le sitemap. Il ajoute le lien au plan du site dans le pied de page de la page d'accueil s'il manque. Il ne modifie aucun PDF, aucune vidéo et aucune réponse interactive. En cas de suppression ou renumérotation, vérifier séparément que les anciennes pages ne subsistent pas ; ne pas effacer de ressources automatiquement.
+
+L'apparence vient aussi de index.html : le générateur en recopie les styles (seo-pages.css) et le code qui dessine les racines carrées et empêche de couper un calcul en fin de ligne (seo-pages.js). Ne jamais modifier à la main les fichiers générés.
 
 Les pages statiques reproduisent les savoir-faire et les exemples déjà présents ; la source de vérité reste le cahier interactif. Les modifications pédagogiques se font donc d'abord dans la source et non dans les fichiers générés.
 
