@@ -36,7 +36,7 @@ function verify(ex){
  case 'perimetre':assert(m.a>m.b&&m.b>0&&m.t>0);val(ex,m.a+m.b+m.a+m.b,m.t);break;
  case 'longueur-conversion':assert(m.a>0&&m.t>0);val(ex,m.a*100,m.t);break;
  case 'division-euclidienne':assert(m.a>0&&m.b>1);pair(ex,Math.floor(m.a/m.b),m.a%m.b);assert(m.a%m.b>=0&&m.a%m.b<m.b);break;
- case 'division-decimale':assert(m.a>0&&m.b>0&&m.t>0);val(ex,m.a,m.b*m.t);break;
+ case 'division-decimale':integer(m.b,2,9);assert(m.a>0&&m.t>0);val(ex,m.a,m.b*m.t);break;
  case 'somme-difference':assert(m.sum>m.b&&m.b>0);val(ex,m.sum+m.b,2);break;
  case 'motif':assert(m.a>0&&m.b>0&&m.k>=2);{let v=m.a;for(let i=1;i<m.k;i++)v+=m.b;val(ex,v);}break;
  case 'mediatrice':assert(m.a>0&&m.b>0);opt(ex,m.a===m.b?'Oui':'Non');break;
@@ -96,7 +96,7 @@ const banned=/\b(?:rouge|rouges|bleu|bleue|bleues|bleus|vert|verte|verts|vertes|
 let total=0;
 console.log('Générateur | Découverte | Standard | Approfondissement | Total | Énoncés distincts');
 for(const s of SKILLS){
- const fingerprints=new Set();
+ const fingerprints=new Set(),comparisonOptions=new Set();
  for(let d=0;d<3;d++)for(let i=0;i<1000;i++){
    const ex=generate(s.id,d,random);
    assert(ex.question&&ex.hint&&ex.steps.length>=2&&ex.steps.every(x=>typeof x==='string'&&x.trim()));
@@ -105,10 +105,12 @@ for(const s of SKILLS){
    assert(!/NaN|undefined|Infinity/.test(parts.join(' ')));
    for(const p of parts){assert.equal((p.match(/\[\[/g)||[]).length,(p.match(/\]\]/g)||[]).length,'maths délimitées');assert(!/\[\[[^\]]*\n/.test(p));}
    verify(ex);
+   if(s.id==='comparer')comparisonOptions.add(ex.answer.expected);
    checkInputs(ex);
    fingerprints.add(ex.question+'|'+ex.formula);
    total++;
  }
+ if(s.id==='comparer')assert.equal(comparisonOptions.size,3,'les trois symboles doivent pouvoir être corrects');
  console.log(s.id+' | 1000 | 1000 | 1000 | 3000 | '+fingerprints.size);
 }
 assert.throws(()=>generate('inconnu'));assert.throws(()=>generate(SKILLS[0].id,3));

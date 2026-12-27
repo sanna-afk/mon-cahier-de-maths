@@ -16,3 +16,11 @@
 .controls .difficulty{grid-template-columns:1fr}
 @media(max-width:850px){.controls{grid-template-columns:1fr}.controls .difficulty{grid-template-columns:repeat(3,minmax(0,1fr))}.controls .difficulty button{font-size:.87rem;padding:8px 4px;text-align:center;overflow-wrap:normal;hyphens:auto}.controls .difficulty button:last-child{grid-column:auto}}
 @media(max-width:380px){.controls .difficulty{grid-template-columns:1fr}.controls .difficulty button{text-align:left;padding:8px 12px}}
+
+
+/* À largeur réduite, le contenu garde sa largeur naturelle. Le centrage
+   par marges automatiques retombe à gauche si l'expression déborde :
+   son début reste accessible et le défilement a lieu dans le cadre. */
+.math-inline{vertical-align:middle;padding-block:2px}
+.math-content{display:block;width:max-content;white-space:nowrap;overflow-wrap:normal}
+.math-line .math-content{margin-inline:auto}

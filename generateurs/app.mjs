@@ -29,18 +29,19 @@ skillSelect.addEventListener('change',()=>{skill=SKILLS.find(x=>x.id===skillSele
 // par lecteur d'écran, et défilement horizontal seulement si nécessaire.
 function math(parent,source,className='math-inline'){
  const box=element('span',undefined,className);
+ const content=element('span',undefined,'math-content');
  // N'afficher sous forme de fraction empilée que les fractions littérales
  // autonomes. Le texte de remplacement donne numérateur et dénominateur.
  let pos=0;
  for(const hit of source.matchAll(/(?<![\d.,])([−-]?\d+)\/([1-9]\d*)(?![\d.,])/g)){
-   box.append(document.createTextNode(source.slice(pos,hit.index)));
+   content.append(document.createTextNode(source.slice(pos,hit.index)));
    const f=element('span',undefined,'math-frac');
    f.setAttribute('role','math');f.setAttribute('aria-label',hit[1]+' sur '+hit[2]);
    const top=element('span',hit[1]),bottom=element('span',hit[2]);
-   top.setAttribute('aria-hidden','true');bottom.setAttribute('aria-hidden','true');f.append(top,bottom);box.append(f);pos=hit.index+hit[0].length;
+   top.setAttribute('aria-hidden','true');bottom.setAttribute('aria-hidden','true');f.append(top,bottom);content.append(f);pos=hit.index+hit[0].length;
  }
- box.append(document.createTextNode(source.slice(pos)));
- parent.append(box);
+ content.append(document.createTextNode(source.slice(pos)));
+ box.append(content);parent.append(box);
 }
 function rich(node,text){
  node.replaceChildren();let pos=0;

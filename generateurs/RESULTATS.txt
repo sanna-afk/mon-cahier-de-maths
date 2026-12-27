@@ -1,5 +1,5 @@
 Générateur | Découverte | Standard | Approfondissement | Total | Énoncés distincts
-comparer | 1000 | 1000 | 1000 | 3000 | 2951
+comparer | 1000 | 1000 | 1000 | 3000 | 2876
 arrondir | 1000 | 1000 | 1000 | 3000 | 2988
 rang | 1000 | 1000 | 1000 | 3000 | 2323
 milieu | 1000 | 1000 | 1000 | 3000 | 47
@@ -17,7 +17,7 @@ bissectrice | 1000 | 1000 | 1000 | 3000 | 59
 perimetre | 1000 | 1000 | 1000 | 3000 | 544
 longueur-conversion | 1000 | 1000 | 1000 | 3000 | 137
 division-euclidienne | 1000 | 1000 | 1000 | 3000 | 1480
-division-decimale | 1000 | 1000 | 1000 | 3000 | 1528
+division-decimale | 1000 | 1000 | 1000 | 3000 | 1432
 somme-difference | 1000 | 1000 | 1000 | 3000 | 998
 motif | 1000 | 1000 | 1000 | 3000 | 384
 mediatrice | 1000 | 1000 | 1000 | 3000 | 158
@@ -39,4 +39,3 @@ frequence | 1000 | 1000 | 1000 | 3000 | 206
 volume | 1000 | 1000 | 1000 | 3000 | 838
 contenance | 1000 | 1000 | 1000 | 3000 | 34
 TOTAL : 39 générateurs ; 117000 tirages vérifiés ; 0 échec.
-Interface simulée : 117 parcours générateur × difficulté ; sélection, indice, validation, corrigé, nouvel exercice et compteurs : OK.
