@@ -1,0 +1,5 @@
+6100 tests complets, 74000 questions, aucune répétition d'énoncé dans un test ; 207 substitutions de notion dans le périmètre choisi. Couverture, équilibre des difficultés, notes (tout juste, tout vide, mélange), équivalences : OK.
+Session simulée : paramètres, saisie, navigation, réponses conservées, formats, confirmation/annulation, notes 8/20 et 20/20, choix radio, corrigés, nouveau test et abandon : OK.
+Interface simulée : 117 parcours générateur × difficulté ; sélection, indice, validation, corrigé, nouvel exercice et compteurs : OK.
+195 réponses indépendantes concordent après correction.
+4 tirages distincts de remplacement concordent : 5 énoncés distincts par savoir-faire.

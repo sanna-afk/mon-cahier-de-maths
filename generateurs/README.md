@@ -18,7 +18,7 @@ Depuis le dossier parent qui contient `generateurs/` :
 python3 -m http.server 8000
 ```
 
-Ouvrir http://localhost:8000/generateurs/ dans le navigateur. Les liens de retour au cahier nécessitent la racine du dépôt. Un chapitre peut être présélectionné avec `?chapitre=5` ; la notion peut être ajoutée avec `&notion=partage`, la difficulté avec `&difficulte=0` (0, 1, 2).
+Ouvrir http://localhost:8000/generateurs/ dans le navigateur. Le mode [test complet de 6e](test.html) est accessible depuis « Me tester » ou directement à http://localhost:8000/generateurs/test.html : choix du chapitre, 5 à 40 questions, note sur 20, corrections après validation. Voir [TESTS_COMPLETS.md](TESTS_COMPLETS.md) et [RESULTATS_TESTS.txt](RESULTATS_TESTS.txt). Les liens de retour au cahier nécessitent la racine du dépôt. Un chapitre peut être présélectionné avec `?chapitre=5` ; la notion peut être ajoutée avec `&notion=partage`, la difficulté avec `&difficulte=0` (0, 1, 2).
 
 ## Tests reproductibles
 
@@ -27,6 +27,8 @@ node generateurs/test-generateurs.mjs
 node generateurs/test-interface.mjs
 node generateurs/test-relecture.mjs
 node generateurs/test-bornes.mjs
+node generateurs/test-composition.mjs
+node generateurs/test-session.mjs
 ```
 
 Le premier script exécute **1 000 tirages POUR CHAQUE DIFFICULTÉ de chaque générateur**, avec une graine reproductible. Il vérifie la réponse en recalculant à partir des paramètres (oracles par notion avec comparaisons rationnelles exactes), les contraintes de domaine et plusieurs contrôles de plausibilité, l’unicité des choix, l’acceptation des fractions équivalentes et des décimaux finis avec virgule ou point, le rejet des valeurs erronées, des entrées invalides et de la division par zéro. Il vérifie également la présence de corrections en plusieurs étapes, l'absence de couleurs dans les énoncés et des marqueurs de calcul équilibrés. Pour les réponses libres, une unique valeur rationnelle est acceptée sous plusieurs écritures ; pour les paires, il faut que les deux valeurs soient correctes. Voir `RESULTATS.txt` pour les comptes par générateur.

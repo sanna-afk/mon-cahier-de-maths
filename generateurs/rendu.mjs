@@ -1,0 +1,56 @@
+/* Rendu partagé : texte sûr, expressions insécables, réponses accessibles. */
+import {answerText} from './moteur.mjs';
+export function element(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
+export function option(value,text){const o=element('option',text);o.value=String(value);return o;}
+export function math(parent,source,className='math-inline'){
+ const box=element('span',undefined,className),content=element('span',undefined,'math-content');
+ let pos=0;
+ for(const hit of String(source).matchAll(/(?<![\d.,])([−-]?\d+)\/([1-9]\d*)(?![\d.,])/g)){
+   content.append(document.createTextNode(source.slice(pos,hit.index)));
+   const f=element('span',undefined,'math-frac');
+   f.setAttribute('role','math');f.setAttribute('aria-label',hit[1]+' sur '+hit[2]);
+   const top=element('span',hit[1]),bottom=element('span',hit[2]);
+   top.setAttribute('aria-hidden','true');bottom.setAttribute('aria-hidden','true');f.append(top,bottom);content.append(f);pos=hit.index+hit[0].length;
+ }
+ content.append(document.createTextNode(source.slice(pos)));
+ box.append(content);parent.append(box);
+}
+export function rich(node,text){
+ node.replaceChildren();let pos=0;
+ for(const hit of text.matchAll(/\[\[([^\]]+)\]\]/g)){node.append(document.createTextNode(text.slice(pos,hit.index)));math(node,hit[1]);pos=hit.index+hit[0].length;}
+ node.append(document.createTextNode(text.slice(pos)));
+}
+export function renderFormula(node,text){
+ node.replaceChildren();node.hidden=!text;
+ if(!text)return;
+ const lines=text.split('\n'),list=lines.length>1;
+ node.classList.toggle('is-list',list);
+ for(const line of lines){if(list)node.append(element('div',line,'math-line'));else math(node,line,'math-line');}
+}
+export function renderFields(fields,help,a,values=[],prefix='response',helpId='format-help'){
+ fields.replaceChildren();
+ if(a.kind==='choice'){
+   const fs=element('fieldset',undefined,'choice-list');fs.append(element('legend',a.label));
+   for(const [i,opt] of a.options.entries()){
+     const l=element('label'),input=element('input');input.type='radio';input.name=prefix;input.value=opt;input.id=prefix+'-option-'+i;input.checked=values[0]===opt;l.append(input,element('span',opt));fs.append(l);
+   }
+   fields.append(fs);help.textContent='';
+ }else{
+   const wrap=element('div',undefined,'fields');
+   (a.kind==='fields'?a.fields:[a]).forEach((v,i)=>{
+     const div=element('div',undefined,'field'),l=element('label',v.label),input=element('input');
+     input.type='text';input.id=prefix+'-'+i;input.name=input.id;input.autocomplete='off';input.spellcheck=false;input.maxLength=80;
+     input.setAttribute('autocapitalize','off');input.setAttribute('aria-describedby',helpId);input.value=values[i]??'';
+     l.htmlFor=input.id;div.append(l,input);wrap.append(div);
+   });
+   fields.append(wrap);help.textContent=(a.kind==='fields'?'Complète tous les champs. ':'')+'Écris un nombre, par exemple 0,5, 0.5 ou 1/2. Les écritures équivalentes sont acceptées.';
+ }
+}
+export function readFields(fields,a){return a.kind==='choice'?[fields.querySelector('input:checked')?.value??'']:[...fields.querySelectorAll('input')].map(x=>x.value);}
+export function renderSteps(ol,steps){ol.replaceChildren();for(const step of steps){const li=element('li');rich(li,step);ol.append(li);}}
+export function renderExpected(node,a,label='Réponse : '){
+ node.replaceChildren(element('strong',label));
+ if(a.kind==='fields')for(const v of a.fields){const row=element('div',undefined,'result-line');row.append(document.createTextNode(v.label+' : '));math(row,answerText(v));node.append(row);}
+ else if(a.kind==='number')math(node,answerText(a));
+ else node.append(document.createTextNode(answerText(a)));
+}
