@@ -20,7 +20,7 @@ Les pages statiques reproduisent les savoir-faire et les exemples déjà présen
 
 1. Vérifier les nouvelles URL directement sur le site, notamment /chapitres/, /4e/ch03/ et /TleE/ch10/, sur ordinateur et téléphone.
 2. Vérifier le sitemap.xml : il contient la page d'accueil, les pages HTML et les PDF effectivement présents.
-3. Dans Google Search Console (propriété préfixe d'URL du site), soumettre ou resoumettre https://sanna-afk.github.io/mon-cahier-de-maths/sitemap.xml ; le fichier de vérification existant est conservé.
+3. Dans Google Search Console (propriété préfixe d'URL du site), soumettre ou resoumettre https://moncahierdemaths.fr/sitemap.xml ; le fichier de vérification existant est conservé.
 4. Inspecter quelques URL, demander leur indexation si nécessaire, suivre les rapports Pages et Performances. La découverte, l'indexation et le classement restent du ressort de Google.
 
-Cette modification n'introduit aucun service payant, publicité, compte élève, collecte analytique ni nouvelle dépendance externe. Le domaine github.io actuel demeure inchangé.
+Cette modification n'introduit aucun service payant, publicité, compte élève, collecte analytique ni nouvelle dépendance externe. L’adresse du site est https://moncahierdemaths.fr/ (fichier CNAME à la racine, à ne pas supprimer).
