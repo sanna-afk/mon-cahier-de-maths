@@ -1,4 +1,4 @@
-import {LEVELS,DIFFICULTIES,curriculum,generateFor} from './catalogue.mjs';
+import {LEVELS,levelLabel,hasGrade,DIFFICULTIES,curriculum,generateFor} from './catalogue.mjs';
 import {grade} from './moteur.mjs';
 import {element,option,rich,renderFormula,renderFields,readFields,renderSteps,renderExpected} from './rendu.mjs';
 const $=id=>document.getElementById(id);
@@ -12,7 +12,7 @@ let chapter=Number.isInteger(initChapter)&&initChapter>=1&&initChapter<=CHAPTERS
 let skill=SKILLS.find(x=>x.id===params.get('notion')&&x.chapter===chapter)||SKILLS.find(x=>x.chapter===chapter);
 let diff=/^[012]$/.test(params.get('difficulte')??'')?Number(params.get('difficulte')):1;
 let exercise,phase='open',count=0,correct=0,revealed=0;
-levelSelect.append(...LEVELS.map(l=>option(l,l)));levelSelect.value=level;
+levelSelect.append(...LEVELS.map(l=>option(l,levelLabel(l))));levelSelect.value=level;
 function fillChapters(){chapterSelect.replaceChildren(...CHAPTERS.map((name,i)=>option(i+1,(i+1)+' · '+name)));}
 fillChapters();
 DIFFICULTIES.forEach((name,i)=>{const b=element('button',name);b.type='button';b.dataset.diff=String(i);b.addEventListener('click',()=>{if(diff!==i){diff=i;renderControls();start();}});difficultyList.append(b);});
@@ -21,17 +21,17 @@ function renderControls(){
  skillSelect.replaceChildren(...SKILLS.filter(x=>x.chapter===chapter).map(x=>option(x.id,x.label)));
  skillSelect.value=skill.id;
  for(const b of difficultyList.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.diff)===diff));
- $('chapter-label').textContent=level+' · Chapitre '+chapter;
- $('hero-title').textContent='Je m’entraîne en '+level;
- $('crumb-current').textContent='Je m’entraîne en '+level;
- $('cahier-link').textContent='Cahier de '+level;
+ $('chapter-label').textContent=levelLabel(level)+' · Chapitre '+chapter;
+ $('hero-title').textContent='Je m’entraîne en '+levelLabel(level);
+ $('crumb-current').textContent='Je m’entraîne en '+levelLabel(level);
+ $('cahier-link').textContent='Cahier de '+levelLabel(level);
  $('cahier-link').href='../#'+level;
- document.title='Je m’entraîne en '+level+' – Mon cahier de maths';
+ document.title='Je m’entraîne en '+levelLabel(level)+' – Mon cahier de maths';
  $('skill-title').textContent=skill.label;
  $('course-link').href='../#'+level+'-'+String(chapter).padStart(2,'0');
  $('test-link').href='test.html?niveau='+level+'&chapitre='+chapter;
  $('hero-test-link').href=$('test-link').href;
- $('hero-test-link').textContent=level==='3e'?'Faire un test et obtenir ma note sur 20':'Faire un test et découvrir mon bilan de compétences';
+ $('hero-test-link').textContent=hasGrade(level)?'Faire un test et obtenir ma note sur 20':'Faire un test et découvrir mon bilan de compétences';
  // Le choix reste dans la page : aucune requête, aucun compte, aucun stockage.
 }
 levelSelect.addEventListener('change',()=>{if(!LEVELS.includes(levelSelect.value))return;level=levelSelect.value;({chapters:CHAPTERS,skills:SKILLS}=curriculum[level]);chapter=1;skill=SKILLS[0];count=0;correct=0;revealed=0;exercise=null;fillChapters();updateCounter();renderControls();start();});
@@ -65,5 +65,6 @@ $('hint').addEventListener('click',()=>{if(phase!=='open')return;const open=$('h
 $('reveal').addEventListener('click',()=>{if(!$('solution').hidden){hideSolution();return;}if(phase==='open'){phase='revealed';revealed++;updateCounter();lock();showFeedback({status:'format',message:'Corrigé consulté. Essaie un nouvel exercice pour t’entraîner.'});}showSolution();});
 $('next').addEventListener('click',()=>start(true));
 renderControls();start();
+
 
 

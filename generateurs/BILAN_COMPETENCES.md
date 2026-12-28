@@ -107,3 +107,7 @@ Résultats : [RESULTATS_COMPETENCES.txt](RESULTATS_COMPETENCES.txt).
 | Raisonner | 3. Utiliser des triangles égaux ; 3. Calculer une longueur de triangles semblables ; 5. Calculer un côté de l’angle droit ; 5. Vérifier si un triangle est rectangle ; 10. Calculer une longueur avec Thalès ; 10. Utiliser la réciproque et la contraposée de Thalès ; 11. Calculer une longueur par trigonométrie ; 11. Calculer un angle par trigonométrie ; 13. Calculer une longueur après une homothétie ; 15. Agrandir une aire ou un volume ; 16. Prévoir la sortie d’un algorithme avec condition ; 16. Prévoir le résultat d’une boucle |
 | Calculer | 1. Décomposer en facteurs premiers ; 4. Développer par double distributivité ; 4. Factoriser par un facteur commun donné ; 6. Calculer une moyenne pondérée ; 6. Calculer médiane et étendue ; 7. Calculer une puissance d’exposant négatif ; 8. Résoudre une équation du premier degré ; 8. Résoudre une équation produit nul ; 8. Résoudre x² = a ; 9. Calculer une image ; 9. Calculer un antécédent ; 12. Calculer une image par une fonction linéaire ; 12. Déterminer les coefficients d’une fonction affine ; 15. Calculer le volume exact d’une boule |
 | Communiquer | Aucun |
+
+
+
+**Complément du 28 décembre 2026 :** les six parcours de lycée sont maintenant disponibles dans le même générateur, avec note sur 20 et bilan de compétences. Les résultats et les limites spécifiques sont dans [EXTENSION_LYCEE.md](EXTENSION_LYCEE.md). Le texte ci-dessus demeure le bilan historique du collège.

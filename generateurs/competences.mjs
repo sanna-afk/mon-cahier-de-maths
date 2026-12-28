@@ -1,10 +1,10 @@
-/* Indicateurs des six compétences mathématiques (cycles 3 et 4).
+/* Indicateurs des six compétences mathématiques (collège et lycée).
    Le résultat d'un exercice fermé n'atteste pas à lui seul une démarche.
    Un seul indicateur principal par savoir-faire : pas de double comptage.
    Chercher = ici, sélectionner des données selon un critère ;
    Communiquer = non observable dans une saisie de résultat seul.
    Les correspondances sont explicites, par niveau et identifiant, et auditées. */
-import {LEVELS,curriculum} from './catalogue.mjs';
+import {LEVELS,LYCEE_LEVELS,curriculum} from './catalogue.mjs';
 
 export const COMPETENCES=Object.freeze([
  {id:'chercher',label:'Chercher',description:'Repérer et sélectionner les informations utiles.'},
@@ -51,7 +51,12 @@ const groupes={
 };
 const mappings=Object.fromEntries(LEVELS.map(level=>{
  const catalogue=curriculum[level].skills,known=new Set(catalogue.map(s=>s.id)),mapping=new Map();
- for(const c of COMPETENCES){
+ if(LYCEE_LEVELS.includes(level)){
+  for(const s of catalogue){
+   if(!COMPETENCES.some(c=>c.id===s.competence)||mapping.has(s.id))throw Error('Correspondance invalide '+level+' '+s.id);
+   mapping.set(s.id,s.competence);
+  }
+ }else for(const c of COMPETENCES){
   const ids=groupes[level][c.id].split(/\s+/).filter(Boolean);
   for(const id of ids){
    if(!known.has(id)||mapping.has(id))throw Error('Correspondance invalide '+level+' '+id);
@@ -113,3 +118,4 @@ export function competenceReport(level,items){
  });
  return {competences,skills};
 }
+

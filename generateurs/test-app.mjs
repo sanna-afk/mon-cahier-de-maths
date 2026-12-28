@@ -1,4 +1,4 @@
-import {LEVELS,DIFFICULTIES,curriculum} from './catalogue.mjs';
+import {LEVELS,levelLabel,hasGrade,DIFFICULTIES,curriculum} from './catalogue.mjs';
 import {createTest,emptyResponse,evaluateTest,responseState,TEST_SIZES,MIXED} from './moteur-test.mjs';
 import {competenceReport,competenceFor,MIN_VALID_RESPONSES,MASTERY} from './competences.mjs';
 import {element,option,math,rich,renderFormula,renderFields,readFields,renderSteps,renderExpected} from './rendu.mjs';
@@ -11,14 +11,14 @@ $('mastery-thresholds').replaceChildren(...MASTERY.map((m,i)=>{
  return element('li',range+' : '+m.label.toLowerCase()+'.');
 }));
 let test=null,responses=[],position=0,phase='config',confirmIntent=null,detailNodes=[];
-gradeSelect.append(...LEVELS.map(l=>option(l,l)));gradeSelect.value=LEVELS.includes(params.get('niveau'))?params.get('niveau'):'6e';
+gradeSelect.append(...LEVELS.map(l=>option(l,levelLabel(l))));gradeSelect.value=LEVELS.includes(params.get('niveau'))?params.get('niveau'):'6e';
 function fillChapters(preferred=0){
  const level=gradeSelect.value,{chapters}=curriculum[level];
  chapterSelect.replaceChildren(option(0,'Tous les chapitres'),...chapters.map((name,i)=>option(i+1,(i+1)+' · '+name)));
  chapterSelect.value=String(Number.isInteger(preferred)&&preferred>=1&&preferred<=chapters.length?preferred:0);
- $('test-hero-title').textContent='Je me teste en '+level;$('test-crumb').textContent='Test de '+level;$('test-cahier-link').textContent='Cahier de '+level;$('test-cahier-link').href='../#'+level;
- document.title='Je me teste en '+level+' – Mon cahier de maths';
- const graded=level==='3e';
+ $('test-hero-title').textContent='Je me teste en '+levelLabel(level);$('test-crumb').textContent='Test de '+levelLabel(level);$('test-cahier-link').textContent='Cahier de '+levelLabel(level);$('test-cahier-link').href='../#'+level;
+ document.title='Je me teste en '+levelLabel(level)+' – Mon cahier de maths';
+ const graded=hasGrade(level);
  $('test-hero-description').textContent=graded?'Réponds aux questions à ton rythme, puis découvre ta note sur 20, ton bilan de compétences et les corrections détaillées.':'Réponds aux questions à ton rythme, puis découvre ton bilan de compétences et les corrections détaillées.';
  $('evaluation-rule').textContent=graded?'Chaque question vaut le même nombre de points. Lorsqu’il y a plusieurs champs, ils doivent tous être justes.':'Une question est réussie si la réponse est juste. Lorsqu’il y a plusieurs champs, ils doivent tous être justes.';
  $('evaluation-explanation').textContent='Un niveau de maîtrise nécessite au moins '+MIN_VALID_RESPONSES+' réponses valides dans la même compétence.';
@@ -35,10 +35,10 @@ function fillSizes(preferred=10){
 function scopeHint(){
  const n=Number(sizeSelect.value),all=chapterSelect.value==='0',level=gradeSelect.value,c=curriculum[level];
  const href='index.html?niveau='+level+(all?'':'&chapitre='+chapterSelect.value);$('train-link').href=href;$('result-train-link').href=href;
- $('scope-help').textContent=all?(n===40?'Le test couvre les '+c.skills.length+' savoir-faire disponibles en '+level+'.':'Le test sélectionne des notions parmi les '+c.chapters.length+' chapitres. Pour les couvrir tous, choisis 20 ou 40 questions.'):'Le test répartit les questions entre les savoir-faire de ce chapitre, selon les énoncés disponibles.';
+ $('scope-help').textContent=all?(n===40?'Le test couvre les '+c.skills.length+' savoir-faire disponibles en '+levelLabel(level)+'.':'Le test sélectionne des notions parmi les '+c.chapters.length+' chapitres. Pour les couvrir tous, choisis 20 ou 40 questions.'):'Le test répartit les questions entre les savoir-faire de ce chapitre, selon les énoncés disponibles.';
 }
 function choices(){const raw=levelSelect.value;return {level:gradeSelect.value,chapter:Number(chapterSelect.value),difficulty:raw===MIXED?MIXED:Number(raw),size:Number(sizeSelect.value)};}
-function context(){return test.chapter?test.level+' · Chapitre '+test.chapter+' · '+curriculum[test.level].chapters[test.chapter-1]:test.level+' · Tous les chapitres';}
+function context(){return test.chapter?levelLabel(test.level)+' · Chapitre '+test.chapter+' · '+curriculum[test.level].chapters[test.chapter-1]:levelLabel(test.level)+' · Tous les chapitres';}
 function difficultyText(d){return d===MIXED?'Difficulté variée':DIFFICULTIES[d];}
 function showPhase(name){phase=name;$('config').hidden=name!=='config';$('active-test').hidden=name!=='active';$('test-results').hidden=name!=='results';}
 function clearResults(){$('competence-list').replaceChildren();$('skill-bilan-list').replaceChildren();$('test-score').textContent='';$('test-score').hidden=true;}
@@ -73,7 +73,7 @@ function ask(intent){
  if(phase!=='active')return;save();confirmIntent=intent;
  const incomplete=states().filter(s=>s!=='complete').length;
  $('confirm-title').textContent=intent==='quit'?'Quitter le test ?':'Terminer le test ?';
- const graded=test.level==='3e',resultName=graded?'ta note, ton bilan et les corrigés':'ton bilan de compétences et les corrigés';
+ const graded=hasGrade(test.level),resultName=graded?'ta note, ton bilan et les corrigés':'ton bilan de compétences et les corrigés';
  $('confirm-text').textContent=intent==='quit'?'Tes réponses seront perdues et aucun résultat ne sera calculé.':incomplete?'Il reste '+incomplete+' question(s) sans réponse complète ou au format valide. '+(graded?'Elles compteront 0 point. ':'Elles ne seront pas comptées comme réussies. ')+'Après validation, tu ne pourras plus modifier tes réponses.':'Tu as renseigné toutes les réponses. Après validation, tu découvriras '+resultName+' ; tu ne pourras plus modifier tes réponses.';
  $('accept-confirm').textContent=intent==='quit'?'Quitter le test':graded?'Valider et voir ma note':'Valider et voir mon bilan';$('test-question-layout').hidden=true;$('test-confirm').hidden=false;$('confirm-title').focus();
 }
@@ -92,7 +92,7 @@ function pupilAnswer(node,answer,raw){
 }
 function correction(item,index){
  const ex=item.exercise,details=element('details',undefined,'test-correction'),summary=element('summary');
- summary.append(document.createTextNode('Question '+(index+1)+' · '+ex.label));const status=element('span',statusLabel[item.status]+(test.level==='3e'?' · '+item.point+'/1':''),'test-status');status.dataset.status=item.status;
+ summary.append(document.createTextNode('Question '+(index+1)+' · '+ex.label));const status=element('span',statusLabel[item.status]+(hasGrade(test.level)?' · '+item.point+'/1':''),'test-status');status.dataset.status=item.status;
  // Le statut est indiqué en toutes lettres, pas uniquement par une couleur.
  summary.append(status);details.append(summary);
  const body=element('div',undefined,'correction-body'),question=element('p',undefined,'question'),formula=element('div',undefined,'formula');rich(question,ex.question);renderFormula(formula,ex.formula);body.append(element('p','Compétence travaillée : '+competenceFor(test.level,ex.id).label,'help'),question,formula);
@@ -142,7 +142,7 @@ function renderSkillBilan(report){
 function finish(){
  const result=evaluateTest(test,responses);confirmIntent=null;$('test-confirm').hidden=true;
  $('result-context').textContent=context()+' · '+difficultyText(test.difficulty);
- const graded=test.level==='3e';$('test-score').hidden=!graded;
+ const graded=hasGrade(test.level);$('test-score').hidden=!graded;
  $('test-score').textContent=graded?result.score.toLocaleString('fr-FR',{maximumFractionDigits:2})+' / 20':'';
  $('results-title').textContent=graded?'Ta note et ton bilan':'Ton bilan de compétences';
  $('score-message').textContent=result.correct+' sur '+result.total+' questions réussies.'+(result.correct===result.total?' Bravo !':' Relis les corrigés pour progresser.');
@@ -162,5 +162,6 @@ $('toggle-corrections').addEventListener('click',()=>{const open=detailNodes.som
 // Garder le libellé cohérent si l'élève ouvre ou ferme chaque corrigé.
 $('correction-list').addEventListener('toggle',()=>{$('toggle-corrections').textContent=detailNodes.every(node=>node.open)?'Tout masquer':'Tout afficher';},true);
 fillSizes();configure(false);
+
 
 

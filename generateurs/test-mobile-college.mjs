@@ -5,7 +5,7 @@
    URL_GENERATEURS et CHROMIUM_EXECUTABLE peuvent être renseignés. */
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {LEVELS,curriculum} from './catalogue.mjs';
+import {COLLEGE_LEVELS as LEVELS,curriculum} from './catalogue.mjs';
 import {createTest,MIXED} from './moteur-test.mjs';
 import {competenceReport} from './competences.mjs';
 const seed=20271228;
@@ -90,4 +90,5 @@ try{
  }
 }finally{await browser.close();}
 console.log(`${training} entraînements, ${sessions} tests, ${questions} questions, ${expressions} expressions insécables en navigateur réel.`);
+
 

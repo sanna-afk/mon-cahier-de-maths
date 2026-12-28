@@ -1,7 +1,7 @@
 /* Répartition du test complet sur les quatre niveaux et notation. */
 import assert from 'node:assert/strict';
 import {createTest,MIXED,fingerprint,evaluateTest,emptyResponse} from './moteur-test.mjs';
-import {LEVELS,curriculum} from './catalogue.mjs';
+import {COLLEGE_LEVELS as LEVELS,curriculum} from './catalogue.mjs';
 const rng=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
 const answers=ex=>{const a=ex.answer;return (a.kind==='fields'?a.fields:[a]).map(f=>f.kind==='choice'?f.expected:f.expected.n+'/'+f.expected.d);};
 const wrong=ex=>{const a=ex.answer;return (a.kind==='fields'?a.fields:[a]).map(f=>f.kind==='choice'?f.options.find(x=>x!==f.expected):'999999999');};
@@ -24,5 +24,6 @@ for(const level of LEVELS){
  }
  tests+=n;questions+=qn;console.log(`${level} : ${n} tests, ${qn} questions ; ${substitutions} substitutions de notion dans le périmètre ; aucun doublon.`);
 }
-assert.throws(()=>createTest({level:'2de'}));assert.throws(()=>createTest({level:'3e',chapter:17}));
+assert.throws(()=>createTest({level:'niveau-inconnu'}));assert.throws(()=>createTest({level:'3e',chapter:17}));
 console.log(`TOTAL : ${tests} tests complets ; ${questions} questions ; couverture, difficulté, barème : OK.`);
+

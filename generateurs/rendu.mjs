@@ -17,7 +17,7 @@ export function math(parent,source,className='math-inline'){
 }
 export function rich(node,text){
  node.replaceChildren();let pos=0;
- for(const hit of text.matchAll(/\[\[([^\]]+)\]\]/g)){node.append(document.createTextNode(text.slice(pos,hit.index)));math(node,hit[1]);pos=hit.index+hit[0].length;}
+ for(const hit of text.matchAll(/\[\[([\s\S]+?)\]\](?!\])/g)){node.append(document.createTextNode(text.slice(pos,hit.index)));math(node,hit[1]);pos=hit.index+hit[0].length;}
  node.append(document.createTextNode(text.slice(pos)));
 }
 export function renderFormula(node,text){
@@ -54,3 +54,4 @@ export function renderExpected(node,a,label='Réponse : '){
  else if(a.kind==='number')math(node,answerText(a));
  else node.append(document.createTextNode(answerText(a)));
 }
+

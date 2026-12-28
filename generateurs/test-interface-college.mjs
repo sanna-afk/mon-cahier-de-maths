@@ -1,7 +1,7 @@
 /* Simulation DOM, pas un rendu CSS. */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {LEVELS,curriculum,generateFor} from './catalogue.mjs';
+import {COLLEGE_LEVELS as LEVELS,curriculum,generateFor} from './catalogue.mjs';
 class El{
  constructor(tag,text=''){this.tagName=tag;this.children=[];this.attrs={};this.events={};this.dataset={};this.value='';this.hidden=false;this.disabled=false;this.checked=false;this.open=false;this._text=text;this.className='';this.classList={toggle:(name,on)=>{let parts=this.className.split(' ').filter(x=>x&&x!==name);if(on)parts.push(name);this.className=parts.join(' ');}};}
  set textContent(s){this._text=String(s);this.children=[];}
@@ -32,4 +32,5 @@ for(const level of LEVELS){$('level-choice').value=level;$('level-choice').event
  }
 }
 assert.equal(total,152*3);console.log(`${total} parcours d’entraînement (4 niveaux, 3 difficultés) : sélection du niveau, liens, réponse et corrigé OK.`);
+
 

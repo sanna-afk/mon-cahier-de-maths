@@ -1,7 +1,7 @@
 /* Simulation DOM des 4 niveaux, pas un rendu CSS. */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {LEVELS,curriculum,generateFor} from './catalogue.mjs';
+import {COLLEGE_LEVELS as LEVELS,curriculum,generateFor} from './catalogue.mjs';
 class El{
  constructor(tag,text=''){this.tagName=tag;this.children=[];this.attrs={};this.events={};this.dataset={};this.value='';this.hidden=false;this.disabled=false;this.checked=false;this.open=false;this._text=text;this.className='';this.classList={toggle:(name,on)=>{let parts=this.className.split(' ').filter(x=>x&&x!==name);if(on)parts.push(name);this.className=parts.join(' ');}};}
  set textContent(s){this._text=String(s);this.children=[];}
@@ -53,4 +53,5 @@ $('retry-test').event('click');assert($('test-results').hidden);assert($('test-s
 $('quit-test').event('click');$('accept-confirm').event('click');$('test-grade').value='4e';$('test-grade').event('change');
 assert(!$('test-hero-description').textContent.includes('note'));assert(!$('evaluation-rule').textContent.includes('point'));$('test-config-form').event('submit');$('finish-test').event('click');assert(!$('confirm-text').textContent.includes('point'));assert.match($('accept-confirm').textContent,/mon bilan/);$('accept-confirm').event('click');assert($('test-score').hidden);assert.equal($('test-score').textContent,'');assert($('competence-list').children.every(x=>['non-evaluee','insuffisamment-observee'].includes(x.dataset.mastery)));assert(!$('skill-bilan-list').textContent.includes('À retravailler'));assert.match($('skill-bilan-list').textContent,/À compléter/);assert.equal($('score-unanswered').textContent,'5');
 console.log('6 sessions simulées : 4 tests complets réussis, note 8/20 en 3e seulement, test vide sans maîtrise attribuée, 6 compétences, liens de savoir-faire, réinitialisation et 170 corrigés : OK.');
+
 

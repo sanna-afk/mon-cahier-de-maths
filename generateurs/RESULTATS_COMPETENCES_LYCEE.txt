@@ -1,0 +1,7 @@
+2de : 40 correspondances, {"chercher":2,"modeliser":3,"representer":8,"raisonner":10,"calculer":17,"communiquer":0}
+1re : 32 correspondances, {"chercher":1,"modeliser":3,"representer":3,"raisonner":6,"calculer":19,"communiquer":0}
+1reES : 16 correspondances, {"chercher":2,"modeliser":8,"representer":1,"raisonner":3,"calculer":2,"communiquer":0}
+Tle : 32 correspondances, {"chercher":0,"modeliser":1,"representer":2,"raisonner":14,"calculer":15,"communiquer":0}
+TleC : 22 correspondances, {"chercher":0,"modeliser":3,"representer":1,"raisonner":5,"calculer":13,"communiquer":0}
+TleE : 20 correspondances, {"chercher":0,"modeliser":1,"representer":2,"raisonner":5,"calculer":12,"communiquer":0}
+162 correspondances vérifiées ; 12341 combinaisons de seuils et d’effectifs ; 4272 bilans de tests ; 52560 résultats de questions, aucun échec.

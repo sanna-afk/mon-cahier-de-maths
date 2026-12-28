@@ -1,7 +1,7 @@
 /* Contrôles indépendants des correspondances et de l'agrégation.
    À lancer depuis la racine : node generateurs/test-competences.mjs */
 import assert from 'node:assert/strict';
-import {LEVELS,curriculum} from './catalogue.mjs';
+import {COLLEGE_LEVELS as LEVELS,curriculum} from './catalogue.mjs';
 import {createTest,evaluateTest,MIXED} from './moteur-test.mjs';
 import {COMPETENCES,competenceFor,competenceReport,mastery,MIN_VALID_RESPONSES} from './competences.mjs';
 assert.deepEqual(COMPETENCES.map(x=>x.id),['chercher','modeliser','representer','raisonner','calculer','communiquer']);
@@ -15,7 +15,7 @@ for(const level of LEVELS){
 }
 assert.equal(mappings,152);
 assert.throws(()=>competenceFor('6e','no-such-id'));
-assert.throws(()=>competenceReport('2de',[]));
+assert.throws(()=>competenceReport('niveau-inconnu',[]));
 assert.throws(()=>mastery(5,4,4));assert.throws(()=>mastery(0,5,6));assert.throws(()=>mastery(-1,4,4));assert.throws(()=>mastery(0,0.5,0));
 const expectedMastery=(correct,total,valid)=>{
  if(!total)return 'non-evaluee';if(valid<4)return 'insuffisamment-observee';
@@ -80,3 +80,4 @@ for(const level of LEVELS)for(let chapter=0;chapter<=curriculum[level].chapters.
  }
 }
 console.log(mappings+' correspondances vérifiées ; '+thresholds+' combinaisons de seuils et d’effectifs ; '+sessions+' bilans de tests ; '+questions+' résultats de questions, aucun échec.');
+

@@ -147,3 +147,7 @@ Les composants communs conservent le rendu des calculs en blocs insécables (`wh
 | 15. Géométrie dans l'espace | Calculer le volume exact d’une boule ; Agrandir une aire ou un volume |
 | 16. Programmation avec Scratch | Prévoir la sortie d’un algorithme avec condition ; Prévoir le résultat d’une boucle |
 
+
+
+
+**Complément du 28 décembre 2026 :** les six parcours de lycée sont maintenant disponibles dans le même générateur, avec note sur 20 et bilan de compétences. Les résultats et les limites spécifiques sont dans [EXTENSION_LYCEE.md](EXTENSION_LYCEE.md). Le texte ci-dessus demeure le bilan historique du collège.

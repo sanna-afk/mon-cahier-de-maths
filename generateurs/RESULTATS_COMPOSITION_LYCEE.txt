@@ -1,0 +1,7 @@
+2de : 6400 tests, 77500 questions ; 0 substitutions de notion dans le périmètre ; aucun doublon.
+1re : 5200 tests, 63500 questions ; 0 substitutions de notion dans le périmètre ; aucun doublon.
+1reES : 2800 tests, 35500 questions ; 0 substitutions de notion dans le périmètre ; aucun doublon.
+Tle : 5200 tests, 63500 questions ; 78 substitutions de notion dans le périmètre ; aucun doublon.
+TleC : 3700 tests, 46000 questions ; 25 substitutions de notion dans le périmètre ; aucun doublon.
+TleE : 3400 tests, 42500 questions ; 0 substitutions de notion dans le périmètre ; aucun doublon.
+TOTAL : 26700 tests complets ; 328500 questions ; couverture, difficulté, barème : OK.

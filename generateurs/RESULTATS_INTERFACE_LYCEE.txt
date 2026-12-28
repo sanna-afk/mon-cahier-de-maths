@@ -1,0 +1,8 @@
+486 parcours d’entraînement (6 parcours, 3 difficultés) : sélection du niveau, liens, réponse et corrigé OK.
+8 sessions simulées : 6 tests complets réussis, note 8/20 en Terminale expertes, test vide sans maîtrise attribuée, 6 compétences, liens, réinitialisation et 250 corrigés : OK.
+Navigateur mobile : BLOQUÉ avant le premier rendu (Chromium : /usr/lib/chromium/chromium: not found).
+Régressions collège :
+Interface simulée : 117 parcours générateur × difficulté ; sélection, indice, validation, corrigé, nouvel exercice et compteurs : OK.
+456 parcours d’entraînement (4 niveaux, 3 difficultés) : sélection du niveau, liens, réponse et corrigé OK.
+Session simulée : paramètres, saisie, navigation, réponses conservées, formats, confirmation/annulation, bilans de compétences sans note, choix radio, corrigés, nouveau test et abandon : OK.
+6 sessions simulées : 4 tests complets réussis, note 8/20 en 3e seulement, test vide sans maîtrise attribuée, 6 compétences, liens de savoir-faire, réinitialisation et 170 corrigés : OK.
