@@ -24,10 +24,20 @@ add('arrondir',1,'Arrondir un nombre décimal',(r,d)=>{
  return ex('Arrondis le nombre '+names[d]+'.','Observe le chiffre immédiatement à droite du rang demandé.',[
  'Le chiffre qui suit le rang demandé est '+digit+'.',digit<5?'On conserve le chiffre du rang demandé.':'On augmente le chiffre du rang demandé d’une unité, avec une retenue si nécessaire.',
  'L’arrondi est '+M(fmt(z,t))+'.'],N(q(z,t)),{v,t},fmt(v,100*t));});
-add('rang',1,'Connaître la valeur d’un chiffre',(r,d)=>{
- const t=10**(d+1),v=10*t*r.int(1,8)+t*r.int(1,9)+r.int(0,t-1),digit=v%10,rank=['dixièmes','centièmes','millièmes'][d],den=10**(d+1),shown=fmt(v,t).includes(',')?fmt(v,t).padEnd(fmt(v,t).indexOf(',')+d+2,'0'):fmt(v,t)+','+'0'.repeat(d+1);
- return ex('Dans le nombre '+M(shown)+', quelle valeur représente le chiffre des '+rank+' (et non le chiffre lui-même) ?','Un '+rank.slice(0,-1)+' vaut '+M('1/'+den)+'.',[
- 'Le '+['premier','deuxième','troisième'][d]+' chiffre après la virgule est '+digit+'.','Il représente '+digit+' '+rank+', soit '+M(digit+'/'+den+' = '+fmt(digit,den))+'.'],N(q(digit,den)),{v,t,digit,den});});
+add('rang',1,'Utiliser la numération décimale',(r,d)=>{
+ const t=10**(d+1),entier=10*r.int(1,8)+r.int(1,9),tirage=r.int(0,3*t-1),v=entier*t+tirage%t;
+ const mode=['chiffre','valeur','nombre'][Math.floor(tirage/t)],digit=v%10,rank=['dixièmes','centièmes','millièmes'][d],den=t;
+ const shown=String(entier)+','+String(v%t).padStart(d+1,'0'),position=['premier','deuxième','troisième'][d];
+ const intro='Dans le nombre '+M(shown)+', ',meta={v,t,digit,den,mode};
+ const positionStep='Le chiffre des '+rank+' est le '+position+' chiffre après la virgule.';
+ if(mode==='chiffre')return ex(intro+'quel est le chiffre des '+rank+' ?','Repère le '+position+' chiffre après la virgule.',[positionStep,'Le chiffre des '+rank+' est '+M(String(digit))+'.'],N(digit,'Chiffre des '+rank),meta);
+ if(mode==='valeur')return ex(intro+'quelle est la valeur du chiffre des '+rank+', exprimée en unités ?','Un '+rank.slice(0,-1)+' vaut '+M('1/'+den)+'.',[positionStep,'Ce chiffre est '+digit+'. Il représente '+digit+' '+rank+', soit '+M(digit+'/'+den+' = '+fmt(digit,den))+'.'],N(q(digit,den),'Valeur en unités'),meta);
+ return ex('Combien de '+rank+' contient le nombre '+M(shown)+' ?','Une unité contient '+den+' '+rank+'. Compte tous les '+rank+', y compris ceux des unités.',[
+ 'Les '+entier+' unités représentent '+M(entier+' × '+den+' = '+entier*den)+' '+rank+'.',
+ 'La partie après la virgule représente '+(v%t)+' '+rank+'.',
+ M(entier*den+' + '+(v%t)+' = '+v)+'.',
+ 'Le nombre '+M(shown)+' contient '+v+' '+rank+'.'],N(v,'Nombre de '+rank),meta);
+});
 add('milieu',2,'Calculer une longueur connaissant un milieu',(r,d)=>{
  const a=r.int(3,18+d*5),t=d===2?10:1;
  return ex('M est le milieu du segment [AB]. '+M('AB = '+fmt(2*a,t)+' cm')+'. Calcule AM.','Le milieu appartient au segment et est à égale distance de ses extrémités.',[

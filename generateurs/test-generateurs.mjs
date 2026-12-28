@@ -20,7 +20,7 @@ function verify(ex){
  switch(ex.id){
  case 'comparer':integer(m.t,10,1000);assert(m.a>0&&m.b>0);opt(ex,m.a<m.b?'<':m.a===m.b?'=':'>');break;
  case 'arrondir':integer(m.v,1,100000);integer(m.t,1,100);val(ex,Math.round(m.v/100),m.t);break;
- case 'rang':integer(m.t,10,1000);integer(m.v,1,1000000);val(ex,m.v%10,m.den);break;
+ case 'rang':integer(m.t,10,1000);integer(m.v,1,1000000);assert(['chiffre','valeur','nombre'].includes(m.mode));if(m.mode==='chiffre')val(ex,m.v%10);else if(m.mode==='valeur')val(ex,m.v%10,m.den);else val(ex,m.v);break;
  case 'milieu':assert(m.a>0&&m.t>0);val(ex,m.a,m.t);break;
  case 'cercle':assert(m.a>0&&m.t>0);val(ex,m.a+m.a,m.t);break;
  case 'somme':assert(m.a>0&&m.b>0&&m.t>0);val(ex,m.b+m.a,m.t);break;

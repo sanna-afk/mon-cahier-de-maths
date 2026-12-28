@@ -30,3 +30,21 @@ Branche `chatgpt-generateurs`, dossier `generateurs/` uniquement. Base : `0bf050
 - Contrôle visuel réel indispensable sur Safari iOS et Chromium à 320, 375 et 414 px, en clair et sombre, notamment sur les repères très denses, les angles et les labels longs. L'exécutable Chromium du poste de test était absent/inopérant ; les simulations DOM et tests numériques ne remplacent pas cette vérification. Exécuter les scripts `test-mobile-college.mjs`, `test-mobile-lycee.mjs`, `test-mobile-figures.mjs` avant publication.
 - Les schémas n'épuisent pas la banque de figures possibles : géométrie dans l'espace, graphes orientés, arbres de probabilités, graphes de fonctions et tracés instrumentés restent des enrichissements à discuter. Ne pas ajouter de graphique qui dévoile l'inconnue ; vérifier toutes les données et le codage. Les 3D peuvent demander une représentation plutôt qu'une figure arbitraire.
 - La note de maîtrise est indicative ; saisir une valeur n'évalue pas la rédaction d'une démonstration. La couverture des programmes est celle des lots précédents, non exhaustive ; les références officielles et progression doivent être revalidées si le programme ou le site change.
+
+## Complément numération décimale — 28 décembre 2026
+
+### Sources officielles vérifiées
+
+- [BO n° 16 du 17 avril 2025, arrêté du 10 avril 2025, MENE2504620A](https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A), applicable en 6e depuis la rentrée 2025-2026.
+- [Éduscol, Exemples pour la mise en œuvre du programme de mathématiques en 6e (2025)](https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvre6e-mathpdf-111549.pdf), page 1 de la numérotation imprimée (2e page PDF), rubrique nombres entiers et décimaux : valeur des chiffres selon leur rang, liens entre unités de numération ; l'exemple portant sur les centièmes distingue explicitement le chiffre du nombre de centièmes contenus dans le nombre.
+- [Éduscol, Fraction et nombres décimaux au cycle 3, tableau de difficultés](https://eduscol.education.gouv.fr/sites/default/files/document/ra16c3mathfracdecdocmaitretableaux676248pdf-92952.pdf), ressource pédagogique 2016, p. 1 : distinction régulière entre chiffre et nombre d'unités de numération. Cette ressource complète, sans se substituer au programme en vigueur.
+
+### Modification
+
+Le savoir-faire `rang` reste au chapitre 1 de 6e (pas de changement des 314 savoir-faire ni du bilan de compétences). Nouveau titre : « Utiliser la numération décimale ». Chaque difficulté tire séparément trois types de questions : identifier le chiffre, donner sa valeur exprimée en unités, ou déterminer le nombre de dixièmes, centièmes ou millièmes contenus dans le nombre. Le dernier cas utilise des nombres exactement exprimables dans l'unité de numération demandée ; on évite ainsi l'ambiguïté d'un nombre non entier de dixièmes. Exemple original : pour 23,3, les réponses respectives sont 3, 0,3 et 233. Les énoncés, indices, champs de saisie et corrections sont adaptés à chaque type. Les chiffres nuls sont possibles et font partie du contrôle.
+
+### Vérifications
+
+- `test-rang.mjs` : 3 000 questions résolues par lecture indépendante des énoncés, les neuf combinaisons rang × type de question sont représentées, chiffres nuls inclus, distinction des réponses et écritures équivalentes vérifiées. Zéro échec.
+- `test-generateurs.mjs` : 117 000 tirages de 6e, zéro échec. `test-relecture.mjs` : les cinq nouveaux énoncés ont été résolus à nouveau avant comparaison ; l'ensemble des 195 résolutions et quatre tirages de remplacement reste valide. Interfaces et sessions simulées OK.
+- Règle pour les relectures ultérieures : consulter en priorité le BO applicable au niveau, puis les exemples de réussite et ressources d'accompagnement Éduscol, puis les évaluations nationales publiées et le cahier de cours. Adapter et rédiger de nouveaux exercices, sans reproduire une banque d'items. Consigner les sources et les écarts, sans modifier `main`. Ce complément concerne précisément la numération de 6e ; il ne certifie pas une nouvelle relecture documentaire exhaustive des autres 313 savoir-faire.

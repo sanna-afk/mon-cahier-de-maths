@@ -11,7 +11,9 @@ import {grade,answerText} from './moteur.mjs';
 const solutions = {
   'comparer': ['=', '<', '=', '<', '<'],
   'arrondir': ['569', '38,2', '7,39', '47,7', '0,88'],
-  'rang': ['0,1', '0,01', '0,005', '0,06', '0,003'],
+  // Les cinq nouveaux énoncés « rang » du 28/12/2026 ont été relus et
+  // résolus à partir du texte seul avant de consulter les réponses attendues.
+  'rang': ['3', '3', '44536', '0,09', '14411'],
   'milieu': ['7', '21', '0,5', '6', '2,6'],
   'cercle': ['14', '14', '0,8', '8', '2,8'],
   'somme': ['66,5', '66,96', '52,537', '30,08', '11,005'],
