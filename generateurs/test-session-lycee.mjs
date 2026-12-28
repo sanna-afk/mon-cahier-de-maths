@@ -21,7 +21,7 @@ class El{
  querySelector(s){return this.querySelectorAll(s)[0]??null;}
 }
 import {createTest,MIXED} from './moteur-test.mjs';
-const html=readFileSync(new URL('./test.html',import.meta.url),'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);const map=new Map(ids.map(id=>[id,new El('div')]));globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createTextNode:t=>new El('#text',t)};const $=id=>map.get(id);
+const html=readFileSync(new URL('./test.html',import.meta.url),'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);const map=new Map(ids.map(id=>[id,new El('div')]));globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createElementNS:(_ns,t)=>new El(t),createTextNode:t=>new El('#text',t)};const $=id=>map.get(id);
 globalThis.location={search:'?niveau=1reES&chapitre=3'};const seeded=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);Math.random=seeded(71);
 await import('./test-app.mjs');assert.equal($('test-grade').value,'1reES');assert.equal($('test-chapter').value,'3');
 for(const [i,level] of LEVELS.entries()){

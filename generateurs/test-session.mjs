@@ -23,7 +23,7 @@ class El{
 const html=readFileSync(new URL('./test.html',import.meta.url),'utf8');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
 const map=new Map(ids.map(id=>[id,new El('div')]));
-globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createTextNode:t=>new El('#text',t)};
+globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createElementNS:(_ns,t)=>new El(t),createTextNode:t=>new El('#text',t)};
 globalThis.location={search:'?chapitre=9'};
 const $=id=>map.get(id);
 const seeded=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);

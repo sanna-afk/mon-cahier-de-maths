@@ -25,7 +25,7 @@ class El{
 const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
 const map=new Map(ids.map(id=>[id,new El('div')]));
-globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createTextNode:t=>new El('#text',t)};
+globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createElementNS:(_ns,t)=>new El(t),createTextNode:t=>new El('#text',t)};
 globalThis.location={search:'?chapitre=5&notion=partage&difficulte=1'};
 const $=id=>map.get(id);
 const x=0.31415926;Math.random=()=>x;

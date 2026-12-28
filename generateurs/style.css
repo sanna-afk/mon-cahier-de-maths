@@ -30,3 +30,18 @@
    chacune reste insécable et défile seule si elle est trop longue. */
 .formula.is-data{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;text-align:left;font-size:clamp(1rem,3vw,1.3rem)}
 .formula.is-data .math-datum{max-width:100%;flex:0 1 auto;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper)}
+
+/* Schémas vectoriels mathématiques : largeur limitée au cadre, thème hérité,
+   données et codages lisibles sans défilement horizontal. */
+.math-figure{margin:14px auto 16px;width:100%;max-width:480px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 5px;text-align:center;color:var(--ink)}
+.math-figure-svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.figure-line,.figure-outline,.figure-code,.figure-highlight,.figure-hidden,.figure-axis,.figure-angle{stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.figure-outline{fill:color-mix(in srgb,var(--k) 6%,transparent)}
+.figure-highlight,.figure-angle{stroke:var(--k);stroke-width:1.9}
+.figure-hidden{stroke-dasharray:4 4;opacity:.7}.figure-axis{stroke-width:1.15;opacity:.8}.figure-point{fill:currentColor}
+.figure-label{fill:currentColor;font:600 14px/1.1 Lexend,"Segoe UI",system-ui,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:2.5px;stroke-linejoin:round}
+.math-figure figcaption{font-size:.77rem;line-height:1.35;color:var(--soft);margin-top:5px}
+.math-vector,.math-angle{position:relative;display:inline-block;padding-top:.29em;line-height:1.1;vertical-align:baseline}
+.math-vector::before{content:'';position:absolute;left:0;right:0;top:.12em;border-top:1.4px solid currentColor}
+.math-vector::after{content:'';position:absolute;right:0;top:.02em;width:.22em;height:.22em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+.math-angle::before{content:'';position:absolute;left:0;right:0;top:.03em;height:.21em;border-top:1.4px solid currentColor;border-radius:60% 60% 0 0}

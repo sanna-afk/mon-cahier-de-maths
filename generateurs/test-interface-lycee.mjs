@@ -20,7 +20,7 @@ class El{
  }
  querySelector(s){return this.querySelectorAll(s)[0]??null;}
 }
-const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);const map=new Map(ids.map(id=>[id,new El('div')]));globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createTextNode:t=>new El('#text',t)};const $=id=>map.get(id);
+const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);const map=new Map(ids.map(id=>[id,new El('div')]));globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createElementNS:(_ns,t)=>new El(t),createTextNode:t=>new El('#text',t)};const $=id=>map.get(id);
 globalThis.location={search:'?niveau=TleE&chapitre=5&notion=5-matrice-produit'};const x=0.31415926;Math.random=()=>x;await import('./app.mjs');assert.equal($('level-choice').value,'TleE');assert.equal($('chapter').children.length,10);assert.equal($('skill').value,'5-matrice-produit');
 let total=0;
 for(const level of LEVELS){$('level-choice').value=level;$('level-choice').event('change');assert.equal($('chapter').children.length,curriculum[level].chapters.length);assert.equal($('count-correct').textContent,'0');assert.equal($('hero-test-link').textContent.includes('note sur 20'),true);

@@ -107,7 +107,7 @@ def('encadrement','Transformer un encadrement','raisonner',(r,d)=>{
 });
 def('affine','Déterminer une fonction affine','representer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),x=signed(r,d),y=x+positive(r,d),u=a*x+b,v=a*y+b;
- return out('Une fonction affine '+M('f(x) = ax + b')+' passe par les points '+M('(x₁ ; y₁)')+' et '+M('(x₂ ; y₂)')+'. Détermine a et b.','x₁|y₁|x₂|y₂',[x,u,y,v],'Calcule la pente (variation des ordonnées divisée par celle des abscisses).',[eq('a = '+fr(v-u,y-x)+' = '+fmt(a)),eq('b = '+fmt(u)+' − '+par(a)+' × '+par(x)+' = '+fmt(b))],pair(a,b));
+ return out('Une fonction affine '+M('f(x) = ax + b')+' passe par les points '+M('(x₁ ; y₁)')+' et '+M('(x₂ ; y₂)')+'. Détermine a et b.','x₁|y₁|x₂|y₂',[x,u,y,v],'Calcule le coefficient directeur (variation des ordonnées divisée par celle des abscisses).',[eq('a = '+fr(v-u,y-x)+' = '+fmt(a)),eq('b = '+fmt(u)+' − '+par(a)+' × '+par(x)+' = '+fmt(b))],pair(a,b));
 });
 def('affine-zero','Trouver le zéro d’une fonction affine','calculer',(r,d)=>{
  const a=nz(r,d),b=nz(r,d);
@@ -145,11 +145,11 @@ def('signe-quotient','Déterminer le signe d’un quotient','raisonner',(r,d)=>{
 // Géométrie plane : coordonnées, normes, droites et produit scalaire.
 def('vect-somme','Additionner deux vecteurs','representer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),c=signed(r,d),e=signed(r,d);
- return out('Les vecteurs u et v ont pour coordonnées '+M('(a ; b)')+' et '+M('(c ; d)')+'. Donne les coordonnées de u + v.','a|b|c|d',[a,b,c,e],'Additionne les abscisses puis les ordonnées.',[eq(fmt(a)+' + '+par(c)+' = '+fmt(a+c)),eq(fmt(b)+' + '+par(e)+' = '+fmt(b+e))],pair(a+c,b+e,'Abscisse','Ordonnée'));
+ return out('Les vecteurs u⃗ et v⃗ ont pour coordonnées '+M('(a ; b)')+' et '+M('(c ; d)')+'. Donne les coordonnées de u⃗ + v⃗.','a|b|c|d',[a,b,c,e],'Additionne les abscisses puis les ordonnées.',[eq(fmt(a)+' + '+par(c)+' = '+fmt(a+c)),eq(fmt(b)+' + '+par(e)+' = '+fmt(b+e))],pair(a+c,b+e,'Abscisse','Ordonnée'));
 });
 def('vect-chasles','Calculer les coordonnées d’un vecteur entre deux points','representer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),c=signed(r,d),e=signed(r,d);
- return out('Soient les points '+M('A(a ; b)')+' et '+M('B(c ; d)')+'. Donne les coordonnées du vecteur AB.','a|b|c|d',[a,b,c,e],'Soustrais les coordonnées de A à celles de B.',[eq('c − a = '+fmt(c-a)),eq('d − b = '+fmt(e-b))],pair(c-a,e-b,'Abscisse','Ordonnée'));
+ return out('Soient les points '+M('A(a ; b)')+' et '+M('B(c ; d)')+'. Donne les coordonnées du vecteur '+M('vec{AB}')+'.','a|b|c|d',[a,b,c,e],'Soustrais les coordonnées de A à celles de B.',[eq('c − a = '+fmt(c-a)),eq('d − b = '+fmt(e-b))],pair(c-a,e-b,'Abscisse','Ordonnée'));
 });
 def('distance','Calculer une distance dans un repère orthonormé','calculer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),c=signed(r,d),e=signed(r,d),v=(c-a)**2+(e-b)**2,z=approx(Math.sqrt(v),1);
@@ -161,13 +161,13 @@ def('milieu','Déterminer les coordonnées d’un milieu','representer',(r,d)=>{
 });
 def('determinant','Calculer le déterminant de deux vecteurs','calculer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),c=signed(r,d),e=signed(r,d);
- return out('Calcule le déterminant de '+M('u(a ; b)')+' et '+M('v(c ; d)')+'.','a|b|c|d',[a,b,c,e],'Le déterminant est '+M('ad − bc')+'.',[eq('det(u,v) = '+par(a)+' × '+par(e)+' − '+par(b)+' × '+par(c)),eq('det(u,v) = '+fmt(a*e-b*c))],N(a*e-b*c));
+ return out('Calcule le déterminant de '+M('u⃗(a ; b)')+' et '+M('v⃗(c ; d)')+'.','a|b|c|d',[a,b,c,e],'Le déterminant est '+M('ad − bc')+'.',[eq('det(u⃗ ; v⃗) = '+par(a)+' × '+par(e)+' − '+par(b)+' × '+par(c)),eq('det(u⃗ ; v⃗) = '+fmt(a*e-b*c))],N(a*e-b*c));
 });
 def('colineaire','Déterminer une coordonnée pour obtenir la colinéarité','raisonner',(r,d)=>{
- const a=nz(r,d),b=nz(r,d),c=nz(r,d);return out('Pour quelle valeur de d les vecteurs '+M('u(a ; b)')+' et '+M('v(c ; d)')+' sont-ils colinéaires ?','a|b|c',[a,b,c],'Le déterminant doit être nul.',[eq('ad − bc = 0'),eq(a+'d = '+fmt(b*c)),eq('d = '+fr(b*c,a))],N(q(b*c,a),'d','fraction'));
+ const a=nz(r,d),b=nz(r,d),c=nz(r,d);return out('Pour quelle valeur de d les vecteurs '+M('u⃗(a ; b)')+' et '+M('v⃗(c ; d)')+' sont-ils colinéaires ?','a|b|c',[a,b,c],'Le déterminant doit être nul.',[eq('ad − bc = 0'),eq(a+'d = '+fmt(b*c)),eq('d = '+fr(b*c,a))],N(q(b*c,a),'d','fraction'));
 });
 def('directeur','Déterminer un vecteur directeur d’une droite','representer',(r,d)=>{
- const a=nz(r,d),b=nz(r,d),c=signed(r,d),x=nz(r,d);return out('La droite a pour équation '+M('ax + by + c = 0')+'. Un vecteur directeur u a pour abscisse t. Calcule son ordonnée.','a|b|c|t',[a,b,c,x],'Un vecteur directeur de la droite est '+M('(b ; −a)')+'. Les vecteurs directeurs sont colinéaires.',[eq('det((b ; −a),(t ; y)) = by + at = 0'),eq('y = '+fr(-a*x,b))],N(q(-a*x,b),'Ordonnée','fraction'));
+ const a=nz(r,d),b=nz(r,d),c=signed(r,d),x=nz(r,d);return out('La droite a pour équation '+M('ax + by + c = 0')+'. Un vecteur directeur u⃗ a pour abscisse t. Calcule son ordonnée.','a|b|c|t',[a,b,c,x],'Un vecteur directeur de la droite est '+M('(b ; −a)')+'. Les vecteurs directeurs sont colinéaires.',[eq('det((b ; −a),(t ; y)) = by + at = 0'),eq('y = '+fr(-a*x,b))],N(q(-a*x,b),'Ordonnée','fraction'));
 });
 def('droites-intersection','Calculer le point d’intersection de deux droites','raisonner',(r,d)=>{
  const a=nz(r,d),c=a+positive(r,d),x=signed(r,d),y=signed(r,d),b=y-a*x,e=y-c*x;
@@ -175,21 +175,21 @@ def('droites-intersection','Calculer le point d’intersection de deux droites',
 });
 def('scalaire','Calculer un produit scalaire','calculer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),c=signed(r,d),e=signed(r,d);
- return out('Dans un repère orthonormé, calcule '+M('u · v')+' avec '+M('u(a ; b)')+' et '+M('v(c ; d)')+'.','a|b|c|d',[a,b,c,e],'Multiplie les coordonnées correspondantes puis additionne les produits.',[eq('u · v = '+par(a)+' × '+par(c)+' + '+par(b)+' × '+par(e)),eq('u · v = '+fmt(a*c+b*e))],N(a*c+b*e));
+ return out('Dans un repère orthonormé, calcule '+M('u⃗ · v⃗')+' avec '+M('u⃗(a ; b)')+' et '+M('v⃗(c ; d)')+'.','a|b|c|d',[a,b,c,e],'Multiplie les coordonnées correspondantes puis additionne les produits.',[eq('u⃗ · v⃗ = '+par(a)+' × '+par(c)+' + '+par(b)+' × '+par(e)),eq('u⃗ · v⃗ = '+fmt(a*c+b*e))],N(a*c+b*e));
 });
 def('orthogonal','Déterminer une coordonnée pour obtenir l’orthogonalité','raisonner',(r,d)=>{
- const a=nz(r,d),b=nz(r,d),c=nz(r,d);return out('Dans un repère orthonormé, pour quelle valeur de d les vecteurs '+M('u(a ; b)')+' et '+M('v(c ; d)')+' sont-ils orthogonaux ?','a|b|c',[a,b,c],'Le produit scalaire doit être nul.',[eq('ac + bd = 0'),eq(b+'d = '+fmt(-a*c)),eq('d = '+fr(-a*c,b))],N(q(-a*c,b),'d','fraction'));
+ const a=nz(r,d),b=nz(r,d),c=nz(r,d);return out('Dans un repère orthonormé, pour quelle valeur de d les vecteurs '+M('u⃗(a ; b)')+' et '+M('v⃗(c ; d)')+' sont-ils orthogonaux ?','a|b|c',[a,b,c],'Le produit scalaire doit être nul.',[eq('ac + bd = 0'),eq(b+'d = '+fmt(-a*c)),eq('d = '+fr(-a*c,b))],N(q(-a*c,b),'d','fraction'));
 });
 def('alkashi','Calculer une longueur par la formule d’Al-Kashi','raisonner',(r,d)=>{
  const a=positive(r,d,2),b=positive(r,d,2),t=r.pick([60,90,120]),v=a*a+b*b-2*a*b*(t===60?.5:t===120?-.5:0),z=approx(Math.sqrt(v),1);
- return out('Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près.','a|b|t',[a,b,t],'Al-Kashi : '+M('BC² = AB² + AC² − 2AB × AC × cos(BAC)')+'.',[eq('BC² = '+a+'² + '+b+'² − 2 × '+a+' × '+b+' × cos('+t+'°)'),eq('BC² = '+v),M('BC ≈ '+fmt(z)+' cm')+'.'],N(z,'Longueur en cm'));
+ return out('Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près.','a|b|t',[a,b,t],'Al-Kashi : '+M('BC² = AB² + AC² − 2AB × AC × cos(∠BAC)')+'.',[eq('BC² = '+a+'² + '+b+'² − 2 × '+a+' × '+b+' × cos('+t+'°)'),eq('BC² = '+v),M('BC ≈ '+fmt(z)+' cm')+'.'],N(z,'Longueur en cm'));
 });
 def('angle-scalaire','Calculer un angle à partir d’un produit scalaire','calculer',(r,d)=>{
  const a=positive(r,d,2),b=positive(r,d,2),p=r.int(-a*b+1,a*b-1),z=approx(Math.acos(p/(a*b))*180/Math.PI,0);
  return out('Deux vecteurs non nuls ont pour normes a et b, et pour produit scalaire p. Calcule leur angle non orienté au degré près.','a|b|p',[a,b,p],'Utilise '+M('cos(θ) = p/(ab)')+', avec θ compris entre 0° et 180°.',[eq('cos(θ) = '+fr(p,a*b)),M('θ ≈ '+fmt(z)+'°')+'.'],N(z,'Angle en degrés'));
 });
 def('normale','Déterminer une équation de droite à partir d’un vecteur normal','representer',(r,d)=>{
- const a=nz(r,d),b=nz(r,d),u=signed(r,d),v=signed(r,d),c=-a*u-b*v;return out('Une droite a pour vecteur normal '+M('n(a ; b)')+' et passe par le point '+M('A(u ; v)')+'. Détermine le coefficient c de son équation '+M('ax+by+c=0')+'.','a|b|u|v',[a,b,u,v],'Le point A doit vérifier l’équation de la droite.',[eq('au+bv+c=0'),eq('c = −au−bv = '+fmt(c))],N(c,'Coefficient c'));
+ const a=nz(r,d),b=nz(r,d),u=signed(r,d),v=signed(r,d),c=-a*u-b*v;return out('Une droite a pour vecteur normal '+M('n⃗(a ; b)')+' et passe par le point '+M('A(u ; v)')+'. Détermine le coefficient c de son équation '+M('ax+by+c=0')+'.','a|b|u|v',[a,b,u,v],'Le point A doit vérifier l’équation de la droite.',[eq('au+bv+c=0'),eq('c = −au−bv = '+fmt(c))],N(c,'Coefficient c'));
 });
 def('cercle','Déterminer le centre et le rayon d’un cercle','representer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),radius=positive(r,d,2),c=-2*a,e=-2*b,f=a*a+b*b-radius*radius;
@@ -322,7 +322,7 @@ def('taux-accroissement','Calculer un taux de variation','calculer',(r,d)=>{
 });
 def('tangente','Déterminer l’équation d’une tangente','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=signed(r,d),t=signed(r,d),m=2*a*t+b,p=polyVal(a,b,c,t)-m*t;
- return out('Soit '+M('f(x)=ax²+bx+c')+'. Détermine m et p de la tangente '+M('y=mx+p')+' en x=t.','a|b|c|t',[a,b,c,t],'La tangente a pour pente f′(t) et passe par (t ; f(t)).',[eq('f′(x) = 2ax + b'),eq('m = '+fmt(m)),eq('f(t) = '+fmt(polyVal(a,b,c,t))),eq('p = f(t) − mt = '+fmt(p))],pair(m,p,'m','p'));
+ return out('Soit '+M('f(x)=ax²+bx+c')+'. Détermine m et p de la tangente '+M('y=mx+p')+' en x=t.','a|b|c|t',[a,b,c,t],'La tangente a pour coefficient directeur f′(t) et passe par (t ; f(t)).',[eq('f′(x) = 2ax + b'),eq('m = '+fmt(m)),eq('f(t) = '+fmt(polyVal(a,b,c,t))),eq('p = f(t) − mt = '+fmt(p))],pair(m,p,'m','p'));
 });
 def('derivee-poly','Dériver un polynôme','calculer',(r,d)=>{
  const a=nz(r,d),b=nz(r,d),c=signed(r,d);return out('Pour '+M('f(x)=ax³+bx²+c')+', écris '+M('f′(x)=Ax²+Bx')+' et donne A et B.','a|b|c',[a,b,c],'Dérive terme à terme ; la dérivée d’une constante est nulle.',[eq('(ax³)′ = '+fmt(3*a)+'x²'),eq('(bx²)′ = '+fmt(2*b)+'x'),eq('f′(x) = '+fmt(3*a)+'x² + ('+fmt(2*b)+')x')],pair(3*a,2*b,'A','B'));
@@ -391,11 +391,11 @@ def('arrangement','Dénombrer des arrangements sans répétition','calculer',(r,
 });
 def('vecteur-espace','Calculer les coordonnées d’un vecteur de l’espace','representer',(r,d)=>{
  const v=Array.from({length:6},()=>signed(r,d));const [a,b,c,e,f,g]=v;
- return out('Soient '+M('A(a ; b ; c)')+' et '+M('B(d ; e ; f)')+'. Donne les coordonnées du vecteur AB.','a|b|c|d|e|f',v,'Soustrais les coordonnées de A à celles de B.',[eq('AB = '+xyz(e-a,f-b,g-c)),eq('d−a = '+fmt(e-a)+' ; e−b = '+fmt(f-b)+' ; f−c = '+fmt(g-c))],tuple([e-a,f-b,g-c],['x','y','z']));
+ return out('Soient '+M('A(a ; b ; c)')+' et '+M('B(d ; e ; f)')+'. Donne les coordonnées du vecteur '+M('vec{AB}')+'.','a|b|c|d|e|f',v,'Soustrais les coordonnées de A à celles de B.',[eq('vec{AB} = '+xyz(e-a,f-b,g-c)),eq('d−a = '+fmt(e-a)+' ; e−b = '+fmt(f-b)+' ; f−c = '+fmt(g-c))],tuple([e-a,f-b,g-c],['x','y','z']));
 });
 def('coplanaire','Vérifier la coplanarité de trois vecteurs','raisonner',(r,d)=>{
  const a=nz(r,d),b=nz(r,d),c=nz(r,d),e=nz(r,d),k=signed(r,d),l=signed(r,d),w=k*a+l*b+r.pick([0,0,1,-1]);
- return out('Soient '+M('u=(1 ; 0 ; a)')+', '+M('v=(0 ; 1 ; b)')+' et '+M('w=(p ; q ; r)')+'. Ces trois vecteurs sont-ils coplanaires ?','a|b|p|q|r',[a,b,k,l,w],'u et v ne sont pas colinéaires. Compare w à pu+qv.',[eq('pu+qv = '+xyz(k,l,k*a+l*b)),eq('r = '+fmt(w)),w===k*a+l*b?'w est une combinaison linéaire de u et v.':'w ne peut pas être une combinaison linéaire de u et v, puisque les deux premières coordonnées imposent p et q.'],yn(w===k*a+l*b));
+ return out('Soient '+M('u⃗ = (1 ; 0 ; a)')+', '+M('v⃗ = (0 ; 1 ; b)')+' et '+M('w⃗ = (p ; q ; r)')+'. Ces trois vecteurs sont-ils coplanaires ?','a|b|p|q|r',[a,b,k,l,w],'Les vecteurs u⃗ et v⃗ ne sont pas colinéaires. Compare w⃗ à pu⃗ + qv⃗.',[eq('pu+qv = '+xyz(k,l,k*a+l*b)),eq('r = '+fmt(w)),w===k*a+l*b?'w est une combinaison linéaire de u et v.':'w ne peut pas être une combinaison linéaire de u et v, puisque les deux premières coordonnées imposent p et q.'],yn(w===k*a+l*b));
 });
 def('derivee-composee','Calculer la dérivée d’une composée','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),t=signed(r,d),p=r.int(2,3+d),u=a*t+b,z=p*a*u**(p-1);
@@ -426,7 +426,7 @@ def('ln-derivee','Calculer une dérivée logarithmique','calculer',(r,d)=>{
  const a=nz(r,d),t=signed(r,d),c=positive(r,d),b=c-a*t;return out('Soit '+M('f(x)=ln(ax+b)')+' sur l’ensemble où ax+b>0. Calcule f′(t).','a|b|t',[a,b,t],'La dérivée de ln(u) est u′/u pour u positif.',[eq('at+b = '+c+' > 0'),eq('f′(t) = '+fr(a,c))],N(q(a,c),'Dérivée exacte','fraction'));
 });
 def('scalaire-espace','Calculer un produit scalaire dans l’espace','calculer',(r,d)=>{
- const v=Array.from({length:6},()=>signed(r,d));const [a,b,c,e,f,g]=v,z=a*e+b*f+c*g;return out('Calcule le produit scalaire de '+M('u(a ; b ; c)')+' et '+M('v(d ; e ; f)')+' dans un repère orthonormé.','a|b|c|d|e|f',v,'Additionne les trois produits des coordonnées correspondantes.',[eq('ad+be+cf = '+fmt(a*e)+' + '+par(b*f)+' + '+par(c*g)),eq('Produit scalaire = '+fmt(z))],N(z));
+ const v=Array.from({length:6},()=>signed(r,d));const [a,b,c,e,f,g]=v,z=a*e+b*f+c*g;return out('Calcule le produit scalaire de '+M('u⃗(a ; b ; c)')+' et '+M('v⃗(d ; e ; f)')+' dans un repère orthonormé.','a|b|c|d|e|f',v,'Additionne les trois produits des coordonnées correspondantes.',[eq('ad+be+cf = '+fmt(a*e)+' + '+par(b*f)+' + '+par(c*g)),eq('Produit scalaire = '+fmt(z))],N(z));
 });
 def('distance-plan','Calculer la distance d’un point à un plan','calculer',(r,d)=>{
  const k=positive(r,d,2),a=3*k,b=4*k,c=0,e=signed(r,d),x=signed(r,d),y=signed(r,d),z=q(Math.abs(a*x+b*y+e),5*k);return out('Dans un repère orthonormé de l’espace, calcule la distance de M(x₀;y₀;z₀) au plan '+M('ax+by+cz+d=0')+'.','a|b|c|d|x₀|y₀|z₀',[a,b,c,e,x,y,signed(r,d)],'Le projeté orthogonal H appartient à la droite issue de M de vecteur directeur '+M('n=(a ; b ; c)')+'. Écris '+M('H=M+t n')+' puis impose l’équation du plan.',[eq('a²+b²+c² = '+25*k*k),eq('ax₀+by₀+cz₀+d = '+fmt(a*x+b*y+e)),eq('t = −(ax₀+by₀+cz₀+d)/(a²+b²+c²) = '+fr(-(a*x+b*y+e),25*k*k)),eq('MH = |t| × ||n|| = '+fr(Math.abs(a*x+b*y+e),25*k*k)+' × '+5*k+' = '+F(z))],N(z,'Distance exacte','fraction'));

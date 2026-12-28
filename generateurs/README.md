@@ -12,6 +12,10 @@ Voir [EXTENSION_COLLEGE.md](EXTENSION_COLLEGE.md) pour le catalogue des nouvelle
 
 Le même générateur offre désormais les dix parcours du cahier : les quatre niveaux du collège et les six parcours du lycée (2de, 1re spécialité, 1re sans spécialité, terminale spécialité, maths complémentaires et maths expertes). **156 chapitres, 314 savoir-faire**, dont 81 chapitres et 162 savoir-faire nouveaux au lycée, à trois difficultés. En 3e et au lycée, le test donne une note sur 20 et un bilan indicatif par compétences ; en 6e–4e, un bilan sans note. Pour les paramètres, les tests, les programmes applicables en 2027–2028 et les limites, voir [EXTENSION_LYCEE.md](EXTENSION_LYCEE.md).
 
+## Relecture pédagogique et figures — 28 décembre 2026
+
+Voir [RELECTURE_PEDAGOGIQUE.md](RELECTURE_PEDAGOGIQUE.md) : notations, vocabulaire, figures dynamiques en entraînement et en test, vérifications et limites.
+
 ## Historique du lot 6e
 
 Le texte qui suit décrit le lot initial, avant l’extension aux autres niveaux et avant le passage au bilan de compétences. Les anciennes mentions de notes sont historiques.

@@ -79,8 +79,8 @@ add('type-angle',7,'Reconnaître le type d’un angle',(r,d)=>{
  'C’est un angle '+types[k].toLowerCase()+'.'],C(types[k],types.slice(0,d===0?3:d===1?5:6)),{a});});
 add('bissectrice',7,'Utiliser la bissectrice d’un angle',(r,d)=>{
  const a=r.int(12,40+d*15);
- return ex('Un angle AOB mesure '+M(2*a+'°')+'. La demi-droite [OC) est sa bissectrice. Quelle est la mesure de l’angle AOC ?','La bissectrice partage un angle en deux angles de même mesure.',[
- 'Les angles AOC et COB ont la même mesure.','Leur somme vaut '+M(2*a+'°')+'.',M(2*a+'° ÷ 2 = '+a+'°')+'.'],N(a,'Mesure en degrés'),{a});});
+ return ex('L’angle AOB mesure '+M(2*a+'°')+'. La demi-droite [OC) est sa bissectrice. Quelle est la mesure de l’angle AOC ?','La bissectrice partage un angle en deux angles de même mesure.',[
+ 'La demi-droite [OC) est la bissectrice de l’angle AOB ; les angles AOC et COB ont donc la même mesure.','Leur somme vaut '+M(2*a+'°')+'.',M(2*a+'° ÷ 2 = '+a+'°')+'.'],N(a,'Mesure en degrés'),{a});});
 add('perimetre',8,'Calculer le périmètre d’un rectangle',(r,d)=>{
  const t=d===2?10:1,a=r.int(5,18+d*5),b=r.int(2,a-1);
  return ex('Un rectangle a pour longueur '+M(fmt(a,t)+' cm')+' et pour largeur '+M(fmt(b,t)+' cm')+'. Calcule son périmètre.','Le périmètre est la longueur du contour.',[

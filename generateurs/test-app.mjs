@@ -1,3 +1,4 @@
+import {renderFigure} from './figures.mjs';
 import {LEVELS,LYCEE_LEVELS,levelLabel,hasGrade,DIFFICULTIES,curriculum} from './catalogue.mjs';
 import {createTest,emptyResponse,evaluateTest,responseState,TEST_SIZES,MIXED} from './moteur-test.mjs';
 import {competenceReport,competenceFor,MIN_VALID_RESPONSES,MASTERY} from './competences.mjs';
@@ -64,7 +65,7 @@ function updateProgress(){
 }
 function renderQuestion(){
  const ex=test.exercises[position];$('test-question-number').textContent='Question '+(position+1)+' sur '+test.size;
- $('test-skill').textContent=ex.label;rich($('test-question'),ex.question);renderFormula($('test-formula'),ex.formula,LYCEE_LEVELS.includes(ex.level));renderFields(fields,$('test-format-help'),ex.answer,responses[position],'test-response','test-format-help');
+ $('test-skill').textContent=ex.label;rich($('test-question'),ex.question);renderFigure($('test-figure'),ex);renderFormula($('test-formula'),ex.formula,LYCEE_LEVELS.includes(ex.level));renderFields(fields,$('test-format-help'),ex.answer,responses[position],'test-response','test-format-help');
  $('prev-question').disabled=position===0;$('next-question').textContent=position===test.size-1?'Terminer le test':'Suivante →';
  $('question-nav').replaceChildren(...test.exercises.map((_,i)=>{const b=element('button',String(i+1));b.type='button';b.addEventListener('click',()=>go(i));return b;}));updateProgress();$('test-question').focus();
 }
@@ -95,7 +96,7 @@ function correction(item,index){
  summary.append(document.createTextNode('Question '+(index+1)+' · '+ex.label));const status=element('span',statusLabel[item.status]+(hasGrade(test.level)?' · '+item.point+'/1':''),'test-status');status.dataset.status=item.status;
  // Le statut est indiqué en toutes lettres, pas uniquement par une couleur.
  summary.append(status);details.append(summary);
- const body=element('div',undefined,'correction-body'),question=element('p',undefined,'question'),formula=element('div',undefined,'formula');rich(question,ex.question);renderFormula(formula,ex.formula,LYCEE_LEVELS.includes(ex.level));body.append(element('p','Compétence travaillée : '+competenceFor(test.level,ex.id).label,'help'),question,formula);
+ const body=element('div',undefined,'correction-body'),question=element('p',undefined,'question'),formula=element('div',undefined,'formula');rich(question,ex.question);renderFormula(formula,ex.formula,LYCEE_LEVELS.includes(ex.level));const figure=element('figure',undefined,'math-figure');renderFigure(figure,ex);body.append(element('p','Compétence travaillée : '+competenceFor(test.level,ex.id).label,'help'),question,figure,formula);
  const pupil=element('div',undefined,'pupil-response');pupilAnswer(pupil,ex.answer,item.raw);body.append(pupil);
  const sol=element('section',undefined,'solution'),ol=element('ol'),expected=element('div',undefined,'result');sol.append(element('h3','Correction détaillée'));renderSteps(ol,ex.steps);renderExpected(expected,ex.answer,'Réponse attendue : ');sol.append(ol,expected);body.append(sol);
  const course=element('a','Revoir cette notion','test-course-link');course.href='index.html?niveau='+ex.level+'&chapitre='+ex.chapter+'&notion='+encodeURIComponent(ex.id)+'&difficulte='+ex.difficulty;body.append(course);details.append(body);return details;

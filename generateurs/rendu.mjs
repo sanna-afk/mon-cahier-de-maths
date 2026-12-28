@@ -5,12 +5,19 @@ export function option(value,text){const o=element('option',text);o.value=String
 export function math(parent,source,className='math-inline'){
  const box=element('span',undefined,className),content=element('span',undefined,'math-content');
  let pos=0;
- for(const hit of String(source).matchAll(/(?<![\d.,])([−-]?\d+)\/([1-9]\d*)(?![\d.,])/g)){
+ // Les quotients simples (numériques ou littéraux) sont des fractions
+ // verticales ; une barre oblique ne sert jamais à relier des sommets.
+ const pattern=/vec\{([A-Za-z]+)\}|∠([A-Z]{3})|(?<![\p{L}\d.,])([−-]?(?:\d+|[A-Za-z]{1,3}))\/([1-9]\d*|[A-Za-z]{1,3})(?![\p{L}\d.,])/gu;
+ for(const hit of String(source).matchAll(pattern)){
    content.append(document.createTextNode(source.slice(pos,hit.index)));
-   const f=element('span',undefined,'math-frac');
-   f.setAttribute('role','math');f.setAttribute('aria-label',hit[1]+' sur '+hit[2]);
-   const top=element('span',hit[1]),bottom=element('span',hit[2]);
-   top.setAttribute('aria-hidden','true');bottom.setAttribute('aria-hidden','true');f.append(top,bottom);content.append(f);pos=hit.index+hit[0].length;
+   if(hit[1]||hit[2]){const v=element('span',hit[1]??hit[2],hit[1]?'math-vector':'math-angle');v.setAttribute('role','math');v.setAttribute('aria-label',(hit[1]?'vecteur ':'angle ')+(hit[1]??hit[2]));content.append(v);}
+   else{
+     const f=element('span',undefined,'math-frac');
+     f.setAttribute('role','math');f.setAttribute('aria-label',hit[3]+' sur '+hit[4]);
+     const top=element('span',hit[3]),bottom=element('span',hit[4]);
+     top.setAttribute('aria-hidden','true');bottom.setAttribute('aria-hidden','true');f.append(top,bottom);content.append(f);
+   }
+   pos=hit.index+hit[0].length;
  }
  content.append(document.createTextNode(source.slice(pos)));
  box.append(content);parent.append(box);

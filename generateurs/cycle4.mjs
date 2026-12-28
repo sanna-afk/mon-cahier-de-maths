@@ -52,7 +52,7 @@ const rows={
  '3e':[
   [['partage-pgcd','Résoudre un partage à l’aide du plus grand diviseur commun','arithmetique-pgcd'],['facteurs-premiers','Décomposer en facteurs premiers','facteurs-premiers']],
   [['evolution','Appliquer une augmentation ou une réduction en pourcentage','pourcentage','evolution'],['ratio','Partager suivant un ratio','ratio']],
-  [['triangles-egaux','Utiliser des triangles égaux','triangles-semblables','egaux'],['triangles-semblables','Calculer une longueur de triangles semblables','triangles-semblables']],
+  [['triangles-egaux','Utiliser des triangles égaux','triangles-semblables','egaux'],['triangles-semblables','Calculer une longueur à l’aide de triangles semblables','triangles-semblables']],
   [['double-distributivite','Développer par double distributivité','double-distributivite'],['factorisation','Factoriser par un facteur commun donné','factoriser']],
   [['pythagore-cote','Calculer un côté de l’angle droit','pythagore','cote'],['pythagore-reciproque','Vérifier si un triangle est rectangle','pythagore-verifier']],
   [['moyenne-ponderee','Calculer une moyenne pondérée','moyenne','ponderee'],['mediane-etendue','Calculer médiane et étendue','mediane-etendue']],
