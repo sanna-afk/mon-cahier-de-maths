@@ -144,3 +144,6 @@ Voir [RELECTURE.md](RELECTURE.md) pour le bilan indépendant initial du 27 déce
 
 
 
+
+
+Mise à jour de la relecture du lycée : [RELECTURE_LYCEE.md](RELECTURE_LYCEE.md) (810 tirages et 12 résolutions ciblées, adaptations au programme et présentation des données sur mobile).

@@ -20,6 +20,7 @@ export function oracle(family,question,formula){
  if(v.some(x=>!Number.isFinite(x)))throw Error('Données illisibles : '+formula);
  const poly=x=>a*x*x+b*x+c,variance=x=>{const m=avg(x);return avg(x.map(y=>(y-m)**2));};
  switch(family){
+ case 'multiple-dessous':return b-(b%a);
  case 'pgcd':return divisor(a,b);
  case 'fraction-reduite':{let div=divisor(a,b);return[a/div,b/div];}
  case 'ensemble':return Number.isInteger(a)?a>=0?'ℕ':'ℤ':t[0].includes('/')?'ℚ':'𝔻';
@@ -65,7 +66,7 @@ export function oracle(family,question,formula){
  case 'croise-marginale':return(a+c)/total(v);
  case 'croise-conditionnelle':return a/(a+b);
  case 'union':return(b+c-d)/a;
- case 'deux-essais':return a*b;
+ case 'deux-essais':return a*a;
  case 'conditionnelle':return c/b;
  case 'totale':return a*b+c-a*c;
  case 'independance':return yes(Math.abs(a*b-c)<1e-12);
@@ -77,7 +78,7 @@ export function oracle(family,question,formula){
  case 'ajustement':return a*c+b;
  case 'binomiale':return binPMF(a,b)[c];
  case 'au-moins-un':return total(binPMF(a,b).slice(1));
- case 'uniforme-discrete':return avg(Array.from({length:b-a+1},(_,i)=>a+i));
+ case 'uniforme-discrete':return avg(Array.from({length:a},(_,i)=>i+1));
  case 'loi-geo':return a*(1-a)**(b-1);
  case 'loi-geo-moyenne':return 1/a;
  case 'uniforme-continue':return(c-a)/(b-a);

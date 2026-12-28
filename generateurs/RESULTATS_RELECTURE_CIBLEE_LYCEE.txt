@@ -1,0 +1,13 @@
+2de | 1-multiple-dessous | a = 11 ; b = 152 | 11×13=143 ; 11×14=154 | 143 | OK
+2de | 14-valeur-solutions | a = −7 ; b = 16 | −16≤x+7≤16 | -23 ; 9 | OK
+2de | 18-directeur | a = −1 ; b = −8 ; c = 2 ; t = 16 | −16−8y=0 | -2 | OK
+2de | 20-conditionnelle | n = 47 ; a = 31 ; c = 16 | 16 musiciens parmi les 31 sportifs | 16/31 | OK
+1reES | 7-deux-essais | p = 0,35 | (35/100)²=49/400 | 49/400 | OK
+1reES | 7-au-moins-un | n = 2 ; p = 0,1 | 1−(9/10)²=19/100 | 19/100 | OK
+1re | 3-racines-second-degre | a = −1 ; b = 10 ; c = −24 | −(x−4)(x−6)=0 | 4 ; 6 | OK
+Tle | 10-distance-plan | a = 27 ; b = 36 ; c = 0 ; d = −10 ; x₀ = −11 ; y₀ = −8 ; z₀ = 12 | |−297−288−10|/45=595/45=119/9 | 119/9 | OK
+TleC | 7-uniforme-discrete | n = 18 | (1+18)/2=19/2 | 19/2 | OK
+TleE | 3-bezout | a = 44 ; b = 17 | 44×12−17×31=528−527=1 | 12 ; -31 | OK
+TleE | 5-matrice-inverse | a = −12 ; b = 13 ; c = 7 ; d = −7 | det=84−91=−7 ; adjugée divisée par −7 | 1 ; 13/7 ; 1 ; 12/7 | OK
+TleE | 7-racines-cubique | p = −9 ; q = −46 ; s = 120 ; r = −5 | (x+5)(x²−14x+24)=(x+5)(x−2)(x−12) | 2 ; 12 | OK
+TOTAL : 12 résolutions ciblées sans oracle, réponses validées.

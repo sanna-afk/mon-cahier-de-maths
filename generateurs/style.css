@@ -24,3 +24,9 @@
 .math-inline{vertical-align:middle;padding-block:2px}
 .math-content{display:block;width:max-content;white-space:nowrap;overflow-wrap:normal}
 .math-line .math-content{margin-inline:auto}
+
+
+/* Données de lycée : les affectations se répartissent sur plusieurs lignes,
+   chacune reste insécable et défile seule si elle est trop longue. */
+.formula.is-data{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;text-align:left;font-size:clamp(1rem,3vw,1.3rem)}
+.formula.is-data .math-datum{max-width:100%;flex:0 1 auto;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper)}

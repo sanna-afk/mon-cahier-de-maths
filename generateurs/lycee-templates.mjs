@@ -33,6 +33,10 @@ const prob=(n,d)=>num(n,'Probabilité exacte',d);
 const labels=['Ligne 1, colonne 1','Ligne 1, colonne 2','Ligne 2, colonne 1','Ligne 2, colonne 2'];
 
 // Seconde : nombres, calculs et algèbre.
+def('multiple-dessous','Déterminer le plus grand multiple inférieur ou égal à un entier','calculer',(r,d)=>{
+ const a=positive(r,d,2),k=positive(r,d,2),b=a*k+r.int(0,a-1);
+ return out('Quel est le plus grand multiple de a inférieur ou égal à b ?','a|b',[a,b],'Effectue la division euclidienne de b par a.',[eq(b+' = '+a+' × '+k+' + '+b%a),eq(a+' × '+k+' = '+a*k),eq(a*k+' ≤ '+b+' < '+a*(k+1))],N(a*k,'Plus grand multiple'));
+});
 def('pgcd','Calculer un PGCD','calculer',(r,d)=>{
  const a=positive(r,d,2),b=positive(r,d,2),k=positive(r,d,2),x=a*k,y=b*k,g=gcd(x,y);
  const steps=[];let u=Math.max(x,y),v=Math.min(x,y);while(v){steps.push(eq(u+' = '+Math.floor(u/v)+' × '+v+' + '+u%v));[u,v]=[v,u%v];}
@@ -44,7 +48,7 @@ def('fraction-reduite','Rendre une fraction irréductible','calculer',(r,d)=>{
 });
 def('ensemble','Identifier le plus petit ensemble de nombres','representer',(r,d)=>{
  const k=positive(r,d),m=r.pick([0,1,2,3]),x=[q(k),q(-k),q(10*k+1,10),q(3*k+1,3)][m],opts=['ℕ','ℤ','𝔻','ℚ'];
- return out('Dans quel plus petit ensemble parmi ceux proposés appartient x ?','x',[x],'Les entiers naturels sont dans ℕ ; 𝔻 désigne les décimaux à écriture finie.',[m===0?'x est un entier naturel.':m===1?'x est un entier strictement négatif.':m===2?'x est décimal et non entier.':'La fraction irréductible a pour dénominateur 3 : son écriture décimale n’est pas finie.','Le plus petit ensemble proposé est '+opts[m]+'.'],C(opts[m],opts));
+ return out('À quel plus petit ensemble parmi ceux proposés appartient x ?','x',[x],'Les entiers naturels sont dans ℕ ; 𝔻 désigne les décimaux à écriture finie.',[m===0?'x est un entier naturel.':m===1?'x est un entier strictement négatif.':m===2?'x est décimal et non entier.':'La fraction irréductible a pour dénominateur 3 : son écriture décimale n’est pas finie.','Le plus petit ensemble proposé est '+opts[m]+'.'],C(opts[m],opts));
 });
 def('intersection','Déterminer les bornes d’une intersection','representer',(r,d)=>{
  const a=signed(r,d),b=a+positive(r,d,2),c=a+1,e=b+positive(r,d);return out('On considère les intervalles fermés '+M('I = [a ; b]')+' et '+M('J = [c ; d]')+'. Donne les bornes de '+M('I ∩ J')+'.','a|b|c|d',[a,b,c,e],'Prends la plus grande borne inférieure et la plus petite borne supérieure.',[eq('max('+a+' ; '+c+') = '+c),eq('min('+b+' ; '+e+') = '+b),'L’intersection est '+M('['+c+' ; '+b+']')+'.'],pair(c,b,'Borne inférieure','Borne supérieure'));
@@ -64,10 +68,10 @@ def('taux-reciproque','Calculer un taux d’évolution réciproque','modeliser',
  return out('Une quantité évolue de t %. Quel taux en % permet de revenir à sa valeur initiale ? Arrondis au dixième de pourcentage.','t',[a],'Le coefficient réciproque est l’inverse du coefficient initial.',[eq('CM = '+fr(100+a,100)),eq('CM réciproque = '+fr(100,100+a)),M('100 × ('+fr(100,100+a)+' − 1) ≈ '+fmt(v))+' %.' ],N(v,'Taux réciproque en %'));
 });
 def('identite','Développer le carré d’une somme','calculer',(r,d)=>{
- const a=positive(r,d,2),b=nz(r,d);return out('Développe '+M('(ax + b)²')+' sous la forme '+M('Ax² + Bx + C')+'. Donne A, B et C.','a|b',[a,b],'Utilise (u+v)² = u² + 2uv + v².',[eq('A = '+a+'² = '+a*a),eq('B = 2 × '+a+' × '+par(b)+' = '+fmt(2*a*b)),eq('C = '+par(b)+'² = '+b*b),eq(poly(a*a,2*a*b,b*b))],tuple([a*a,2*a*b,b*b],['A','B','C']));
+ const a=positive(r,d,2),b=nz(r,d);return out('Développe '+M('(ax + b)²')+' sous la forme '+M('Ax² + Bx + C')+'. Donne A, B et C.','a|b',[a,b],'Utilise '+M('(u+v)² = u² + 2uv + v²')+'.',[eq('A = '+a+'² = '+a*a),eq('B = 2 × '+a+' × '+par(b)+' = '+fmt(2*a*b)),eq('C = '+par(b)+'² = '+b*b),eq(poly(a*a,2*a*b,b*b))],tuple([a*a,2*a*b,b*b],['A','B','C']));
 });
 def('difference-carres','Factoriser une différence de carrés','calculer',(r,d)=>{
- const a=positive(r,d,2),b=positive(r,d,2);return out('Factorise '+M('Ax² − B')+' sous la forme '+M('(ax − b)(ax + b)')+' avec a et b positifs. Donne a et b.','A|B',[a*a,b*b],'Utilise u² − v² = (u−v)(u+v).',[eq('√'+a*a+' = '+a),eq('√'+b*b+' = '+b),eq('('+a+'x − '+b+')('+a+'x + '+b+')')],pair(a,b));
+ const a=positive(r,d,2),b=positive(r,d,2);return out('Factorise '+M('Ax² − B')+' sous la forme '+M('(ax − b)(ax + b)')+' avec a et b positifs. Donne a et b.','A|B',[a*a,b*b],'Utilise '+M('u² − v² = (u−v)(u+v)')+'.',[eq('√'+a*a+' = '+a),eq('√'+b*b+' = '+b),eq('('+a+'x − '+b+')('+a+'x + '+b+')')],pair(a,b));
 });
 def('image-poly','Calculer une image par un polynôme','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=signed(r,d),x=signed(r,d),z=polyVal(a,b,c,x);
@@ -91,7 +95,7 @@ def('quartiles','Calculer les quartiles d’une série','calculer',(r,d)=>{
 });
 def('ecart-type','Calculer l’écart type d’une série','calculer',(r,d)=>{
  const v=Array.from({length:3+d},()=>positive(r,d)),n=v.length,total=v.reduce((s,x)=>s+x,0),sq=v.reduce((s,x)=>s+x*x,0),variance=q(sq*n-total*total,n*n),z=approx(Math.sqrt(variance.n/variance.d));
- return out('Calcule l’écart type de la série (écart type de population), arrondi au centième.',Array.from({length:n},(_,i)=>'valeur '+(i+1)).join('|'),v,'Utilise V = moyenne des carrés − carré de la moyenne, puis σ = √V.',[eq('Moyenne = '+fr(total,n)),eq('Moyenne des carrés = '+fr(sq,n)),eq('V = '+F(variance)),M('σ ≈ '+fmt(z))+'.'],N(z,'Écart type'));
+ return out('Calcule l’écart type de la série (écart type de population), arrondi au centième.',Array.from({length:n},(_,i)=>'valeur '+(i+1)).join('|'),v,'Calcule la différence entre la moyenne des carrés et le carré de la moyenne, puis '+M('σ = √V')+'.',[eq('Moyenne = '+fr(total,n)),eq('Moyenne des carrés = '+fr(sq,n)),eq('V = '+F(variance)),M('σ ≈ '+fmt(z))+'.'],N(z,'Écart type'));
 });
 def('inequation','Résoudre une inéquation affine','raisonner',(r,d)=>{
  const a=nz(r,d),x=signed(r,d),b=signed(r,d),c=a*x+b;
@@ -107,7 +111,7 @@ def('affine','Déterminer une fonction affine','representer',(r,d)=>{
 });
 def('affine-zero','Trouver le zéro d’une fonction affine','calculer',(r,d)=>{
  const a=nz(r,d),b=nz(r,d);
- return out('Pour '+M('f(x) = ax + b')+', trouve le réel x pour lequel f(x)=0.','a|b',[a,b],'Résous ax = −b.',[eq('ax = '+fmt(-b)),eq('x = '+fr(-b,a))],N(q(-b,a),'Abscisse du zéro','fraction'));
+ return out('Pour '+M('f(x) = ax + b')+', trouve le réel x pour lequel f(x)=0.','a|b',[a,b],'Résous '+M('ax = −b')+'.',[eq('ax = '+fmt(-b)),eq('x = '+fr(-b,a))],N(q(-b,a),'Abscisse du zéro','fraction'));
 });
 def('extremum','Lire un extremum à partir des variations','representer',(r,d)=>{
  const a=signed(r,d),b=a+positive(r,d,2),c=b+positive(r,d,2),v=signed(r,d),l=v+positive(r,d),u=v+positive(r,d);
@@ -120,8 +124,8 @@ def('monotonie','Comparer des images par monotonie','raisonner',(r,d)=>{
 def('valeur-distance','Calculer une distance sur la droite réelle','calculer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d);return out('Calcule la distance entre les réels a et b.','a|b',[a,b],'La distance est la valeur absolue de leur différence.',[eq('a − b = '+fmt(a-b)),eq('|'+fmt(a-b)+'| = '+Math.abs(a-b))],N(Math.abs(a-b)));
 });
-def('valeur-solutions','Résoudre une équation avec valeur absolue','raisonner',(r,d)=>{
- const a=signed(r,d),b=positive(r,d);return out('Résous '+M('|x − a| = b')+' dans ℝ. Donne les deux solutions dans l’ordre croissant.','a|b',[a,b],'Le point x est à distance b de a : il existe deux solutions car b > 0.',[eq('x = '+fmt(a)+' − '+b+' = '+fmt(a-b)),eq('x = '+fmt(a)+' + '+b+' = '+fmt(a+b))],pair(a-b,a+b,'Petite solution','Grande solution'));
+def('valeur-solutions','Déterminer un intervalle à l’aide de la valeur absolue','raisonner',(r,d)=>{
+ const a=signed(r,d),b=positive(r,d);return out('Résous '+M('|x − a| ≤ b')+' dans ℝ. Donne les bornes de l’intervalle fermé des solutions.','a|b',[a,b],'Le réel x est à une distance de a inférieure ou égale à b.',[eq('a − b = '+fmt(a)+' − '+b+' = '+fmt(a-b)),eq('a + b = '+fmt(a)+' + '+b+' = '+fmt(a+b)),eq('Ensemble des solutions : ['+fmt(a-b)+' ; '+fmt(a+b)+']')],pair(a-b,a+b,'Borne inférieure','Borne supérieure'));
 });
 def('reference','Calculer une image par une fonction de référence','calculer',(r,d)=>{
  const x=nz(r,d),k=r.pick([0,1,2]),v=k===0?q(x*x):k===1?q(1,x):q(x*x*x);
@@ -157,13 +161,13 @@ def('milieu','Déterminer les coordonnées d’un milieu','representer',(r,d)=>{
 });
 def('determinant','Calculer le déterminant de deux vecteurs','calculer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),c=signed(r,d),e=signed(r,d);
- return out('Calcule le déterminant de '+M('u(a ; b)')+' et '+M('v(c ; d)')+'.','a|b|c|d',[a,b,c,e],'Le déterminant est ad − bc.',[eq('det(u,v) = '+par(a)+' × '+par(e)+' − '+par(b)+' × '+par(c)),eq('det(u,v) = '+fmt(a*e-b*c))],N(a*e-b*c));
+ return out('Calcule le déterminant de '+M('u(a ; b)')+' et '+M('v(c ; d)')+'.','a|b|c|d',[a,b,c,e],'Le déterminant est '+M('ad − bc')+'.',[eq('det(u,v) = '+par(a)+' × '+par(e)+' − '+par(b)+' × '+par(c)),eq('det(u,v) = '+fmt(a*e-b*c))],N(a*e-b*c));
 });
 def('colineaire','Déterminer une coordonnée pour obtenir la colinéarité','raisonner',(r,d)=>{
  const a=nz(r,d),b=nz(r,d),c=nz(r,d);return out('Pour quelle valeur de d les vecteurs '+M('u(a ; b)')+' et '+M('v(c ; d)')+' sont-ils colinéaires ?','a|b|c',[a,b,c],'Le déterminant doit être nul.',[eq('ad − bc = 0'),eq(a+'d = '+fmt(b*c)),eq('d = '+fr(b*c,a))],N(q(b*c,a),'d','fraction'));
 });
 def('directeur','Déterminer un vecteur directeur d’une droite','representer',(r,d)=>{
- const a=nz(r,d),b=nz(r,d),c=signed(r,d),x=nz(r,d);return out('La droite a pour équation '+M('ax + by + c = 0')+'. Un vecteur directeur u a pour abscisse t. Calcule son ordonnée.','a|b|c|t',[a,b,c,x],'Un vecteur directeur est orthogonal au vecteur normal (a ; b).',[eq('at + by = 0'),eq('y = '+fr(-a*x,b))],N(q(-a*x,b),'Ordonnée','fraction'));
+ const a=nz(r,d),b=nz(r,d),c=signed(r,d),x=nz(r,d);return out('La droite a pour équation '+M('ax + by + c = 0')+'. Un vecteur directeur u a pour abscisse t. Calcule son ordonnée.','a|b|c|t',[a,b,c,x],'Un vecteur directeur de la droite est '+M('(b ; −a)')+'. Les vecteurs directeurs sont colinéaires.',[eq('det((b ; −a),(t ; y)) = by + at = 0'),eq('y = '+fr(-a*x,b))],N(q(-a*x,b),'Ordonnée','fraction'));
 });
 def('droites-intersection','Calculer le point d’intersection de deux droites','raisonner',(r,d)=>{
  const a=nz(r,d),c=a+positive(r,d),x=signed(r,d),y=signed(r,d),b=y-a*x,e=y-c*x;
@@ -178,18 +182,18 @@ def('orthogonal','Déterminer une coordonnée pour obtenir l’orthogonalité','
 });
 def('alkashi','Calculer une longueur par la formule d’Al-Kashi','raisonner',(r,d)=>{
  const a=positive(r,d,2),b=positive(r,d,2),t=r.pick([60,90,120]),v=a*a+b*b-2*a*b*(t===60?.5:t===120?-.5:0),z=approx(Math.sqrt(v),1);
- return out('Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près.','a|b|t',[a,b,t],'Al-Kashi : BC² = AB² + AC² − 2AB × AC × cos(BAC).',[eq('BC² = '+a+'² + '+b+'² − 2 × '+a+' × '+b+' × cos('+t+'°)'),eq('BC² = '+v),M('BC ≈ '+fmt(z)+' cm')+'.'],N(z,'Longueur en cm'));
+ return out('Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près.','a|b|t',[a,b,t],'Al-Kashi : '+M('BC² = AB² + AC² − 2AB × AC × cos(BAC)')+'.',[eq('BC² = '+a+'² + '+b+'² − 2 × '+a+' × '+b+' × cos('+t+'°)'),eq('BC² = '+v),M('BC ≈ '+fmt(z)+' cm')+'.'],N(z,'Longueur en cm'));
 });
 def('angle-scalaire','Calculer un angle à partir d’un produit scalaire','calculer',(r,d)=>{
  const a=positive(r,d,2),b=positive(r,d,2),p=r.int(-a*b+1,a*b-1),z=approx(Math.acos(p/(a*b))*180/Math.PI,0);
- return out('Deux vecteurs non nuls ont pour normes a et b, et pour produit scalaire p. Calcule leur angle non orienté au degré près.','a|b|p',[a,b,p],'cos(θ) = p/(ab), avec θ compris entre 0° et 180°.',[eq('cos(θ) = '+fr(p,a*b)),M('θ ≈ '+fmt(z)+'°')+'.'],N(z,'Angle en degrés'));
+ return out('Deux vecteurs non nuls ont pour normes a et b, et pour produit scalaire p. Calcule leur angle non orienté au degré près.','a|b|p',[a,b,p],'Utilise '+M('cos(θ) = p/(ab)')+', avec θ compris entre 0° et 180°.',[eq('cos(θ) = '+fr(p,a*b)),M('θ ≈ '+fmt(z)+'°')+'.'],N(z,'Angle en degrés'));
 });
 def('normale','Déterminer une équation de droite à partir d’un vecteur normal','representer',(r,d)=>{
  const a=nz(r,d),b=nz(r,d),u=signed(r,d),v=signed(r,d),c=-a*u-b*v;return out('Une droite a pour vecteur normal '+M('n(a ; b)')+' et passe par le point '+M('A(u ; v)')+'. Détermine le coefficient c de son équation '+M('ax+by+c=0')+'.','a|b|u|v',[a,b,u,v],'Le point A doit vérifier l’équation de la droite.',[eq('au+bv+c=0'),eq('c = −au−bv = '+fmt(c))],N(c,'Coefficient c'));
 });
 def('cercle','Déterminer le centre et le rayon d’un cercle','representer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),radius=positive(r,d,2),c=-2*a,e=-2*b,f=a*a+b*b-radius*radius;
- return out('Dans un repère orthonormé, le cercle a pour équation '+M('x² + y² + Ax + By + C = 0')+'. Donne les coordonnées du centre et le rayon.','A|B|C',[c,e,f],'Complète les carrés : centre (−A/2 ; −B/2) et rayon² = (A/2)² + (B/2)² − C.',[eq('Centre = '+xy(a,b)),eq('R² = '+a*a+' + '+b*b+' − '+par(f)+' = '+radius*radius),eq('R = '+radius)],tuple([a,b,radius],['Abscisse du centre','Ordonnée du centre','Rayon']));
+ return out('Dans un repère orthonormé, le cercle a pour équation '+M('x² + y² + Ax + By + C = 0')+'. Donne les coordonnées du centre et le rayon.','A|B|C',[c,e,f],'Complète les carrés : centre '+M('(−A/2 ; −B/2)')+' et '+M('rayon² = (A/2)² + (B/2)² − C')+'.',[eq('Centre = '+xy(a,b)),eq('R² = '+a*a+' + '+b*b+' − '+par(f)+' = '+radius*radius),eq('R = '+radius)],tuple([a,b,radius],['Abscisse du centre','Ordonnée du centre','Rayon']));
 });
 // Probabilités et statistiques : fréquences, lois, échantillons, ajustements.
 const counts=(r,d)=>[positive(r,d),positive(r,d),positive(r,d),positive(r,d)];
@@ -202,11 +206,11 @@ def('union','Calculer la probabilité d’une réunion','calculer',(r,d)=>{
  return out('Dans une population de n personnes, a appartiennent à A, b à B et c aux deux. Une personne est tirée au hasard. Calcule '+M('P(A ∪ B)')+'.','n|a|b|c',[n,a+c,b+c,c],'Compte les personnes de A ou de B, sans compter deux fois leur intersection.',[eq('Card(A ∪ B) = '+(a+c)+' + '+(b+c)+' − '+c+' = '+(a+b+c)),eq('P(A ∪ B) = '+fr(a+b+c,n))],prob(a+b+c,n));
 });
 def('deux-essais','Calculer la probabilité de deux succès indépendants','modeliser',(r,d)=>{
- const a=r.int(1,9),b=r.int(1,9);return out('Deux expériences indépendantes ont des probabilités de succès p et q. Calcule la probabilité de deux succès.','p|q',[q(a,10),q(b,10)],'Deux événements indépendants ont une probabilité d’intersection égale au produit.',[eq('P = '+fr(a,10)+' × '+fr(b,10)),eq('P = '+fr(a*b,100))],prob(a*b,100));
+ const den=[20,50,100][d],a=r.int(1,den-1);return out('On répète deux fois, de façon indépendante, la même épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité de deux succès.','p',[q(a,den)],'Dans l’arbre pondéré, multiplie les probabilités des deux branches de succès.',[eq('P = '+fr(a,den)+' × '+fr(a,den)),eq('P = '+fr(a*a,den*den))],prob(a*a,den*den));
 });
 def('conditionnelle','Calculer une probabilité conditionnelle','calculer',(r,d)=>{
  const [a,b,c,e]=counts(r,d),n=a+b+c+e;
- return out('Dans une population de n objets, a vérifient A et c vérifient simultanément A et B. Un objet est tiré uniformément. Calcule la probabilité de B sachant A.','n|a|c',[n,a+b,a],'On restreint l’univers aux objets vérifiant A.',[eq('P(A) = '+fr(a+b,n)),eq('P(A ∩ B) = '+fr(a,n)),eq('P_A(B) = '+fr(a,a+b))],prob(a,a+b));
+ return out('Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ?','n|a|c',[n,a+b,a],'On restreint l’univers aux objets vérifiant A.',[eq('P(A) = '+fr(a+b,n)),eq('P(A ∩ B) = '+fr(a,n)),eq('P_A(B) = P(A ∩ B)/P(A) = '+fr(a,a+b))],prob(a,a+b));
 });
 def('totale','Utiliser la formule des probabilités totales','modeliser',(r,d)=>{
  const a=rnd10(r,d),b=rnd10(r,d),c=rnd10(r,d),n=a*b+(10-a)*c;
@@ -218,7 +222,7 @@ def('independance','Vérifier l’indépendance de deux événements','raisonner
 });
 def('bayes','Calculer une probabilité par la formule de Bayes','modeliser',(r,d)=>{
  const a=rnd10(r,d),b=rnd10(r,d),c=rnd10(r,d),n=a*b+(10-a)*c;
- return out('On connaît P(A)=p, P(B sachant A)=q, P(B sachant non A)=r. Calcule P(A sachant B).','p|q|r',[q(a,10),q(b,10),q(c,10)],'Calcule P(B) par la formule des probabilités totales puis P(A∩B)/P(B).',[eq('P(A ∩ B) = '+fr(a*b,100)),eq('P(B) = '+fr(n,100)),eq('P_B(A) = '+fr(a*b,n))],prob(a*b,n));
+ return out('On connaît P(A)=p, P(B sachant A)=q, P(B sachant non A)=r. Calcule P(A sachant B).','p|q|r',[q(a,10),q(b,10),q(c,10)],'Calcule P(B) par la formule des probabilités totales puis P(A∩B)/P(B).',[eq('P(A ∩ B) = '+fr(a*b,100)),eq('P(B) = '+fr(n,100)),eq('P_B(A) = P(A ∩ B)/P(B) = '+fr(a*b,n))],prob(a*b,n));
 });
 def('esperance','Calculer une espérance','calculer',(r,d)=>{
  const a=signed(r,d),b=a+positive(r,d),p=rnd10(r,d),v=a*p+b*(10-p);
@@ -226,7 +230,7 @@ def('esperance','Calculer une espérance','calculer',(r,d)=>{
 });
 def('variance','Calculer la variance d’une variable aléatoire','calculer',(r,d)=>{
  const a=signed(r,d),b=a+positive(r,d),p=rnd10(r,d),e=a*p+b*(10-p),s=a*a*p+b*b*(10-p),v=10*s-e*e;
- return out('X vaut a avec probabilité p, b avec probabilité 1−p. Calcule sa variance exacte.','a|b|p',[a,b,q(p,10)],'V(X) = E(X²) − E(X)².',[eq('E(X) = '+fr(e,10)),eq('E(X²) = '+fr(s,10)),eq('V(X) = '+fr(v,100))],num(v,'Variance',100));
+ return out('X vaut a avec probabilité p, b avec probabilité 1−p. Calcule sa variance exacte.','a|b|p',[a,b,q(p,10)],'Utilise '+M('V(X) = E(X²) − E(X)²')+'.',[eq('E(X) = '+fr(e,10)),eq('E(X²) = '+fr(s,10)),eq('V(X) = '+fr(s,10)+' − ('+fr(e,10)+')² = '+fr(v,100))],num(v,'Variance',100));
 });
 def('echantillon','Calculer une moyenne d’échantillon','calculer',(r,d)=>{
  const v=Array.from({length:4+d},()=>signed(r,d)),s=v.reduce((a,b)=>a+b,0),n=v.length;
@@ -247,12 +251,12 @@ def('binomiale','Calculer une probabilité binomiale','calculer',(r,d)=>{
  const n=r.int(3,5+d),k=r.int(0,n),p=rnd10(r,d),c=bin(n,k),z=q(c*p**k*(10-p)**(n-k),10**n);
  return out('X suit une loi binomiale de paramètres n et p. Calcule '+M('P(X = k)')+' exactement.','n|p|k',[n,q(p,10),k],'Utilise le nombre de choix de k succès parmi n, puis multiplie les probabilités.',[eq('C(n,k) = '+c),eq('P(X=k) = '+c+' × ('+fr(p,10)+')^'+k+' × ('+fr(10-p,10)+')^'+(n-k)),eq('P(X=k) = '+F(z))],N(z,'Probabilité exacte','fraction'));
 });
-def('au-moins-un','Calculer la probabilité d’au moins un succès','modeliser',(r,d)=>{
- const n=r.int(2,4+d),p=rnd10(r,d),den=10**n,z=den-(10-p)**n;
+def('au-moins-un','Calculer la probabilité d’au moins un succès','modeliser',(r,d,level)=>{
+ const n=r.int(2,level==='1reES'?Math.min(4,3+d):4+d),p=rnd10(r,d),den=10**n,z=den-(10-p)**n;
  return out('On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès.','n|p',[n,q(p,10)],'Le contraire d’au moins un succès est zéro succès.',[eq('P(aucun) = ('+fr(10-p,10)+')^'+n+' = '+fr((10-p)**n,den)),eq('P(au moins un) = 1 − '+fr((10-p)**n,den)+' = '+fr(z,den))],prob(z,den));
 });
 def('uniforme-discrete','Calculer l’espérance d’une loi uniforme discrète','calculer',(r,d)=>{
- const a=signed(r,d),b=a+positive(r,d,2);return out('X suit la loi uniforme sur les entiers de a à b inclus. Calcule E(X).','a|b',[a,b],'Les extrêmes se compensent deux à deux ; l’espérance est leur moyenne.',[eq('Nombre de valeurs = '+(b-a+1)),eq('E(X) = ('+fmt(a)+' + '+par(b)+')/2 = '+fr(a+b,2))],num(a+b,'Espérance',2));
+ const b=r.int(2,25+20*d);return out('X suit la loi uniforme sur les entiers de 1 à n inclus. Calcule E(X).','n',[b],'Les extrêmes se compensent deux à deux ; l’espérance est leur moyenne.',[eq('Nombre de valeurs = '+b),eq('E(X) = (1 + '+b+')/2 = '+fr(1+b,2))],num(1+b,'Espérance',2));
 });
 def('loi-geo','Calculer une probabilité de premier succès','calculer',(r,d)=>{
  const k=r.int(1,5+d),p=rnd10(r,d);return out('On répète indépendamment des épreuves de Bernoulli de paramètre p. X est le rang du premier succès (à partir de 1). Calcule '+M('P(X = k)')+'.','p|k',[q(p,10),k],'Il faut k−1 échecs suivis d’un succès.',[eq('P(X=k) = (1−p)^(k−1) × p'),eq('P(X=k) = '+fr((10-p)**(k-1)*p,10**k))],prob((10-p)**(k-1)*p,10**k));
@@ -271,18 +275,18 @@ def('loi-expo','Calculer une probabilité pour une loi exponentielle','calculer'
 // Suites, second degré, dérivation et fonctions transcendantes.
 def('quadratique-canonique','Déterminer la forme canonique','calculer',(r,d)=>{
  const a=nz(r,d),h=signed(r,d),k=signed(r,d),b=-2*a*h,c=a*h*h+k;
- return out('Écris '+M('f(x)=ax²+bx+c')+' sous la forme '+M('a(x − α)² + β')+'. Donne α et β.','a|b|c',[a,b,c],'Calcule α = −b/(2a), puis β = f(α).',[eq('α = '+fr(-b,2*a)+' = '+fmt(h)),eq('β = '+fmt(a*h*h)+' + '+par(b*h)+' + '+par(c)+' = '+fmt(k))],pair(h,k,'α','β'));
+ return out('Écris '+M('f(x)=ax²+bx+c')+' sous la forme '+M('a(x − α)² + β')+'. Donne α et β.','a|b|c',[a,b,c],'Calcule '+M('α = −b/(2a)')+', puis '+M('β = f(α)')+'.',[eq('α = −b/(2a) = '+fr(-b,2*a)+' = '+fmt(h)),eq('β = '+fmt(a*h*h)+' + '+par(b*h)+' + '+par(c)+' = '+fmt(k))],pair(h,k,'α','β'));
 });
 def('quadratique-sommet','Déterminer le sommet d’une parabole factorisée','raisonner',(r,d)=>{
  const a=nz(r,d),x=signed(r,d),y=x+positive(r,d),h=q(x+y,2),k=q(-a*(y-x)**2,4);
  return out('La parabole représente '+M('f(x)=a(x − r)(x − s)')+'. Détermine les coordonnées de son sommet.','a|r|s',[a,x,y],'L’axe de symétrie est à mi-distance des racines, puis calcule l’image.',[eq('α = ('+fmt(x)+' + '+par(y)+')/2 = '+F(h)),eq('β = '+par(a)+' × ('+F(h)+' − '+par(x)+') × ('+F(h)+' − '+par(y)+') = '+F(k))],pair(h,k,'Abscisse du sommet','Ordonnée du sommet'));
 });
 def('discriminant','Calculer un discriminant','calculer',(r,d)=>{
- const a=nz(r,d),b=signed(r,d),c=signed(r,d),z=b*b-4*a*c;return out('Calcule le discriminant du trinôme '+M('ax² + bx + c')+'.','a|b|c',[a,b,c],'Δ = b² − 4ac.',[eq('b² = '+b*b),eq('4ac = '+fmt(4*a*c)),eq('Δ = '+fmt(b*b)+' − '+par(4*a*c)+' = '+fmt(z))],N(z,'Discriminant'));
+ const a=nz(r,d),b=signed(r,d),c=signed(r,d),z=b*b-4*a*c;return out('Calcule le discriminant du trinôme '+M('ax² + bx + c')+'.','a|b|c',[a,b,c],'Utilise '+M('Δ = b² − 4ac')+'.',[eq('b² = '+b*b),eq('4ac = '+fmt(4*a*c)),eq('Δ = '+fmt(b*b)+' − '+par(4*a*c)+' = '+fmt(z))],N(z,'Discriminant'));
 });
 def('racines-second-degre','Résoudre une équation du second degré','calculer',(r,d)=>{
  const a=nz(r,d),x=signed(r,d),y=x+positive(r,d),b=-a*(x+y),c=a*x*y,delta=b*b-4*a*c;
- return out('Résous '+M('ax² + bx + c = 0')+' ; donne les deux racines dans l’ordre croissant.','a|b|c',[a,b,c],'Calcule Δ puis (−b ± √Δ)/(2a).',[eq('Δ = '+delta+' > 0'),eq('√Δ = '+Math.sqrt(delta)),eq('x₁ = ('+fmt(-b)+' − '+Math.sqrt(delta)+')/('+fmt(2*a)+') = '+fr(-b-Math.sqrt(delta),2*a)),eq('x₂ = ('+fmt(-b)+' + '+Math.sqrt(delta)+')/('+fmt(2*a)+') = '+fr(-b+Math.sqrt(delta),2*a)),eq('Les racines ordonnées : '+fmt(x)+' ; '+fmt(y))],pair(x,y,'Petite racine','Grande racine'));
+ return out('Résous '+M('ax² + bx + c = 0')+' ; donne les deux racines dans l’ordre croissant.','a|b|c',[a,b,c],'Calcule Δ puis '+M('(−b ± √Δ)/(2a)')+'.',[eq('Δ = '+par(b)+'² − 4 × '+par(a)+' × '+par(c)+' = '+delta+' > 0'),eq('√Δ = '+Math.sqrt(delta)),eq('x₁ = ('+fmt(-b)+' − '+Math.sqrt(delta)+')/('+fmt(2*a)+') = '+fr(-b-Math.sqrt(delta),2*a)),eq('x₂ = ('+fmt(-b)+' + '+Math.sqrt(delta)+')/('+fmt(2*a)+') = '+fr(-b+Math.sqrt(delta),2*a)),eq('Les racines ordonnées : '+fmt(x)+' ; '+fmt(y))],pair(x,y,'Petite racine','Grande racine'));
 });
 def('suite-explicite','Calculer un terme d’une suite explicite','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=signed(r,d),n=positive(r,d);return out('La suite est définie par '+M('uₙ = an² + bn + c')+'. Calcule le terme de rang k.','a|b|c|k',[a,b,c,n],'Remplace n par k dans la formule explicite.',[eq('uₖ = '+par(a)+' × '+n+'² + '+par(b)+' × '+n+' + '+par(c)),eq('uₖ = '+fmt(polyVal(a,b,c,n)))],N(polyVal(a,b,c,n)));
@@ -292,14 +296,14 @@ def('suite-recurrence','Calculer un terme à partir d’une récurrence','calcul
  return out('On définit une suite par '+M('u₀ = v ; uₙ₊₁ = auₙ + b')+'. Calcule uₖ.','v|a|b|k',[u,a,b,n],'À chaque rang, utilise uniquement le terme précédent.',steps,N(x));
 });
 def('arithmetique','Calculer un terme d’une suite arithmétique','calculer',(r,d)=>{
- const v=signed(r,d),a=nz(r,d),k=positive(r,d);return out('Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ.','v|r|k',[v,a,k],'uₖ = u₀ + kr.',[eq('uₖ = '+fmt(v)+' + '+k+' × '+par(a)),eq('uₖ = '+fmt(v+k*a))],N(v+k*a));
+ const v=signed(r,d),a=nz(r,d),k=positive(r,d);return out('Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ.','v|r|k',[v,a,k],'Utilise '+M('uₖ = u₀ + kr')+'.',[eq('uₖ = '+fmt(v)+' + '+k+' × '+par(a)),eq('uₖ = '+fmt(v+k*a))],N(v+k*a));
 });
 def('geometrique','Calculer un terme d’une suite géométrique','calculer',(r,d)=>{
- const v=positive(r,d),a=r.pick([2,3,-2]),k=r.int(2,4+d);return out('Une suite géométrique est définie par u₀=v et sa raison q. Calcule uₖ.','v|q|k',[v,a,k],'uₖ = v × qᵏ.',[eq('uₖ = '+v+' × '+par(a)+'^'+k),eq('uₖ = '+fmt(v*a**k))],N(v*a**k));
+ const v=positive(r,d),a=r.pick([2,3,-2]),k=r.int(2,4+d);return out('Une suite géométrique est définie par u₀=v et sa raison q. Calcule uₖ.','v|q|k',[v,a,k],'Utilise '+M('uₖ = v × qᵏ')+'.',[eq('uₖ = '+v+' × '+par(a)+'^'+k),eq('uₖ = '+fmt(v*a**k))],N(v*a**k));
 });
 def('seuil-lineaire','Résoudre un problème de seuil linéaire','modeliser',(r,d)=>{
  const v=positive(r,d),a=positive(r,d,2),k=positive(r,d,2),t=v+a*k-r.int(0,a-1),n=Math.ceil((t-v)/a);
- return out('Un compteur vaut v au départ, puis augmente de r à chaque jour. Au bout de combien de jours atteint-il ou dépasse-t-il le seuil s pour la première fois ?','v|r|s',[v,a,t],'Résous v + nr ≥ s pour un entier naturel n.',[eq('n ≥ '+fr(t-v,a)),eq('n minimal = '+n),eq(v+a*(n-1)+' < '+t+' ≤ '+(v+a*n))],N(n,'Nombre de jours'));
+ return out('Un compteur vaut v au départ, puis augmente de r à chaque jour. Au bout de combien de jours atteint-il ou dépasse-t-il le seuil s pour la première fois ?','v|r|s',[v,a,t],'Résous '+M('v + nr ≥ s')+' pour un entier naturel n.',[eq('n ≥ '+fr(t-v,a)),eq('n minimal = '+n),eq(v+a*(n-1)+' < '+t+' ≤ '+(v+a*n))],N(n,'Nombre de jours'));
 });
 def('croissance-geo','Calculer une évolution à taux constant','modeliser',(r,d)=>{
  const v=positive(r,d)*100,p=r.int(1,9+3*d),k=r.int(2,4+d),z=q(Number((BigInt(v)*BigInt(100+p)**BigInt(k)*100n*2n+100n**BigInt(k))/(2n*100n**BigInt(k))),100);
@@ -314,7 +318,7 @@ def('demi-vie','Calculer une quantité après plusieurs demi-vies','modeliser',(
 });
 def('taux-accroissement','Calculer un taux de variation','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=signed(r,d),x=signed(r,d),y=x+positive(r,d),u=polyVal(a,b,c,x),v=polyVal(a,b,c,y);
- return out('Soit '+M('f(x)=ax²+bx+c')+'. Calcule son taux de variation entre t et s.','a|b|c|t|s',[a,b,c,x,y],'Utilise (f(s)−f(t))/(s−t).',[eq('f(t) = '+fmt(u)+' ; f(s) = '+fmt(v)),eq('Taux = '+fr(v-u,y-x))],N(q(v-u,y-x),'Taux exact','fraction'));
+ return out('Soit '+M('f(x)=ax²+bx+c')+'. Calcule son taux de variation entre t et s.','a|b|c|t|s',[a,b,c,x,y],'Utilise '+M('(f(s)−f(t))/(s−t)')+'.',[eq('f(t) = '+fmt(u)+' ; f(s) = '+fmt(v)),eq('Taux = '+fr(v-u,y-x))],N(q(v-u,y-x),'Taux exact','fraction'));
 });
 def('tangente','Déterminer l’équation d’une tangente','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=signed(r,d),t=signed(r,d),m=2*a*t+b,p=polyVal(a,b,c,t)-m*t;
@@ -325,7 +329,7 @@ def('derivee-poly','Dériver un polynôme','calculer',(r,d)=>{
 });
 def('derivee-produit','Calculer une dérivée d’un produit en un point','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=nz(r,d),e=signed(r,d),t=signed(r,d),u=a*t+b,v=c*t+e,z=a*v+c*u;
- return out('Soit '+M('f(x)=(ax+b)(cx+d)')+'. Calcule f′(t).','a|b|c|d|t',[a,b,c,e,t],'Utilise (uv)′=u′v+uv′.',[eq('u(t) = '+fmt(u)+' ; v(t) = '+fmt(v)),eq('f′(t) = '+par(a)+' × '+par(v)+' + '+par(c)+' × '+par(u)+' = '+fmt(z))],N(z));
+ return out('Soit '+M('f(x)=(ax+b)(cx+d)')+'. Calcule f′(t).','a|b|c|d|t',[a,b,c,e,t],'Utilise '+M('(uv)′=u′v+uv′')+'.',[eq('u(t) = '+fmt(u)+' ; v(t) = '+fmt(v)),eq('f′(t) = '+par(a)+' × '+par(v)+' + '+par(c)+' × '+par(u)+' = '+fmt(z))],N(z));
 });
 def('degres-radians','Convertir une mesure en radians','representer',(r,d)=>{
  const a=r.int(-12-12*d,12+12*d)*15;return out('Convertis la mesure t degrés en radians, sous la forme '+M('kπ')+'. Donne la valeur exacte de k.','t',[a],'180° correspondent à π radians.',[eq('k = '+fr(a,180)),eq('Angle = ('+fr(a,180)+')π rad')],N(q(a,180),'Coefficient k','fraction'));
@@ -366,7 +370,7 @@ def('suite-fixe','Transformer une suite arithmético-géométrique','raisonner',
  return out('La suite vérifie '+M('u₀=v ; uₙ₊₁=auₙ+b')+'. Trouve L tel que '+M('wₙ=uₙ−L')+' soit une suite géométrique de raison a, puis donne w₀.','a|b|v',[a,b,u],'Pour éliminer le terme constant, résous L=aL+b.',[eq('L = '+fr(b,1-a)),eq('wₙ₊₁ = a(uₙ − L) = awₙ'),eq('w₀ = '+fmt(u-l))],pair(l,u-l,'L','w₀'));
 });
 def('limite-suite','Calculer une limite de suite géométrique translatée','raisonner',(r,d)=>{
- const a=signed(r,d),b=nz(r,d),p=r.pick([-4,-3,-2,2,3,4]);return out('La suite est définie par '+M('uₙ = a + bqⁿ')+'. Calcule sa limite lorsque n tend vers +∞.','a|b|q',[a,b,q(p,10)],'Si |q| < 1, qⁿ tend vers zéro.',[eq('|q| = '+fmt(q(Math.abs(p),10))+' < 1'),'qⁿ tend vers 0.',eq('lim uₙ = '+fmt(a))],N(a,'Limite'));
+ const a=signed(r,d),b=nz(r,d),p=r.pick([-4,-3,-2,2,3,4]);return out('La suite est définie par '+M('uₙ = a + bqⁿ')+'. Calcule sa limite lorsque n tend vers +∞.','a|b|q',[a,b,q(p,10)],'Si '+M('|q| < 1')+', qⁿ tend vers zéro.',[eq('|q| = '+fmt(q(Math.abs(p),10))+' < 1'),'qⁿ tend vers 0.',eq('lim uₙ = '+fmt(a))],N(a,'Limite'));
 });
 def('limite-quotient','Calculer la limite d’un quotient de polynômes','raisonner',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=nz(r,d),e=signed(r,d);return out('Calcule la limite quand x tend vers +∞ de '+M('(ax²+b)/(cx²+d)')+'.','a|b|c|d',[a,b,c,e],'Divise numérateur et dénominateur par x².',[eq('(a+b/x²)/(c+d/x²)'),eq('b/x² → 0 ; d/x² → 0'),eq('Limite = '+fr(a,c))],N(q(a,c),'Limite exacte','fraction'));
@@ -395,9 +399,9 @@ def('coplanaire','Vérifier la coplanarité de trois vecteurs','raisonner',(r,d)
 });
 def('derivee-composee','Calculer la dérivée d’une composée','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),t=signed(r,d),p=r.int(2,3+d),u=a*t+b,z=p*a*u**(p-1);
- return out('Soit '+M('f(x)=(ax+b)ᵖ')+'. Calcule f′(t).','a|b|p|t',[a,b,p,t],'Utilise (uᵖ)′=p u′ u^(p−1).',[eq('u(t) = '+fmt(u)),eq('f′(t) = '+p+' × '+par(a)+' × '+par(u)+'^'+(p-1)+' = '+fmt(z))],N(z));
+ return out('Soit '+M('f(x)=(ax+b)ᵖ')+'. Calcule f′(t).','a|b|p|t',[a,b,p,t],'Utilise '+M('(uᵖ)′=p u′ u^(p−1)')+'.',[eq('u(t) = '+fmt(u)),eq('f′(t) = '+p+' × '+par(a)+' × '+par(u)+'^'+(p-1)+' = '+fmt(z))],N(z));
 });
-def('convexite','Étudier la convexité au voisinage d’un point','raisonner',(r,d)=>{
+def('convexite','Déterminer le signe de la dérivée seconde','raisonner',(r,d)=>{
  const a=nz(r,d),b=nz(r,d),t=signed(r,d),z=6*a*t+2*b;return out('Soit '+M('f(x)=ax³+bx²')+'. Quel est le signe de f″(t) ?','a|b|t',[a,b,t],'Dérive deux fois ; le signe de f″ renseigne sur la convexité.',[eq('f′(x)=3ax²+2bx'),eq('f″(x)=6ax+2b'),eq('f″(t) = '+fmt(z))],signChoice(z));
 });
 def('inflexion','Déterminer l’abscisse d’un point d’inflexion','raisonner',(r,d)=>{
@@ -409,7 +413,7 @@ def('tvi','Utiliser le théorème des valeurs intermédiaires','raisonner',(r,d)
 });
 def('dichotomie','Calculer une étape de dichotomie','raisonner',(r,d)=>{
  const a=positive(r,d),b=a+2*positive(r,d),m=(a+b)/2,k=r.pick([m*m-1,m*m+1]);
- return out('On cherche la racine positive de '+M('f(x)=x²−k')+' dans [a ; b], où f(a)<0<f(b). Effectue une étape de dichotomie : donne les deux bornes du nouvel intervalle.','a|b|k',[a,b,k],'Calcule le milieu m puis le signe de f(m).',[eq('m = '+m),eq('f(m) = '+fmt(m*m-k)),m*m-k>0?'Le zéro se situe entre a et m.':'Le zéro se situe entre m et b.'],pair(m*m>k?a:m,m*m>k?m:b,'Borne inférieure','Borne supérieure'));
+ return out('On cherche la racine positive de '+M('f(x)=x²−k')+' dans [a ; b], où '+M('f(a)<0<f(b)')+'. Effectue une étape de dichotomie : donne les deux bornes du nouvel intervalle.','a|b|k',[a,b,k],'Calcule le milieu m puis le signe de f(m).',[eq('m = '+m),eq('f(m) = '+fmt(m*m-k)),m*m-k>0?'Le zéro se situe entre a et m.':'Le zéro se situe entre m et b.'],pair(m*m>k?a:m,m*m>k?m:b,'Borne inférieure','Borne supérieure'));
 });
 def('ln-equation','Résoudre une équation logarithmique','raisonner',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=positive(r,d),z=q(c-b,a);
@@ -425,7 +429,7 @@ def('scalaire-espace','Calculer un produit scalaire dans l’espace','calculer',
  const v=Array.from({length:6},()=>signed(r,d));const [a,b,c,e,f,g]=v,z=a*e+b*f+c*g;return out('Calcule le produit scalaire de '+M('u(a ; b ; c)')+' et '+M('v(d ; e ; f)')+' dans un repère orthonormé.','a|b|c|d|e|f',v,'Additionne les trois produits des coordonnées correspondantes.',[eq('ad+be+cf = '+fmt(a*e)+' + '+par(b*f)+' + '+par(c*g)),eq('Produit scalaire = '+fmt(z))],N(z));
 });
 def('distance-plan','Calculer la distance d’un point à un plan','calculer',(r,d)=>{
- const k=positive(r,d,2),a=3*k,b=4*k,c=0,e=signed(r,d),x=signed(r,d),y=signed(r,d),z=q(Math.abs(a*x+b*y+e),5*k);return out('Dans un repère orthonormé de l’espace, calcule la distance de M(x₀;y₀;z₀) au plan '+M('ax+by+cz+d=0')+'.','a|b|c|d|x₀|y₀|z₀',[a,b,c,e,x,y,signed(r,d)],'Distance = |ax₀+by₀+cz₀+d|/√(a²+b²+c²).',[eq('Norme de n = '+5*k),eq('Numérateur = '+Math.abs(a*x+b*y+e)),eq('Distance = '+F(z))],N(z,'Distance exacte','fraction'));
+ const k=positive(r,d,2),a=3*k,b=4*k,c=0,e=signed(r,d),x=signed(r,d),y=signed(r,d),z=q(Math.abs(a*x+b*y+e),5*k);return out('Dans un repère orthonormé de l’espace, calcule la distance de M(x₀;y₀;z₀) au plan '+M('ax+by+cz+d=0')+'.','a|b|c|d|x₀|y₀|z₀',[a,b,c,e,x,y,signed(r,d)],'Le projeté orthogonal H appartient à la droite issue de M de vecteur directeur '+M('n=(a ; b ; c)')+'. Écris '+M('H=M+t n')+' puis impose l’équation du plan.',[eq('a²+b²+c² = '+25*k*k),eq('ax₀+by₀+cz₀+d = '+fmt(a*x+b*y+e)),eq('t = −(ax₀+by₀+cz₀+d)/(a²+b²+c²) = '+fr(-(a*x+b*y+e),25*k*k)),eq('MH = |t| × ||n|| = '+fr(Math.abs(a*x+b*y+e),25*k*k)+' × '+5*k+' = '+F(z))],N(z,'Distance exacte','fraction'));
 });
 def('periode-trigo','Calculer la période fondamentale d’un sinus','calculer',(r,d)=>{
  const a=positive(r,d,2);return out('Détermine la période fondamentale positive de '+M('f(x)=sin(ax)')+' sous la forme '+M('kπ')+'. Donne k.','a',[a],'Le sinus de x a pour période fondamentale 2π ; transforme l’argument.',[eq('aT = 2π'),eq('T = ('+fr(2,a)+')π')],N(q(2,a),'Coefficient k','fraction'));
@@ -442,7 +446,7 @@ def('equation-differentielle','Déterminer une solution d’équation différent
 });
 def('euler','Effectuer une étape de la méthode d’Euler','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),y=signed(r,d),h=r.int(1,5+d),z=q(10*y+h*(a*y+b),10);
- return out('On utilise la méthode d’Euler pour '+M('y′=ay+b')+' au point de valeur y₀=v, avec un pas h. Calcule la nouvelle valeur approchée y₁.','a|b|v|h',[a,b,y,q(h,10)],'y₁=y₀+h × (ay₀+b).',[eq('av+b = '+fmt(a*y+b)),eq('y₁ = '+fmt(y)+' + '+fmt(q(h,10))+' × '+par(a*y+b)+' = '+F(z))],N(z,'Valeur y₁','fraction'));
+ return out('On utilise la méthode d’Euler pour '+M('y′=ay+b')+' au point de valeur y₀=v, avec un pas h. Calcule la nouvelle valeur approchée y₁.','a|b|v|h',[a,b,y,q(h,10)],'Utilise '+M('y₁=y₀+h × (ay₀+b)')+'.',[eq('av+b = '+fmt(a*y+b)),eq('y₁ = '+fmt(y)+' + '+fmt(q(h,10))+' × '+par(a*y+b)+' = '+F(z))],N(z,'Valeur y₁','fraction'));
 });
 def('parametrique','Calculer un point d’une droite paramétrée','representer',(r,d)=>{
  const v=Array.from({length:7},()=>signed(r,d)),[a,b,c,e,f,g,t]=v;if(e===0&&f===0&&g===0)v[3]=1;const d0=v[3];
@@ -454,11 +458,11 @@ def('intersection-plan','Calculer l’intersection d’une droite et d’un plan
 });
 def('integrale','Calculer une intégrale de polynôme','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),l=signed(r,d),u=l+positive(r,d),n=a*(u**3-l**3)*2+b*(u-l)*6;
- return out('Calcule l’intégrale de '+M('f(x)=ax²+b')+' entre les bornes l et u. Donne une valeur exacte.','a|b|l|u',[a,b,l,u],'Une primitive est F(x)=ax³/3+bx ; calcule F(u)−F(l).',[eq('F(u)−F(l) = '+fr(a*(u**3-l**3),3)+' + '+par(b*(u-l))),eq('Intégrale = '+fr(n,6))],num(n,'Intégrale exacte',6));
+ return out('Calcule l’intégrale de '+M('f(x)=ax²+b')+' entre les bornes l et u. Donne une valeur exacte.','a|b|l|u',[a,b,l,u],'Une primitive est '+M('F(x)=ax³/3+bx')+' ; calcule '+M('F(u)−F(l)')+'.',[eq('F(u) − F(l) = '+fr(a*(u**3-l**3),3)+' + '+par(b*(u-l))),eq('Intégrale = '+fr(n,6))],num(n,'Intégrale exacte',6));
 });
 def('valeur-moyenne','Calculer la valeur moyenne d’une fonction','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),l=signed(r,d),u=l+positive(r,d),z=q(a*(u+l)+2*b,2);
- return out('Calcule la valeur moyenne de '+M('f(x)=ax+b')+' sur [l ; u].','a|b|l|u',[a,b,l,u],'La valeur moyenne est l’intégrale divisée par u−l.',[eq('Intégrale = '+fr(a*(u*u-l*l)+2*b*(u-l),2)),eq('Valeur moyenne = '+F(z))],N(z,'Valeur moyenne exacte','fraction'));
+ return out('Calcule la valeur moyenne de '+M('f(x)=ax+b')+' sur [l ; u].','a|b|l|u',[a,b,l,u],'La valeur moyenne est l’intégrale divisée par u−l.',[eq('Intégrale = '+fr(a*(u*u-l*l)+2*b*(u-l),2)),eq('Valeur moyenne = ('+fr(a*(u*u-l*l)+2*b*(u-l),2)+')/'+(u-l)+' = '+F(z))],N(z,'Valeur moyenne exacte','fraction'));
 });
 def('esperance-somme','Calculer l’espérance d’une somme de variables','calculer',(r,d)=>{
  const a=signed(r,d),b=signed(r,d),n=positive(r,d,2);return out('X et Y ont pour espérances m et p. Calcule '+M('E(nX+Y)')+'.','m|p|n',[a,b,n],'L’espérance est linéaire même sans indépendance.',[eq('E(nX+Y)=nE(X)+E(Y)'),eq('n × m + p = '+fmt(n*a+b))],N(n*a+b));
@@ -467,14 +471,14 @@ def('variance-somme','Calculer la variance d’une somme de variables indépenda
  const a=positive(r,d),b=positive(r,d),n=positive(r,d,2);return out('X et Y sont indépendantes, de variances v et w. Calcule '+M('V(nX+Y)')+'.','v|w|n',[a,b,n],'L’indépendance permet d’additionner les variances ; V(nX)=n²V(X).',[eq('V(nX+Y)=n²v+w'),eq('Résultat = '+(n*n*a+b))],N(n*n*a+b));
 });
 def('concentration','Utiliser une majoration de Bienaymé-Tchebychev','raisonner',(r,d)=>{
- const a=positive(r,d),k=r.int(Math.ceil(Math.sqrt(a))+1,Math.ceil(Math.sqrt(a))+5+d);return out('X est une variable d’espérance μ et de variance v. Donne la majoration de Bienaymé-Tchebychev de '+M('P(|X−μ|≥a)')+'.','v|a',[a,k],'La probabilité est au plus V(X)/a².',[eq('Borne = '+a+'/'+k*k+' = '+fr(a,k*k))],N(q(a,k*k),'Majoration exacte','fraction'));
+ const a=positive(r,d),k=r.int(Math.ceil(Math.sqrt(a))+1,Math.ceil(Math.sqrt(a))+5+d);return out('X est une variable d’espérance μ et de variance v. Donne la majoration de Bienaymé-Tchebychev de '+M('P(|X−μ|≥a)')+'.','v|a',[a,k],'La probabilité est au plus V(X)/a².',[eq('P(|X−μ| ≥ '+k+') ≤ '+a+'/'+k*k+' = '+fr(a,k*k))],N(q(a,k*k),'Majoration exacte','fraction'));
 });
 def('taille-echantillon','Déterminer une taille d’échantillon par concentration','raisonner',(r,d)=>{
- const v=positive(r,d),e=r.int(1,5+d),p=r.int(1,4+d),n=Math.ceil(1000*v/(e*e*p));return out('Des variables indépendantes et de même loi ont une variance v. Quelle taille entière minimale n garantit, par Bienaymé-Tchebychev, '+M('P(|Mₙ−μ|≥ε) ≤ α')+' pour la moyenne d’échantillon Mₙ ?','v|ε|α',[v,q(e,10),q(p,10)],'La variance de Mₙ vaut v/n ; impose v/(nε²) ≤ α.',[eq('n ≥ v/(αε²) = '+fr(1000*v,e*e*p)),eq('n minimal = '+n)],N(n,'Taille minimale'));
+ const v=positive(r,d),e=r.int(1,5+d),p=r.int(1,4+d),n=Math.ceil(1000*v/(e*e*p));return out('Des variables indépendantes et de même loi ont une variance v. Quelle taille entière minimale n garantit, par Bienaymé-Tchebychev, '+M('P(|Mₙ−μ|≥ε) ≤ α')+' pour la moyenne d’échantillon Mₙ ?','v|ε|α',[v,q(e,10),q(p,10)],'La variance de Mₙ vaut '+M('v/n')+' ; impose '+M('v/(nε²) ≤ α')+'.',[eq('n ≥ v/(αε²) = '+fr(1000*v,e*e*p)),eq('n minimal = '+n)],N(n,'Taille minimale'));
 });
 def('somme-geo','Calculer une somme géométrique','calculer',(r,d)=>{
  const a=positive(r,d),q1=r.int(2,3+d),n=r.int(2,5+d),z=a*(q1**(n+1)-1)/(q1-1);
- return out('Calcule la somme '+M('a + aq + … + aqⁿ')+'.','a|q|n',[a,q1,n],'Utilise la formule de la somme des n+1 premiers termes géométriques.',[eq('Somme = a × (q^(n+1)−1)/(q−1)'),eq('Résultat = '+z)],N(z));
+ return out('Calcule la somme '+M('a + aq + … + aqⁿ')+'.','a|q|n',[a,q1,n],'Utilise la formule de la somme des n+1 premiers termes géométriques.',[eq('Somme = a × (q^(n+1)−1)/(q−1)'),eq('Somme = '+a+' × ('+q1+'^'+(n+1)+' − 1)/('+q1+' − 1) = '+z)],N(z));
 });
 // Mathématiques expertes : arithmétique, complexes, matrices et graphes.
 def('congruence','Calculer un reste modulo un entier','calculer',(r,d)=>{
@@ -493,7 +497,7 @@ def('complexe-inverse','Calculer l’inverse d’un complexe non nul','calculer'
 });
 def('bezout','Trouver des coefficients de Bézout','raisonner',(r,d)=>{
  const b=r.pick([5,7,11,13,17,19]),a=r.int(1,b-1)+b*r.int(1,2+d);let u=0;while(mod(a*u,b)!==1)u++;const v=(1-a*u)/b;
- return out('a et b sont premiers entre eux. Détermine les entiers u, v tels que '+M('au+bv=1')+' et '+M('0 ≤ u < b')+'.','a|b',[a,b],'Trouve l’inverse de a modulo b, puis déduis v.',[eq(a+' × '+u+' ≡ 1 (mod '+b+')'),eq('v = (1−au)/b = '+fmt(v)),eq(a+' × '+u+' + '+b+' × '+par(v)+' = 1')],pair(u,v,'u','v'));
+ return out('a et b sont premiers entre eux. Détermine les entiers u, v tels que '+M('au+bv=1')+' et '+M('0 ≤ u < b')+'.','a|b',[a,b],'Cherche u entre 0 et b−1 tel que le reste de au modulo b soit 1 ; puis calcule v.',[eq(a+' × '+u+' ≡ 1 (mod '+b+')'),eq('v = (1 − '+a+' × '+u+')/'+b+' = '+fmt(v)),eq(a+' × '+u+' + '+b+' × '+par(v)+' = 1')],pair(u,v,'u','v'));
 });
 def('complexe-module','Calculer le module d’un nombre complexe','calculer',(r,d)=>{
  const k=positive(r,d),a=r.pick([-1,1])*3*k,b=r.pick([-1,1])*4*k;return out('Calcule le module de '+M('z=a+bi')+'.','a|b',[a,b],'|z| = √(a²+b²).',[eq('a²+b² = '+(a*a+b*b)),eq('|z| = '+5*k)],N(5*k,'Module'));
@@ -504,11 +508,11 @@ def('complexe-argument','Déterminer un argument principal','representer',(r,d)=
 });
 def('matrice-produit','Calculer le produit de deux matrices 2×2','calculer',(r,d)=>{
  const v=Array.from({length:8},()=>signed(r,d));const [a,b,c,e,p,t,u,w]=v,z=[a*p+b*u,a*t+b*w,c*p+e*u,c*t+e*w];
- return out('Les lignes de M sont (a ; b), (c ; d). Les lignes de N sont (e ; f), (g ; h). Calcule les quatre coefficients de MN, ligne par ligne.','a|b|c|d|e|f|g|h',v,'Le coefficient (i,j) est le produit scalaire de la ligne i de M par la colonne j de N.',[eq('ae+bg = '+fmt(z[0])),eq('af+bh = '+fmt(z[1])),eq('ce+dg = '+fmt(z[2])),eq('cf+dh = '+fmt(z[3]))],tuple(z,labels));
+ return out('Les lignes de M sont '+M('(a ; b)')+', '+M('(c ; d)')+'. Les lignes de N sont '+M('(e ; f)')+', '+M('(g ; h)')+'. Calcule les quatre coefficients de MN, ligne par ligne.','a|b|c|d|e|f|g|h',v,'Le coefficient (i,j) est le produit scalaire de la ligne i de M par la colonne j de N.',[eq('ae+bg = '+fmt(z[0])),eq('af+bh = '+fmt(z[1])),eq('ce+dg = '+fmt(z[2])),eq('cf+dh = '+fmt(z[3]))],tuple(z,labels));
 });
 def('matrice-inverse','Calculer les coefficients d’une matrice inverse','calculer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),c=signed(r,d);let e=signed(r,d);if(a*e===b*c)e++;const g=a*e-b*c,z=[q(e,g),q(-b,g),q(-c,g),q(a,g)];
- return out('Les lignes d’une matrice M sont (a ; b), (c ; d). Donne les quatre coefficients de son inverse, ligne par ligne.','a|b|c|d',[a,b,c,e],'Déterminant non nul puis applique la formule de l’inverse 2×2.',[eq('ad−bc = '+fmt(g)+' ≠ 0'),eq('M⁻¹ = (1/'+fmt(g)+') × matrice de lignes (d ; −b), (−c ; a)'),eq('Coefficients : '+z.map(F).join(' ; '))],tuple(z,labels));
+ return out('Les lignes d’une matrice M sont '+M('(a ; b)')+', '+M('(c ; d)')+'. Donne les quatre coefficients de son inverse, ligne par ligne.','a|b|c|d',[a,b,c,e],'Déterminant non nul puis applique la formule de l’inverse 2×2.',[eq('ad−bc = '+fmt(g)+' ≠ 0'),eq('M⁻¹ = ('+fr(1,g)+') × matrice de lignes ('+fmt(e)+' ; '+fmt(-b)+'), ('+fmt(-c)+' ; '+fmt(a)+')'),eq('Coefficients : '+z.map(F).join(' ; '))],tuple(z,labels));
 });
 def('facteurs-premiers','Décomposer un entier en facteurs premiers','calculer',(r,d)=>{
  const a=r.int(1,3+d),b=r.int(0,3+d),c=r.int(0,2+d),n=2**a*3**b*5**c;return out('Décompose n sous la forme '+M('2ᵃ × 3ᵇ × 5ᶜ')+'. Donne les exposants a, b et c (0 si le facteur est absent).','n',[n],'Divise successivement par les nombres premiers 2, 3 et 5.',[eq(n+' ÷ '+2**a+' = '+(n/2**a)),eq(n/2**a+' ÷ '+3**b+' = '+5**c),eq(5**c+' = 5^'+c),eq(n+' = 2^'+a+' × 3^'+b+' × 5^'+c)],tuple([a,b,c],['a','b','c']));
@@ -523,7 +527,7 @@ def('racines-complexes','Résoudre une équation du second degré dans ℂ','cal
 });
 def('racines-cubique','Trouver les deux autres racines d’un polynôme','raisonner',(r,d)=>{
  const a=signed(r,d),b=a+positive(r,d),c=b+positive(r,d),p=-(a+b+c),q1=a*b+a*c+b*c,s=-a*b*c;
- return out('Le polynôme '+M('P(x)=x³+px²+qx+s')+' admet r pour racine. Donne ses deux autres racines réelles dans l’ordre croissant.','p|q|s|r',[p,q1,s,a],'Factorise par (x−r), puis résous le trinôme quotient.',[eq('P(x)=(x−r)(x² + ('+fmt(-(b+c))+')x + ('+fmt(b*c)+'))'),eq('Δ = '+(b-c)**2),eq('Deux autres racines : '+fmt(b)+' ; '+fmt(c))],pair(b,c,'Petite racine','Grande racine'));
+ return out('Le polynôme '+M('P(x)=x³+px²+qx+s')+' admet r pour racine. Donne ses deux autres racines réelles dans l’ordre croissant.','p|q|s|r',[p,q1,s,a],'Factorise par (x−r), puis résous le trinôme quotient.',[eq('P(x)=(x−r)(x² + ('+fmt(-(b+c))+')x + ('+fmt(b*c)+'))'),eq('Δ = '+par(-(b+c))+'² − 4 × '+par(b*c)+' = '+(b-c)**2),eq('x₁ = ('+fmt(b+c)+' − '+(c-b)+')/2 = '+fmt(b)),eq('x₂ = ('+fmt(b+c)+' + '+(c-b)+')/2 = '+fmt(c))],pair(b,c,'Petite racine','Grande racine'));
 });
 def('puissance-i','Calculer une puissance de i','calculer',(r,d)=>{
  const k=r.int(1,40+40*d),a=nz(r,d),t=mod(k,4),p=[a,0,-a,0][t],e=[0,a,0,-a][t];return out('Écris '+M('a iᵏ')+' sous la forme '+M('X+iY')+'. Donne X et Y.','a|k',[a,k],'Les puissances de i sont périodiques de période 4.',[eq('k ≡ '+t+' (mod 4)'),eq('iᵏ = '+['1','i','−1','−i'][t]),eq('X = '+fmt(p)+' ; Y = '+fmt(e))],pair(p,e,'Partie réelle','Partie imaginaire'));
@@ -534,7 +538,7 @@ def('moivre','Réduire l’argument d’une puissance complexe','raisonner',(r,d
 });
 def('graphe','Compter des marches de longueur deux dans un graphe','calculer',(r,d)=>{
  const a=r.int(0,1),b=r.int(0,1),c=r.int(0,1),e=r.int(0,1),f=r.int(0,1),g=r.int(0,1),h=r.int(0,1),i=r.int(0,1),j=r.int(0,1),m=[[a,b,c],[e,f,g],[h,i,j]],x=r.int(0,2),y=r.int(0,2),z=m[x].reduce((s,v,k)=>s+v*m[k][y],0);
- return out('Un graphe orienté de sommets 1, 2, 3 a une matrice d’adjacence dont les lignes sont (a;b;c), (d;e;f), (g;h;i). Compte les marches orientées de longueur 2 du sommet u au sommet v (répéter un sommet est permis).','a|b|c|d|e|f|g|h|i|u|v',[a,b,c,e,f,g,h,i,j,x+1,y+1],'Le coefficient (u,v) du carré de la matrice compte ces marches.',[eq('Coefficient = '+m[x].map((v,k)=>v+' × '+m[k][y]).join(' + ')),eq('Nombre = '+z)],N(z));
+ return out('Un graphe orienté de sommets 1, 2, 3 a une matrice d’adjacence dont les lignes sont '+M('(a;b;c)')+', '+M('(d;e;f)')+', '+M('(g;h;i)')+'. Compte les marches orientées de longueur 2 du sommet u au sommet v (répéter un sommet est permis).','a|b|c|d|e|f|g|h|i|u|v',[a,b,c,e,f,g,h,i,j,x+1,y+1],'Le coefficient (u,v) du carré de la matrice compte ces marches.',[eq('Coefficient = '+m[x].map((v,k)=>v+' × '+m[k][y]).join(' + ')),eq('Nombre = '+z)],N(z));
 });
 def('markov','Calculer une probabilité invariante dans une chaîne de Markov','modeliser',(r,d)=>{
  const a=rnd10(r,d),b=rnd10(r,d);
@@ -553,5 +557,5 @@ def('seuil-geometrique','Déterminer un seuil par croissance géométrique','mod
 });
 def('regression','Déterminer les coefficients d’un ajustement par moindres carrés','representer',(r,d)=>{
  const a=nz(r,d),b=signed(r,d),x=signed(r,d),h=positive(r,d),noise=nz(r,d),v=[x-h,a*(x-h)+b+noise,x,a*x+b-2*noise,x+h,a*(x+h)+b+noise];
- return out('Les trois points d’un nuage sont (x₁;y₁), (x₂;y₂), (x₃;y₃). Détermine les coefficients m et p de la droite des moindres carrés y=mx+p.','x₁|y₁|x₂|y₂|x₃|y₃',v,'m = Σ(xᵢ−x̄)(yᵢ−ȳ)/Σ(xᵢ−x̄)² ; p=ȳ−mx̄.',[eq('x̄ = '+fmt(x)+' ; ȳ = '+fmt(a*x+b)),eq('Σ(xᵢ−x̄)² = '+2*h*h),eq('Σ(xᵢ−x̄)(yᵢ−ȳ) = '+fmt(2*a*h*h)),eq('m = '+fmt(a)+' ; p = '+fmt(b))],pair(a,b,'m','p'));
+ return out('Les trois points d’un nuage sont '+M('(x₁;y₁)')+', '+M('(x₂;y₂)')+', '+M('(x₃;y₃)')+'. Détermine les coefficients m et p de la droite des moindres carrés y=mx+p.','x₁|y₁|x₂|y₂|x₃|y₃',v,'Calcule '+M('m = Σ(xᵢ−x̄)(yᵢ−ȳ)/Σ(xᵢ−x̄)²')+' puis '+M('p=ȳ−mx̄')+'.',[eq('x̄ = '+fmt(x)+' ; ȳ = '+fmt(a*x+b)),eq('Σ(xᵢ−x̄)² = '+2*h*h),eq('Σ(xᵢ−x̄)(yᵢ−ȳ) = '+fmt(2*a*h*h)),eq('m = '+fmt(a)+' ; p = '+fmt(b))],pair(a,b,'m','p'));
 });

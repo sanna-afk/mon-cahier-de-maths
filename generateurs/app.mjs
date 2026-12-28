@@ -1,4 +1,4 @@
-import {LEVELS,levelLabel,hasGrade,DIFFICULTIES,curriculum,generateFor} from './catalogue.mjs';
+import {LEVELS,LYCEE_LEVELS,levelLabel,hasGrade,DIFFICULTIES,curriculum,generateFor} from './catalogue.mjs';
 import {grade} from './moteur.mjs';
 import {element,option,rich,renderFormula,renderFields,readFields,renderSteps,renderExpected} from './rendu.mjs';
 const $=id=>document.getElementById(id);
@@ -51,7 +51,7 @@ function start(focus=false){
  let next=generateFor(level,skill.id,diff);
  for(let i=0;i<16&&exercise&&fingerprint(next)===fingerprint(exercise);i++)next=generateFor(level,skill.id,diff);
  exercise=next;phase='open';count++;
- $('exercise-count').textContent='Exercice '+count;rich($('question-title'),exercise.question);renderFormula($('formula'),exercise.formula);renderFields(fields,$('format-help'),exercise.answer);
+ $('exercise-count').textContent='Exercice '+count;rich($('question-title'),exercise.question);renderFormula($('formula'),exercise.formula,LYCEE_LEVELS.includes(exercise.level));renderFields(fields,$('format-help'),exercise.answer);
  feedback.textContent='';feedback.removeAttribute('data-status');$('hint-box').hidden=true;$('hint').setAttribute('aria-expanded','false');$('hint').textContent='Un indice';rich($('hint-text'),exercise.hint);
  hideSolution();$('solution-steps').replaceChildren();$('result').replaceChildren();$('verify').disabled=false;$('hint').disabled=false;
  if(focus)$('question-title').focus({preventScroll:true});

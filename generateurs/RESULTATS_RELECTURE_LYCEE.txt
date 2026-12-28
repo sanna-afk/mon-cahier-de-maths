@@ -1,0 +1,811 @@
+2de | 1-multiple-dessous | d0 | Quel est le plus grand multiple de a inférieur ou égal à b ? | a = 5 ; b = 14 | Oracle : 10 | Attendu : 10 | OK
+2de | 1-multiple-dessous | d1 | Quel est le plus grand multiple de a inférieur ou égal à b ? | a = 11 ; b = 68 | Oracle : 66 | Attendu : 66 | OK
+2de | 1-multiple-dessous | d2 | Quel est le plus grand multiple de a inférieur ou égal à b ? | a = 8 ; b = 48 | Oracle : 48 | Attendu : 48 | OK
+2de | 1-multiple-dessous | d0 | Quel est le plus grand multiple de a inférieur ou égal à b ? | a = 3 ; b = 8 | Oracle : 6 | Attendu : 6 | OK
+2de | 1-multiple-dessous | d1 | Quel est le plus grand multiple de a inférieur ou égal à b ? | a = 5 ; b = 34 | Oracle : 30 | Attendu : 30 | OK
+2de | 1-fraction-reduite | d0 | Écris la fraction a/b sous forme irréductible. Donne son numérateur et son dénominateur positifs. | a = 24 ; b = 12 | Oracle : 2 ; 1 | Attendu : 2 ; 1 | OK
+2de | 1-fraction-reduite | d1 | Écris la fraction a/b sous forme irréductible. Donne son numérateur et son dénominateur positifs. | a = 18 ; b = 30 | Oracle : 3 ; 5 | Attendu : 3 ; 5 | OK
+2de | 1-fraction-reduite | d2 | Écris la fraction a/b sous forme irréductible. Donne son numérateur et son dénominateur positifs. | a = 198 ; b = 288 | Oracle : 11 ; 16 | Attendu : 11 ; 16 | OK
+2de | 1-fraction-reduite | d0 | Écris la fraction a/b sous forme irréductible. Donne son numérateur et son dénominateur positifs. | a = 28 ; b = 32 | Oracle : 7 ; 8 | Attendu : 7 ; 8 | OK
+2de | 1-fraction-reduite | d1 | Écris la fraction a/b sous forme irréductible. Donne son numérateur et son dénominateur positifs. | a = 55 ; b = 99 | Oracle : 5 ; 9 | Attendu : 5 ; 9 | OK
+2de | 2-ensemble | d0 | À quel plus petit ensemble parmi ceux proposés appartient x ? | x = −3 | Oracle : ℤ | Attendu : ℤ | OK
+2de | 2-ensemble | d1 | À quel plus petit ensemble parmi ceux proposés appartient x ? | x = 5 | Oracle : ℕ | Attendu : ℕ | OK
+2de | 2-ensemble | d2 | À quel plus petit ensemble parmi ceux proposés appartient x ? | x = 17,1 | Oracle : 𝔻 | Attendu : 𝔻 | OK
+2de | 2-ensemble | d0 | À quel plus petit ensemble parmi ceux proposés appartient x ? | x = −8 | Oracle : ℤ | Attendu : ℤ | OK
+2de | 2-ensemble | d1 | À quel plus petit ensemble parmi ceux proposés appartient x ? | x = −4 | Oracle : ℤ | Attendu : ℤ | OK
+2de | 2-intersection | d0 | On considère les intervalles fermés I = [a ; b] et J = [c ; d]. Donne les bornes de I ∩ J. | a = 0 ; b = 6 ; c = 1 ; d = 13 | Oracle : 1 ; 6 | Attendu : 1 ; 6 | OK
+2de | 2-intersection | d1 | On considère les intervalles fermés I = [a ; b] et J = [c ; d]. Donne les bornes de I ∩ J. | a = −1 ; b = 6 ; c = 0 ; d = 18 | Oracle : 0 ; 6 | Attendu : 0 ; 6 | OK
+2de | 2-intersection | d2 | On considère les intervalles fermés I = [a ; b] et J = [c ; d]. Donne les bornes de I ∩ J. | a = 2 ; b = 20 ; c = 3 ; d = 28 | Oracle : 3 ; 20 | Attendu : 3 ; 20 | OK
+2de | 2-intersection | d0 | On considère les intervalles fermés I = [a ; b] et J = [c ; d]. Donne les bornes de I ∩ J. | a = 3 ; b = 6 ; c = 4 ; d = 10 | Oracle : 4 ; 6 | Attendu : 4 ; 6 | OK
+2de | 2-intersection | d1 | On considère les intervalles fermés I = [a ; b] et J = [c ; d]. Donne les bornes de I ∩ J. | a = −4 ; b = 3 ; c = −3 ; d = 15 | Oracle : -3 ; 3 | Attendu : −3 ; 3 | OK
+2de | 3-vect-somme | d0 | Les vecteurs u et v ont pour coordonnées (a ; b) et (c ; d). Donne les coordonnées de u + v. | a = −2 ; b = −5 ; c = 0 ; d = 5 | Oracle : -2 ; 0 | Attendu : −2 ; 0 | OK
+2de | 3-vect-somme | d1 | Les vecteurs u et v ont pour coordonnées (a ; b) et (c ; d). Donne les coordonnées de u + v. | a = −10 ; b = 8 ; c = 3 ; d = 10 | Oracle : -7 ; 18 | Attendu : −7 ; 18 | OK
+2de | 3-vect-somme | d2 | Les vecteurs u et v ont pour coordonnées (a ; b) et (c ; d). Donne les coordonnées de u + v. | a = 14 ; b = 0 ; c = −11 ; d = −7 | Oracle : 3 ; -7 | Attendu : 3 ; −7 | OK
+2de | 3-vect-somme | d0 | Les vecteurs u et v ont pour coordonnées (a ; b) et (c ; d). Donne les coordonnées de u + v. | a = −2 ; b = −2 ; c = 2 ; d = 6 | Oracle : 0 ; 4 | Attendu : 0 ; 4 | OK
+2de | 3-vect-somme | d1 | Les vecteurs u et v ont pour coordonnées (a ; b) et (c ; d). Donne les coordonnées de u + v. | a = 7 ; b = 6 ; c = −8 ; d = 8 | Oracle : -1 ; 14 | Attendu : −1 ; 14 | OK
+2de | 3-vect-chasles | d0 | Soient les points A(a ; b) et B(c ; d). Donne les coordonnées du vecteur AB. | a = 0 ; b = 3 ; c = −1 ; d = −1 | Oracle : -1 ; -4 | Attendu : −1 ; −4 | OK
+2de | 3-vect-chasles | d1 | Soient les points A(a ; b) et B(c ; d). Donne les coordonnées du vecteur AB. | a = −9 ; b = −2 ; c = 1 ; d = 2 | Oracle : 10 ; 4 | Attendu : 10 ; 4 | OK
+2de | 3-vect-chasles | d2 | Soient les points A(a ; b) et B(c ; d). Donne les coordonnées du vecteur AB. | a = −13 ; b = 13 ; c = 3 ; d = −12 | Oracle : 16 ; -25 | Attendu : 16 ; −25 | OK
+2de | 3-vect-chasles | d0 | Soient les points A(a ; b) et B(c ; d). Donne les coordonnées du vecteur AB. | a = 6 ; b = 1 ; c = −5 ; d = 6 | Oracle : -11 ; 5 | Attendu : −11 ; 5 | OK
+2de | 3-vect-chasles | d1 | Soient les points A(a ; b) et B(c ; d). Donne les coordonnées du vecteur AB. | a = 9 ; b = −9 ; c = −10 ; d = 10 | Oracle : -19 ; 19 | Attendu : −19 ; 19 | OK
+2de | 4-puissances | d0 | Écris aᵐ/aⁿ sous la forme aᵏ. Donne k. | a = 3 ; m = 0 ; n = −4 | Oracle : 4 | Attendu : 4 | OK
+2de | 4-puissances | d1 | Écris aᵐ/aⁿ sous la forme aᵏ. Donne k. | a = 7 ; m = 2 ; n = −7 | Oracle : 9 | Attendu : 9 | OK
+2de | 4-puissances | d2 | Écris aᵐ/aⁿ sous la forme aᵏ. Donne k. | a = 6 ; m = −11 ; n = 6 | Oracle : -17 | Attendu : −17 | OK
+2de | 4-puissances | d0 | Écris aᵐ/aⁿ sous la forme aᵏ. Donne k. | a = 7 ; m = −1 ; n = 4 | Oracle : -5 | Attendu : −5 | OK
+2de | 4-puissances | d1 | Écris aᵐ/aⁿ sous la forme aᵏ. Donne k. | a = 4 ; m = 6 ; n = −10 | Oracle : 16 | Attendu : 16 | OK
+2de | 4-racine | d0 | Écris √n sous la forme k√b, k entier naturel. Donne k. | n = 245 ; b = 5 | Oracle : 7 | Attendu : 7 | OK
+2de | 4-racine | d1 | Écris √n sous la forme k√b, k entier naturel. Donne k. | n = 242 ; b = 2 | Oracle : 11 | Attendu : 11 | OK
+2de | 4-racine | d2 | Écris √n sous la forme k√b, k entier naturel. Donne k. | n = 847 ; b = 7 | Oracle : 11 | Attendu : 11 | OK
+2de | 4-racine | d0 | Écris √n sous la forme k√b, k entier naturel. Donne k. | n = 20 ; b = 5 | Oracle : 2 | Attendu : 2 | OK
+2de | 4-racine | d1 | Écris √n sous la forme k√b, k entier naturel. Donne k. | n = 72 ; b = 2 | Oracle : 6 | Attendu : 6 | OK
+2de | 5-taux-global | d0 | Une quantité subit successivement les taux t et s, en %. Calcule le taux global en % (avec son signe). | t = 15 ; s = −20 | Oracle : -8 | Attendu : -8 | OK
+2de | 5-taux-global | d1 | Une quantité subit successivement les taux t et s, en %. Calcule le taux global en % (avec son signe). | t = −3 ; s = −10 | Oracle : -12.7 | Attendu : -127/10 | OK
+2de | 5-taux-global | d2 | Une quantité subit successivement les taux t et s, en %. Calcule le taux global en % (avec son signe). | t = −19 ; s = −19 | Oracle : -34.39 | Attendu : -3439/100 | OK
+2de | 5-taux-global | d0 | Une quantité subit successivement les taux t et s, en %. Calcule le taux global en % (avec son signe). | t = 4 ; s = 17 | Oracle : 21.68 | Attendu : 542/25 | OK
+2de | 5-taux-global | d1 | Une quantité subit successivement les taux t et s, en %. Calcule le taux global en % (avec son signe). | t = 24 ; s = 3 | Oracle : 27.72 | Attendu : 693/25 | OK
+2de | 5-taux-reciproque | d0 | Une quantité évolue de t %. Quel taux en % permet de revenir à sa valeur initiale ? Arrondis au dixième de pourcentage. | t = 16 | Oracle : -13.8 | Attendu : −13,8 | OK
+2de | 5-taux-reciproque | d1 | Une quantité évolue de t %. Quel taux en % permet de revenir à sa valeur initiale ? Arrondis au dixième de pourcentage. | t = 24 | Oracle : -19.4 | Attendu : −19,4 | OK
+2de | 5-taux-reciproque | d2 | Une quantité évolue de t %. Quel taux en % permet de revenir à sa valeur initiale ? Arrondis au dixième de pourcentage. | t = 10 | Oracle : -9.1 | Attendu : −9,1 | OK
+2de | 5-taux-reciproque | d0 | Une quantité évolue de t %. Quel taux en % permet de revenir à sa valeur initiale ? Arrondis au dixième de pourcentage. | t = −6 | Oracle : 6.4 | Attendu : 6,4 | OK
+2de | 5-taux-reciproque | d1 | Une quantité évolue de t %. Quel taux en % permet de revenir à sa valeur initiale ? Arrondis au dixième de pourcentage. | t = −14 | Oracle : 16.3 | Attendu : 16,3 | OK
+2de | 6-identite | d0 | Développe (ax + b)² sous la forme Ax² + Bx + C. Donne A, B et C. | a = 7 ; b = −2 | Oracle : 49 ; -28 ; 4 | Attendu : 49 ; −28 ; 4 | OK
+2de | 6-identite | d1 | Développe (ax + b)² sous la forme Ax² + Bx + C. Donne A, B et C. | a = 7 ; b = −12 | Oracle : 49 ; -168 ; 144 | Attendu : 49 ; −168 ; 144 | OK
+2de | 6-identite | d2 | Développe (ax + b)² sous la forme Ax² + Bx + C. Donne A, B et C. | a = 12 ; b = 10 | Oracle : 144 ; 240 ; 100 | Attendu : 144 ; 240 ; 100 | OK
+2de | 6-identite | d0 | Développe (ax + b)² sous la forme Ax² + Bx + C. Donne A, B et C. | a = 4 ; b = 5 | Oracle : 16 ; 40 ; 25 | Attendu : 16 ; 40 ; 25 | OK
+2de | 6-identite | d1 | Développe (ax + b)² sous la forme Ax² + Bx + C. Donne A, B et C. | a = 3 ; b = −5 | Oracle : 9 ; -30 ; 25 | Attendu : 9 ; −30 ; 25 | OK
+2de | 6-difference-carres | d0 | Factorise Ax² − B sous la forme (ax − b)(ax + b) avec a et b positifs. Donne a et b. | A = 16 ; B = 64 | Oracle : 4 ; 8 | Attendu : 4 ; 8 | OK
+2de | 6-difference-carres | d1 | Factorise Ax² − B sous la forme (ax − b)(ax + b) avec a et b positifs. Donne a et b. | A = 121 ; B = 4 | Oracle : 11 ; 2 | Attendu : 11 ; 2 | OK
+2de | 6-difference-carres | d2 | Factorise Ax² − B sous la forme (ax − b)(ax + b) avec a et b positifs. Donne a et b. | A = 256 ; B = 256 | Oracle : 16 ; 16 | Attendu : 16 ; 16 | OK
+2de | 6-difference-carres | d0 | Factorise Ax² − B sous la forme (ax − b)(ax + b) avec a et b positifs. Donne a et b. | A = 25 ; B = 49 | Oracle : 5 ; 7 | Attendu : 5 ; 7 | OK
+2de | 6-difference-carres | d1 | Factorise Ax² − B sous la forme (ax − b)(ax + b) avec a et b positifs. Donne a et b. | A = 144 ; B = 64 | Oracle : 12 ; 8 | Attendu : 12 ; 8 | OK
+2de | 7-image-poly | d0 | Soit f(x) = ax² + bx + c. Calcule f(t). | a = −3 ; b = 2 ; c = −2 ; t = −5 | Oracle : -87 | Attendu : −87 | OK
+2de | 7-image-poly | d1 | Soit f(x) = ax² + bx + c. Calcule f(t). | a = −6 ; b = −6 ; c = −3 ; t = −2 | Oracle : -15 | Attendu : −15 | OK
+2de | 7-image-poly | d2 | Soit f(x) = ax² + bx + c. Calcule f(t). | a = −17 ; b = 5 ; c = 13 ; t = 0 | Oracle : 13 | Attendu : 13 | OK
+2de | 7-image-poly | d0 | Soit f(x) = ax² + bx + c. Calcule f(t). | a = −3 ; b = 5 ; c = 2 ; t = 2 | Oracle : 0 | Attendu : 0 | OK
+2de | 7-image-poly | d1 | Soit f(x) = ax² + bx + c. Calcule f(t). | a = 10 ; b = 5 ; c = 6 ; t = 8 | Oracle : 686 | Attendu : 686 | OK
+2de | 7-domaine | d0 | Soit f(x) = c/(ax + b). Quelle valeur réelle est exclue de son ensemble de définition ? | a = 5 ; b = −10 ; c = 5 | Oracle : 2 | Attendu : 2 | OK
+2de | 7-domaine | d1 | Soit f(x) = c/(ax + b). Quelle valeur réelle est exclue de son ensemble de définition ? | a = −9 ; b = 9 ; c = 12 | Oracle : 1 | Attendu : 1 | OK
+2de | 7-domaine | d2 | Soit f(x) = c/(ax + b). Quelle valeur réelle est exclue de son ensemble de définition ? | a = −6 ; b = −78 ; c = 11 | Oracle : -13 | Attendu : −13 | OK
+2de | 7-domaine | d0 | Soit f(x) = c/(ax + b). Quelle valeur réelle est exclue de son ensemble de définition ? | a = −4 ; b = 16 ; c = 1 | Oracle : 4 | Attendu : 4 | OK
+2de | 7-domaine | d1 | Soit f(x) = c/(ax + b). Quelle valeur réelle est exclue de son ensemble de définition ? | a = 8 ; b = −56 ; c = 9 | Oracle : 7 | Attendu : 7 | OK
+2de | 8-distance | d0 | Dans un repère orthonormé, calcule la distance entre A(a ; b) et B(c ; d), arrondie au dixième. | a = 5 ; b = 0 ; c = −4 ; d = 2 | Oracle : 9.2 | Attendu : 9,2 | OK
+2de | 8-distance | d1 | Dans un repère orthonormé, calcule la distance entre A(a ; b) et B(c ; d), arrondie au dixième. | a = 0 ; b = 0 ; c = −5 ; d = 9 | Oracle : 10.3 | Attendu : 10,3 | OK
+2de | 8-distance | d2 | Dans un repère orthonormé, calcule la distance entre A(a ; b) et B(c ; d), arrondie au dixième. | a = 14 ; b = 4 ; c = 3 ; d = 12 | Oracle : 13.6 | Attendu : 13,6 | OK
+2de | 8-distance | d0 | Dans un repère orthonormé, calcule la distance entre A(a ; b) et B(c ; d), arrondie au dixième. | a = −6 ; b = 1 ; c = −6 ; d = −4 | Oracle : 5 | Attendu : 5 | OK
+2de | 8-distance | d1 | Dans un repère orthonormé, calcule la distance entre A(a ; b) et B(c ; d), arrondie au dixième. | a = 4 ; b = −2 ; c = −4 ; d = 9 | Oracle : 13.6 | Attendu : 13,6 | OK
+2de | 8-milieu | d0 | Donne les coordonnées du milieu de [AB], avec A(a ; b) et B(c ; d). | a = 4 ; b = −5 ; c = 0 ; d = −4 | Oracle : 2 ; -4.5 | Attendu : 2 ; −4,5 | OK
+2de | 8-milieu | d1 | Donne les coordonnées du milieu de [AB], avec A(a ; b) et B(c ; d). | a = −5 ; b = 8 ; c = 7 ; d = 7 | Oracle : 1 ; 7.5 | Attendu : 1 ; 7,5 | OK
+2de | 8-milieu | d2 | Donne les coordonnées du milieu de [AB], avec A(a ; b) et B(c ; d). | a = 7 ; b = 3 ; c = −13 ; d = 2 | Oracle : -3 ; 2.5 | Attendu : −3 ; 2,5 | OK
+2de | 8-milieu | d0 | Donne les coordonnées du milieu de [AB], avec A(a ; b) et B(c ; d). | a = 6 ; b = 0 ; c = −2 ; d = −6 | Oracle : 2 ; -3 | Attendu : 2 ; −3 | OK
+2de | 8-milieu | d1 | Donne les coordonnées du milieu de [AB], avec A(a ; b) et B(c ; d). | a = 1 ; b = 7 ; c = 3 ; d = 7 | Oracle : 2 ; 7 | Attendu : 2 ; 7 | OK
+2de | 9-equation-lineaire | d0 | Résous ax + b = c dans ℝ. | a = 5 ; b = 0 ; c = 6 | Oracle : 1.2 | Attendu : 6/5 | OK
+2de | 9-equation-lineaire | d1 | Résous ax + b = c dans ℝ. | a = 12 ; b = 10 ; c = 1 | Oracle : -0.75 | Attendu : -3/4 | OK
+2de | 9-equation-lineaire | d2 | Résous ax + b = c dans ℝ. | a = −12 ; b = 14 ; c = −7 | Oracle : 1.75 | Attendu : 7/4 | OK
+2de | 9-equation-lineaire | d0 | Résous ax + b = c dans ℝ. | a = −8 ; b = −2 ; c = −2 | Oracle : 0 | Attendu : 0 | OK
+2de | 9-equation-lineaire | d1 | Résous ax + b = c dans ℝ. | a = 13 ; b = 5 ; c = 8 | Oracle : 0.23076923076923078 | Attendu : 3/13 | OK
+2de | 9-produit-nul | d0 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = −6 ; a = 5 ; b = 7 | Oracle : 5 ; 7 | Attendu : 5 ; 7 | OK
+2de | 9-produit-nul | d1 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = −11 ; a = 4 ; b = 6 | Oracle : 4 ; 6 | Attendu : 4 ; 6 | OK
+2de | 9-produit-nul | d2 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = −4 ; a = 8 ; b = 12 | Oracle : 8 ; 12 | Attendu : 8 ; 12 | OK
+2de | 9-produit-nul | d0 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = −3 ; a = −3 ; b = 5 | Oracle : -3 ; 5 | Attendu : −3 ; 5 | OK
+2de | 9-produit-nul | d1 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = 5 ; a = 0 ; b = 10 | Oracle : 0 ; 10 | Attendu : 0 ; 10 | OK
+2de | 10-quartiles | d0 | Détermine le premier et le troisième quartile de la série. | valeur 1 = 2 ; valeur 2 = 4 ; valeur 3 = 2 ; valeur 4 = 4 ; valeur 5 = 4 ; valeur 6 = 4 ; valeur 7 = 1 | Oracle : 2 ; 4 | Attendu : 2 ; 4 | OK
+2de | 10-quartiles | d1 | Détermine le premier et le troisième quartile de la série. | valeur 1 = 7 ; valeur 2 = 12 ; valeur 3 = 13 ; valeur 4 = 11 ; valeur 5 = 12 ; valeur 6 = 2 ; valeur 7 = 7 ; valeur 8 = 6 ; valeur 9 = 9 | Oracle : 7 ; 12 | Attendu : 7 ; 12 | OK
+2de | 10-quartiles | d2 | Détermine le premier et le troisième quartile de la série. | valeur 1 = 7 ; valeur 2 = 8 ; valeur 3 = 10 ; valeur 4 = 8 ; valeur 5 = 4 ; valeur 6 = 15 ; valeur 7 = 12 ; valeur 8 = 14 ; valeur 9 = 11 ; valeur 10 = 10 ; valeur 11 = 12 | Oracle : 8 ; 12 | Attendu : 8 ; 12 | OK
+2de | 10-quartiles | d0 | Détermine le premier et le troisième quartile de la série. | valeur 1 = 2 ; valeur 2 = 2 ; valeur 3 = 6 ; valeur 4 = 3 ; valeur 5 = 7 ; valeur 6 = 5 ; valeur 7 = 5 | Oracle : 2 ; 6 | Attendu : 2 ; 6 | OK
+2de | 10-quartiles | d1 | Détermine le premier et le troisième quartile de la série. | valeur 1 = 2 ; valeur 2 = 13 ; valeur 3 = 4 ; valeur 4 = 3 ; valeur 5 = 13 ; valeur 6 = 12 ; valeur 7 = 12 ; valeur 8 = 6 ; valeur 9 = 6 | Oracle : 4 ; 12 | Attendu : 4 ; 12 | OK
+2de | 10-ecart-type | d0 | Calcule l’écart type de la série (écart type de population), arrondi au centième. | valeur 1 = 5 ; valeur 2 = 1 ; valeur 3 = 1 | Oracle : 1.89 | Attendu : 1,89 | OK
+2de | 10-ecart-type | d1 | Calcule l’écart type de la série (écart type de population), arrondi au centième. | valeur 1 = 5 ; valeur 2 = 9 ; valeur 3 = 4 ; valeur 4 = 4 | Oracle : 2.06 | Attendu : 2,06 | OK
+2de | 10-ecart-type | d2 | Calcule l’écart type de la série (écart type de population), arrondi au centième. | valeur 1 = 7 ; valeur 2 = 10 ; valeur 3 = 17 ; valeur 4 = 17 ; valeur 5 = 6 | Oracle : 4.76 | Attendu : 4,76 | OK
+2de | 10-ecart-type | d0 | Calcule l’écart type de la série (écart type de population), arrondi au centième. | valeur 1 = 8 ; valeur 2 = 5 ; valeur 3 = 8 | Oracle : 1.41 | Attendu : 1,41 | OK
+2de | 10-ecart-type | d1 | Calcule l’écart type de la série (écart type de population), arrondi au centième. | valeur 1 = 3 ; valeur 2 = 7 ; valeur 3 = 6 ; valeur 4 = 9 | Oracle : 2.17 | Attendu : 2,17 | OK
+2de | 11-inequation | d0 | Résous ax + b ≥ c dans ℝ. Choisis l’ensemble des solutions. | a = −5 ; b = −1 ; c = −26 | Oracle : ]−∞ ; 5] | Attendu : ]−∞ ; 5] | OK
+2de | 11-inequation | d1 | Résous ax + b ≥ c dans ℝ. Choisis l’ensemble des solutions. | a = −8 ; b = −4 ; c = 52 | Oracle : ]−∞ ; −7] | Attendu : ]−∞ ; −7] | OK
+2de | 11-inequation | d2 | Résous ax + b ≥ c dans ℝ. Choisis l’ensemble des solutions. | a = −17 ; b = 6 ; c = −198 | Oracle : ]−∞ ; 12] | Attendu : ]−∞ ; 12] | OK
+2de | 11-inequation | d0 | Résous ax + b ≥ c dans ℝ. Choisis l’ensemble des solutions. | a = 8 ; b = 6 ; c = −42 | Oracle : [−6 ; +∞[ | Attendu : [−6 ; +∞[ | OK
+2de | 11-inequation | d1 | Résous ax + b ≥ c dans ℝ. Choisis l’ensemble des solutions. | a = −4 ; b = −10 ; c = −6 | Oracle : ]−∞ ; −1] | Attendu : ]−∞ ; −1] | OK
+2de | 11-encadrement | d0 | Sachant que l ≤ x ≤ u, donne les bornes de l’encadrement de ax + b. | a = −8 ; b = −4 ; l = 0 ; u = 6 | Oracle : -52 ; -4 | Attendu : −52 ; −4 | OK
+2de | 11-encadrement | d1 | Sachant que l ≤ x ≤ u, donne les bornes de l’encadrement de ax + b. | a = −6 ; b = −8 ; l = −7 ; u = 5 | Oracle : -38 ; 34 | Attendu : −38 ; 34 | OK
+2de | 11-encadrement | d2 | Sachant que l ≤ x ≤ u, donne les bornes de l’encadrement de ax + b. | a = 18 ; b = 5 ; l = 5 ; u = 17 | Oracle : 95 ; 311 | Attendu : 95 ; 311 | OK
+2de | 11-encadrement | d0 | Sachant que l ≤ x ≤ u, donne les bornes de l’encadrement de ax + b. | a = 2 ; b = −6 ; l = 4 ; u = 5 | Oracle : 2 ; 4 | Attendu : 2 ; 4 | OK
+2de | 11-encadrement | d1 | Sachant que l ≤ x ≤ u, donne les bornes de l’encadrement de ax + b. | a = −10 ; b = 0 ; l = −1 ; u = 8 | Oracle : -80 ; 10 | Attendu : −80 ; 10 | OK
+2de | 12-affine | d0 | Une fonction affine f(x) = ax + b passe par les points (x₁ ; y₁) et (x₂ ; y₂). Détermine a et b. | x₁ = 5 ; y₁ = −35 ; x₂ = 9 ; y₂ = −67 | Oracle : -8 ; 5 | Attendu : −8 ; 5 | OK
+2de | 12-affine | d1 | Une fonction affine f(x) = ax + b passe par les points (x₁ ; y₁) et (x₂ ; y₂). Détermine a et b. | x₁ = 6 ; y₁ = 40 ; x₂ = 11 ; y₂ = 75 | Oracle : 7 ; -2 | Attendu : 7 ; −2 | OK
+2de | 12-affine | d2 | Une fonction affine f(x) = ax + b passe par les points (x₁ ; y₁) et (x₂ ; y₂). Détermine a et b. | x₁ = 7 ; y₁ = −21 ; x₂ = 21 ; y₂ = −63 | Oracle : -3 ; 0 | Attendu : −3 ; 0 | OK
+2de | 12-affine | d0 | Une fonction affine f(x) = ax + b passe par les points (x₁ ; y₁) et (x₂ ; y₂). Détermine a et b. | x₁ = −4 ; y₁ = −21 ; x₂ = −2 ; y₂ = −13 | Oracle : 4 ; -5 | Attendu : 4 ; −5 | OK
+2de | 12-affine | d1 | Une fonction affine f(x) = ax + b passe par les points (x₁ ; y₁) et (x₂ ; y₂). Détermine a et b. | x₁ = −4 ; y₁ = −46 ; x₂ = 8 ; y₂ = 110 | Oracle : 13 ; 6 | Attendu : 13 ; 6 | OK
+2de | 12-affine-zero | d0 | Pour f(x) = ax + b, trouve le réel x pour lequel f(x)=0. | a = 4 ; b = −5 | Oracle : 1.25 | Attendu : 5/4 | OK
+2de | 12-affine-zero | d1 | Pour f(x) = ax + b, trouve le réel x pour lequel f(x)=0. | a = 4 ; b = −10 | Oracle : 2.5 | Attendu : 5/2 | OK
+2de | 12-affine-zero | d2 | Pour f(x) = ax + b, trouve le réel x pour lequel f(x)=0. | a = −17 ; b = 16 | Oracle : 0.9411764705882353 | Attendu : 16/17 | OK
+2de | 12-affine-zero | d0 | Pour f(x) = ax + b, trouve le réel x pour lequel f(x)=0. | a = 2 ; b = 2 | Oracle : -1 | Attendu : -1 | OK
+2de | 12-affine-zero | d1 | Pour f(x) = ax + b, trouve le réel x pour lequel f(x)=0. | a = −13 ; b = 10 | Oracle : 0.7692307692307693 | Attendu : 10/13 | OK
+2de | 13-extremum | d0 | Sur [a ; c], f décroît sur [a ; b] puis croît sur [b ; c]. On connaît f(a), f(b) et f(c). Donne l’abscisse et la valeur du minimum. | a = −2 ; b = 5 ; c = 7 ; f(a) = 0 ; f(b) = −1 ; f(c) = 1 | Oracle : 5 ; -1 | Attendu : 5 ; −1 | OK
+2de | 13-extremum | d1 | Sur [a ; c], f décroît sur [a ; b] puis croît sur [b ; c]. On connaît f(a), f(b) et f(c). Donne l’abscisse et la valeur du minimum. | a = −4 ; b = 1 ; c = 14 ; f(a) = 21 ; f(b) = 8 ; f(c) = 10 | Oracle : 1 ; 8 | Attendu : 1 ; 8 | OK
+2de | 13-extremum | d2 | Sur [a ; c], f décroît sur [a ; b] puis croît sur [b ; c]. On connaît f(a), f(b) et f(c). Donne l’abscisse et la valeur du minimum. | a = −6 ; b = −3 ; c = 11 ; f(a) = 19 ; f(b) = 3 ; f(c) = 21 | Oracle : -3 ; 3 | Attendu : −3 ; 3 | OK
+2de | 13-extremum | d0 | Sur [a ; c], f décroît sur [a ; b] puis croît sur [b ; c]. On connaît f(a), f(b) et f(c). Donne l’abscisse et la valeur du minimum. | a = 1 ; b = 4 ; c = 8 ; f(a) = 5 ; f(b) = −3 ; f(c) = 0 | Oracle : 4 ; -3 | Attendu : 4 ; −3 | OK
+2de | 13-extremum | d1 | Sur [a ; c], f décroît sur [a ; b] puis croît sur [b ; c]. On connaît f(a), f(b) et f(c). Donne l’abscisse et la valeur du minimum. | a = 3 ; b = 6 ; c = 11 ; f(a) = 18 ; f(b) = 6 ; f(c) = 19 | Oracle : 6 ; 6 | Attendu : 6 ; 6 | OK
+2de | 13-monotonie | d0 | f est strictement croissante sur ℝ. Compare f(a) et f(b). | a = 5 ; b = 9 | Oracle : < | Attendu : < | OK
+2de | 13-monotonie | d1 | f est strictement décroissante sur ℝ. Compare f(a) et f(b). | a = −2 ; b = 3 | Oracle : > | Attendu : > | OK
+2de | 13-monotonie | d2 | f est strictement décroissante sur ℝ. Compare f(a) et f(b). | a = 14 ; b = 17 | Oracle : > | Attendu : > | OK
+2de | 13-monotonie | d0 | f est strictement croissante sur ℝ. Compare f(a) et f(b). | a = −4 ; b = 1 | Oracle : < | Attendu : < | OK
+2de | 13-monotonie | d1 | f est strictement croissante sur ℝ. Compare f(a) et f(b). | a = 6 ; b = 14 | Oracle : < | Attendu : < | OK
+2de | 14-valeur-distance | d0 | Calcule la distance entre les réels a et b. | a = 4 ; b = 4 | Oracle : 0 | Attendu : 0 | OK
+2de | 14-valeur-distance | d1 | Calcule la distance entre les réels a et b. | a = 9 ; b = 5 | Oracle : 4 | Attendu : 4 | OK
+2de | 14-valeur-distance | d2 | Calcule la distance entre les réels a et b. | a = −6 ; b = 4 | Oracle : 10 | Attendu : 10 | OK
+2de | 14-valeur-distance | d0 | Calcule la distance entre les réels a et b. | a = −3 ; b = −6 | Oracle : 3 | Attendu : 3 | OK
+2de | 14-valeur-distance | d1 | Calcule la distance entre les réels a et b. | a = 2 ; b = −2 | Oracle : 4 | Attendu : 4 | OK
+2de | 14-valeur-solutions | d0 | Résous |x − a| ≤ b dans ℝ. Donne les bornes de l’intervalle fermé des solutions. | a = −2 ; b = 2 | Oracle : -4 ; 0 | Attendu : −4 ; 0 | OK
+2de | 14-valeur-solutions | d1 | Résous |x − a| ≤ b dans ℝ. Donne les bornes de l’intervalle fermé des solutions. | a = −9 ; b = 11 | Oracle : -20 ; 2 | Attendu : −20 ; 2 | OK
+2de | 14-valeur-solutions | d2 | Résous |x − a| ≤ b dans ℝ. Donne les bornes de l’intervalle fermé des solutions. | a = −13 ; b = 12 | Oracle : -25 ; -1 | Attendu : −25 ; −1 | OK
+2de | 14-valeur-solutions | d0 | Résous |x − a| ≤ b dans ℝ. Donne les bornes de l’intervalle fermé des solutions. | a = 1 ; b = 6 | Oracle : -5 ; 7 | Attendu : −5 ; 7 | OK
+2de | 14-valeur-solutions | d1 | Résous |x − a| ≤ b dans ℝ. Donne les bornes de l’intervalle fermé des solutions. | a = 10 ; b = 6 | Oracle : 4 ; 16 | Attendu : 4 ; 16 | OK
+2de | 15-determinant | d0 | Calcule le déterminant de u(a ; b) et v(c ; d). | a = 1 ; b = 4 ; c = 3 ; d = 3 | Oracle : -9 | Attendu : −9 | OK
+2de | 15-determinant | d1 | Calcule le déterminant de u(a ; b) et v(c ; d). | a = 3 ; b = 3 ; c = −5 ; d = 5 | Oracle : 30 | Attendu : 30 | OK
+2de | 15-determinant | d2 | Calcule le déterminant de u(a ; b) et v(c ; d). | a = 11 ; b = −10 ; c = 8 ; d = −13 | Oracle : -63 | Attendu : −63 | OK
+2de | 15-determinant | d0 | Calcule le déterminant de u(a ; b) et v(c ; d). | a = −6 ; b = 1 ; c = 1 ; d = 1 | Oracle : -7 | Attendu : −7 | OK
+2de | 15-determinant | d1 | Calcule le déterminant de u(a ; b) et v(c ; d). | a = −8 ; b = 3 ; c = −10 ; d = 4 | Oracle : -2 | Attendu : −2 | OK
+2de | 15-colineaire | d0 | Pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils colinéaires ? | a = 8 ; b = 2 ; c = −8 | Oracle : -2 | Attendu : -2 | OK
+2de | 15-colineaire | d1 | Pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils colinéaires ? | a = −5 ; b = 13 ; c = 9 | Oracle : -23.4 | Attendu : -117/5 | OK
+2de | 15-colineaire | d2 | Pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils colinéaires ? | a = −9 ; b = 15 ; c = 10 | Oracle : -16.666666666666668 | Attendu : -50/3 | OK
+2de | 15-colineaire | d0 | Pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils colinéaires ? | a = 2 ; b = 7 ; c = 7 | Oracle : 24.5 | Attendu : 49/2 | OK
+2de | 15-colineaire | d1 | Pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils colinéaires ? | a = 8 ; b = 11 ; c = −2 | Oracle : -2.75 | Attendu : -11/4 | OK
+2de | 16-reference | d0 | Calcule 1/x. | x = 5 | Oracle : 0.2 | Attendu : 1/5 | OK
+2de | 16-reference | d1 | Calcule x³. | x = −9 | Oracle : -729 | Attendu : -729 | OK
+2de | 16-reference | d2 | Calcule x³. | x = −16 | Oracle : -4096 | Attendu : -4096 | OK
+2de | 16-reference | d0 | Calcule x³. | x = −1 | Oracle : -1 | Attendu : -1 | OK
+2de | 16-reference | d1 | Calcule x². | x = 13 | Oracle : 169 | Attendu : 169 | OK
+2de | 16-reference-racine | d0 | Encadre √n par deux entiers consécutifs. | n = 60 | Oracle : 7 ; 8 | Attendu : 7 ; 8 | OK
+2de | 16-reference-racine | d1 | Encadre √n par deux entiers consécutifs. | n = 69 | Oracle : 8 ; 9 | Attendu : 8 ; 9 | OK
+2de | 16-reference-racine | d2 | Encadre √n par deux entiers consécutifs. | n = 92 | Oracle : 9 ; 10 | Attendu : 9 ; 10 | OK
+2de | 16-reference-racine | d0 | Encadre √n par deux entiers consécutifs. | n = 41 | Oracle : 6 ; 7 | Attendu : 6 ; 7 | OK
+2de | 16-reference-racine | d1 | Encadre √n par deux entiers consécutifs. | n = 194 | Oracle : 13 ; 14 | Attendu : 13 ; 14 | OK
+2de | 17-croise-marginale | d0 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 7 ; q = 6 ; r = 3 ; s = 7 | Oracle : 0.43478260869565216 | Attendu : 10/23 | OK
+2de | 17-croise-marginale | d1 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 8 ; q = 5 ; r = 6 ; s = 9 | Oracle : 0.5 | Attendu : 1/2 | OK
+2de | 17-croise-marginale | d2 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 5 ; q = 17 ; r = 14 ; s = 2 | Oracle : 0.5 | Attendu : 1/2 | OK
+2de | 17-croise-marginale | d0 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 6 ; q = 5 ; r = 4 ; s = 4 | Oracle : 0.5263157894736842 | Attendu : 10/19 | OK
+2de | 17-croise-marginale | d1 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 13 ; q = 9 ; r = 5 ; s = 13 | Oracle : 0.45 | Attendu : 9/20 | OK
+2de | 17-croise-conditionnelle | d0 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 2 ; q = 5 ; r = 7 ; s = 6 | Oracle : 0.2857142857142857 | Attendu : 2/7 | OK
+2de | 17-croise-conditionnelle | d1 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 8 ; q = 3 ; r = 6 ; s = 11 | Oracle : 0.7272727272727273 | Attendu : 8/11 | OK
+2de | 17-croise-conditionnelle | d2 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 12 ; q = 13 ; r = 9 ; s = 9 | Oracle : 0.48 | Attendu : 12/25 | OK
+2de | 17-croise-conditionnelle | d0 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 3 ; q = 3 ; r = 7 ; s = 3 | Oracle : 0.5 | Attendu : 1/2 | OK
+2de | 17-croise-conditionnelle | d1 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 1 ; q = 12 ; r = 3 ; s = 7 | Oracle : 0.07692307692307693 | Attendu : 1/13 | OK
+2de | 18-directeur | d0 | La droite a pour équation ax + by + c = 0. Un vecteur directeur u a pour abscisse t. Calcule son ordonnée. | a = −2 ; b = 2 ; c = 5 ; t = −8 | Oracle : -8 | Attendu : -8 | OK
+2de | 18-directeur | d1 | La droite a pour équation ax + by + c = 0. Un vecteur directeur u a pour abscisse t. Calcule son ordonnée. | a = −8 ; b = −4 ; c = −8 ; t = 7 | Oracle : -14 | Attendu : -14 | OK
+2de | 18-directeur | d2 | La droite a pour équation ax + by + c = 0. Un vecteur directeur u a pour abscisse t. Calcule son ordonnée. | a = 15 ; b = 2 ; c = 5 ; t = −12 | Oracle : 90 | Attendu : 90 | OK
+2de | 18-directeur | d0 | La droite a pour équation ax + by + c = 0. Un vecteur directeur u a pour abscisse t. Calcule son ordonnée. | a = −6 ; b = 3 ; c = −1 ; t = 8 | Oracle : 16 | Attendu : 16 | OK
+2de | 18-directeur | d1 | La droite a pour équation ax + by + c = 0. Un vecteur directeur u a pour abscisse t. Calcule son ordonnée. | a = −4 ; b = 2 ; c = 5 ; t = 5 | Oracle : 10 | Attendu : 10 | OK
+2de | 18-droites-intersection | d0 | Détermine les coordonnées de l’intersection des droites y = ax + b et y = cx + d. | a = 6 ; b = 21 ; c = 11 ; d = 36 | Oracle : -3 ; 3 | Attendu : −3 ; 3 | OK
+2de | 18-droites-intersection | d1 | Détermine les coordonnées de l’intersection des droites y = ax + b et y = cx + d. | a = −5 ; b = −42 ; c = −4 ; d = −32 | Oracle : -10 ; 8 | Attendu : −10 ; 8 | OK
+2de | 18-droites-intersection | d2 | Détermine les coordonnées de l’intersection des droites y = ax + b et y = cx + d. | a = 5 ; b = −20 ; c = 19 ; d = −62 | Oracle : 3 ; -5 | Attendu : 3 ; −5 | OK
+2de | 18-droites-intersection | d0 | Détermine les coordonnées de l’intersection des droites y = ax + b et y = cx + d. | a = 1 ; b = 4 ; c = 9 ; d = 44 | Oracle : -5 ; -1 | Attendu : −5 ; −1 | OK
+2de | 18-droites-intersection | d1 | Détermine les coordonnées de l’intersection des droites y = ax + b et y = cx + d. | a = −6 ; b = −12 ; c = 3 ; d = 6 | Oracle : -2 ; 0 | Attendu : −2 ; 0 | OK
+2de | 19-signe-produit | d0 | Détermine le signe de (x − a)(x − b) pour x = t. | a = 2 ; b = 8 ; t = 8 | Oracle : Nul | Attendu : Nul | OK
+2de | 19-signe-produit | d1 | Détermine le signe de (x − a)(x − b) pour x = t. | a = −6 ; b = 7 ; t = 7 | Oracle : Nul | Attendu : Nul | OK
+2de | 19-signe-produit | d2 | Détermine le signe de (x − a)(x − b) pour x = t. | a = −13 ; b = 2 ; t = 7 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+2de | 19-signe-produit | d0 | Détermine le signe de (x − a)(x − b) pour x = t. | a = 5 ; b = 7 ; t = −5 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+2de | 19-signe-produit | d1 | Détermine le signe de (x − a)(x − b) pour x = t. | a = −8 ; b = 1 ; t = 1 | Oracle : Nul | Attendu : Nul | OK
+2de | 19-signe-quotient | d0 | Détermine le signe de (x − a)/(x − b) pour x = t. | a = −2 ; b = 2 ; t = 0 | Oracle : Strictement négatif | Attendu : Strictement négatif | OK
+2de | 19-signe-quotient | d1 | Détermine le signe de (x − a)/(x − b) pour x = t. | a = 6 ; b = 18 ; t = −10 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+2de | 19-signe-quotient | d2 | Détermine le signe de (x − a)/(x − b) pour x = t. | a = 9 ; b = 19 ; t = 6 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+2de | 19-signe-quotient | d0 | Détermine le signe de (x − a)/(x − b) pour x = t. | a = −2 ; b = 4 ; t = −5 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+2de | 19-signe-quotient | d1 | Détermine le signe de (x − a)/(x − b) pour x = t. | a = −9 ; b = 3 ; t = −9 | Oracle : Nul | Attendu : Nul | OK
+2de | 20-union | d0 | Dans une population de n personnes, a appartiennent à A, b à B et c aux deux. Une personne est tirée au hasard. Calcule P(A ∪ B). | n = 19 ; a = 10 ; b = 8 ; c = 2 | Oracle : 0.8421052631578947 | Attendu : 16/19 | OK
+2de | 20-union | d1 | Dans une population de n personnes, a appartiennent à A, b à B et c aux deux. Une personne est tirée au hasard. Calcule P(A ∪ B). | n = 23 ; a = 7 ; b = 19 ; c = 6 | Oracle : 0.8695652173913043 | Attendu : 20/23 | OK
+2de | 20-union | d2 | Dans une population de n personnes, a appartiennent à A, b à B et c aux deux. Une personne est tirée au hasard. Calcule P(A ∪ B). | n = 33 ; a = 16 ; b = 3 ; c = 1 | Oracle : 0.5454545454545454 | Attendu : 6/11 | OK
+2de | 20-union | d0 | Dans une population de n personnes, a appartiennent à A, b à B et c aux deux. Une personne est tirée au hasard. Calcule P(A ∪ B). | n = 15 ; a = 11 ; b = 9 ; c = 8 | Oracle : 0.8 | Attendu : 4/5 | OK
+2de | 20-union | d1 | Dans une population de n personnes, a appartiennent à A, b à B et c aux deux. Une personne est tirée au hasard. Calcule P(A ∪ B). | n = 32 ; a = 10 ; b = 17 ; c = 5 | Oracle : 0.6875 | Attendu : 11/16 | OK
+2de | 20-conditionnelle | d0 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 17 ; a = 6 ; c = 4 | Oracle : 0.6666666666666666 | Attendu : 2/3 | OK
+2de | 20-conditionnelle | d1 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 26 ; a = 10 ; c = 2 | Oracle : 0.2 | Attendu : 1/5 | OK
+2de | 20-conditionnelle | d2 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 34 ; a = 19 ; c = 5 | Oracle : 0.2631578947368421 | Attendu : 5/19 | OK
+2de | 20-conditionnelle | d0 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 22 ; a = 6 ; c = 1 | Oracle : 0.16666666666666666 | Attendu : 1/6 | OK
+2de | 20-conditionnelle | d1 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 33 ; a = 16 ; c = 10 | Oracle : 0.625 | Attendu : 5/8 | OK
+1re | 1-quadratique-canonique | d0 | Écris f(x)=ax²+bx+c sous la forme a(x − α)² + β. Donne α et β. | a = 6 ; b = 60 ; c = 147 | Oracle : -5 ; -3 | Attendu : −5 ; −3 | OK
+1re | 1-quadratique-canonique | d1 | Écris f(x)=ax²+bx+c sous la forme a(x − α)² + β. Donne α et β. | a = −9 ; b = −18 ; c = −10 | Oracle : -1 ; -1 | Attendu : −1 ; −1 | OK
+1re | 1-quadratique-canonique | d2 | Écris f(x)=ax²+bx+c sous la forme a(x − α)² + β. Donne α et β. | a = 14 ; b = −196 ; c = 694 | Oracle : 7 ; 8 | Attendu : 7 ; 8 | OK
+1re | 1-quadratique-canonique | d0 | Écris f(x)=ax²+bx+c sous la forme a(x − α)² + β. Donne α et β. | a = 6 ; b = 60 ; c = 144 | Oracle : -5 ; -6 | Attendu : −5 ; −6 | OK
+1re | 1-quadratique-canonique | d1 | Écris f(x)=ax²+bx+c sous la forme a(x − α)² + β. Donne α et β. | a = −12 ; b = 0 ; c = −7 | Oracle : 0 ; -7 | Attendu : 0 ; −7 | OK
+1re | 1-quadratique-sommet | d0 | La parabole représente f(x)=a(x − r)(x − s). Détermine les coordonnées de son sommet. | a = −2 ; r = −1 ; s = 4 | Oracle : 1.5 ; 12.5 | Attendu : 1,5 ; 12,5 | OK
+1re | 1-quadratique-sommet | d1 | La parabole représente f(x)=a(x − r)(x − s). Détermine les coordonnées de son sommet. | a = −13 ; r = 9 ; s = 18 | Oracle : 13.5 ; 263.25 | Attendu : 13,5 ; 263,25 | OK
+1re | 1-quadratique-sommet | d2 | La parabole représente f(x)=a(x − r)(x − s). Détermine les coordonnées de son sommet. | a = −7 ; r = 11 ; s = 19 | Oracle : 15 ; 112 | Attendu : 15 ; 112 | OK
+1re | 1-quadratique-sommet | d0 | La parabole représente f(x)=a(x − r)(x − s). Détermine les coordonnées de son sommet. | a = −2 ; r = 2 ; s = 5 | Oracle : 3.5 ; 4.5 | Attendu : 3,5 ; 4,5 | OK
+1re | 1-quadratique-sommet | d1 | La parabole représente f(x)=a(x − r)(x − s). Détermine les coordonnées de son sommet. | a = −8 ; r = 2 ; s = 15 | Oracle : 8.5 ; 338 | Attendu : 8,5 ; 338 | OK
+1re | 2-suite-explicite | d0 | La suite est définie par uₙ = an² + bn + c. Calcule le terme de rang k. | a = −1 ; b = −4 ; c = 4 ; k = 8 | Oracle : -92 | Attendu : −92 | OK
+1re | 2-suite-explicite | d1 | La suite est définie par uₙ = an² + bn + c. Calcule le terme de rang k. | a = −13 ; b = 0 ; c = −3 ; k = 3 | Oracle : -120 | Attendu : −120 | OK
+1re | 2-suite-explicite | d2 | La suite est définie par uₙ = an² + bn + c. Calcule le terme de rang k. | a = 14 ; b = 8 ; c = −11 ; k = 10 | Oracle : 1469 | Attendu : 1469 | OK
+1re | 2-suite-explicite | d0 | La suite est définie par uₙ = an² + bn + c. Calcule le terme de rang k. | a = −8 ; b = 1 ; c = 1 ; k = 7 | Oracle : -384 | Attendu : −384 | OK
+1re | 2-suite-explicite | d1 | La suite est définie par uₙ = an² + bn + c. Calcule le terme de rang k. | a = −6 ; b = −9 ; c = 7 ; k = 10 | Oracle : -683 | Attendu : −683 | OK
+1re | 2-suite-recurrence | d0 | On définit une suite par u₀ = v ; uₙ₊₁ = auₙ + b. Calcule uₖ. | v = 0 ; a = −2 ; b = 0 ; k = 3 | Oracle : 0 | Attendu : 0 | OK
+1re | 2-suite-recurrence | d1 | On définit une suite par u₀ = v ; uₙ₊₁ = auₙ + b. Calcule uₖ. | v = 4 ; a = −1 ; b = −2 ; k = 3 | Oracle : -6 | Attendu : −6 | OK
+1re | 2-suite-recurrence | d2 | On définit une suite par u₀ = v ; uₙ₊₁ = auₙ + b. Calcule uₖ. | v = 1 ; a = −2 ; b = −2 ; k = 5 | Oracle : -54 | Attendu : −54 | OK
+1re | 2-suite-recurrence | d0 | On définit une suite par u₀ = v ; uₙ₊₁ = auₙ + b. Calcule uₖ. | v = −6 ; a = 3 ; b = −3 ; k = 3 | Oracle : -201 | Attendu : −201 | OK
+1re | 2-suite-recurrence | d1 | On définit une suite par u₀ = v ; uₙ₊₁ = auₙ + b. Calcule uₖ. | v = −7 ; a = 2 ; b = −6 ; k = 2 | Oracle : -46 | Attendu : −46 | OK
+1re | 3-discriminant | d0 | Calcule le discriminant du trinôme ax² + bx + c. | a = 2 ; b = −4 ; c = 5 | Oracle : -24 | Attendu : −24 | OK
+1re | 3-discriminant | d1 | Calcule le discriminant du trinôme ax² + bx + c. | a = −11 ; b = 1 ; c = 4 | Oracle : 177 | Attendu : 177 | OK
+1re | 3-discriminant | d2 | Calcule le discriminant du trinôme ax² + bx + c. | a = 8 ; b = 5 ; c = −2 | Oracle : 89 | Attendu : 89 | OK
+1re | 3-discriminant | d0 | Calcule le discriminant du trinôme ax² + bx + c. | a = 7 ; b = 5 ; c = 5 | Oracle : -115 | Attendu : −115 | OK
+1re | 3-discriminant | d1 | Calcule le discriminant du trinôme ax² + bx + c. | a = −7 ; b = 0 ; c = 1 | Oracle : 28 | Attendu : 28 | OK
+1re | 3-racines-second-degre | d0 | Résous ax² + bx + c = 0 ; donne les deux racines dans l’ordre croissant. | a = 2 ; b = −26 ; c = 72 | Oracle : 4 ; 9 | Attendu : 4 ; 9 | OK
+1re | 3-racines-second-degre | d1 | Résous ax² + bx + c = 0 ; donne les deux racines dans l’ordre croissant. | a = −5 ; b = 105 ; c = −520 | Oracle : 8 ; 13 | Attendu : 8 ; 13 | OK
+1re | 3-racines-second-degre | d2 | Résous ax² + bx + c = 0 ; donne les deux racines dans l’ordre croissant. | a = 7 ; b = −154 ; c = 784 | Oracle : 8 ; 14 | Attendu : 8 ; 14 | OK
+1re | 3-racines-second-degre | d0 | Résous ax² + bx + c = 0 ; donne les deux racines dans l’ordre croissant. | a = 8 ; b = −48 ; c = 64 | Oracle : 2 ; 4 | Attendu : 2 ; 4 | OK
+1re | 3-racines-second-degre | d1 | Résous ax² + bx + c = 0 ; donne les deux racines dans l’ordre croissant. | a = 1 ; b = −19 ; c = 60 | Oracle : 4 ; 15 | Attendu : 4 ; 15 | OK
+1re | 4-taux-accroissement | d0 | Soit f(x)=ax²+bx+c. Calcule son taux de variation entre t et s. | a = −7 ; b = 1 ; c = 3 ; t = 2 ; s = 3 | Oracle : -34 | Attendu : -34 | OK
+1re | 4-taux-accroissement | d1 | Soit f(x)=ax²+bx+c. Calcule son taux de variation entre t et s. | a = −13 ; b = 1 ; c = 6 ; t = 3 ; s = 8 | Oracle : -142 | Attendu : -142 | OK
+1re | 4-taux-accroissement | d2 | Soit f(x)=ax²+bx+c. Calcule son taux de variation entre t et s. | a = −4 ; b = −14 ; c = 2 ; t = 2 ; s = 5 | Oracle : -42 | Attendu : -42 | OK
+1re | 4-taux-accroissement | d0 | Soit f(x)=ax²+bx+c. Calcule son taux de variation entre t et s. | a = 5 ; b = −4 ; c = 1 ; t = 6 ; s = 8 | Oracle : 66 | Attendu : 66 | OK
+1re | 4-taux-accroissement | d1 | Soit f(x)=ax²+bx+c. Calcule son taux de variation entre t et s. | a = −6 ; b = −9 ; c = −5 ; t = 9 ; s = 12 | Oracle : -135 | Attendu : -135 | OK
+1re | 4-tangente | d0 | Soit f(x)=ax²+bx+c. Détermine m et p de la tangente y=mx+p en x=t. | a = 3 ; b = −5 ; c = 6 ; t = −2 | Oracle : -17 ; -6 | Attendu : −17 ; −6 | OK
+1re | 4-tangente | d1 | Soit f(x)=ax²+bx+c. Détermine m et p de la tangente y=mx+p en x=t. | a = −7 ; b = −2 ; c = −2 ; t = −9 | Oracle : 124 ; 565 | Attendu : 124 ; 565 | OK
+1re | 4-tangente | d2 | Soit f(x)=ax²+bx+c. Détermine m et p de la tangente y=mx+p en x=t. | a = 15 ; b = 3 ; c = −8 ; t = −8 | Oracle : -237 ; -968 | Attendu : −237 ; −968 | OK
+1re | 4-tangente | d0 | Soit f(x)=ax²+bx+c. Détermine m et p de la tangente y=mx+p en x=t. | a = 5 ; b = 0 ; c = 4 ; t = −4 | Oracle : -40 ; -76 | Attendu : −40 ; −76 | OK
+1re | 4-tangente | d1 | Soit f(x)=ax²+bx+c. Détermine m et p de la tangente y=mx+p en x=t. | a = 6 ; b = −10 ; c = −10 ; t = −4 | Oracle : -58 ; -106 | Attendu : −58 ; −106 | OK
+1re | 5-scalaire | d0 | Dans un repère orthonormé, calcule u · v avec u(a ; b) et v(c ; d). | a = 2 ; b = 5 ; c = 4 ; d = −4 | Oracle : -12 | Attendu : −12 | OK
+1re | 5-scalaire | d1 | Dans un repère orthonormé, calcule u · v avec u(a ; b) et v(c ; d). | a = −5 ; b = 6 ; c = 7 ; d = −3 | Oracle : -53 | Attendu : −53 | OK
+1re | 5-scalaire | d2 | Dans un repère orthonormé, calcule u · v avec u(a ; b) et v(c ; d). | a = 13 ; b = 8 ; c = −7 ; d = 3 | Oracle : -67 | Attendu : −67 | OK
+1re | 5-scalaire | d0 | Dans un repère orthonormé, calcule u · v avec u(a ; b) et v(c ; d). | a = 0 ; b = 1 ; c = −5 ; d = −1 | Oracle : -1 | Attendu : −1 | OK
+1re | 5-scalaire | d1 | Dans un repère orthonormé, calcule u · v avec u(a ; b) et v(c ; d). | a = −10 ; b = 1 ; c = −3 ; d = 2 | Oracle : 32 | Attendu : 32 | OK
+1re | 5-orthogonal | d0 | Dans un repère orthonormé, pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils orthogonaux ? | a = 1 ; b = 1 ; c = 7 | Oracle : -7 | Attendu : -7 | OK
+1re | 5-orthogonal | d1 | Dans un repère orthonormé, pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils orthogonaux ? | a = −9 ; b = 13 ; c = −10 | Oracle : -6.923076923076923 | Attendu : -90/13 | OK
+1re | 5-orthogonal | d2 | Dans un repère orthonormé, pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils orthogonaux ? | a = −12 ; b = −6 ; c = −10 | Oracle : 20 | Attendu : 20 | OK
+1re | 5-orthogonal | d0 | Dans un repère orthonormé, pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils orthogonaux ? | a = 1 ; b = 6 ; c = 1 | Oracle : -0.16666666666666666 | Attendu : -1/6 | OK
+1re | 5-orthogonal | d1 | Dans un repère orthonormé, pour quelle valeur de d les vecteurs u(a ; b) et v(c ; d) sont-ils orthogonaux ? | a = 13 ; b = 2 ; c = −11 | Oracle : 71.5 | Attendu : 143/2 | OK
+1re | 6-arithmetique | d0 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 4 ; r = −5 ; k = 7 | Oracle : -31 | Attendu : −31 | OK
+1re | 6-arithmetique | d1 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 10 ; r = −12 ; k = 6 | Oracle : -62 | Attendu : −62 | OK
+1re | 6-arithmetique | d2 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 13 ; r = −1 ; k = 1 | Oracle : 12 | Attendu : 12 | OK
+1re | 6-arithmetique | d0 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = −4 ; r = −8 ; k = 4 | Oracle : -36 | Attendu : −36 | OK
+1re | 6-arithmetique | d1 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 4 ; r = 13 ; k = 1 | Oracle : 17 | Attendu : 17 | OK
+1re | 6-geometrique | d0 | Une suite géométrique est définie par u₀=v et sa raison q. Calcule uₖ. | v = 6 ; q = 3 ; k = 3 | Oracle : 162 | Attendu : 162 | OK
+1re | 6-geometrique | d1 | Une suite géométrique est définie par u₀=v et sa raison q. Calcule uₖ. | v = 8 ; q = −2 ; k = 2 | Oracle : 32 | Attendu : 32 | OK
+1re | 6-geometrique | d2 | Une suite géométrique est définie par u₀=v et sa raison q. Calcule uₖ. | v = 6 ; q = 2 ; k = 4 | Oracle : 96 | Attendu : 96 | OK
+1re | 6-geometrique | d0 | Une suite géométrique est définie par u₀=v et sa raison q. Calcule uₖ. | v = 3 ; q = 2 ; k = 2 | Oracle : 12 | Attendu : 12 | OK
+1re | 6-geometrique | d1 | Une suite géométrique est définie par u₀=v et sa raison q. Calcule uₖ. | v = 6 ; q = −2 ; k = 3 | Oracle : -48 | Attendu : −48 | OK
+1re | 7-totale | d0 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,6 ; q = 0,8 ; r = 0,1 | Oracle : 0.52 | Attendu : 13/25 | OK
+1re | 7-totale | d1 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,9 ; q = 0,5 ; r = 0,1 | Oracle : 0.46 | Attendu : 23/50 | OK
+1re | 7-totale | d2 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,6 ; q = 0,3 ; r = 0,4 | Oracle : 0.3400000000000001 | Attendu : 17/50 | OK
+1re | 7-totale | d0 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,4 ; q = 0,2 ; r = 0,5 | Oracle : 0.38000000000000006 | Attendu : 19/50 | OK
+1re | 7-totale | d1 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,3 ; q = 0,6 ; r = 0,3 | Oracle : 0.39 | Attendu : 39/100 | OK
+1re | 7-independance | d0 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,5 ; q = 0,8 ; r = 0,4 | Oracle : Oui | Attendu : Oui | OK
+1re | 7-independance | d1 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,7 ; q = 0,7 ; r = 0,49 | Oracle : Oui | Attendu : Oui | OK
+1re | 7-independance | d2 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,3 ; q = 0,5 ; r = 0,15 | Oracle : Oui | Attendu : Oui | OK
+1re | 7-independance | d0 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,6 ; q = 0,8 ; r = 0,41 | Oracle : Non | Attendu : Non | OK
+1re | 7-independance | d1 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,9 ; q = 0,7 ; r = 0,65 | Oracle : Non | Attendu : Non | OK
+1re | 8-derivee-poly | d0 | Pour f(x)=ax³+bx²+c, écris f′(x)=Ax²+Bx et donne A et B. | a = −3 ; b = −2 ; c = −6 | Oracle : -9 ; -4 | Attendu : −9 ; −4 | OK
+1re | 8-derivee-poly | d1 | Pour f(x)=ax³+bx²+c, écris f′(x)=Ax²+Bx et donne A et B. | a = −6 ; b = 6 ; c = 8 | Oracle : -18 ; 12 | Attendu : −18 ; 12 | OK
+1re | 8-derivee-poly | d2 | Pour f(x)=ax³+bx²+c, écris f′(x)=Ax²+Bx et donne A et B. | a = −17 ; b = −17 ; c = 9 | Oracle : -51 ; -34 | Attendu : −51 ; −34 | OK
+1re | 8-derivee-poly | d0 | Pour f(x)=ax³+bx²+c, écris f′(x)=Ax²+Bx et donne A et B. | a = 5 ; b = −3 ; c = 1 | Oracle : 15 ; -6 | Attendu : 15 ; −6 | OK
+1re | 8-derivee-poly | d1 | Pour f(x)=ax³+bx²+c, écris f′(x)=Ax²+Bx et donne A et B. | a = −6 ; b = 4 ; c = 5 | Oracle : -18 ; 8 | Attendu : −18 ; 8 | OK
+1re | 8-derivee-produit | d0 | Soit f(x)=(ax+b)(cx+d). Calcule f′(t). | a = −6 ; b = −5 ; c = −5 ; d = −2 ; t = −5 | Oracle : -263 | Attendu : −263 | OK
+1re | 8-derivee-produit | d1 | Soit f(x)=(ax+b)(cx+d). Calcule f′(t). | a = 6 ; b = 10 ; c = 8 ; d = −7 ; t = −6 | Oracle : -538 | Attendu : −538 | OK
+1re | 8-derivee-produit | d2 | Soit f(x)=(ax+b)(cx+d). Calcule f′(t). | a = −10 ; b = −11 ; c = 15 ; d = −4 ; t = 12 | Oracle : -3725 | Attendu : −3725 | OK
+1re | 8-derivee-produit | d0 | Soit f(x)=(ax+b)(cx+d). Calcule f′(t). | a = 7 ; b = 2 ; c = −4 ; d = 4 ; t = 6 | Oracle : -316 | Attendu : −316 | OK
+1re | 8-derivee-produit | d1 | Soit f(x)=(ax+b)(cx+d). Calcule f′(t). | a = 4 ; b = 6 ; c = 2 ; d = 1 ; t = −1 | Oracle : 0 | Attendu : 0 | OK
+1re | 9-degres-radians | d0 | Convertis la mesure t degrés en radians, sous la forme kπ. Donne la valeur exacte de k. | t = −120 | Oracle : -0.6666666666666666 | Attendu : -2/3 | OK
+1re | 9-degres-radians | d1 | Convertis la mesure t degrés en radians, sous la forme kπ. Donne la valeur exacte de k. | t = 60 | Oracle : 0.3333333333333333 | Attendu : 1/3 | OK
+1re | 9-degres-radians | d2 | Convertis la mesure t degrés en radians, sous la forme kπ. Donne la valeur exacte de k. | t = −105 | Oracle : -0.5833333333333334 | Attendu : -7/12 | OK
+1re | 9-degres-radians | d0 | Convertis la mesure t degrés en radians, sous la forme kπ. Donne la valeur exacte de k. | t = 15 | Oracle : 0.08333333333333333 | Attendu : 1/12 | OK
+1re | 9-degres-radians | d1 | Convertis la mesure t degrés en radians, sous la forme kπ. Donne la valeur exacte de k. | t = 315 | Oracle : 1.75 | Attendu : 7/4 | OK
+1re | 9-trigo-exacte | d0 | Donne la valeur exacte de cos(kπ/6). | k = 15 | Oracle : 0 | Attendu : 0 | OK
+1re | 9-trigo-exacte | d1 | Donne la valeur exacte de cos(kπ/6). | k = −3 | Oracle : 0 | Attendu : 0 | OK
+1re | 9-trigo-exacte | d2 | Donne la valeur exacte de sin(kπ/6). | k = −5 | Oracle : −1/2 | Attendu : −1/2 | OK
+1re | 9-trigo-exacte | d0 | Donne la valeur exacte de cos(kπ/6). | k = 4 | Oracle : −1/2 | Attendu : −1/2 | OK
+1re | 9-trigo-exacte | d1 | Donne la valeur exacte de cos(kπ/6). | k = −18 | Oracle : −1 | Attendu : −1 | OK
+1re | 10-derivee-signe | d0 | Soit f(x)=ax²+bx. Détermine le signe de f′(t). | a = 1 ; b = −2 ; t = 1 | Oracle : Nul | Attendu : Nul | OK
+1re | 10-derivee-signe | d1 | Soit f(x)=ax²+bx. Détermine le signe de f′(t). | a = −9 ; b = −2 ; t = 3 | Oracle : Strictement négatif | Attendu : Strictement négatif | OK
+1re | 10-derivee-signe | d2 | Soit f(x)=ax²+bx. Détermine le signe de f′(t). | a = −15 ; b = 12 ; t = −1 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+1re | 10-derivee-signe | d0 | Soit f(x)=ax²+bx. Détermine le signe de f′(t). | a = −6 ; b = −5 ; t = 3 | Oracle : Strictement négatif | Attendu : Strictement négatif | OK
+1re | 10-derivee-signe | d1 | Soit f(x)=ax²+bx. Détermine le signe de f′(t). | a = −11 ; b = 4 ; t = −2 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+1re | 10-optimisation | d0 | Une recette est modélisée par R(x)=M−a(x−h)² avec a positif. Pour quelle valeur de x est-elle maximale et quelle est sa valeur maximale ? | M = 70 ; a = 2 ; h = 8 | Oracle : 8 ; 70 | Attendu : 8 ; 70 | OK
+1re | 10-optimisation | d1 | Une recette est modélisée par R(x)=M−a(x−h)² avec a positif. Pour quelle valeur de x est-elle maximale et quelle est sa valeur maximale ? | M = 100 ; a = 4 ; h = 9 | Oracle : 9 ; 100 | Attendu : 9 ; 100 | OK
+1re | 10-optimisation | d2 | Une recette est modélisée par R(x)=M−a(x−h)² avec a positif. Pour quelle valeur de x est-elle maximale et quelle est sa valeur maximale ? | M = 160 ; a = 16 ; h = 9 | Oracle : 9 ; 160 | Attendu : 9 ; 160 | OK
+1re | 10-optimisation | d0 | Une recette est modélisée par R(x)=M−a(x−h)² avec a positif. Pour quelle valeur de x est-elle maximale et quelle est sa valeur maximale ? | M = 60 ; a = 4 ; h = 2 | Oracle : 2 ; 60 | Attendu : 2 ; 60 | OK
+1re | 10-optimisation | d1 | Une recette est modélisée par R(x)=M−a(x−h)² avec a positif. Pour quelle valeur de x est-elle maximale et quelle est sa valeur maximale ? | M = 40 ; a = 4 ; h = 2 | Oracle : 2 ; 40 | Attendu : 2 ; 40 | OK
+1re | 11-esperance | d0 | Une variable aléatoire X prend la valeur a avec probabilité p et b avec probabilité 1−p. Calcule E(X). | a = −4 ; b = 4 ; p = 0,9 | Oracle : -3.2 | Attendu : -16/5 | OK
+1re | 11-esperance | d1 | Une variable aléatoire X prend la valeur a avec probabilité p et b avec probabilité 1−p. Calcule E(X). | a = 9 ; b = 14 ; p = 0,7 | Oracle : 10.5 | Attendu : 21/2 | OK
+1re | 11-esperance | d2 | Une variable aléatoire X prend la valeur a avec probabilité p et b avec probabilité 1−p. Calcule E(X). | a = 3 ; b = 9 ; p = 0,3 | Oracle : 7.2 | Attendu : 36/5 | OK
+1re | 11-esperance | d0 | Une variable aléatoire X prend la valeur a avec probabilité p et b avec probabilité 1−p. Calcule E(X). | a = −6 ; b = −2 ; p = 0,3 | Oracle : -3.2 | Attendu : -16/5 | OK
+1re | 11-esperance | d1 | Une variable aléatoire X prend la valeur a avec probabilité p et b avec probabilité 1−p. Calcule E(X). | a = −6 ; b = −1 ; p = 0,3 | Oracle : -2.5 | Attendu : -5/2 | OK
+1re | 11-variance | d0 | X vaut a avec probabilité p, b avec probabilité 1−p. Calcule sa variance exacte. | a = 4 ; b = 7 ; p = 0,6 | Oracle : 2.16 | Attendu : 54/25 | OK
+1re | 11-variance | d1 | X vaut a avec probabilité p, b avec probabilité 1−p. Calcule sa variance exacte. | a = −7 ; b = 6 ; p = 0,9 | Oracle : 15.209999999999997 | Attendu : 1521/100 | OK
+1re | 11-variance | d2 | X vaut a avec probabilité p, b avec probabilité 1−p. Calcule sa variance exacte. | a = 3 ; b = 12 ; p = 0,3 | Oracle : 17.009999999999998 | Attendu : 1701/100 | OK
+1re | 11-variance | d0 | X vaut a avec probabilité p, b avec probabilité 1−p. Calcule sa variance exacte. | a = −5 ; b = −2 ; p = 0,1 | Oracle : 0.81 | Attendu : 81/100 | OK
+1re | 11-variance | d1 | X vaut a avec probabilité p, b avec probabilité 1−p. Calcule sa variance exacte. | a = 9 ; b = 10 ; p = 0,9 | Oracle : 0.08999999999999998 | Attendu : 9/100 | OK
+1re | 12-alkashi | d0 | Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près. | a = 4 ; b = 8 ; t = 90 | Oracle : 8.9 | Attendu : 8,9 | OK
+1re | 12-alkashi | d1 | Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près. | a = 11 ; b = 12 ; t = 90 | Oracle : 16.3 | Attendu : 16,3 | OK
+1re | 12-alkashi | d2 | Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près. | a = 6 ; b = 4 ; t = 120 | Oracle : 8.7 | Attendu : 8,7 | OK
+1re | 12-alkashi | d0 | Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près. | a = 8 ; b = 4 ; t = 120 | Oracle : 10.6 | Attendu : 10,6 | OK
+1re | 12-alkashi | d1 | Dans un triangle ABC, AB = a et AC = b (en cm), l’angle BAC mesure t degrés. Calcule BC au dixième de cm près. | a = 13 ; b = 13 ; t = 120 | Oracle : 22.5 | Attendu : 22,5 | OK
+1re | 12-angle-scalaire | d0 | Deux vecteurs non nuls ont pour normes a et b, et pour produit scalaire p. Calcule leur angle non orienté au degré près. | a = 6 ; b = 7 ; p = −3 | Oracle : 94 | Attendu : 94 | OK
+1re | 12-angle-scalaire | d1 | Deux vecteurs non nuls ont pour normes a et b, et pour produit scalaire p. Calcule leur angle non orienté au degré près. | a = 5 ; b = 2 ; p = −3 | Oracle : 107 | Attendu : 107 | OK
+1re | 12-angle-scalaire | d2 | Deux vecteurs non nuls ont pour normes a et b, et pour produit scalaire p. Calcule leur angle non orienté au degré près. | a = 15 ; b = 7 ; p = 98 | Oracle : 21 | Attendu : 21 | OK
+1re | 12-angle-scalaire | d0 | Deux vecteurs non nuls ont pour normes a et b, et pour produit scalaire p. Calcule leur angle non orienté au degré près. | a = 2 ; b = 4 ; p = 5 | Oracle : 51 | Attendu : 51 | OK
+1re | 12-angle-scalaire | d1 | Deux vecteurs non nuls ont pour normes a et b, et pour produit scalaire p. Calcule leur angle non orienté au degré près. | a = 8 ; b = 13 ; p = 83 | Oracle : 37 | Attendu : 37 | OK
+1re | 13-expo-regles | d0 | Écris exp(a) × exp(b) / exp(c) sous la forme exp(k). Donne k. | a = −4 ; b = −6 ; c = 5 | Oracle : -15 | Attendu : −15 | OK
+1re | 13-expo-regles | d1 | Écris exp(a) × exp(b) / exp(c) sous la forme exp(k). Donne k. | a = −2 ; b = 6 ; c = −5 | Oracle : 9 | Attendu : 9 | OK
+1re | 13-expo-regles | d2 | Écris exp(a) × exp(b) / exp(c) sous la forme exp(k). Donne k. | a = 4 ; b = 0 ; c = 5 | Oracle : -1 | Attendu : −1 | OK
+1re | 13-expo-regles | d0 | Écris exp(a) × exp(b) / exp(c) sous la forme exp(k). Donne k. | a = −1 ; b = −1 ; c = −3 | Oracle : 1 | Attendu : 1 | OK
+1re | 13-expo-regles | d1 | Écris exp(a) × exp(b) / exp(c) sous la forme exp(k). Donne k. | a = −9 ; b = 10 ; c = 0 | Oracle : 1 | Attendu : 1 | OK
+1re | 13-expo-equation | d0 | Résous exp(ax+b)=exp(c) dans ℝ. | a = 8 ; b = 3 ; c = 0 | Oracle : -0.375 | Attendu : -3/8 | OK
+1re | 13-expo-equation | d1 | Résous exp(ax+b)=exp(c) dans ℝ. | a = 12 ; b = 6 ; c = −10 | Oracle : -1.3333333333333333 | Attendu : -4/3 | OK
+1re | 13-expo-equation | d2 | Résous exp(ax+b)=exp(c) dans ℝ. | a = 7 ; b = 14 ; c = 14 | Oracle : 0 | Attendu : 0 | OK
+1re | 13-expo-equation | d0 | Résous exp(ax+b)=exp(c) dans ℝ. | a = −4 ; b = 2 ; c = 4 | Oracle : -0.5 | Attendu : -1/2 | OK
+1re | 13-expo-equation | d1 | Résous exp(ax+b)=exp(c) dans ℝ. | a = 6 ; b = 0 ; c = −9 | Oracle : -1.5 | Attendu : -3/2 | OK
+1re | 14-normale | d0 | Une droite a pour vecteur normal n(a ; b) et passe par le point A(u ; v). Détermine le coefficient c de son équation ax+by+c=0. | a = −6 ; b = −4 ; u = 6 ; v = 3 | Oracle : 48 | Attendu : 48 | OK
+1re | 14-normale | d1 | Une droite a pour vecteur normal n(a ; b) et passe par le point A(u ; v). Détermine le coefficient c de son équation ax+by+c=0. | a = 5 ; b = −12 ; u = −7 ; v = 0 | Oracle : 35 | Attendu : 35 | OK
+1re | 14-normale | d2 | Une droite a pour vecteur normal n(a ; b) et passe par le point A(u ; v). Détermine le coefficient c de son équation ax+by+c=0. | a = 4 ; b = 14 ; u = 1 ; v = −1 | Oracle : 10 | Attendu : 10 | OK
+1re | 14-normale | d0 | Une droite a pour vecteur normal n(a ; b) et passe par le point A(u ; v). Détermine le coefficient c de son équation ax+by+c=0. | a = −4 ; b = −1 ; u = −5 ; v = −4 | Oracle : -24 | Attendu : −24 | OK
+1re | 14-normale | d1 | Une droite a pour vecteur normal n(a ; b) et passe par le point A(u ; v). Détermine le coefficient c de son équation ax+by+c=0. | a = −10 ; b = 7 ; u = 0 ; v = 2 | Oracle : -14 | Attendu : −14 | OK
+1re | 14-cercle | d0 | Dans un repère orthonormé, le cercle a pour équation x² + y² + Ax + By + C = 0. Donne les coordonnées du centre et le rayon. | A = 2 ; B = 10 ; C = −23 | Oracle : -1 ; -5 ; 7 | Attendu : −1 ; −5 ; 7 | OK
+1re | 14-cercle | d1 | Dans un repère orthonormé, le cercle a pour équation x² + y² + Ax + By + C = 0. Donne les coordonnées du centre et le rayon. | A = 16 ; B = −6 ; C = 64 | Oracle : -8 ; 3 ; 3 | Attendu : −8 ; 3 ; 3 | OK
+1re | 14-cercle | d2 | Dans un repère orthonormé, le cercle a pour équation x² + y² + Ax + By + C = 0. Donne les coordonnées du centre et le rayon. | A = −18 ; B = −6 ; C = 9 | Oracle : 9 ; 3 ; 9 | Attendu : 9 ; 3 ; 9 | OK
+1re | 14-cercle | d0 | Dans un repère orthonormé, le cercle a pour équation x² + y² + Ax + By + C = 0. Donne les coordonnées du centre et le rayon. | A = −4 ; B = −6 ; C = −12 | Oracle : 2 ; 3 ; 5 | Attendu : 2 ; 3 ; 5 | OK
+1re | 14-cercle | d1 | Dans un repère orthonormé, le cercle a pour équation x² + y² + Ax + By + C = 0. Donne les coordonnées du centre et le rayon. | A = 10 ; B = −6 ; C = 30 | Oracle : -5 ; 3 ; 2 | Attendu : −5 ; 3 ; 2 | OK
+1re | 15-expo-derivee | d0 | Soit f(x)=(ax+b)exp(x). Écris f′(t)=k exp(t) et donne k. | a = 6 ; b = −6 ; t = 3 | Oracle : 18 | Attendu : 18 | OK
+1re | 15-expo-derivee | d1 | Soit f(x)=(ax+b)exp(x). Écris f′(t)=k exp(t) et donne k. | a = −8 ; b = 8 ; t = −2 | Oracle : 16 | Attendu : 16 | OK
+1re | 15-expo-derivee | d2 | Soit f(x)=(ax+b)exp(x). Écris f′(t)=k exp(t) et donne k. | a = −7 ; b = −2 ; t = 4 | Oracle : -37 | Attendu : −37 | OK
+1re | 15-expo-derivee | d0 | Soit f(x)=(ax+b)exp(x). Écris f′(t)=k exp(t) et donne k. | a = 8 ; b = −6 ; t = −2 | Oracle : -14 | Attendu : −14 | OK
+1re | 15-expo-derivee | d1 | Soit f(x)=(ax+b)exp(x). Écris f′(t)=k exp(t) et donne k. | a = 8 ; b = 1 ; t = 1 | Oracle : 17 | Attendu : 17 | OK
+1re | 15-expo-modele | d0 | Une quantité suit le modèle Q(t)=a exp(−λt). Calcule Q(s), arrondie au centième. | a = 6 ; λ = 0,3 ; s = 4 | Oracle : 1.81 | Attendu : 1,81 | OK
+1re | 15-expo-modele | d1 | Une quantité suit le modèle Q(t)=a exp(−λt). Calcule Q(s), arrondie au centième. | a = 7 ; λ = 0,3 ; s = 3 | Oracle : 2.85 | Attendu : 2,85 | OK
+1re | 15-expo-modele | d2 | Une quantité suit le modèle Q(t)=a exp(−λt). Calcule Q(s), arrondie au centième. | a = 8 ; λ = 0,7 ; s = 6 | Oracle : 0.12 | Attendu : 0,12 | OK
+1re | 15-expo-modele | d0 | Une quantité suit le modèle Q(t)=a exp(−λt). Calcule Q(s), arrondie au centième. | a = 7 ; λ = 0,1 ; s = 4 | Oracle : 4.69 | Attendu : 4,69 | OK
+1re | 15-expo-modele | d1 | Une quantité suit le modèle Q(t)=a exp(−λt). Calcule Q(s), arrondie au centième. | a = 8 ; λ = 0,6 ; s = 4 | Oracle : 0.73 | Attendu : 0,73 | OK
+1re | 16-echantillon | d0 | Voici les observations d’un échantillon. Calcule la moyenne exacte. | observation 1 = −6 ; observation 2 = 5 ; observation 3 = −6 ; observation 4 = −4 | Oracle : -2.75 | Attendu : -11/4 | OK
+1re | 16-echantillon | d1 | Voici les observations d’un échantillon. Calcule la moyenne exacte. | observation 1 = 0 ; observation 2 = 6 ; observation 3 = −9 ; observation 4 = 3 ; observation 5 = −9 | Oracle : -1.8 | Attendu : -9/5 | OK
+1re | 16-echantillon | d2 | Voici les observations d’un échantillon. Calcule la moyenne exacte. | observation 1 = 13 ; observation 2 = 5 ; observation 3 = −13 ; observation 4 = 8 ; observation 5 = 5 ; observation 6 = 6 | Oracle : 4 | Attendu : 4 | OK
+1re | 16-echantillon | d0 | Voici les observations d’un échantillon. Calcule la moyenne exacte. | observation 1 = 3 ; observation 2 = 3 ; observation 3 = 6 ; observation 4 = −3 | Oracle : 2.25 | Attendu : 9/4 | OK
+1re | 16-echantillon | d1 | Voici les observations d’un échantillon. Calcule la moyenne exacte. | observation 1 = 7 ; observation 2 = 2 ; observation 3 = −6 ; observation 4 = −6 ; observation 5 = 8 | Oracle : 1 | Attendu : 1 | OK
+1re | 16-simulation | d0 | Un programme simule des lancers de dé. Les valeurs observées sont indiquées après le seuil t. Calcule la fréquence des lancers dont la valeur est supérieure ou égale à t. | t = 2 ; tirage 1 = 2 ; tirage 2 = 2 ; tirage 3 = 6 ; tirage 4 = 2 ; tirage 5 = 4 ; tirage 6 = 4 | Oracle : 1 | Attendu : 1 | OK
+1re | 16-simulation | d1 | Un programme simule des lancers de dé. Les valeurs observées sont indiquées après le seuil t. Calcule la fréquence des lancers dont la valeur est supérieure ou égale à t. | t = 5 ; tirage 1 = 2 ; tirage 2 = 5 ; tirage 3 = 1 ; tirage 4 = 5 ; tirage 5 = 2 ; tirage 6 = 2 ; tirage 7 = 3 ; tirage 8 = 6 | Oracle : 0.375 | Attendu : 3/8 | OK
+1re | 16-simulation | d2 | Un programme simule des lancers de dé. Les valeurs observées sont indiquées après le seuil t. Calcule la fréquence des lancers dont la valeur est supérieure ou égale à t. | t = 2 ; tirage 1 = 3 ; tirage 2 = 4 ; tirage 3 = 4 ; tirage 4 = 3 ; tirage 5 = 4 ; tirage 6 = 3 ; tirage 7 = 3 ; tirage 8 = 4 ; tirage 9 = 6 ; tirage 10 = 6 | Oracle : 1 | Attendu : 1 | OK
+1re | 16-simulation | d0 | Un programme simule des lancers de dé. Les valeurs observées sont indiquées après le seuil t. Calcule la fréquence des lancers dont la valeur est supérieure ou égale à t. | t = 5 ; tirage 1 = 6 ; tirage 2 = 1 ; tirage 3 = 1 ; tirage 4 = 1 ; tirage 5 = 3 ; tirage 6 = 3 | Oracle : 0.16666666666666666 | Attendu : 1/6 | OK
+1re | 16-simulation | d1 | Un programme simule des lancers de dé. Les valeurs observées sont indiquées après le seuil t. Calcule la fréquence des lancers dont la valeur est supérieure ou égale à t. | t = 5 ; tirage 1 = 4 ; tirage 2 = 5 ; tirage 3 = 5 ; tirage 4 = 1 ; tirage 5 = 2 ; tirage 6 = 3 ; tirage 7 = 2 ; tirage 8 = 5 | Oracle : 0.375 | Attendu : 3/8 | OK
+1reES | 1-croise-marginale | d0 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 6 ; q = 8 ; r = 1 ; s = 8 | Oracle : 0.30434782608695654 | Attendu : 7/23 | OK
+1reES | 1-croise-marginale | d1 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 1 ; q = 10 ; r = 8 ; s = 4 | Oracle : 0.391304347826087 | Attendu : 9/23 | OK
+1reES | 1-croise-marginale | d2 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 2 ; q = 14 ; r = 7 ; s = 7 | Oracle : 0.3 | Attendu : 3/10 | OK
+1reES | 1-croise-marginale | d0 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 2 ; q = 4 ; r = 3 ; s = 6 | Oracle : 0.3333333333333333 | Attendu : 1/3 | OK
+1reES | 1-croise-marginale | d1 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi toutes les personnes. | p = 3 ; q = 13 ; r = 11 ; s = 6 | Oracle : 0.42424242424242425 | Attendu : 14/33 | OK
+1reES | 1-croise-conditionnelle | d0 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 2 ; q = 8 ; r = 2 ; s = 2 | Oracle : 0.2 | Attendu : 1/5 | OK
+1reES | 1-croise-conditionnelle | d1 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 12 ; q = 3 ; r = 8 ; s = 13 | Oracle : 0.8 | Attendu : 4/5 | OK
+1reES | 1-croise-conditionnelle | d2 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 15 ; q = 4 ; r = 2 ; s = 7 | Oracle : 0.7894736842105263 | Attendu : 15/19 | OK
+1reES | 1-croise-conditionnelle | d0 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 8 ; q = 5 ; r = 2 ; s = 6 | Oracle : 0.6153846153846154 | Attendu : 8/13 | OK
+1reES | 1-croise-conditionnelle | d1 | Une enquête comporte deux groupes A et B. Dans A, p personnes répondent oui et q non. Dans B, r personnes répondent oui et s non. Calcule la fréquence des oui parmi le groupe A. | p = 6 ; q = 10 ; r = 9 ; s = 9 | Oracle : 0.375 | Attendu : 3/8 | OK
+1reES | 2-arithmetique | d0 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 3 ; r = 6 ; k = 7 | Oracle : 45 | Attendu : 45 | OK
+1reES | 2-arithmetique | d1 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 8 ; r = −10 ; k = 1 | Oracle : -2 | Attendu : −2 | OK
+1reES | 2-arithmetique | d2 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 12 ; r = 10 ; k = 9 | Oracle : 102 | Attendu : 102 | OK
+1reES | 2-arithmetique | d0 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 4 ; r = 2 ; k = 8 | Oracle : 20 | Attendu : 20 | OK
+1reES | 2-arithmetique | d1 | Une suite arithmétique a pour premier terme u₀=v et pour raison r. Calcule uₖ. | v = 9 ; r = −4 ; k = 12 | Oracle : -39 | Attendu : −39 | OK
+1reES | 2-seuil-lineaire | d0 | Un compteur vaut v au départ, puis augmente de r à chaque jour. Au bout de combien de jours atteint-il ou dépasse-t-il le seuil s pour la première fois ? | v = 2 ; r = 8 ; s = 36 | Oracle : 5 | Attendu : 5 | OK
+1reES | 2-seuil-lineaire | d1 | Un compteur vaut v au départ, puis augmente de r à chaque jour. Au bout de combien de jours atteint-il ou dépasse-t-il le seuil s pour la première fois ? | v = 6 ; r = 2 ; s = 20 | Oracle : 7 | Attendu : 7 | OK
+1reES | 2-seuil-lineaire | d2 | Un compteur vaut v au départ, puis augmente de r à chaque jour. Au bout de combien de jours atteint-il ou dépasse-t-il le seuil s pour la première fois ? | v = 5 ; r = 8 ; s = 146 | Oracle : 18 | Attendu : 18 | OK
+1reES | 2-seuil-lineaire | d0 | Un compteur vaut v au départ, puis augmente de r à chaque jour. Au bout de combien de jours atteint-il ou dépasse-t-il le seuil s pour la première fois ? | v = 2 ; r = 6 ; s = 44 | Oracle : 7 | Attendu : 7 | OK
+1reES | 2-seuil-lineaire | d1 | Un compteur vaut v au départ, puis augmente de r à chaque jour. Au bout de combien de jours atteint-il ou dépasse-t-il le seuil s pour la première fois ? | v = 1 ; r = 12 ; s = 69 | Oracle : 6 | Attendu : 6 | OK
+1reES | 3-conditionnelle | d0 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 12 ; a = 10 ; c = 8 | Oracle : 0.8 | Attendu : 4/5 | OK
+1reES | 3-conditionnelle | d1 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 39 ; a = 23 ; c = 10 | Oracle : 0.43478260869565216 | Attendu : 10/23 | OK
+1reES | 3-conditionnelle | d2 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 29 ; a = 18 ; c = 11 | Oracle : 0.6111111111111112 | Attendu : 11/18 | OK
+1reES | 3-conditionnelle | d0 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 22 ; a = 12 ; c = 4 | Oracle : 0.3333333333333333 | Attendu : 1/3 | OK
+1reES | 3-conditionnelle | d1 | Dans un groupe de n élèves, a pratiquent un sport (événement A) et c pratiquent à la fois un sport et un instrument. On note B l’événement « jouer d’un instrument ». On choisit un élève au hasard parmi ceux qui pratiquent un sport. Quelle est la probabilité qu’il joue aussi d’un instrument ? | n = 31 ; a = 15 ; c = 3 | Oracle : 0.2 | Attendu : 1/5 | OK
+1reES | 3-independance | d0 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,7 ; q = 0,6 ; r = 0,56 | Oracle : Non | Attendu : Non | OK
+1reES | 3-independance | d1 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,4 ; q = 0,8 ; r = 0,32 | Oracle : Oui | Attendu : Oui | OK
+1reES | 3-independance | d2 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,8 ; q = 0,7 ; r = 0,56 | Oracle : Oui | Attendu : Oui | OK
+1reES | 3-independance | d0 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,2 ; q = 0,3 ; r = 0,06 | Oracle : Oui | Attendu : Oui | OK
+1reES | 3-independance | d1 | Les événements A et B ont P(A)=p ; P(B)=q ; P(A ∩ B)=r. Sont-ils indépendants ? | p = 0,5 ; q = 0,7 ; r = 0,35 | Oracle : Oui | Attendu : Oui | OK
+1reES | 4-produit-nul | d0 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = −2 ; a = 6 ; b = 8 | Oracle : 6 ; 8 | Attendu : 6 ; 8 | OK
+1reES | 4-produit-nul | d1 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = 7 ; a = 0 ; b = 12 | Oracle : 0 ; 12 | Attendu : 0 ; 12 | OK
+1reES | 4-produit-nul | d2 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = −8 ; a = −11 ; b = −4 | Oracle : -11 ; -4 | Attendu : −11 ; −4 | OK
+1reES | 4-produit-nul | d0 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = 3 ; a = −1 ; b = 3 | Oracle : -1 ; 3 | Attendu : −1 ; 3 | OK
+1reES | 4-produit-nul | d1 | Résous k(x − a)(x − b) = 0 et donne les deux solutions dans l’ordre croissant. | k = −9 ; a = −9 ; b = −5 | Oracle : -9 ; -5 | Attendu : −9 ; −5 | OK
+1reES | 4-signe-produit | d0 | Détermine le signe de (x − a)(x − b) pour x = t. | a = 6 ; b = 13 ; t = 13 | Oracle : Nul | Attendu : Nul | OK
+1reES | 4-signe-produit | d1 | Détermine le signe de (x − a)(x − b) pour x = t. | a = −7 ; b = 5 ; t = 5 | Oracle : Nul | Attendu : Nul | OK
+1reES | 4-signe-produit | d2 | Détermine le signe de (x − a)(x − b) pour x = t. | a = 13 ; b = 26 ; t = 4 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+1reES | 4-signe-produit | d0 | Détermine le signe de (x − a)(x − b) pour x = t. | a = −1 ; b = 4 ; t = −1 | Oracle : Nul | Attendu : Nul | OK
+1reES | 4-signe-produit | d1 | Détermine le signe de (x − a)(x − b) pour x = t. | a = −1 ; b = 0 ; t = −1 | Oracle : Nul | Attendu : Nul | OK
+1reES | 5-mayer | d0 | Les deux points moyens d’un nuage sont G₁(x₁ ; y₁) et G₂(x₂ ; y₂). Détermine les coefficients m et p de la droite de Mayer y = mx + p. | x₁ = 6 ; y₁ = −27 ; x₂ = 12 ; y₂ = −57 | Oracle : -5 ; 3 | Attendu : −5 ; 3 | OK
+1reES | 5-mayer | d1 | Les deux points moyens d’un nuage sont G₁(x₁ ; y₁) et G₂(x₂ ; y₂). Détermine les coefficients m et p de la droite de Mayer y = mx + p. | x₁ = 8 ; y₁ = 57 ; x₂ = 10 ; y₂ = 69 | Oracle : 6 ; 9 | Attendu : 6 ; 9 | OK
+1reES | 5-mayer | d2 | Les deux points moyens d’un nuage sont G₁(x₁ ; y₁) et G₂(x₂ ; y₂). Détermine les coefficients m et p de la droite de Mayer y = mx + p. | x₁ = 11 ; y₁ = 41 ; x₂ = 16 ; y₂ = 56 | Oracle : 3 ; 8 | Attendu : 3 ; 8 | OK
+1reES | 5-mayer | d0 | Les deux points moyens d’un nuage sont G₁(x₁ ; y₁) et G₂(x₂ ; y₂). Détermine les coefficients m et p de la droite de Mayer y = mx + p. | x₁ = −3 ; y₁ = 15 ; x₂ = 4 ; y₂ = −6 | Oracle : -3 ; 6 | Attendu : −3 ; 6 | OK
+1reES | 5-mayer | d1 | Les deux points moyens d’un nuage sont G₁(x₁ ; y₁) et G₂(x₂ ; y₂). Détermine les coefficients m et p de la droite de Mayer y = mx + p. | x₁ = −8 ; y₁ = −61 ; x₂ = 2 ; y₂ = 9 | Oracle : 7 ; -5 | Attendu : 7 ; −5 | OK
+1reES | 5-ajustement | d0 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 8 ; b = 5 ; t = 7 | Oracle : 61 | Attendu : 61 | OK
+1reES | 5-ajustement | d1 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 2 ; b = 2 ; t = 8 | Oracle : 18 | Attendu : 18 | OK
+1reES | 5-ajustement | d2 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 11 ; b = 12 ; t = 10 | Oracle : 122 | Attendu : 122 | OK
+1reES | 5-ajustement | d0 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 5 ; b = 6 ; t = 8 | Oracle : 46 | Attendu : 46 | OK
+1reES | 5-ajustement | d1 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 5 ; b = 10 ; t = 5 | Oracle : 35 | Attendu : 35 | OK
+1reES | 6-croissance-geo | d0 | Un montant initial v euros augmente de p % chaque année. Calcule le montant après k années, arrondi au centime. | v = 800 ; p = 9 ; k = 3 | Oracle : 1036.02 | Attendu : 1036,02 | OK
+1reES | 6-croissance-geo | d1 | Un montant initial v euros augmente de p % chaque année. Calcule le montant après k années, arrondi au centime. | v = 700 ; p = 2 ; k = 3 | Oracle : 742.85 | Attendu : 742,85 | OK
+1reES | 6-croissance-geo | d2 | Un montant initial v euros augmente de p % chaque année. Calcule le montant après k années, arrondi au centime. | v = 1600 ; p = 5 ; k = 2 | Oracle : 1764 | Attendu : 1764 | OK
+1reES | 6-croissance-geo | d0 | Un montant initial v euros augmente de p % chaque année. Calcule le montant après k années, arrondi au centime. | v = 800 ; p = 7 ; k = 4 | Oracle : 1048.64 | Attendu : 1048,64 | OK
+1reES | 6-croissance-geo | d1 | Un montant initial v euros augmente de p % chaque année. Calcule le montant après k années, arrondi au centime. | v = 800 ; p = 12 ; k = 2 | Oracle : 1003.52 | Attendu : 1003,52 | OK
+1reES | 6-seuil-geometrique | d0 | Une population modélisée vaut a à l’année 0 et est multipliée par q chaque année. Quel est le premier rang entier n pour lequel elle atteint ou dépasse le seuil s ? | a = 7 ; q = 3 ; s = 354 | Oracle : 4 | Attendu : 4 | OK
+1reES | 6-seuil-geometrique | d1 | Une population modélisée vaut a à l’année 0 et est multipliée par q chaque année. Quel est le premier rang entier n pour lequel elle atteint ou dépasse le seuil s ? | a = 12 ; q = 2 ; s = 144 | Oracle : 4 | Attendu : 4 | OK
+1reES | 6-seuil-geometrique | d2 | Une population modélisée vaut a à l’année 0 et est multipliée par q chaque année. Quel est le premier rang entier n pour lequel elle atteint ou dépasse le seuil s ? | a = 14 ; q = 3 ; s = 4142 | Oracle : 6 | Attendu : 6 | OK
+1reES | 6-seuil-geometrique | d0 | Une population modélisée vaut a à l’année 0 et est multipliée par q chaque année. Quel est le premier rang entier n pour lequel elle atteint ou dépasse le seuil s ? | a = 2 ; q = 3 ; s = 147 | Oracle : 4 | Attendu : 4 | OK
+1reES | 6-seuil-geometrique | d1 | Une population modélisée vaut a à l’année 0 et est multipliée par q chaque année. Quel est le premier rang entier n pour lequel elle atteint ou dépasse le seuil s ? | a = 2 ; q = 4 ; s = 3333 | Oracle : 6 | Attendu : 6 | OK
+1reES | 7-deux-essais | d0 | On répète deux fois, de façon indépendante, la même épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité de deux succès. | p = 0,6 | Oracle : 0.36 | Attendu : 9/25 | OK
+1reES | 7-deux-essais | d1 | On répète deux fois, de façon indépendante, la même épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité de deux succès. | p = 0,42 | Oracle : 0.17639999999999997 | Attendu : 441/2500 | OK
+1reES | 7-deux-essais | d2 | On répète deux fois, de façon indépendante, la même épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité de deux succès. | p = 0,9 | Oracle : 0.81 | Attendu : 81/100 | OK
+1reES | 7-deux-essais | d0 | On répète deux fois, de façon indépendante, la même épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité de deux succès. | p = 0,4 | Oracle : 0.16000000000000003 | Attendu : 4/25 | OK
+1reES | 7-deux-essais | d1 | On répète deux fois, de façon indépendante, la même épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité de deux succès. | p = 0,2 | Oracle : 0.04000000000000001 | Attendu : 1/25 | OK
+1reES | 7-au-moins-un | d0 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 2 ; p = 0,9 | Oracle : 0.99 | Attendu : 99/100 | OK
+1reES | 7-au-moins-un | d1 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 3 ; p = 0,6 | Oracle : 0.9359999999999999 | Attendu : 117/125 | OK
+1reES | 7-au-moins-un | d2 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 3 ; p = 0,7 | Oracle : 0.9729999999999999 | Attendu : 973/1000 | OK
+1reES | 7-au-moins-un | d0 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 2 ; p = 0,6 | Oracle : 0.84 | Attendu : 21/25 | OK
+1reES | 7-au-moins-un | d1 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 4 ; p = 0,5 | Oracle : 0.9375 | Attendu : 15/16 | OK
+1reES | 8-taux-moyen | d0 | Une quantité a augmenté de t % en k années. Calcule son taux annuel constant équivalent, en %, arrondi au dixième. | t = 6 ; k = 2 | Oracle : 3 | Attendu : 3 | OK
+1reES | 8-taux-moyen | d1 | Une quantité a augmenté de t % en k années. Calcule son taux annuel constant équivalent, en %, arrondi au dixième. | t = 22 ; k = 5 | Oracle : 4.1 | Attendu : 4,1 | OK
+1reES | 8-taux-moyen | d2 | Une quantité a augmenté de t % en k années. Calcule son taux annuel constant équivalent, en %, arrondi au dixième. | t = 21 ; k = 3 | Oracle : 6.6 | Attendu : 6,6 | OK
+1reES | 8-taux-moyen | d0 | Une quantité a augmenté de t % en k années. Calcule son taux annuel constant équivalent, en %, arrondi au dixième. | t = 19 ; k = 4 | Oracle : 4.4 | Attendu : 4,4 | OK
+1reES | 8-taux-moyen | d1 | Une quantité a augmenté de t % en k années. Calcule son taux annuel constant équivalent, en %, arrondi au dixième. | t = 11 ; k = 3 | Oracle : 3.5 | Attendu : 3,5 | OK
+1reES | 8-demi-vie | d0 | Une substance a une quantité initiale v mg et une demi-vie de h heures. Calcule la quantité restante après t heures. | v = 2 ; h = 3 ; t = 3 | Oracle : 1 | Attendu : 1 | OK
+1reES | 8-demi-vie | d1 | Une substance a une quantité initiale v mg et une demi-vie de h heures. Calcule la quantité restante après t heures. | v = 20 ; h = 13 ; t = 13 | Oracle : 10 | Attendu : 10 | OK
+1reES | 8-demi-vie | d2 | Une substance a une quantité initiale v mg et une demi-vie de h heures. Calcule la quantité restante après t heures. | v = 1152 ; h = 3 ; t = 18 | Oracle : 18 | Attendu : 18 | OK
+1reES | 8-demi-vie | d0 | Une substance a une quantité initiale v mg et une demi-vie de h heures. Calcule la quantité restante après t heures. | v = 2 ; h = 2 ; t = 2 | Oracle : 1 | Attendu : 1 | OK
+1reES | 8-demi-vie | d1 | Une substance a une quantité initiale v mg et une demi-vie de h heures. Calcule la quantité restante après t heures. | v = 48 ; h = 8 ; t = 32 | Oracle : 3 | Attendu : 3 | OK
+Tle | 1-somme-lineaire | d0 | Calcule la somme Σ (ak+b) pour k allant de 1 à n. | a = 8 ; b = 6 ; n = 5 | Oracle : 150 | Attendu : 150 | OK
+Tle | 1-somme-lineaire | d1 | Calcule la somme Σ (ak+b) pour k allant de 1 à n. | a = 8 ; b = 0 ; n = 12 | Oracle : 624 | Attendu : 624 | OK
+Tle | 1-somme-lineaire | d2 | Calcule la somme Σ (ak+b) pour k allant de 1 à n. | a = −11 ; b = −6 ; n = 12 | Oracle : -930 | Attendu : −930 | OK
+Tle | 1-somme-lineaire | d0 | Calcule la somme Σ (ak+b) pour k allant de 1 à n. | a = −1 ; b = −1 ; n = 3 | Oracle : -9 | Attendu : −9 | OK
+Tle | 1-somme-lineaire | d1 | Calcule la somme Σ (ak+b) pour k allant de 1 à n. | a = 11 ; b = −5 ; n = 5 | Oracle : 140 | Attendu : 140 | OK
+Tle | 1-suite-fixe | d0 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = −2 ; b = 18 ; v = −4 | Oracle : 6 ; -10 | Attendu : 6 ; −10 | OK
+Tle | 1-suite-fixe | d1 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = 3 ; b = 6 ; v = −6 | Oracle : -3 ; -3 | Attendu : −3 ; −3 | OK
+Tle | 1-suite-fixe | d2 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = 2 ; b = 11 ; v = −4 | Oracle : -11 ; 7 | Attendu : −11 ; 7 | OK
+Tle | 1-suite-fixe | d0 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = 2 ; b = 5 ; v = 3 | Oracle : -5 ; 8 | Attendu : −5 ; 8 | OK
+Tle | 1-suite-fixe | d1 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = 2 ; b = 1 ; v = −5 | Oracle : -1 ; -4 | Attendu : −1 ; −4 | OK
+Tle | 2-limite-suite | d0 | La suite est définie par uₙ = a + bqⁿ. Calcule sa limite lorsque n tend vers +∞. | a = 4 ; b = −5 ; q = 0,2 | Oracle : 4 | Attendu : 4 | OK
+Tle | 2-limite-suite | d1 | La suite est définie par uₙ = a + bqⁿ. Calcule sa limite lorsque n tend vers +∞. | a = 2 ; b = −7 ; q = 0,2 | Oracle : 2 | Attendu : 2 | OK
+Tle | 2-limite-suite | d2 | La suite est définie par uₙ = a + bqⁿ. Calcule sa limite lorsque n tend vers +∞. | a = −4 ; b = 18 ; q = 0,3 | Oracle : -4 | Attendu : −4 | OK
+Tle | 2-limite-suite | d0 | La suite est définie par uₙ = a + bqⁿ. Calcule sa limite lorsque n tend vers +∞. | a = 5 ; b = −8 ; q = 0,2 | Oracle : 5 | Attendu : 5 | OK
+Tle | 2-limite-suite | d1 | La suite est définie par uₙ = a + bqⁿ. Calcule sa limite lorsque n tend vers +∞. | a = −1 ; b = 11 ; q = 0,3 | Oracle : -1 | Attendu : −1 | OK
+Tle | 2-limite-suite-quotient | d0 | Calcule la limite de la suite uₙ=(an+b)/(cn+d) quand n tend vers +∞. | a = −4 ; b = 1 ; c = 6 ; d = 1 | Oracle : -0.6666666666666666 | Attendu : -2/3 | OK
+Tle | 2-limite-suite-quotient | d1 | Calcule la limite de la suite uₙ=(an+b)/(cn+d) quand n tend vers +∞. | a = −12 ; b = −3 ; c = 3 ; d = 11 | Oracle : -4 | Attendu : -4 | OK
+Tle | 2-limite-suite-quotient | d2 | Calcule la limite de la suite uₙ=(an+b)/(cn+d) quand n tend vers +∞. | a = −13 ; b = −5 ; c = 5 ; d = 9 | Oracle : -2.6 | Attendu : -13/5 | OK
+Tle | 2-limite-suite-quotient | d0 | Calcule la limite de la suite uₙ=(an+b)/(cn+d) quand n tend vers +∞. | a = −8 ; b = −1 ; c = 6 ; d = 2 | Oracle : -1.3333333333333333 | Attendu : -4/3 | OK
+Tle | 2-limite-suite-quotient | d1 | Calcule la limite de la suite uₙ=(an+b)/(cn+d) quand n tend vers +∞. | a = −12 ; b = 8 ; c = 4 ; d = 9 | Oracle : -3 | Attendu : -3 | OK
+Tle | 3-combinaison | d0 | Combien de sous-ensembles de k éléments peut-on choisir dans un ensemble de n éléments distincts ? | n = 8 ; k = 3 | Oracle : 56 | Attendu : 56 | OK
+Tle | 3-combinaison | d1 | Combien de sous-ensembles de k éléments peut-on choisir dans un ensemble de n éléments distincts ? | n = 8 ; k = 4 | Oracle : 70 | Attendu : 70 | OK
+Tle | 3-combinaison | d2 | Combien de sous-ensembles de k éléments peut-on choisir dans un ensemble de n éléments distincts ? | n = 5 ; k = 3 | Oracle : 10 | Attendu : 10 | OK
+Tle | 3-combinaison | d0 | Combien de sous-ensembles de k éléments peut-on choisir dans un ensemble de n éléments distincts ? | n = 9 ; k = 6 | Oracle : 84 | Attendu : 84 | OK
+Tle | 3-combinaison | d1 | Combien de sous-ensembles de k éléments peut-on choisir dans un ensemble de n éléments distincts ? | n = 12 ; k = 7 | Oracle : 792 | Attendu : 792 | OK
+Tle | 3-arrangement | d0 | Combien de listes ordonnées de k éléments distincts peut-on former à partir de n éléments ? | n = 5 ; k = 2 | Oracle : 20 | Attendu : 20 | OK
+Tle | 3-arrangement | d1 | Combien de listes ordonnées de k éléments distincts peut-on former à partir de n éléments ? | n = 9 ; k = 2 | Oracle : 72 | Attendu : 72 | OK
+Tle | 3-arrangement | d2 | Combien de listes ordonnées de k éléments distincts peut-on former à partir de n éléments ? | n = 7 ; k = 2 | Oracle : 42 | Attendu : 42 | OK
+Tle | 3-arrangement | d0 | Combien de listes ordonnées de k éléments distincts peut-on former à partir de n éléments ? | n = 9 ; k = 3 | Oracle : 504 | Attendu : 504 | OK
+Tle | 3-arrangement | d1 | Combien de listes ordonnées de k éléments distincts peut-on former à partir de n éléments ? | n = 10 ; k = 5 | Oracle : 30240 | Attendu : 30240 | OK
+Tle | 4-limite-quotient | d0 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = 3 ; b = −2 ; c = −8 ; d = 5 | Oracle : -0.375 | Attendu : -3/8 | OK
+Tle | 4-limite-quotient | d1 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = 9 ; b = 6 ; c = 10 ; d = −2 | Oracle : 0.9 | Attendu : 9/10 | OK
+Tle | 4-limite-quotient | d2 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = 2 ; b = −14 ; c = −14 ; d = −10 | Oracle : -0.14285714285714285 | Attendu : -1/7 | OK
+Tle | 4-limite-quotient | d0 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = 7 ; b = 0 ; c = 8 ; d = 6 | Oracle : 0.875 | Attendu : 7/8 | OK
+Tle | 4-limite-quotient | d1 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = −5 ; b = 3 ; c = 2 ; d = 0 | Oracle : -2.5 | Attendu : -5/2 | OK
+Tle | 4-asymptote | d0 | Calcule la limite de a/(x−b) quand x tend vers b par valeurs supérieures. | a = 4 ; b = 2 | Oracle : +∞ | Attendu : +∞ | OK
+Tle | 4-asymptote | d1 | Calcule la limite de a/(x−b) quand x tend vers b par valeurs inférieures. | a = 2 ; b = −2 | Oracle : −∞ | Attendu : −∞ | OK
+Tle | 4-asymptote | d2 | Calcule la limite de a/(x−b) quand x tend vers b par valeurs inférieures. | a = 5 ; b = 12 | Oracle : −∞ | Attendu : −∞ | OK
+Tle | 4-asymptote | d0 | Calcule la limite de a/(x−b) quand x tend vers b par valeurs supérieures. | a = −2 ; b = −1 | Oracle : −∞ | Attendu : −∞ | OK
+Tle | 4-asymptote | d1 | Calcule la limite de a/(x−b) quand x tend vers b par valeurs inférieures. | a = −10 ; b = −4 | Oracle : +∞ | Attendu : +∞ | OK
+Tle | 5-vecteur-espace | d0 | Soient A(a ; b ; c) et B(d ; e ; f). Donne les coordonnées du vecteur AB. | a = 2 ; b = 5 ; c = 4 ; d = 3 ; e = −6 ; f = −3 | Oracle : 1 ; -11 ; -7 | Attendu : 1 ; −11 ; −7 | OK
+Tle | 5-vecteur-espace | d1 | Soient A(a ; b ; c) et B(d ; e ; f). Donne les coordonnées du vecteur AB. | a = 2 ; b = 9 ; c = 0 ; d = 3 ; e = 3 ; f = −10 | Oracle : 1 ; -6 ; -10 | Attendu : 1 ; −6 ; −10 | OK
+Tle | 5-vecteur-espace | d2 | Soient A(a ; b ; c) et B(d ; e ; f). Donne les coordonnées du vecteur AB. | a = −5 ; b = −4 ; c = 7 ; d = 14 ; e = −2 ; f = −3 | Oracle : 19 ; 2 ; -10 | Attendu : 19 ; 2 ; −10 | OK
+Tle | 5-vecteur-espace | d0 | Soient A(a ; b ; c) et B(d ; e ; f). Donne les coordonnées du vecteur AB. | a = 3 ; b = 5 ; c = 4 ; d = −5 ; e = −5 ; f = 6 | Oracle : -8 ; -10 ; 2 | Attendu : −8 ; −10 ; 2 | OK
+Tle | 5-vecteur-espace | d1 | Soient A(a ; b ; c) et B(d ; e ; f). Donne les coordonnées du vecteur AB. | a = 7 ; b = −4 ; c = −8 ; d = −4 ; e = 7 ; f = −6 | Oracle : -11 ; 11 ; 2 | Attendu : −11 ; 11 ; 2 | OK
+Tle | 5-coplanaire | d0 | Soient u=(1 ; 0 ; a), v=(0 ; 1 ; b) et w=(p ; q ; r). Ces trois vecteurs sont-ils coplanaires ? | a = 5 ; b = −3 ; p = −1 ; q = −5 ; r = 10 | Oracle : Oui | Attendu : Oui | OK
+Tle | 5-coplanaire | d1 | Soient u=(1 ; 0 ; a), v=(0 ; 1 ; b) et w=(p ; q ; r). Ces trois vecteurs sont-ils coplanaires ? | a = −3 ; b = −2 ; p = 10 ; q = −4 ; r = −21 | Oracle : Non | Attendu : Non | OK
+Tle | 5-coplanaire | d2 | Soient u=(1 ; 0 ; a), v=(0 ; 1 ; b) et w=(p ; q ; r). Ces trois vecteurs sont-ils coplanaires ? | a = −7 ; b = −2 ; p = 0 ; q = 13 ; r = −26 | Oracle : Oui | Attendu : Oui | OK
+Tle | 5-coplanaire | d0 | Soient u=(1 ; 0 ; a), v=(0 ; 1 ; b) et w=(p ; q ; r). Ces trois vecteurs sont-ils coplanaires ? | a = 7 ; b = −3 ; p = −3 ; q = −2 ; r = −16 | Oracle : Non | Attendu : Non | OK
+Tle | 5-coplanaire | d1 | Soient u=(1 ; 0 ; a), v=(0 ; 1 ; b) et w=(p ; q ; r). Ces trois vecteurs sont-ils coplanaires ? | a = 11 ; b = −4 ; p = −7 ; q = 7 ; r = −106 | Oracle : Non | Attendu : Non | OK
+Tle | 6-derivee-composee | d0 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = 8 ; b = 1 ; p = 2 ; t = −4 | Oracle : -496 | Attendu : −496 | OK
+Tle | 6-derivee-composee | d1 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = 9 ; b = 4 ; p = 3 ; t = −4 | Oracle : 27648 | Attendu : 27648 | OK
+Tle | 6-derivee-composee | d2 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = 14 ; b = 10 ; p = 3 ; t = 6 | Oracle : 371112 | Attendu : 371112 | OK
+Tle | 6-derivee-composee | d0 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = 8 ; b = 2 ; p = 3 ; t = 0 | Oracle : 96 | Attendu : 96 | OK
+Tle | 6-derivee-composee | d1 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = −1 ; b = −2 ; p = 3 ; t = 10 | Oracle : -432 | Attendu : −432 | OK
+Tle | 6-inflexion | d0 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = 8 ; b = 1 ; c = 2 | Oracle : -0.041666666666666664 | Attendu : -1/24 | OK
+Tle | 6-inflexion | d1 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = 13 ; b = −3 ; c = −1 | Oracle : 0.07692307692307693 | Attendu : 1/13 | OK
+Tle | 6-inflexion | d2 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = −1 ; b = 7 ; c = 6 | Oracle : 2.3333333333333335 | Attendu : 7/3 | OK
+Tle | 6-inflexion | d0 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = −6 ; b = 8 ; c = 6 | Oracle : 0.4444444444444444 | Attendu : 4/9 | OK
+Tle | 6-inflexion | d1 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = 10 ; b = 12 ; c = −8 | Oracle : -0.4 | Attendu : -2/5 | OK
+Tle | 7-tvi | d0 | f est continue et strictement croissante sur [a ; b], avec f(a)=u et f(b)=v. Combien de solutions de f(x)=k y a-t-il dans [a ; b] ? | a = −6 ; b = 0 ; u = −6 ; v = −5 ; k = −6 | Oracle : 1 | Attendu : 1 | OK
+Tle | 7-tvi | d1 | f est continue et strictement croissante sur [a ; b], avec f(a)=u et f(b)=v. Combien de solutions de f(x)=k y a-t-il dans [a ; b] ? | a = 7 ; b = 14 ; u = 3 ; v = 9 ; k = 6 | Oracle : 1 | Attendu : 1 | OK
+Tle | 7-tvi | d2 | f est continue et strictement croissante sur [a ; b], avec f(a)=u et f(b)=v. Combien de solutions de f(x)=k y a-t-il dans [a ; b] ? | a = −10 ; b = 2 ; u = −1 ; v = 5 ; k = −1 | Oracle : 1 | Attendu : 1 | OK
+Tle | 7-tvi | d0 | f est continue et strictement croissante sur [a ; b], avec f(a)=u et f(b)=v. Combien de solutions de f(x)=k y a-t-il dans [a ; b] ? | a = −2 ; b = 0 ; u = 0 ; v = 4 ; k = 0 | Oracle : 1 | Attendu : 1 | OK
+Tle | 7-tvi | d1 | f est continue et strictement croissante sur [a ; b], avec f(a)=u et f(b)=v. Combien de solutions de f(x)=k y a-t-il dans [a ; b] ? | a = −7 ; b = 3 ; u = −7 ; v = 6 ; k = 6 | Oracle : 1 | Attendu : 1 | OK
+Tle | 7-dichotomie | d0 | On cherche la racine positive de f(x)=x²−k dans [a ; b], où f(a)<0<f(b). Effectue une étape de dichotomie : donne les deux bornes du nouvel intervalle. | a = 2 ; b = 6 ; k = 15 | Oracle : 2 ; 4 | Attendu : 2 ; 4 | OK
+Tle | 7-dichotomie | d1 | On cherche la racine positive de f(x)=x²−k dans [a ; b], où f(a)<0<f(b). Effectue une étape de dichotomie : donne les deux bornes du nouvel intervalle. | a = 12 ; b = 16 ; k = 197 | Oracle : 14 ; 16 | Attendu : 14 ; 16 | OK
+Tle | 7-dichotomie | d2 | On cherche la racine positive de f(x)=x²−k dans [a ; b], où f(a)<0<f(b). Effectue une étape de dichotomie : donne les deux bornes du nouvel intervalle. | a = 4 ; b = 40 ; k = 483 | Oracle : 4 ; 22 | Attendu : 4 ; 22 | OK
+Tle | 7-dichotomie | d0 | On cherche la racine positive de f(x)=x²−k dans [a ; b], où f(a)<0<f(b). Effectue une étape de dichotomie : donne les deux bornes du nouvel intervalle. | a = 3 ; b = 5 ; k = 17 | Oracle : 4 ; 5 | Attendu : 4 ; 5 | OK
+Tle | 7-dichotomie | d1 | On cherche la racine positive de f(x)=x²−k dans [a ; b], où f(a)<0<f(b). Effectue une étape de dichotomie : donne les deux bornes du nouvel intervalle. | a = 2 ; b = 8 ; k = 26 | Oracle : 5 ; 8 | Attendu : 5 ; 8 | OK
+Tle | 8-binomiale | d0 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 5 ; p = 0,1 ; k = 2 | Oracle : 0.07290000000000002 | Attendu : 729/10000 | OK
+Tle | 8-binomiale | d1 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 6 ; p = 0,9 ; k = 5 | Oracle : 0.35429400000000005 | Attendu : 177147/500000 | OK
+Tle | 8-binomiale | d2 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 4 ; p = 0,7 ; k = 3 | Oracle : 0.4115999999999999 | Attendu : 1029/2500 | OK
+Tle | 8-binomiale | d0 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 3 ; p = 0,4 ; k = 1 | Oracle : 0.43199999999999994 | Attendu : 54/125 | OK
+Tle | 8-binomiale | d1 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 6 ; p = 0,2 ; k = 6 | Oracle : 0.00006400000000000002 | Attendu : 1/15625 | OK
+Tle | 8-au-moins-un | d0 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 2 ; p = 0,9 | Oracle : 0.99 | Attendu : 99/100 | OK
+Tle | 8-au-moins-un | d1 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 5 ; p = 0,4 | Oracle : 0.9222400000000001 | Attendu : 2882/3125 | OK
+Tle | 8-au-moins-un | d2 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 4 ; p = 0,6 | Oracle : 0.9743999999999999 | Attendu : 609/625 | OK
+Tle | 8-au-moins-un | d0 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 2 ; p = 0,1 | Oracle : 0.19000000000000003 | Attendu : 19/100 | OK
+Tle | 8-au-moins-un | d1 | On répète n fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès p. Calcule la probabilité d’au moins un succès. | n = 5 ; p = 0,6 | Oracle : 0.98976 | Attendu : 3093/3125 | OK
+Tle | 9-ln-regles | d0 | Écris ln(aᵖ)+ln(aᑫ) sous la forme k ln(a). Donne k. | a = 6 ; p = −4 ; q = 2 | Oracle : -2 | Attendu : −2 | OK
+Tle | 9-ln-regles | d1 | Écris ln(aᵖ)+ln(aᑫ) sous la forme k ln(a). Donne k. | a = 7 ; p = 10 ; q = 5 | Oracle : 15 | Attendu : 15 | OK
+Tle | 9-ln-regles | d2 | Écris ln(aᵖ)+ln(aᑫ) sous la forme k ln(a). Donne k. | a = 5 ; p = −10 ; q = 0 | Oracle : -10 | Attendu : −10 | OK
+Tle | 9-ln-regles | d0 | Écris ln(aᵖ)+ln(aᑫ) sous la forme k ln(a). Donne k. | a = 8 ; p = 6 ; q = 1 | Oracle : 7 | Attendu : 7 | OK
+Tle | 9-ln-regles | d1 | Écris ln(aᵖ)+ln(aᑫ) sous la forme k ln(a). Donne k. | a = 5 ; p = −6 ; q = −1 | Oracle : -7 | Attendu : −7 | OK
+Tle | 9-ln-equation | d0 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = −7 ; b = −4 ; c = 1 | Oracle : -0.7142857142857143 | Attendu : -5/7 | OK
+Tle | 9-ln-equation | d1 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = −1 ; b = −9 ; c = 4 | Oracle : -13 | Attendu : -13 | OK
+Tle | 9-ln-equation | d2 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = −18 ; b = 10 ; c = 11 | Oracle : -0.05555555555555555 | Attendu : -1/18 | OK
+Tle | 9-ln-equation | d0 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = 4 ; b = 6 ; c = 8 | Oracle : 0.5 | Attendu : 1/2 | OK
+Tle | 9-ln-equation | d1 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = 1 ; b = −1 ; c = 9 | Oracle : 10 | Attendu : 10 | OK
+Tle | 10-scalaire-espace | d0 | Calcule le produit scalaire de u(a ; b ; c) et v(d ; e ; f) dans un repère orthonormé. | a = 0 ; b = −1 ; c = 5 ; d = 1 ; e = 6 ; f = 3 | Oracle : 9 | Attendu : 9 | OK
+Tle | 10-scalaire-espace | d1 | Calcule le produit scalaire de u(a ; b ; c) et v(d ; e ; f) dans un repère orthonormé. | a = −4 ; b = 5 ; c = −6 ; d = 3 ; e = −7 ; f = 10 | Oracle : -107 | Attendu : −107 | OK
+Tle | 10-scalaire-espace | d2 | Calcule le produit scalaire de u(a ; b ; c) et v(d ; e ; f) dans un repère orthonormé. | a = 6 ; b = 12 ; c = −6 ; d = −11 ; e = 3 ; f = −8 | Oracle : 18 | Attendu : 18 | OK
+Tle | 10-scalaire-espace | d0 | Calcule le produit scalaire de u(a ; b ; c) et v(d ; e ; f) dans un repère orthonormé. | a = 0 ; b = −4 ; c = 6 ; d = 6 ; e = 0 ; f = −4 | Oracle : -24 | Attendu : −24 | OK
+Tle | 10-scalaire-espace | d1 | Calcule le produit scalaire de u(a ; b ; c) et v(d ; e ; f) dans un repère orthonormé. | a = −1 ; b = 2 ; c = −4 ; d = −9 ; e = −10 ; f = −3 | Oracle : 1 | Attendu : 1 | OK
+Tle | 10-distance-plan | d0 | Dans un repère orthonormé de l’espace, calcule la distance de M(x₀;y₀;z₀) au plan ax+by+cz+d=0. | a = 15 ; b = 20 ; c = 0 ; d = 0 ; x₀ = 1 ; y₀ = 2 ; z₀ = 4 | Oracle : 2.2 | Attendu : 11/5 | OK
+Tle | 10-distance-plan | d1 | Dans un repère orthonormé de l’espace, calcule la distance de M(x₀;y₀;z₀) au plan ax+by+cz+d=0. | a = 30 ; b = 40 ; c = 0 ; d = −6 ; x₀ = 9 ; y₀ = −2 ; z₀ = 9 | Oracle : 3.68 | Attendu : 92/25 | OK
+Tle | 10-distance-plan | d2 | Dans un repère orthonormé de l’espace, calcule la distance de M(x₀;y₀;z₀) au plan ax+by+cz+d=0. | a = 18 ; b = 24 ; c = 0 ; d = −10 ; x₀ = −2 ; y₀ = −4 ; z₀ = 14 | Oracle : 4.733333333333333 | Attendu : 71/15 | OK
+Tle | 10-distance-plan | d0 | Dans un repère orthonormé de l’espace, calcule la distance de M(x₀;y₀;z₀) au plan ax+by+cz+d=0. | a = 6 ; b = 8 ; c = 0 ; d = 1 ; x₀ = −5 ; y₀ = 2 ; z₀ = 1 | Oracle : 1.3 | Attendu : 13/10 | OK
+Tle | 10-distance-plan | d1 | Dans un repère orthonormé de l’espace, calcule la distance de M(x₀;y₀;z₀) au plan ax+by+cz+d=0. | a = 12 ; b = 16 ; c = 0 ; d = −6 ; x₀ = 1 ; y₀ = −2 ; z₀ = −7 | Oracle : 1.3 | Attendu : 13/10 | OK
+Tle | 11-periode-trigo | d0 | Détermine la période fondamentale positive de f(x)=sin(ax) sous la forme kπ. Donne k. | a = 3 | Oracle : 0.6666666666666666 | Attendu : 2/3 | OK
+Tle | 11-periode-trigo | d1 | Détermine la période fondamentale positive de f(x)=sin(ax) sous la forme kπ. Donne k. | a = 7 | Oracle : 0.2857142857142857 | Attendu : 2/7 | OK
+Tle | 11-periode-trigo | d2 | Détermine la période fondamentale positive de f(x)=sin(ax) sous la forme kπ. Donne k. | a = 15 | Oracle : 0.13333333333333333 | Attendu : 2/15 | OK
+Tle | 11-periode-trigo | d0 | Détermine la période fondamentale positive de f(x)=sin(ax) sous la forme kπ. Donne k. | a = 4 | Oracle : 0.5 | Attendu : 1/2 | OK
+Tle | 11-periode-trigo | d1 | Détermine la période fondamentale positive de f(x)=sin(ax) sous la forme kπ. Donne k. | a = 12 | Oracle : 0.16666666666666666 | Attendu : 1/6 | OK
+Tle | 11-derivee-trigo | d0 | Soit f(x)=a cos(bx). Écris f′(x)=k sin(bx) et donne k. | a = −2 ; b = −3 | Oracle : -6 | Attendu : −6 | OK
+Tle | 11-derivee-trigo | d1 | Soit f(x)=a sin(bx). Écris f′(x)=k cos(bx) et donne k. | a = −5 ; b = 1 | Oracle : -5 | Attendu : −5 | OK
+Tle | 11-derivee-trigo | d2 | Soit f(x)=a sin(bx). Écris f′(x)=k cos(bx) et donne k. | a = 18 ; b = −17 | Oracle : -306 | Attendu : −306 | OK
+Tle | 11-derivee-trigo | d0 | Soit f(x)=a cos(bx). Écris f′(x)=k sin(bx) et donne k. | a = 2 ; b = −5 | Oracle : 10 | Attendu : 10 | OK
+Tle | 11-derivee-trigo | d1 | Soit f(x)=a sin(bx). Écris f′(x)=k cos(bx) et donne k. | a = −4 ; b = −10 | Oracle : 40 | Attendu : 40 | OK
+Tle | 12-primitive-poly | d0 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = 7 ; b = −5 ; c = 6 | Oracle : 2.3333333333333335 ; -2.5 ; 6 | Attendu : 7/3 ; −2,5 ; 6 | OK
+Tle | 12-primitive-poly | d1 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = 3 ; b = 4 ; c = 1 | Oracle : 1 ; 2 ; 1 | Attendu : 1 ; 2 ; 1 | OK
+Tle | 12-primitive-poly | d2 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = 9 ; b = −13 ; c = 13 | Oracle : 3 ; -6.5 ; 13 | Attendu : 3 ; −6,5 ; 13 | OK
+Tle | 12-primitive-poly | d0 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = 1 ; b = −8 ; c = 2 | Oracle : 0.3333333333333333 ; -4 ; 2 | Attendu : 1/3 ; −4 ; 2 | OK
+Tle | 12-primitive-poly | d1 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = −11 ; b = 8 ; c = −5 | Oracle : -3.6666666666666665 ; 4 ; -5 | Attendu : -11/3 ; 4 ; −5 | OK
+Tle | 12-equation-differentielle | d0 | Soit y′=ay+b avec y(0)=v. La solution s’écrit y(t)=C exp(at)+D. Donne C et D. | a = −8 ; b = 40 ; v = −5 | Oracle : -10 ; 5 | Attendu : −10 ; 5 | OK
+Tle | 12-equation-differentielle | d1 | Soit y′=ay+b avec y(0)=v. La solution s’écrit y(t)=C exp(at)+D. Donne C et D. | a = −2 ; b = −6 ; v = −4 | Oracle : -1 ; -3 | Attendu : −1 ; −3 | OK
+Tle | 12-equation-differentielle | d2 | Soit y′=ay+b avec y(0)=v. La solution s’écrit y(t)=C exp(at)+D. Donne C et D. | a = 5 ; b = 0 ; v = −5 | Oracle : -5 ; 0 | Attendu : −5 ; 0 | OK
+Tle | 12-equation-differentielle | d0 | Soit y′=ay+b avec y(0)=v. La solution s’écrit y(t)=C exp(at)+D. Donne C et D. | a = 3 ; b = −15 ; v = 0 | Oracle : -5 ; 5 | Attendu : −5 ; 5 | OK
+Tle | 12-equation-differentielle | d1 | Soit y′=ay+b avec y(0)=v. La solution s’écrit y(t)=C exp(at)+D. Donne C et D. | a = 5 ; b = −45 ; v = −4 | Oracle : -13 ; 9 | Attendu : −13 ; 9 | OK
+Tle | 13-parametrique | d0 | Une droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Donne les coordonnées du point de paramètre t=k. | a = 6 ; b = 2 ; c = −3 ; p = −3 ; q = 2 ; r = −3 ; k = −4 | Oracle : 18 ; -6 ; 9 | Attendu : 18 ; −6 ; 9 | OK
+Tle | 13-parametrique | d1 | Une droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Donne les coordonnées du point de paramètre t=k. | a = −8 ; b = 1 ; c = −6 ; p = −4 ; q = 4 ; r = −4 ; k = −8 | Oracle : 24 ; -31 ; 26 | Attendu : 24 ; −31 ; 26 | OK
+Tle | 13-parametrique | d2 | Une droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Donne les coordonnées du point de paramètre t=k. | a = 0 ; b = −13 ; c = −3 ; p = −1 ; q = −9 ; r = 12 ; k = 5 | Oracle : -5 ; -58 ; 57 | Attendu : −5 ; −58 ; 57 | OK
+Tle | 13-parametrique | d0 | Une droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Donne les coordonnées du point de paramètre t=k. | a = 6 ; b = 6 ; c = −6 ; p = 1 ; q = −2 ; r = 1 ; k = −2 | Oracle : 4 ; 10 ; -8 | Attendu : 4 ; 10 ; −8 | OK
+Tle | 13-parametrique | d1 | Une droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Donne les coordonnées du point de paramètre t=k. | a = 9 ; b = −10 ; c = −2 ; p = −7 ; q = 6 ; r = −10 ; k = −1 | Oracle : 16 ; -16 ; 8 | Attendu : 16 ; −16 ; 8 | OK
+Tle | 13-intersection-plan | d0 | La droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Détermine le paramètre t du point d’intersection avec le plan x=L. | a = −5 ; b = −4 ; c = 5 ; p = −5 ; q = 3 ; r = 3 ; L = 0 | Oracle : -1 | Attendu : −1 | OK
+Tle | 13-intersection-plan | d1 | La droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Détermine le paramètre t du point d’intersection avec le plan x=L. | a = 4 ; b = 2 ; c = 6 ; p = 3 ; q = 5 ; r = 5 ; L = 16 | Oracle : 4 | Attendu : 4 | OK
+Tle | 13-intersection-plan | d2 | La droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Détermine le paramètre t du point d’intersection avec le plan x=L. | a = −5 ; b = −11 ; c = 11 ; p = −18 ; q = 12 ; r = −13 ; L = −41 | Oracle : 2 | Attendu : 2 | OK
+Tle | 13-intersection-plan | d0 | La droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Détermine le paramètre t du point d’intersection avec le plan x=L. | a = 0 ; b = 3 ; c = 0 ; p = −8 ; q = −6 ; r = −4 ; L = 16 | Oracle : -2 | Attendu : −2 | OK
+Tle | 13-intersection-plan | d1 | La droite est paramétrée par x=a+pt ; y=b+qt ; z=c+rt. Détermine le paramètre t du point d’intersection avec le plan x=L. | a = −4 ; b = 0 ; c = −9 ; p = 8 ; q = −7 ; r = −10 ; L = −84 | Oracle : -10 | Attendu : −10 | OK
+Tle | 14-integrale | d0 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = 6 ; b = 4 ; l = −1 ; u = 2 | Oracle : 30 | Attendu : 30 | OK
+Tle | 14-integrale | d1 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = −7 ; b = −1 ; l = −7 ; u = 6 | Oracle : -1317.3333333333333 | Attendu : -3952/3 | OK
+Tle | 14-integrale | d2 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = −15 ; b = −11 ; l = 5 ; u = 12 | Oracle : -8092 | Attendu : -8092 | OK
+Tle | 14-integrale | d0 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = 3 ; b = −6 ; l = −2 ; u = 1 | Oracle : -9 | Attendu : -9 | OK
+Tle | 14-integrale | d1 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = −11 ; b = 7 ; l = 4 ; u = 6 | Oracle : -543.3333333333334 | Attendu : -1630/3 | OK
+Tle | 14-valeur-moyenne | d0 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = 1 ; b = −5 ; l = 3 ; u = 4 | Oracle : -1.5 | Attendu : -3/2 | OK
+Tle | 14-valeur-moyenne | d1 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = −9 ; b = 6 ; l = 8 ; u = 20 | Oracle : -120 | Attendu : -120 | OK
+Tle | 14-valeur-moyenne | d2 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = 18 ; b = 0 ; l = −4 ; u = 10 | Oracle : 54 | Attendu : 54 | OK
+Tle | 14-valeur-moyenne | d0 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = −2 ; b = −4 ; l = −2 ; u = 4 | Oracle : -6 | Attendu : -6 | OK
+Tle | 14-valeur-moyenne | d1 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = −7 ; b = 10 ; l = −2 ; u = 5 | Oracle : -0.5 | Attendu : -1/2 | OK
+Tle | 15-esperance-somme | d0 | X et Y ont pour espérances m et p. Calcule E(nX+Y). | m = 3 ; p = 2 ; n = 4 | Oracle : 14 | Attendu : 14 | OK
+Tle | 15-esperance-somme | d1 | X et Y ont pour espérances m et p. Calcule E(nX+Y). | m = −7 ; p = 5 ; n = 13 | Oracle : -86 | Attendu : −86 | OK
+Tle | 15-esperance-somme | d2 | X et Y ont pour espérances m et p. Calcule E(nX+Y). | m = −14 ; p = 13 ; n = 3 | Oracle : -29 | Attendu : −29 | OK
+Tle | 15-esperance-somme | d0 | X et Y ont pour espérances m et p. Calcule E(nX+Y). | m = 5 ; p = 0 ; n = 6 | Oracle : 30 | Attendu : 30 | OK
+Tle | 15-esperance-somme | d1 | X et Y ont pour espérances m et p. Calcule E(nX+Y). | m = 5 ; p = 10 ; n = 11 | Oracle : 65 | Attendu : 65 | OK
+Tle | 15-variance-somme | d0 | X et Y sont indépendantes, de variances v et w. Calcule V(nX+Y). | v = 6 ; w = 1 ; n = 2 | Oracle : 25 | Attendu : 25 | OK
+Tle | 15-variance-somme | d1 | X et Y sont indépendantes, de variances v et w. Calcule V(nX+Y). | v = 4 ; w = 10 ; n = 8 | Oracle : 266 | Attendu : 266 | OK
+Tle | 15-variance-somme | d2 | X et Y sont indépendantes, de variances v et w. Calcule V(nX+Y). | v = 14 ; w = 16 ; n = 4 | Oracle : 240 | Attendu : 240 | OK
+Tle | 15-variance-somme | d0 | X et Y sont indépendantes, de variances v et w. Calcule V(nX+Y). | v = 7 ; w = 6 ; n = 3 | Oracle : 69 | Attendu : 69 | OK
+Tle | 15-variance-somme | d1 | X et Y sont indépendantes, de variances v et w. Calcule V(nX+Y). | v = 10 ; w = 1 ; n = 6 | Oracle : 361 | Attendu : 361 | OK
+Tle | 16-concentration | d0 | X est une variable d’espérance μ et de variance v. Donne la majoration de Bienaymé-Tchebychev de P(|X−μ|≥a). | v = 1 ; a = 5 | Oracle : 0.04 | Attendu : 1/25 | OK
+Tle | 16-concentration | d1 | X est une variable d’espérance μ et de variance v. Donne la majoration de Bienaymé-Tchebychev de P(|X−μ|≥a). | v = 5 ; a = 6 | Oracle : 0.1388888888888889 | Attendu : 5/36 | OK
+Tle | 16-concentration | d2 | X est une variable d’espérance μ et de variance v. Donne la majoration de Bienaymé-Tchebychev de P(|X−μ|≥a). | v = 17 ; a = 9 | Oracle : 0.20987654320987653 | Attendu : 17/81 | OK
+Tle | 16-concentration | d0 | X est une variable d’espérance μ et de variance v. Donne la majoration de Bienaymé-Tchebychev de P(|X−μ|≥a). | v = 3 ; a = 4 | Oracle : 0.1875 | Attendu : 3/16 | OK
+Tle | 16-concentration | d1 | X est une variable d’espérance μ et de variance v. Donne la majoration de Bienaymé-Tchebychev de P(|X−μ|≥a). | v = 4 ; a = 5 | Oracle : 0.16 | Attendu : 4/25 | OK
+Tle | 16-taille-echantillon | d0 | Des variables indépendantes et de même loi ont une variance v. Quelle taille entière minimale n garantit, par Bienaymé-Tchebychev, P(|Mₙ−μ|≥ε) ≤ α pour la moyenne d’échantillon Mₙ ? | v = 6 ; ε = 0,2 ; α = 0,3 | Oracle : 500 | Attendu : 500 | OK
+Tle | 16-taille-echantillon | d1 | Des variables indépendantes et de même loi ont une variance v. Quelle taille entière minimale n garantit, par Bienaymé-Tchebychev, P(|Mₙ−μ|≥ε) ≤ α pour la moyenne d’échantillon Mₙ ? | v = 4 ; ε = 0,6 ; α = 0,1 | Oracle : 112 | Attendu : 112 | OK
+Tle | 16-taille-echantillon | d2 | Des variables indépendantes et de même loi ont une variance v. Quelle taille entière minimale n garantit, par Bienaymé-Tchebychev, P(|Mₙ−μ|≥ε) ≤ α pour la moyenne d’échantillon Mₙ ? | v = 5 ; ε = 0,2 ; α = 0,2 | Oracle : 625 | Attendu : 625 | OK
+Tle | 16-taille-echantillon | d0 | Des variables indépendantes et de même loi ont une variance v. Quelle taille entière minimale n garantit, par Bienaymé-Tchebychev, P(|Mₙ−μ|≥ε) ≤ α pour la moyenne d’échantillon Mₙ ? | v = 5 ; ε = 0,2 ; α = 0,4 | Oracle : 313 | Attendu : 313 | OK
+Tle | 16-taille-echantillon | d1 | Des variables indépendantes et de même loi ont une variance v. Quelle taille entière minimale n garantit, par Bienaymé-Tchebychev, P(|Mₙ−μ|≥ε) ≤ α pour la moyenne d’échantillon Mₙ ? | v = 3 ; ε = 0,2 ; α = 0,5 | Oracle : 150 | Attendu : 150 | OK
+TleC | 1-somme-geo | d0 | Calcule la somme a + aq + … + aqⁿ. | a = 5 ; q = 3 ; n = 5 | Oracle : 1820 | Attendu : 1820 | OK
+TleC | 1-somme-geo | d1 | Calcule la somme a + aq + … + aqⁿ. | a = 4 ; q = 4 ; n = 6 | Oracle : 21844 | Attendu : 21844 | OK
+TleC | 1-somme-geo | d2 | Calcule la somme a + aq + … + aqⁿ. | a = 17 ; q = 4 ; n = 6 | Oracle : 92837 | Attendu : 92837 | OK
+TleC | 1-somme-geo | d0 | Calcule la somme a + aq + … + aqⁿ. | a = 4 ; q = 3 ; n = 2 | Oracle : 52 | Attendu : 52 | OK
+TleC | 1-somme-geo | d1 | Calcule la somme a + aq + … + aqⁿ. | a = 2 ; q = 4 ; n = 6 | Oracle : 10922 | Attendu : 10922 | OK
+TleC | 1-suite-fixe | d0 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = 2 ; b = 5 ; v = −1 | Oracle : -5 ; 4 | Attendu : −5 ; 4 | OK
+TleC | 1-suite-fixe | d1 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = −2 ; b = −6 ; v = −3 | Oracle : -2 ; -1 | Attendu : −2 ; −1 | OK
+TleC | 1-suite-fixe | d2 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = 2 ; b = 10 ; v = 2 | Oracle : -10 ; 12 | Attendu : −10 ; 12 | OK
+TleC | 1-suite-fixe | d0 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = 3 ; b = −4 ; v = 0 | Oracle : 2 ; -2 | Attendu : 2 ; −2 | OK
+TleC | 1-suite-fixe | d1 | La suite vérifie u₀=v ; uₙ₊₁=auₙ+b. Trouve L tel que wₙ=uₙ−L soit une suite géométrique de raison a, puis donne w₀. | a = 2 ; b = 4 ; v = −2 | Oracle : -4 ; 2 | Attendu : −4 ; 2 | OK
+TleC | 2-limite-quotient | d0 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = −6 ; b = 3 ; c = −4 ; d = 2 | Oracle : 1.5 | Attendu : 3/2 | OK
+TleC | 2-limite-quotient | d1 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = 5 ; b = 7 ; c = 6 ; d = 10 | Oracle : 0.8333333333333334 | Attendu : 5/6 | OK
+TleC | 2-limite-quotient | d2 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = −14 ; b = 4 ; c = 10 ; d = −10 | Oracle : -1.4 | Attendu : -7/5 | OK
+TleC | 2-limite-quotient | d0 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = 6 ; b = 2 ; c = 8 ; d = −3 | Oracle : 0.75 | Attendu : 3/4 | OK
+TleC | 2-limite-quotient | d1 | Calcule la limite quand x tend vers +∞ de (ax²+b)/(cx²+d). | a = 13 ; b = 9 ; c = −6 ; d = 8 | Oracle : -2.1666666666666665 | Attendu : -13/6 | OK
+TleC | 2-derivee-composee | d0 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = −7 ; b = 0 ; p = 2 ; t = 4 | Oracle : 392 | Attendu : 392 | OK
+TleC | 2-derivee-composee | d1 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = −1 ; b = 0 ; p = 4 ; t = 10 | Oracle : 4000 | Attendu : 4000 | OK
+TleC | 2-derivee-composee | d2 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = 3 ; b = 6 ; p = 5 ; t = −4 | Oracle : 19440 | Attendu : 19440 | OK
+TleC | 2-derivee-composee | d0 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = −7 ; b = 1 ; p = 2 ; t = 0 | Oracle : -14 | Attendu : −14 | OK
+TleC | 2-derivee-composee | d1 | Soit f(x)=(ax+b)ᵖ. Calcule f′(t). | a = −4 ; b = −4 ; p = 2 ; t = 8 | Oracle : 288 | Attendu : 288 | OK
+TleC | 3-regression | d0 | Les trois points d’un nuage sont (x₁;y₁), (x₂;y₂), (x₃;y₃). Détermine les coefficients m et p de la droite des moindres carrés y=mx+p. | x₁ = −9 ; y₁ = 50 ; x₂ = −5 ; y₂ = 50 ; x₃ = −1 ; y₃ = 2 | Oracle : -6 ; 4 | Attendu : −6 ; 4 | OK
+TleC | 3-regression | d1 | Les trois points d’un nuage sont (x₁;y₁), (x₂;y₂), (x₃;y₃). Détermine les coefficients m et p de la droite des moindres carrés y=mx+p. | x₁ = −6 ; y₁ = −14 ; x₂ = 3 ; y₂ = 10 ; x₃ = 12 ; y₃ = 40 | Oracle : 3 ; 3 | Attendu : 3 ; 3 | OK
+TleC | 3-regression | d2 | Les trois points d’un nuage sont (x₁;y₁), (x₂;y₂), (x₃;y₃). Détermine les coefficients m et p de la droite des moindres carrés y=mx+p. | x₁ = −3 ; y₁ = −19 ; x₂ = 4 ; y₂ = 32 ; x₃ = 11 ; y₃ = 149 | Oracle : 12 ; 6 | Attendu : 12 ; 6 | OK
+TleC | 3-regression | d0 | Les trois points d’un nuage sont (x₁;y₁), (x₂;y₂), (x₃;y₃). Détermine les coefficients m et p de la droite des moindres carrés y=mx+p. | x₁ = −4 ; y₁ = 14 ; x₂ = −1 ; y₂ = 8 ; x₃ = 2 ; y₃ = −10 | Oracle : -4 ; 0 | Attendu : −4 ; 0 | OK
+TleC | 3-regression | d1 | Les trois points d’un nuage sont (x₁;y₁), (x₂;y₂), (x₃;y₃). Détermine les coefficients m et p de la droite des moindres carrés y=mx+p. | x₁ = 4 ; y₁ = 20 ; x₂ = 9 ; y₂ = 29 ; x₃ = 14 ; y₃ = 50 | Oracle : 3 ; 6 | Attendu : 3 ; 6 | OK
+TleC | 3-ajustement | d0 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 7 ; b = 4 ; t = 5 | Oracle : 39 | Attendu : 39 | OK
+TleC | 3-ajustement | d1 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 3 ; b = 10 ; t = 13 | Oracle : 49 | Attendu : 49 | OK
+TleC | 3-ajustement | d2 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 10 ; b = 10 ; t = 14 | Oracle : 150 | Attendu : 150 | OK
+TleC | 3-ajustement | d0 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 6 ; b = 6 ; t = 5 | Oracle : 36 | Attendu : 36 | OK
+TleC | 3-ajustement | d1 | Un ajustement affine de ventes est y = ax + b pour un rang annuel x. Quel nombre le modèle prévoit-il au rang t ? | a = 2 ; b = 9 ; t = 3 | Oracle : 15 | Attendu : 15 | OK
+TleC | 4-ln-equation | d0 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = 4 ; b = −3 ; c = 3 | Oracle : 1.5 | Attendu : 3/2 | OK
+TleC | 4-ln-equation | d1 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = −9 ; b = 5 ; c = 13 | Oracle : -0.8888888888888888 | Attendu : -8/9 | OK
+TleC | 4-ln-equation | d2 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = −2 ; b = −9 ; c = 14 | Oracle : -11.5 | Attendu : -23/2 | OK
+TleC | 4-ln-equation | d0 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = −4 ; b = −4 ; c = 8 | Oracle : -3 | Attendu : -3 | OK
+TleC | 4-ln-equation | d1 | Résous ln(ax+b)=ln(c) sur son domaine de définition. | a = −13 ; b = 5 ; c = 10 | Oracle : -0.38461538461538464 | Attendu : -5/13 | OK
+TleC | 4-ln-derivee | d0 | Soit f(x)=ln(ax+b) sur l’ensemble où ax+b>0. Calcule f′(t). | a = −4 ; b = −1 ; t = −2 | Oracle : -0.5714285714285714 | Attendu : -4/7 | OK
+TleC | 4-ln-derivee | d1 | Soit f(x)=ln(ax+b) sur l’ensemble où ax+b>0. Calcule f′(t). | a = 13 ; b = −78 ; t = 7 | Oracle : 1 | Attendu : 1 | OK
+TleC | 4-ln-derivee | d2 | Soit f(x)=ln(ax+b) sur l’ensemble où ax+b>0. Calcule f′(t). | a = 7 ; b = −4 ; t = 1 | Oracle : 2.3333333333333335 | Attendu : 7/3 | OK
+TleC | 4-ln-derivee | d0 | Soit f(x)=ln(ax+b) sur l’ensemble où ax+b>0. Calcule f′(t). | a = −6 ; b = 13 ; t = 1 | Oracle : -0.8571428571428571 | Attendu : -6/7 | OK
+TleC | 4-ln-derivee | d1 | Soit f(x)=ln(ax+b) sur l’ensemble où ax+b>0. Calcule f′(t). | a = 6 ; b = 58 ; t = −9 | Oracle : 1.5 | Attendu : 3/2 | OK
+TleC | 5-totale | d0 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,3 ; q = 0,3 ; r = 0,3 | Oracle : 0.30000000000000004 | Attendu : 3/10 | OK
+TleC | 5-totale | d1 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,4 ; q = 0,7 ; r = 0,5 | Oracle : 0.5800000000000001 | Attendu : 29/50 | OK
+TleC | 5-totale | d2 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,8 ; q = 0,2 ; r = 0,2 | Oracle : 0.2 | Attendu : 1/5 | OK
+TleC | 5-totale | d0 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,9 ; q = 0,6 ; r = 0,9 | Oracle : 0.6299999999999999 | Attendu : 63/100 | OK
+TleC | 5-totale | d1 | On connaît P(A)=p, P(B sachant A)=q et P(B sachant non A)=r. Calcule P(B). | p = 0,7 ; q = 0,7 ; r = 0,5 | Oracle : 0.64 | Attendu : 16/25 | OK
+TleC | 5-bayes | d0 | On connaît P(A)=p, P(B sachant A)=q, P(B sachant non A)=r. Calcule P(A sachant B). | p = 0,1 ; q = 0,8 ; r = 0,6 | Oracle : 0.12903225806451613 | Attendu : 4/31 | OK
+TleC | 5-bayes | d1 | On connaît P(A)=p, P(B sachant A)=q, P(B sachant non A)=r. Calcule P(A sachant B). | p = 0,4 ; q = 0,3 ; r = 0,7 | Oracle : 0.2222222222222222 | Attendu : 2/9 | OK
+TleC | 5-bayes | d2 | On connaît P(A)=p, P(B sachant A)=q, P(B sachant non A)=r. Calcule P(A sachant B). | p = 0,9 ; q = 0,1 ; r = 0,3 | Oracle : 0.7500000000000001 | Attendu : 3/4 | OK
+TleC | 5-bayes | d0 | On connaît P(A)=p, P(B sachant A)=q, P(B sachant non A)=r. Calcule P(A sachant B). | p = 0,6 ; q = 0,4 ; r = 0,3 | Oracle : 0.6666666666666666 | Attendu : 2/3 | OK
+TleC | 5-bayes | d1 | On connaît P(A)=p, P(B sachant A)=q, P(B sachant non A)=r. Calcule P(A sachant B). | p = 0,6 ; q = 0,2 ; r = 0,1 | Oracle : 0.75 | Attendu : 3/4 | OK
+TleC | 6-convexite | d0 | Soit f(x)=ax³+bx². Quel est le signe de f″(t) ? | a = 8 ; b = 2 ; t = 6 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+TleC | 6-convexite | d1 | Soit f(x)=ax³+bx². Quel est le signe de f″(t) ? | a = 13 ; b = −7 ; t = 0 | Oracle : Strictement négatif | Attendu : Strictement négatif | OK
+TleC | 6-convexite | d2 | Soit f(x)=ax³+bx². Quel est le signe de f″(t) ? | a = −5 ; b = 6 ; t = 13 | Oracle : Strictement négatif | Attendu : Strictement négatif | OK
+TleC | 6-convexite | d0 | Soit f(x)=ax³+bx². Quel est le signe de f″(t) ? | a = 4 ; b = −7 ; t = −5 | Oracle : Strictement négatif | Attendu : Strictement négatif | OK
+TleC | 6-convexite | d1 | Soit f(x)=ax³+bx². Quel est le signe de f″(t) ? | a = 10 ; b = −1 ; t = 3 | Oracle : Strictement positif | Attendu : Strictement positif | OK
+TleC | 6-inflexion | d0 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = −3 ; b = −6 ; c = 4 | Oracle : -0.6666666666666666 | Attendu : -2/3 | OK
+TleC | 6-inflexion | d1 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = −1 ; b = 2 ; c = 6 | Oracle : 0.6666666666666666 | Attendu : 2/3 | OK
+TleC | 6-inflexion | d2 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = 7 ; b = 6 ; c = −9 | Oracle : -0.2857142857142857 | Attendu : -2/7 | OK
+TleC | 6-inflexion | d0 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = 2 ; b = 3 ; c = 3 | Oracle : -0.5 | Attendu : -1/2 | OK
+TleC | 6-inflexion | d1 | Soit f(x)=ax³+bx²+cx. Détermine l’abscisse du point d’inflexion. | a = 3 ; b = 12 ; c = 7 | Oracle : -1.3333333333333333 | Attendu : -4/3 | OK
+TleC | 7-binomiale | d0 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 5 ; p = 0,8 ; k = 1 | Oracle : 0.006399999999999994 | Attendu : 4/625 | OK
+TleC | 7-binomiale | d1 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 5 ; p = 0,5 ; k = 5 | Oracle : 0.03125 | Attendu : 1/32 | OK
+TleC | 7-binomiale | d2 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 6 ; p = 0,4 ; k = 6 | Oracle : 0.0040960000000000015 | Attendu : 64/15625 | OK
+TleC | 7-binomiale | d0 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 4 ; p = 0,3 ; k = 3 | Oracle : 0.0756 | Attendu : 189/2500 | OK
+TleC | 7-binomiale | d1 | X suit une loi binomiale de paramètres n et p. Calcule P(X = k) exactement. | n = 3 ; p = 0,1 ; k = 3 | Oracle : 0.0010000000000000002 | Attendu : 1/1000 | OK
+TleC | 7-uniforme-discrete | d0 | X suit la loi uniforme sur les entiers de 1 à n inclus. Calcule E(X). | n = 7 | Oracle : 4 | Attendu : 4 | OK
+TleC | 7-uniforme-discrete | d1 | X suit la loi uniforme sur les entiers de 1 à n inclus. Calcule E(X). | n = 5 | Oracle : 3 | Attendu : 3 | OK
+TleC | 7-uniforme-discrete | d2 | X suit la loi uniforme sur les entiers de 1 à n inclus. Calcule E(X). | n = 45 | Oracle : 23 | Attendu : 23 | OK
+TleC | 7-uniforme-discrete | d0 | X suit la loi uniforme sur les entiers de 1 à n inclus. Calcule E(X). | n = 15 | Oracle : 8 | Attendu : 8 | OK
+TleC | 7-uniforme-discrete | d1 | X suit la loi uniforme sur les entiers de 1 à n inclus. Calcule E(X). | n = 30 | Oracle : 15.5 | Attendu : 31/2 | OK
+TleC | 8-primitive-poly | d0 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = −8 ; b = 4 ; c = −2 | Oracle : -2.6666666666666665 ; 2 ; -2 | Attendu : -8/3 ; 2 ; −2 | OK
+TleC | 8-primitive-poly | d1 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = −5 ; b = 11 ; c = −7 | Oracle : -1.6666666666666667 ; 5.5 ; -7 | Attendu : -5/3 ; 5,5 ; −7 | OK
+TleC | 8-primitive-poly | d2 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = −4 ; b = −10 ; c = −2 | Oracle : -1.3333333333333333 ; -5 ; -2 | Attendu : -4/3 ; −5 ; −2 | OK
+TleC | 8-primitive-poly | d0 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = −7 ; b = 1 ; c = 2 | Oracle : -2.3333333333333335 ; 0.5 ; 2 | Attendu : -7/3 ; 0,5 ; 2 | OK
+TleC | 8-primitive-poly | d1 | Une primitive de f(x)=ax²+bx+c s’écrit F(x)=Ax³+Bx²+Cx avec F(0)=0. Donne A, B et C. | a = −1 ; b = 4 ; c = −2 | Oracle : -0.3333333333333333 ; 2 ; -2 | Attendu : -1/3 ; 2 ; −2 | OK
+TleC | 8-euler | d0 | On utilise la méthode d’Euler pour y′=ay+b au point de valeur y₀=v, avec un pas h. Calcule la nouvelle valeur approchée y₁. | a = −5 ; b = 6 ; v = 1 ; h = 0,2 | Oracle : 1.2 | Attendu : 6/5 | OK
+TleC | 8-euler | d1 | On utilise la méthode d’Euler pour y′=ay+b au point de valeur y₀=v, avec un pas h. Calcule la nouvelle valeur approchée y₁. | a = 7 ; b = 3 ; v = 1 ; h = 0,6 | Oracle : 7 | Attendu : 7 | OK
+TleC | 8-euler | d2 | On utilise la méthode d’Euler pour y′=ay+b au point de valeur y₀=v, avec un pas h. Calcule la nouvelle valeur approchée y₁. | a = −13 ; b = −1 ; v = −9 ; h = 0,4 | Oracle : 37.400000000000006 | Attendu : 187/5 | OK
+TleC | 8-euler | d0 | On utilise la méthode d’Euler pour y′=ay+b au point de valeur y₀=v, avec un pas h. Calcule la nouvelle valeur approchée y₁. | a = 3 ; b = 0 ; v = 6 ; h = 0,5 | Oracle : 15 | Attendu : 15 | OK
+TleC | 8-euler | d1 | On utilise la méthode d’Euler pour y′=ay+b au point de valeur y₀=v, avec un pas h. Calcule la nouvelle valeur approchée y₁. | a = 13 ; b = 4 ; v = 5 ; h = 0,1 | Oracle : 11.9 | Attendu : 119/10 | OK
+TleC | 9-loi-geo | d0 | On répète indépendamment des épreuves de Bernoulli de paramètre p. X est le rang du premier succès (à partir de 1). Calcule P(X = k). | p = 0,1 ; k = 1 | Oracle : 0.1 | Attendu : 1/10 | OK
+TleC | 9-loi-geo | d1 | On répète indépendamment des épreuves de Bernoulli de paramètre p. X est le rang du premier succès (à partir de 1). Calcule P(X = k). | p = 0,8 ; k = 4 | Oracle : 0.006399999999999996 | Attendu : 4/625 | OK
+TleC | 9-loi-geo | d2 | On répète indépendamment des épreuves de Bernoulli de paramètre p. X est le rang du premier succès (à partir de 1). Calcule P(X = k). | p = 0,7 ; k = 2 | Oracle : 0.21000000000000002 | Attendu : 21/100 | OK
+TleC | 9-loi-geo | d0 | On répète indépendamment des épreuves de Bernoulli de paramètre p. X est le rang du premier succès (à partir de 1). Calcule P(X = k). | p = 0,2 ; k = 1 | Oracle : 0.2 | Attendu : 1/5 | OK
+TleC | 9-loi-geo | d1 | On répète indépendamment des épreuves de Bernoulli de paramètre p. X est le rang du premier succès (à partir de 1). Calcule P(X = k). | p = 0,1 ; k = 4 | Oracle : 0.0729 | Attendu : 729/10000 | OK
+TleC | 9-loi-geo-moyenne | d0 | X est le rang du premier succès dans une suite d’épreuves indépendantes de paramètre p. Calcule E(X). | p = 0,1 | Oracle : 10 | Attendu : 10 | OK
+TleC | 9-loi-geo-moyenne | d1 | X est le rang du premier succès dans une suite d’épreuves indépendantes de paramètre p. Calcule E(X). | p = 0,8 | Oracle : 1.25 | Attendu : 5/4 | OK
+TleC | 9-loi-geo-moyenne | d2 | X est le rang du premier succès dans une suite d’épreuves indépendantes de paramètre p. Calcule E(X). | p = 1/3 | Oracle : 3 | Attendu : 3 | OK
+TleC | 9-loi-geo-moyenne | d0 | X est le rang du premier succès dans une suite d’épreuves indépendantes de paramètre p. Calcule E(X). | p = 0,9 | Oracle : 1.1111111111111112 | Attendu : 10/9 | OK
+TleC | 9-loi-geo-moyenne | d1 | X est le rang du premier succès dans une suite d’épreuves indépendantes de paramètre p. Calcule E(X). | p = 0,5 | Oracle : 2 | Attendu : 2 | OK
+TleC | 10-integrale | d0 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = 3 ; b = 4 ; l = 4 ; u = 11 | Oracle : 1295 | Attendu : 1295 | OK
+TleC | 10-integrale | d1 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = −12 ; b = −5 ; l = −10 ; u = −5 | Oracle : -3525 | Attendu : -3525 | OK
+TleC | 10-integrale | d2 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = −18 ; b = −8 ; l = 12 ; u = 20 | Oracle : -37696 | Attendu : -37696 | OK
+TleC | 10-integrale | d0 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = 1 ; b = −4 ; l = 3 ; u = 9 | Oracle : 210 | Attendu : 210 | OK
+TleC | 10-integrale | d1 | Calcule l’intégrale de f(x)=ax²+b entre les bornes l et u. Donne une valeur exacte. | a = −7 ; b = 7 ; l = 4 ; u = 9 | Oracle : -1516.6666666666667 | Attendu : -4550/3 | OK
+TleC | 10-valeur-moyenne | d0 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = 8 ; b = −2 ; l = 4 ; u = 8 | Oracle : 46 | Attendu : 46 | OK
+TleC | 10-valeur-moyenne | d1 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = −1 ; b = 1 ; l = −4 ; u = −3 | Oracle : 4.5 | Attendu : 9/2 | OK
+TleC | 10-valeur-moyenne | d2 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = −2 ; b = 1 ; l = 5 ; u = 8 | Oracle : -12 | Attendu : -12 | OK
+TleC | 10-valeur-moyenne | d0 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = −2 ; b = 4 ; l = 0 ; u = 2 | Oracle : 2 | Attendu : 2 | OK
+TleC | 10-valeur-moyenne | d1 | Calcule la valeur moyenne de f(x)=ax+b sur [l ; u]. | a = 8 ; b = 2 ; l = −8 ; u = −5 | Oracle : -50 | Attendu : -50 | OK
+TleC | 11-uniforme-continue | d0 | X suit la loi uniforme sur [a ; b]. Calcule P(X ≤ t). | a = 8 ; b = 13 ; t = 10 | Oracle : 0.4 | Attendu : 2/5 | OK
+TleC | 11-uniforme-continue | d1 | X suit la loi uniforme sur [a ; b]. Calcule P(X ≤ t). | a = 10 ; b = 19 ; t = 17 | Oracle : 0.7777777777777778 | Attendu : 7/9 | OK
+TleC | 11-uniforme-continue | d2 | X suit la loi uniforme sur [a ; b]. Calcule P(X ≤ t). | a = 2 ; b = 12 ; t = 10 | Oracle : 0.8 | Attendu : 4/5 | OK
+TleC | 11-uniforme-continue | d0 | X suit la loi uniforme sur [a ; b]. Calcule P(X ≤ t). | a = 2 ; b = 5 ; t = 4 | Oracle : 0.6666666666666666 | Attendu : 2/3 | OK
+TleC | 11-uniforme-continue | d1 | X suit la loi uniforme sur [a ; b]. Calcule P(X ≤ t). | a = 9 ; b = 20 ; t = 12 | Oracle : 0.2727272727272727 | Attendu : 3/11 | OK
+TleC | 11-loi-expo | d0 | X suit la loi exponentielle de paramètre λ (strictement positif). Calcule P(X > t) au millième près. | λ = 0,1 ; t = 1 | Oracle : 0.905 | Attendu : 0,905 | OK
+TleC | 11-loi-expo | d1 | X suit la loi exponentielle de paramètre λ (strictement positif). Calcule P(X > t) au millième près. | λ = 0,2 ; t = 2 | Oracle : 0.67 | Attendu : 0,67 | OK
+TleC | 11-loi-expo | d2 | X suit la loi exponentielle de paramètre λ (strictement positif). Calcule P(X > t) au millième près. | λ = 0,7 ; t = 2 | Oracle : 0.247 | Attendu : 0,247 | OK
+TleC | 11-loi-expo | d0 | X suit la loi exponentielle de paramètre λ (strictement positif). Calcule P(X > t) au millième près. | λ = 0,4 ; t = 4 | Oracle : 0.202 | Attendu : 0,202 | OK
+TleC | 11-loi-expo | d1 | X suit la loi exponentielle de paramètre λ (strictement positif). Calcule P(X > t) au millième près. | λ = 0,3 ; t = 2 | Oracle : 0.549 | Attendu : 0,549 | OK
+TleE | 1-congruence | d0 | Donne le représentant r de a modulo m tel que 0 ≤ r < m. | a = 24 ; m = 7 | Oracle : 3 | Attendu : 3 | OK
+TleE | 1-congruence | d1 | Donne le représentant r de a modulo m tel que 0 ≤ r < m. | a = −20 ; m = 2 | Oracle : 0 | Attendu : 0 | OK
+TleE | 1-congruence | d2 | Donne le représentant r de a modulo m tel que 0 ≤ r < m. | a = 24 ; m = 17 | Oracle : 7 | Attendu : 7 | OK
+TleE | 1-congruence | d0 | Donne le représentant r de a modulo m tel que 0 ≤ r < m. | a = −12 ; m = 5 | Oracle : 3 | Attendu : 3 | OK
+TleE | 1-congruence | d1 | Donne le représentant r de a modulo m tel que 0 ≤ r < m. | a = 0 ; m = 3 | Oracle : 0 | Attendu : 0 | OK
+TleE | 1-congruence-solution | d0 | Résous ax ≡ b (mod m) et donne l’unique solution x dans [0 ; m−1] ∩ ℤ. | a = 4 ; b = 0 ; m = 7 | Oracle : 0 | Attendu : 0 | OK
+TleE | 1-congruence-solution | d1 | Résous ax ≡ b (mod m) et donne l’unique solution x dans [0 ; m−1] ∩ ℤ. | a = 3 ; b = 1 ; m = 7 | Oracle : 5 | Attendu : 5 | OK
+TleE | 1-congruence-solution | d2 | Résous ax ≡ b (mod m) et donne l’unique solution x dans [0 ; m−1] ∩ ℤ. | a = 16 ; b = 1 ; m = 17 | Oracle : 16 | Attendu : 16 | OK
+TleE | 1-congruence-solution | d0 | Résous ax ≡ b (mod m) et donne l’unique solution x dans [0 ; m−1] ∩ ℤ. | a = 5 ; b = 4 ; m = 13 | Oracle : 6 | Attendu : 6 | OK
+TleE | 1-congruence-solution | d1 | Résous ax ≡ b (mod m) et donne l’unique solution x dans [0 ; m−1] ∩ ℤ. | a = 13 ; b = 13 ; m = 17 | Oracle : 1 | Attendu : 1 | OK
+TleE | 2-complexe-produit | d0 | Calcule (a+bi)(c+di) sous la forme X+iY. Donne X et Y. | a = 0 ; b = 3 ; c = 5 ; d = 3 | Oracle : -9 ; 15 | Attendu : −9 ; 15 | OK
+TleE | 2-complexe-produit | d1 | Calcule (a+bi)(c+di) sous la forme X+iY. Donne X et Y. | a = −6 ; b = −2 ; c = 8 ; d = −13 | Oracle : -74 ; 62 | Attendu : −74 ; 62 | OK
+TleE | 2-complexe-produit | d2 | Calcule (a+bi)(c+di) sous la forme X+iY. Donne X et Y. | a = −14 ; b = −17 ; c = −11 ; d = 10 | Oracle : 324 ; 47 | Attendu : 324 ; 47 | OK
+TleE | 2-complexe-produit | d0 | Calcule (a+bi)(c+di) sous la forme X+iY. Donne X et Y. | a = 0 ; b = −2 ; c = −5 ; d = 8 | Oracle : 16 ; 10 | Attendu : 16 ; 10 | OK
+TleE | 2-complexe-produit | d1 | Calcule (a+bi)(c+di) sous la forme X+iY. Donne X et Y. | a = 1 ; b = −9 ; c = 1 ; d = 12 | Oracle : 109 ; 3 | Attendu : 109 ; 3 | OK
+TleE | 2-complexe-inverse | d0 | Donne les parties réelle et imaginaire de 1/(a+bi). | a = 4 ; b = 8 | Oracle : 0.04999999999999999 ; -0.09999999999999998 | Attendu : 0,05 ; −0,1 | OK
+TleE | 2-complexe-inverse | d1 | Donne les parties réelle et imaginaire de 1/(a+bi). | a = −8 ; b = −7 | Oracle : -0.07079646017699114 ; 0.06194690265486725 | Attendu : -8/113 ; 7/113 | OK
+TleE | 2-complexe-inverse | d2 | Donne les parties réelle et imaginaire de 1/(a+bi). | a = 3 ; b = −16 | Oracle : 0.011320754716981131 ; 0.06037735849056604 | Attendu : 3/265 ; 16/265 | OK
+TleE | 2-complexe-inverse | d0 | Donne les parties réelle et imaginaire de 1/(a+bi). | a = 8 ; b = −5 | Oracle : 0.08988764044943821 ; 0.05617977528089889 | Attendu : 8/89 ; 5/89 | OK
+TleE | 2-complexe-inverse | d1 | Donne les parties réelle et imaginaire de 1/(a+bi). | a = −10 ; b = −4 | Oracle : -0.08620689655172412 ; 0.03448275862068965 | Attendu : -5/58 ; 1/29 | OK
+TleE | 3-pgcd | d0 | Calcule le plus grand commun diviseur de a et b. | a = 28 ; b = 14 | Oracle : 14 | Attendu : 14 | OK
+TleE | 3-pgcd | d1 | Calcule le plus grand commun diviseur de a et b. | a = 72 ; b = 84 | Oracle : 12 | Attendu : 12 | OK
+TleE | 3-pgcd | d2 | Calcule le plus grand commun diviseur de a et b. | a = 42 ; b = 84 | Oracle : 42 | Attendu : 42 | OK
+TleE | 3-pgcd | d0 | Calcule le plus grand commun diviseur de a et b. | a = 48 ; b = 16 | Oracle : 16 | Attendu : 16 | OK
+TleE | 3-pgcd | d1 | Calcule le plus grand commun diviseur de a et b. | a = 130 ; b = 156 | Oracle : 26 | Attendu : 26 | OK
+TleE | 3-bezout | d0 | a et b sont premiers entre eux. Détermine les entiers u, v tels que au+bv=1 et 0 ≤ u < b. | a = 12 ; b = 7 | Oracle : 3 ; -5 | Attendu : 3 ; −5 | OK
+TleE | 3-bezout | d1 | a et b sont premiers entre eux. Détermine les entiers u, v tels que au+bv=1 et 0 ≤ u < b. | a = 53 ; b = 19 | Oracle : 14 ; -39 | Attendu : 14 ; −39 | OK
+TleE | 3-bezout | d2 | a et b sont premiers entre eux. Détermine les entiers u, v tels que au+bv=1 et 0 ≤ u < b. | a = 34 ; b = 7 | Oracle : 6 ; -29 | Attendu : 6 ; −29 | OK
+TleE | 3-bezout | d0 | a et b sont premiers entre eux. Détermine les entiers u, v tels que au+bv=1 et 0 ≤ u < b. | a = 8 ; b = 7 | Oracle : 1 ; -1 | Attendu : 1 ; −1 | OK
+TleE | 3-bezout | d1 | a et b sont premiers entre eux. Détermine les entiers u, v tels que au+bv=1 et 0 ≤ u < b. | a = 24 ; b = 7 | Oracle : 5 ; -17 | Attendu : 5 ; −17 | OK
+TleE | 4-complexe-module | d0 | Calcule le module de z=a+bi. | a = 12 ; b = 16 | Oracle : 20 | Attendu : 20 | OK
+TleE | 4-complexe-module | d1 | Calcule le module de z=a+bi. | a = −36 ; b = 48 | Oracle : 60 | Attendu : 60 | OK
+TleE | 4-complexe-module | d2 | Calcule le module de z=a+bi. | a = −27 ; b = −36 | Oracle : 45 | Attendu : 45 | OK
+TleE | 4-complexe-module | d0 | Calcule le module de z=a+bi. | a = 12 ; b = −16 | Oracle : 20 | Attendu : 20 | OK
+TleE | 4-complexe-module | d1 | Calcule le module de z=a+bi. | a = −24 ; b = −32 | Oracle : 40 | Attendu : 40 | OK
+TleE | 4-complexe-argument | d0 | Donne l’argument de z=a+bi dans ]−π ; π], sous la forme kπ. Donne k exactement. | a = 7 ; b = −7 | Oracle : -0.25 | Attendu : -1/4 | OK
+TleE | 4-complexe-argument | d1 | Donne l’argument de z=a+bi dans ]−π ; π], sous la forme kπ. Donne k exactement. | a = −12 ; b = −12 | Oracle : -0.75 | Attendu : -3/4 | OK
+TleE | 4-complexe-argument | d2 | Donne l’argument de z=a+bi dans ]−π ; π], sous la forme kπ. Donne k exactement. | a = 1 ; b = 0 | Oracle : 0 | Attendu : 0 | OK
+TleE | 4-complexe-argument | d0 | Donne l’argument de z=a+bi dans ]−π ; π], sous la forme kπ. Donne k exactement. | a = −7 ; b = −7 | Oracle : -0.75 | Attendu : -3/4 | OK
+TleE | 4-complexe-argument | d1 | Donne l’argument de z=a+bi dans ]−π ; π], sous la forme kπ. Donne k exactement. | a = −1 ; b = 0 | Oracle : 1 | Attendu : 1 | OK
+TleE | 5-matrice-produit | d0 | Les lignes de M sont (a ; b), (c ; d). Les lignes de N sont (e ; f), (g ; h). Calcule les quatre coefficients de MN, ligne par ligne. | a = 4 ; b = 1 ; c = 5 ; d = 6 ; e = −3 ; f = 2 ; g = −3 ; h = −5 | Oracle : -15 ; 3 ; -33 ; -20 | Attendu : −15 ; 3 ; −33 ; −20 | OK
+TleE | 5-matrice-produit | d1 | Les lignes de M sont (a ; b), (c ; d). Les lignes de N sont (e ; f), (g ; h). Calcule les quatre coefficients de MN, ligne par ligne. | a = −5 ; b = 2 ; c = −3 ; d = −9 ; e = −3 ; f = 1 ; g = −1 ; h = −5 | Oracle : 13 ; -15 ; 18 ; 42 | Attendu : 13 ; −15 ; 18 ; 42 | OK
+TleE | 5-matrice-produit | d2 | Les lignes de M sont (a ; b), (c ; d). Les lignes de N sont (e ; f), (g ; h). Calcule les quatre coefficients de MN, ligne par ligne. | a = −2 ; b = −14 ; c = −14 ; d = −13 ; e = 9 ; f = −2 ; g = 14 ; h = −6 | Oracle : -214 ; 88 ; -308 ; 106 | Attendu : −214 ; 88 ; −308 ; 106 | OK
+TleE | 5-matrice-produit | d0 | Les lignes de M sont (a ; b), (c ; d). Les lignes de N sont (e ; f), (g ; h). Calcule les quatre coefficients de MN, ligne par ligne. | a = 3 ; b = −3 ; c = 0 ; d = 5 ; e = 2 ; f = 4 ; g = −2 ; h = 4 | Oracle : 12 ; 0 ; -10 ; 20 | Attendu : 12 ; 0 ; −10 ; 20 | OK
+TleE | 5-matrice-produit | d1 | Les lignes de M sont (a ; b), (c ; d). Les lignes de N sont (e ; f), (g ; h). Calcule les quatre coefficients de MN, ligne par ligne. | a = 5 ; b = −3 ; c = −3 ; d = 5 ; e = −1 ; f = −10 ; g = 10 ; h = 5 | Oracle : -35 ; -65 ; 53 ; 55 | Attendu : −35 ; −65 ; 53 ; 55 | OK
+TleE | 5-matrice-inverse | d0 | Les lignes d’une matrice M sont (a ; b), (c ; d). Donne les quatre coefficients de son inverse, ligne par ligne. | a = 6 ; b = −4 ; c = 3 ; d = −6 | Oracle : 0.25 ; -0.16666666666666666 ; 0.125 ; -0.25 | Attendu : 0,25 ; -1/6 ; 0,125 ; −0,25 | OK
+TleE | 5-matrice-inverse | d1 | Les lignes d’une matrice M sont (a ; b), (c ; d). Donne les quatre coefficients de son inverse, ligne par ligne. | a = 12 ; b = 1 ; c = 8 ; d = −10 | Oracle : 0.078125 ; 0.0078125 ; 0.0625 ; -0.09375 | Attendu : 0,078125 ; 0,0078125 ; 0,0625 ; −0,09375 | OK
+TleE | 5-matrice-inverse | d2 | Les lignes d’une matrice M sont (a ; b), (c ; d). Donne les quatre coefficients de son inverse, ligne par ligne. | a = 15 ; b = −10 ; c = −5 ; d = 10 | Oracle : 0.1 ; 0.1 ; 0.05 ; 0.15 | Attendu : 0,1 ; 0,1 ; 0,05 ; 0,15 | OK
+TleE | 5-matrice-inverse | d0 | Les lignes d’une matrice M sont (a ; b), (c ; d). Donne les quatre coefficients de son inverse, ligne par ligne. | a = 8 ; b = 1 ; c = −6 ; d = −6 | Oracle : 0.14285714285714285 ; 0.023809523809523808 ; -0.14285714285714285 ; -0.19047619047619047 | Attendu : 1/7 ; 1/42 ; -1/7 ; -4/21 | OK
+TleE | 5-matrice-inverse | d1 | Les lignes d’une matrice M sont (a ; b), (c ; d). Donne les quatre coefficients de son inverse, ligne par ligne. | a = −1 ; b = −9 ; c = 9 ; d = −7 | Oracle : -0.07954545454545454 ; 0.10227272727272728 ; -0.10227272727272728 ; -0.011363636363636364 | Attendu : -7/88 ; 9/88 ; -9/88 ; -1/88 | OK
+TleE | 6-facteurs-premiers | d0 | Décompose n sous la forme 2ᵃ × 3ᵇ × 5ᶜ. Donne les exposants a, b et c (0 si le facteur est absent). | n = 5400 | Oracle : 3 ; 3 ; 2 | Attendu : 3 ; 3 ; 2 | OK
+TleE | 6-facteurs-premiers | d1 | Décompose n sous la forme 2ᵃ × 3ᵇ × 5ᶜ. Donne les exposants a, b et c (0 si le facteur est absent). | n = 2160 | Oracle : 4 ; 3 ; 1 | Attendu : 4 ; 3 ; 1 | OK
+TleE | 6-facteurs-premiers | d2 | Décompose n sous la forme 2ᵃ × 3ᵇ × 5ᶜ. Donne les exposants a, b et c (0 si le facteur est absent). | n = 432 | Oracle : 4 ; 3 ; 0 | Attendu : 4 ; 3 ; 0 | OK
+TleE | 6-facteurs-premiers | d0 | Décompose n sous la forme 2ᵃ × 3ᵇ × 5ᶜ. Donne les exposants a, b et c (0 si le facteur est absent). | n = 8 | Oracle : 3 ; 0 ; 0 | Attendu : 3 ; 0 ; 0 | OK
+TleE | 6-facteurs-premiers | d1 | Décompose n sous la forme 2ᵃ × 3ᵇ × 5ᶜ. Donne les exposants a, b et c (0 si le facteur est absent). | n = 162 | Oracle : 1 ; 4 ; 0 | Attendu : 1 ; 4 ; 0 | OK
+TleE | 6-fermat | d0 | Calcule le reste de aⁿ dans la division euclidienne par le nombre premier p. | a = 6 ; n = 32 ; p = 19 | Oracle : 5 | Attendu : 5 | OK
+TleE | 6-fermat | d1 | Calcule le reste de aⁿ dans la division euclidienne par le nombre premier p. | a = 4 ; n = 47 ; p = 7 | Oracle : 2 | Attendu : 2 | OK
+TleE | 6-fermat | d2 | Calcule le reste de aⁿ dans la division euclidienne par le nombre premier p. | a = 4 ; n = 4 ; p = 5 | Oracle : 1 | Attendu : 1 | OK
+TleE | 6-fermat | d0 | Calcule le reste de aⁿ dans la division euclidienne par le nombre premier p. | a = 12 ; n = 43 ; p = 13 | Oracle : 12 | Attendu : 12 | OK
+TleE | 6-fermat | d1 | Calcule le reste de aⁿ dans la division euclidienne par le nombre premier p. | a = 4 ; n = 81 ; p = 11 | Oracle : 4 | Attendu : 4 | OK
+TleE | 7-racines-complexes | d0 | Résous z²+pz+q=0 dans ℂ. Donne les parties réelle et imaginaire de la racine dont la partie imaginaire est strictement positive. | p = −10 ; q = 61 | Oracle : 5 ; 6 | Attendu : 5 ; 6 | OK
+TleE | 7-racines-complexes | d1 | Résous z²+pz+q=0 dans ℂ. Donne les parties réelle et imaginaire de la racine dont la partie imaginaire est strictement positive. | p = 16 ; q = 68 | Oracle : -8 ; 2 | Attendu : −8 ; 2 | OK
+TleE | 7-racines-complexes | d2 | Résous z²+pz+q=0 dans ℂ. Donne les parties réelle et imaginaire de la racine dont la partie imaginaire est strictement positive. | p = 18 ; q = 370 | Oracle : -9 ; 17 | Attendu : −9 ; 17 | OK
+TleE | 7-racines-complexes | d0 | Résous z²+pz+q=0 dans ℂ. Donne les parties réelle et imaginaire de la racine dont la partie imaginaire est strictement positive. | p = 0 ; q = 25 | Oracle : 0 ; 5 | Attendu : 0 ; 5 | OK
+TleE | 7-racines-complexes | d1 | Résous z²+pz+q=0 dans ℂ. Donne les parties réelle et imaginaire de la racine dont la partie imaginaire est strictement positive. | p = −20 ; q = 269 | Oracle : 10 ; 13 | Attendu : 10 ; 13 | OK
+TleE | 7-racines-cubique | d0 | Le polynôme P(x)=x³+px²+qx+s admet r pour racine. Donne ses deux autres racines réelles dans l’ordre croissant. | p = −22 ; q = 145 ; s = −264 ; r = 3 | Oracle : 8 ; 11 | Attendu : 8 ; 11 | OK
+TleE | 7-racines-cubique | d1 | Le polynôme P(x)=x³+px²+qx+s admet r pour racine. Donne ses deux autres racines réelles dans l’ordre croissant. | p = −51 ; q = 776 ; s = −3276 ; r = 7 | Oracle : 18 ; 26 | Attendu : 18 ; 26 | OK
+TleE | 7-racines-cubique | d2 | Le polynôme P(x)=x³+px²+qx+s admet r pour racine. Donne ses deux autres racines réelles dans l’ordre croissant. | p = −5 ; q = −94 ; s = 560 ; r = −10 | Oracle : 7 ; 8 | Attendu : 7 ; 8 | OK
+TleE | 7-racines-cubique | d0 | Le polynôme P(x)=x³+px²+qx+s admet r pour racine. Donne ses deux autres racines réelles dans l’ordre croissant. | p = −10 ; q = 16 ; s = 0 ; r = 0 | Oracle : 2 ; 8 | Attendu : 2 ; 8 | OK
+TleE | 7-racines-cubique | d1 | Le polynôme P(x)=x³+px²+qx+s admet r pour racine. Donne ses deux autres racines réelles dans l’ordre croissant. | p = −51 ; q = 818 ; s = −3960 ; r = 9 | Oracle : 20 ; 22 | Attendu : 20 ; 22 | OK
+TleE | 8-puissance-i | d0 | Écris a iᵏ sous la forme X+iY. Donne X et Y. | a = 8 ; k = 11 | Oracle : 0 ; -8 | Attendu : 0 ; −8 | OK
+TleE | 8-puissance-i | d1 | Écris a iᵏ sous la forme X+iY. Donne X et Y. | a = 11 ; k = 36 | Oracle : 11 ; 0 | Attendu : 11 ; 0 | OK
+TleE | 8-puissance-i | d2 | Écris a iᵏ sous la forme X+iY. Donne X et Y. | a = 8 ; k = 76 | Oracle : 8 ; 0 | Attendu : 8 ; 0 | OK
+TleE | 8-puissance-i | d0 | Écris a iᵏ sous la forme X+iY. Donne X et Y. | a = 8 ; k = 36 | Oracle : 8 ; 0 | Attendu : 8 ; 0 | OK
+TleE | 8-puissance-i | d1 | Écris a iᵏ sous la forme X+iY. Donne X et Y. | a = −13 ; k = 12 | Oracle : -13 ; 0 | Attendu : −13 ; 0 | OK
+TleE | 8-moivre | d0 | Soit z=cos(aπ/6)+i sin(aπ/6). Donne un argument de zⁿ dans ]−π ; π] sous la forme kπ. | a = −10 ; n = 5 | Oracle : -0.33333333333333376 | Attendu : -1/3 | OK
+TleE | 8-moivre | d1 | Soit z=cos(aπ/6)+i sin(aπ/6). Donne un argument de zⁿ dans ]−π ; π] sous la forme kπ. | a = −1 ; n = 2 | Oracle : -0.3333333333333333 | Attendu : -1/3 | OK
+TleE | 8-moivre | d2 | Soit z=cos(aπ/6)+i sin(aπ/6). Donne un argument de zⁿ dans ]−π ; π] sous la forme kπ. | a = 11 ; n = 2 | Oracle : -0.33333333333333365 | Attendu : -1/3 | OK
+TleE | 8-moivre | d0 | Soit z=cos(aπ/6)+i sin(aπ/6). Donne un argument de zⁿ dans ]−π ; π] sous la forme kπ. | a = 8 ; n = 4 | Oracle : -0.6666666666666673 | Attendu : -2/3 | OK
+TleE | 8-moivre | d1 | Soit z=cos(aπ/6)+i sin(aπ/6). Donne un argument de zⁿ dans ]−π ; π] sous la forme kπ. | a = −9 ; n = 4 | Oracle : 2.3389030995116254e-16 | Attendu : 0 | OK
+TleE | 9-graphe | d0 | Un graphe orienté de sommets 1, 2, 3 a une matrice d’adjacence dont les lignes sont (a;b;c), (d;e;f), (g;h;i). Compte les marches orientées de longueur 2 du sommet u au sommet v (répéter un sommet est permis). | a = 0 ; b = 1 ; c = 1 ; d = 0 ; e = 0 ; f = 1 ; g = 0 ; h = 0 ; i = 1 ; u = 2 ; v = 2 | Oracle : 0 | Attendu : 0 | OK
+TleE | 9-graphe | d1 | Un graphe orienté de sommets 1, 2, 3 a une matrice d’adjacence dont les lignes sont (a;b;c), (d;e;f), (g;h;i). Compte les marches orientées de longueur 2 du sommet u au sommet v (répéter un sommet est permis). | a = 0 ; b = 1 ; c = 1 ; d = 0 ; e = 1 ; f = 1 ; g = 0 ; h = 0 ; i = 0 ; u = 2 ; v = 3 | Oracle : 1 | Attendu : 1 | OK
+TleE | 9-graphe | d2 | Un graphe orienté de sommets 1, 2, 3 a une matrice d’adjacence dont les lignes sont (a;b;c), (d;e;f), (g;h;i). Compte les marches orientées de longueur 2 du sommet u au sommet v (répéter un sommet est permis). | a = 1 ; b = 0 ; c = 0 ; d = 0 ; e = 1 ; f = 1 ; g = 1 ; h = 0 ; i = 0 ; u = 2 ; v = 1 | Oracle : 1 | Attendu : 1 | OK
+TleE | 9-graphe | d0 | Un graphe orienté de sommets 1, 2, 3 a une matrice d’adjacence dont les lignes sont (a;b;c), (d;e;f), (g;h;i). Compte les marches orientées de longueur 2 du sommet u au sommet v (répéter un sommet est permis). | a = 1 ; b = 0 ; c = 0 ; d = 0 ; e = 0 ; f = 1 ; g = 0 ; h = 0 ; i = 1 ; u = 1 ; v = 2 | Oracle : 0 | Attendu : 0 | OK
+TleE | 9-graphe | d1 | Un graphe orienté de sommets 1, 2, 3 a une matrice d’adjacence dont les lignes sont (a;b;c), (d;e;f), (g;h;i). Compte les marches orientées de longueur 2 du sommet u au sommet v (répéter un sommet est permis). | a = 1 ; b = 0 ; c = 1 ; d = 1 ; e = 0 ; f = 1 ; g = 0 ; h = 0 ; i = 0 ; u = 1 ; v = 2 | Oracle : 0 | Attendu : 0 | OK
+TleE | 9-markov | d0 | Une chaîne de Markov à deux états A, B vérifie P(A vers B)=p et P(B vers A)=q. Détermine la probabilité stationnaire de A. | p = 0,8 ; q = 0,2 | Oracle : 0.2 | Attendu : 1/5 | OK
+TleE | 9-markov | d1 | Une chaîne de Markov à deux états A, B vérifie P(A vers B)=p et P(B vers A)=q. Détermine la probabilité stationnaire de A. | p = 0,9 ; q = 0,9 | Oracle : 0.5 | Attendu : 1/2 | OK
+TleE | 9-markov | d2 | Une chaîne de Markov à deux états A, B vérifie P(A vers B)=p et P(B vers A)=q. Détermine la probabilité stationnaire de A. | p = 0,2 ; q = 0,4 | Oracle : 0.6666666666666666 | Attendu : 2/3 | OK
+TleE | 9-markov | d0 | Une chaîne de Markov à deux états A, B vérifie P(A vers B)=p et P(B vers A)=q. Détermine la probabilité stationnaire de A. | p = 0,4 ; q = 0,7 | Oracle : 0.6363636363636362 | Attendu : 7/11 | OK
+TleE | 9-markov | d1 | Une chaîne de Markov à deux états A, B vérifie P(A vers B)=p et P(B vers A)=q. Détermine la probabilité stationnaire de A. | p = 0,9 ; q = 0,4 | Oracle : 0.3076923076923077 | Attendu : 4/13 | OK
+TleE | 10-complexe-distance | d0 | Les affixes de A et B sont a+bi et c+di. Calcule AB. | a = −5 ; b = 4 ; c = −2 ; d = 0 | Oracle : 5 | Attendu : 5 | OK
+TleE | 10-complexe-distance | d1 | Les affixes de A et B sont a+bi et c+di. Calcule AB. | a = 5 ; b = −7 ; c = 14 ; d = −19 | Oracle : 15 | Attendu : 15 | OK
+TleE | 10-complexe-distance | d2 | Les affixes de A et B sont a+bi et c+di. Calcule AB. | a = 8 ; b = 14 ; c = 26 ; d = −10 | Oracle : 30 | Attendu : 30 | OK
+TleE | 10-complexe-distance | d0 | Les affixes de A et B sont a+bi et c+di. Calcule AB. | a = 2 ; b = 2 ; c = 5 ; d = −2 | Oracle : 5 | Attendu : 5 | OK
+TleE | 10-complexe-distance | d1 | Les affixes de A et B sont a+bi et c+di. Calcule AB. | a = 4 ; b = 9 ; c = 25 ; d = −19 | Oracle : 35 | Attendu : 35 | OK
+TleE | 10-racine-unite | d0 | La racine n-ième de l’unité considérée est exp(2ikπ/n). Donne son argument dans [0 ; 2π[ sous la forme aπ. | n = 9 ; k = 2 | Oracle : 0.4444444444444444 | Attendu : 4/9 | OK
+TleE | 10-racine-unite | d1 | La racine n-ième de l’unité considérée est exp(2ikπ/n). Donne son argument dans [0 ; 2π[ sous la forme aπ. | n = 7 ; k = 2 | Oracle : 0.5714285714285714 | Attendu : 4/7 | OK
+TleE | 10-racine-unite | d2 | La racine n-ième de l’unité considérée est exp(2ikπ/n). Donne son argument dans [0 ; 2π[ sous la forme aπ. | n = 10 ; k = 3 | Oracle : 0.6 | Attendu : 3/5 | OK
+TleE | 10-racine-unite | d0 | La racine n-ième de l’unité considérée est exp(2ikπ/n). Donne son argument dans [0 ; 2π[ sous la forme aπ. | n = 5 ; k = 1 | Oracle : 0.4 | Attendu : 2/5 | OK
+TleE | 10-racine-unite | d1 | La racine n-ième de l’unité considérée est exp(2ikπ/n). Donne son argument dans [0 ; 2π[ sous la forme aπ. | n = 5 ; k = 3 | Oracle : 1.2 | Attendu : 6/5 | OK
+TOTAL : 810 énoncés distincts par savoir-faire (5 par notion), calculés à l’aveugle par oracle puis comparés ; aucun échec.

@@ -4,7 +4,7 @@ Branche `chatgpt-generateurs`, dossier autonome `generateurs/`. Pas de fusion, p
 
 ## Périmètre et choix pédagogiques
 
-Deux savoir-faire représentatifs par chapitre, déclinés en trois difficultés, issus de 142 modèles d'exercices originaux. Les titres et numéros sont ceux des six index du lycée dans le cahier au commit `8cf94427a9ac72cde6b8d9d659bf857fa6a03ad7`. Les liens de retour suivent le routeur de la page d'accueil (`#niveau-NN`). Aucun parcours technologique distinct n'est présent dans ces six index.
+Deux savoir-faire représentatifs par chapitre, déclinés en trois difficultés, issus de 143 modèles d'exercices originaux. Les titres et numéros sont ceux des six index du lycée dans le cahier au commit `8cf94427a9ac72cde6b8d9d659bf857fa6a03ad7`. Les liens de retour suivent le routeur de la page d'accueil (`#niveau-NN`). Aucun parcours technologique distinct n'est présent dans ces six index.
 
 | Parcours | Chapitres | Savoir-faire |
 | --- | ---: | ---: |
@@ -19,8 +19,8 @@ Deux savoir-faire représentatifs par chapitre, déclinés en trois difficultés
 
 Référence officielle : [Éduscol, programmes et ressources de mathématiques en voie générale et technologique](https://eduscol.education.gouv.fr/5817/programmes-et-ressources-en-mathematiques-voie-gt). Pour 2027–2028, nouveaux programmes publiés au BO du 2 avril 2026 : seconde GT et premières dès 2026–2027 ; terminale spécialité et complémentaires dès 2027–2028. [Arrêté concernant les terminales](https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602919A). Maths expertes : programme de 2019, maintenu. Vérification des programmes par thèmes, sans prétendre avoir relu tous les PDF de cours ou couvert tous les attendus.
 
-- Seconde : le titre du chapitre 20 du cahier mentionne les probabilités conditionnelles ; le nouveau programme distingue fréquences conditionnelles et probabilités. Les exercices choisis pour ce chapitre portent sur les réunions d'événements et la répétition indépendante d'expériences, pas sur le calcul formel de P(A|B).
-- Première sans spécialité : second degré en forme factorisée, racines et signe ; pas de discriminant. Croissance linéaire et géométrique, modèles affines, probabilités et données.
+- Seconde : le nouveau programme introduit bien explicitement les probabilités conditionnelles via les effectifs et les arbres. Le chapitre 20 comporte désormais une réunion d'événements et une probabilité conditionnelle en situation d'équiprobabilité. Le chapitre 1 travaille les multiples et fractions irréductibles ; le chapitre 14 les distances et l'inéquation en valeur absolue. La méthode du vecteur directeur n'utilise pas le produit scalaire ni le vecteur normal, introduits en première.
+- Première sans spécialité : second degré en forme factorisée, racines et signe ; pas de discriminant. Croissance linéaire et géométrique, modèles affines, probabilités et données. Les répétitions identiques et indépendantes de Bernoulli sont limitées à quatre en première sans spécialité.
 - Terminale : suites, limites, dénombrement, géométrie de l'espace, dérivation, continuité, probabilités, logarithme, intégration et concentration ; complémentaires : modèles, inférence bayésienne, loi géométrique et lois à densité ; expertes : arithmétique, complexes, matrices et graphes.
 - Les réponses sont exactes quand possible (nombre, fraction ou coefficient d'une forme précisée), sinon arrondi explicitement demandé, ou choix unique. Les champs multiples sont validés ensemble. Les trois difficultés modifient surtout les données ou le nombre d'étapes ; elles ne sont pas trois tâches entièrement distinctes pour chaque savoir-faire.
 - Note sur 20 au lycée, comme en 3e ; en 6e–4e, maintien du bilan sans note. Six compétences affichées : chercher, modéliser, représenter, raisonner, calculer, communiquer. Une compétence principale par savoir-faire ; la maîtrise est indicative et exige quatre réponses valides. Communiquer reste non évaluée (pas de rédaction libre). Chercher ne suppose pas de recherche ouverte : seulement sélection de données dans certains exercices. La note n'est pas une évaluation certificative ni un sujet de bac blanc.
@@ -38,7 +38,7 @@ Référence officielle : [Éduscol, programmes et ressources de mathématiques e
 
 ## Téléphone et limites de validation
 
-Les calculs marqués comme expressions sont insécables ; le conteneur défile horizontalement si nécessaire. Certains exercices avec beaucoup de valeurs (matrices, graphes, échantillons) exigent ce défilement. Le CSS existant est conservé. Le script [test-mobile-lycee.mjs](test-mobile-lycee.mjs) prévoit le contrôle sur trois largeurs (320, 375, 414 px), en clair et sombre, pour les six parcours : entraînement, questions, bilans et corrigés. **Non exécuté jusqu'au rendu** : le lanceur Chromium est présent mais son binaire est absent (`/usr/lib/chromium/chromium: not found`). Il reste donc à faire le contrôle réel sur navigateur et téléphone, et une relecture pédagogique indépendante des exercices et corrections, avant publication.
+Les calculs marqués comme expressions sont insécables ; le conteneur défile horizontalement si nécessaire. Les nombreuses données du lycée (matrices, graphes, échantillons) sont maintenant réparties entre plusieurs affectations insécables ; les expressions trop longues gardent un défilement horizontal local. Le CSS a été complété pour cette présentation sans modifier les exercices du collège. Le script [test-mobile-lycee.mjs](test-mobile-lycee.mjs) prévoit le contrôle sur trois largeurs (320, 375, 414 px), en clair et sombre, pour les six parcours : entraînement, questions, bilans et corrigés. **Non exécuté jusqu'au rendu** : le lanceur Chromium est présent mais son binaire est absent (`/usr/lib/chromium/chromium: not found`). Le nouvel essai du navigateur distant a également échoué (connexion refusée au serveur de prévisualisation privé). Il reste à faire le contrôle réel sur navigateur et téléphone avant publication. Une deuxième passe de relecture des modèles, 810 tirages distincts par notion et 12 calculs ciblés sans oracle sont documentés dans [RELECTURE_LYCEE.md](RELECTURE_LYCEE.md) ; une validation par un autre enseignant reste souhaitable.
 
 ## Reproduire les tests
 
@@ -52,13 +52,17 @@ node generateurs/test-session-lycee.mjs
 node generateurs/test-mobile-lycee.mjs
 ```
 
+## Relecture complémentaire
+
+Voir [RELECTURE_LYCEE.md](RELECTURE_LYCEE.md), en particulier les ajustements aux annexes officielles et le nouveau contrôle de présentation. Les statistiques ci-dessus ont été rejouées après les ajustements.
+
 ## Catalogue des nouveaux savoir-faire
 
 ### 2de
 
 | Chapitre | Savoir-faire 1 | Savoir-faire 2 |
 | --- | --- | --- |
-| 1 — Multiples, diviseurs, parité | Calculer un PGCD | Rendre une fraction irréductible |
+| 1 — Multiples, diviseurs, parité | Déterminer le plus grand multiple inférieur ou égal à un entier | Rendre une fraction irréductible |
 | 2 — Nombres réels et intervalles | Identifier le plus petit ensemble de nombres | Déterminer les bornes d’une intersection |
 | 3 — Vecteurs : translations et sommes | Additionner deux vecteurs | Calculer les coordonnées d’un vecteur entre deux points |
 | 4 — Puissances et racines carrées | Simplifier un quotient de puissances | Simplifier une racine carrée |
@@ -71,13 +75,13 @@ node generateurs/test-mobile-lycee.mjs
 | 11 — Inégalités et inéquations | Résoudre une inéquation affine | Transformer un encadrement |
 | 12 — Fonctions affines | Déterminer une fonction affine | Trouver le zéro d’une fonction affine |
 | 13 — Variations et extremums | Lire un extremum à partir des variations | Comparer des images par monotonie |
-| 14 — Valeur absolue et distance | Calculer une distance sur la droite réelle | Résoudre une équation avec valeur absolue |
+| 14 — Valeur absolue et distance | Calculer une distance sur la droite réelle | Déterminer un intervalle à l’aide de la valeur absolue |
 | 15 — Vecteurs colinéaires | Calculer le déterminant de deux vecteurs | Déterminer une coordonnée pour obtenir la colinéarité |
 | 16 — Fonctions de référence | Calculer une image par une fonction de référence | Calculer ou encadrer une racine |
 | 17 — Tableaux croisés et fréquences conditionnelles | Calculer une fréquence marginale | Calculer une fréquence conditionnelle |
 | 18 — Droites du plan | Déterminer un vecteur directeur d’une droite | Calculer le point d’intersection de deux droites |
 | 19 — Signe d'un produit et d'un quotient | Déterminer le signe d’un produit | Déterminer le signe d’un quotient |
-| 20 — Probabilités et probabilités conditionnelles | Calculer la probabilité d’une réunion | Calculer la probabilité de deux succès indépendants |
+| 20 — Probabilités et probabilités conditionnelles | Calculer la probabilité d’une réunion | Calculer une probabilité conditionnelle |
 
 ### 1re spécialité
 
@@ -143,7 +147,7 @@ node generateurs/test-mobile-lycee.mjs
 | 3 — Statistique à deux variables | Déterminer les coefficients d’un ajustement par moindres carrés | Faire une prévision à l’aide d’un ajustement affine |
 | 4 — Logarithme népérien | Résoudre une équation logarithmique | Calculer une dérivée logarithmique |
 | 5 — Inférence bayésienne | Utiliser la formule des probabilités totales | Calculer une probabilité par la formule de Bayes |
-| 6 — Convexité | Étudier la convexité au voisinage d’un point | Déterminer l’abscisse d’un point d’inflexion |
+| 6 — Convexité | Déterminer le signe de la dérivée seconde | Déterminer l’abscisse d’un point d’inflexion |
 | 7 — Lois discrètes et échantillonnage | Calculer une probabilité binomiale | Calculer l’espérance d’une loi uniforme discrète |
 | 8 — Primitives et équations différentielles | Déterminer les coefficients d’une primitive | Effectuer une étape de la méthode d’Euler |
 | 9 — Loi géométrique et temps d'attente | Calculer une probabilité de premier succès | Calculer l’espérance d’un temps d’attente géométrique |

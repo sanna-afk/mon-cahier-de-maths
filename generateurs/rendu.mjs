@@ -20,11 +20,15 @@ export function rich(node,text){
  for(const hit of text.matchAll(/\[\[([\s\S]+?)\]\](?!\])/g)){node.append(document.createTextNode(text.slice(pos,hit.index)));math(node,hit[1]);pos=hit.index+hit[0].length;}
  node.append(document.createTextNode(text.slice(pos)));
 }
-export function renderFormula(node,text){
+export function renderFormula(node,text,structured=false){
  node.replaceChildren();node.hidden=!text;
+ node.classList.toggle('is-data',!!text&&structured);
+ node.classList.toggle('is-list',!!text&&!structured&&text.includes('\n'));
  if(!text)return;
+ // Les données du lycée sont des affectations séparées par « ; » :
+ // autoriser le retour à la ligne entre elles, jamais dans une affectation.
+ if(structured){for(const datum of text.split(' ; '))math(node,datum,'math-inline math-datum');return;}
  const lines=text.split('\n'),list=lines.length>1;
- node.classList.toggle('is-list',list);
  for(const line of lines){if(list)node.append(element('div',line,'math-line'));else math(node,line,'math-line');}
 }
 export function renderFields(fields,help,a,values=[],prefix='response',helpId='format-help'){

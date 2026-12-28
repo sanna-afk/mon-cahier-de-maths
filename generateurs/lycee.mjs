@@ -6,11 +6,11 @@ import {rng} from './moteur.mjs';
 export const LYCEE_LEVELS=Object.freeze(['2de','1re','1reES','Tle','TleC','TleE']);
 const rows={
  '2de':[
-  ['pgcd','fraction-reduite'],['ensemble','intersection'],['vect-somme','vect-chasles'],['puissances','racine'],
+  ['multiple-dessous','fraction-reduite'],['ensemble','intersection'],['vect-somme','vect-chasles'],['puissances','racine'],
   ['taux-global','taux-reciproque'],['identite','difference-carres'],['image-poly','domaine'],['distance','milieu'],
   ['equation-lineaire','produit-nul'],['quartiles','ecart-type'],['inequation','encadrement'],['affine','affine-zero'],
   ['extremum','monotonie'],['valeur-distance','valeur-solutions'],['determinant','colineaire'],['reference','reference-racine'],
-  ['croise-marginale','croise-conditionnelle'],['directeur','droites-intersection'],['signe-produit','signe-quotient'],['union','deux-essais']
+  ['croise-marginale','croise-conditionnelle'],['directeur','droites-intersection'],['signe-produit','signe-quotient'],['union','conditionnelle']
  ],
  '1re':[
   ['quadratique-canonique','quadratique-sommet'],['suite-explicite','suite-recurrence'],['discriminant','racines-second-degre'],
@@ -52,6 +52,6 @@ export const SKILLS_L=Object.freeze(records);
 export function generateL(level,id,difficulty=1,random=Math.random){
  const skill=records[level]?.find(s=>s.id===id);
  if(!skill||!Number.isInteger(difficulty)||difficulty<0||difficulty>2)throw Error('Savoir-faire ou difficulté invalide.');
- return {...T[skill.family].draw(rng(random),difficulty),id:skill.id,chapter:skill.chapter,label:skill.label,level,difficulty,meta:{family:skill.family}};
+ return {...T[skill.family].draw(rng(random),difficulty,level),id:skill.id,chapter:skill.chapter,label:skill.label,level,difficulty,meta:{family:skill.family}};
 }
 export {CHAPTERS_L};
