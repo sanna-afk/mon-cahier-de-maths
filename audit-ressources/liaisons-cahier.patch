@@ -1,0 +1,26 @@
+--- a/index.html
++++ b/index.html
+@@ -260,4 +260,8 @@
+ .grp .tx b{display:block;font-weight:500}
+ .grp .tx span{display:block;color:var(--soft);font-size:15px}
++.gen-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
++.gen-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--k);border-radius:10px;color:var(--k);background:transparent;text-decoration:none;font-weight:600;max-width:100%;text-align:center;box-sizing:border-box}
++.gen-link:hover{text-decoration:underline;text-underline-offset:3px}
++.gen-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ .open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--k);color:var(--k);text-decoration:none;font-weight:500;white-space:nowrap}
+ .open:hover{background:var(--k);color:var(--bg)}
+@@ -1036,5 +1040,5 @@
+   const prev=list[ix-1],next=list[ix+1];
+   $("v-chap").innerHTML=`<div class="lvhead band" style="--k:${v.k}"><div class="wrap">${crumb([["Accueil","#accueil"],[nm(k),`#${k}`],[chLab(k,c)]])}<h1>${mxs(esc(c[1]))}</h1><p>Chapitre ${c[0]} · ${mxs(esc(c[2]))}</p>${favBtn(`${k}-${pad(n)}`)}</div></div>
+-  <div class="band" style="--k:${v.k}"><div class="wrap"><div class="docs"><div class="avc" id="avc"></div>${GRP.map(([g,items],gi)=>`<div class="grp"><h2><span class="gn">${gi+1}</span>${g}</h2>${gi===3?pointCard(k,n):""}<ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&!isC(f)?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span>${lvx(id)}</div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}${isC(f)?gate(id,esc(t),"Voir le corrigé"):`<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${proj(id,esc(t))}`}${isC(f)?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul>${gi===1?essCard(k,n)+vidLink(`${k}-${pad(n)}`):""}</div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
++  <div class="band" style="--k:${v.k}"><div class="wrap"><nav class="gen-actions" aria-label="Exercices interactifs"><a class="gen-link" href="generateurs/index.html?niveau=${encodeURIComponent(k)}&amp;chapitre=${n}">M’entraîner en ligne</a><a class="gen-link" href="generateurs/test.html?niveau=${encodeURIComponent(k)}&amp;chapitre=${n}">Me tester en ligne</a></nav><div class="docs"><div class="avc" id="avc"></div>${GRP.map(([g,items],gi)=>`<div class="grp"><h2><span class="gn">${gi+1}</span>${g}</h2>${gi===3?pointCard(k,n):""}<ul>${items.map(([f,t,d])=>{const id=`${k}/ch${pad(n)}/${f}`;return `<li${ET[id]&&!isC(f)?' class="done"':""}><div class="tx"><b>${t}</b><span>${d}</span>${lvx(id)}</div>${seen[id]?'<span class="seen">déjà ouvert</span>':""}${isC(f)?gate(id,esc(t),"Voir le corrigé"):`<a class="open" href="${id}.pdf" target="_blank" rel="noopener" data-t="${esc(t)}" data-id="${id}">Ouvrir le PDF</a>${proj(id,esc(t))}`}${isC(f)?"":`<label class="ck"><input type="checkbox" data-st="${id}"${ET[id]?" checked":""}><span>C'est fait</span></label>`}</li>`}).join("")}</ul>${gi===1?essCard(k,n)+vidLink(`${k}-${pad(n)}`):""}</div>`).join("")}<p class="cknote">Coche « C'est fait » quand tu as terminé une étape. Tes coches restent sur cet appareil : rien n'est envoyé, aucun compte n'est nécessaire.</p></div>
+   <nav class="pn">${prev?`<a href="#${k}-${pad(prev[0])}"><i class="i i-l" aria-hidden="true"></i> Chapitre ${prev[0]}</a>`:"<span></span>"}<a class="all" href="#${k}"><i class="i i-u" aria-hidden="true"></i> Tous les chapitres de ${nm(k)}</a>${next?`<a href="#${k}-${pad(next[0])}">Chapitre ${next[0]} <i class="i i-r" aria-hidden="true"></i></a>`:""}</nav></div></div>`;
+   return true;
+--- a/tools/generate-seo.mjs
++++ b/tools/generate-seo.mjs
+@@ -103,4 +103,5 @@
+       const prev=list[j-1],next=list[j+1];
+       const body=`<div class="actions">${link("../../#"+id,"Ouvrir le chapitre interactif","open plein")}<span>Pour cocher ton travail et garder ton avancement.</span></div>
++<div class="actions" aria-label="Exercices interactifs">${link("../../generateurs/index.html?niveau="+encodeURIComponent(k)+"&chapitre="+n,"M’entraîner en ligne","open plein")}${link("../../generateurs/test.html?niveau="+encodeURIComponent(k)+"&chapitre="+n,"Me tester en ligne","open")}</div>
+ <div class="docs">${grp(1,"Découvrir",`<ul>${doc("activite","Activité d’introduction","À chercher avant la leçon.")}${corr("activite-corrige","Corrigé de l’activité")}</ul>`)}
+ ${grp(2,"Apprendre",`<ul>${doc("cours","Cours complet","La leçon entière, avec les exemples résolus.")}</ul>${video}`)}
