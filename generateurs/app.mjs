@@ -31,6 +31,7 @@ function renderControls(){
  $('course-link').href='../#'+level+'-'+String(chapter).padStart(2,'0');
  $('test-link').href='test.html?niveau='+level+'&chapitre='+chapter;
  $('hero-test-link').href=$('test-link').href;
+ $('hero-test-link').textContent=level==='3e'?'Faire un test et obtenir ma note sur 20':'Faire un test et découvrir mon bilan de compétences';
  // Le choix reste dans la page : aucune requête, aucun compte, aucun stockage.
 }
 levelSelect.addEventListener('change',()=>{if(!LEVELS.includes(levelSelect.value))return;level=levelSelect.value;({chapters:CHAPTERS,skills:SKILLS}=curriculum[level]);chapter=1;skill=SKILLS[0];count=0;correct=0;revealed=0;exercise=null;fillChapters();updateCounter();renderControls();start();});
@@ -64,4 +65,5 @@ $('hint').addEventListener('click',()=>{if(phase!=='open')return;const open=$('h
 $('reveal').addEventListener('click',()=>{if(!$('solution').hidden){hideSolution();return;}if(phase==='open'){phase='revealed';revealed++;updateCounter();lock();showFeedback({status:'format',message:'Corrigé consulté. Essaie un nouvel exercice pour t’entraîner.'});}showSolution();});
 $('next').addEventListener('click',()=>start(true));
 renderControls();start();
+
 

@@ -14,7 +14,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="site-header"><div class="wrap top"><a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a><nav aria-label="Navigation principale"><a id="train-link" href="index.html">M’entraîner</a><a id="test-cahier-link" href="../#6e">Cahier de 6e</a></nav></div></header>
 <main id="contenu" tabindex="-1">
-<section class="hero"><div class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><a href="index.html">Entraînement</a><span aria-hidden="true">›</span><span aria-current="page" id="test-crumb">Test du collège</span></nav><h1 id="test-hero-title">Je me teste au collège</h1><p>Réponds aux questions à ton rythme, puis découvre ta note sur 20 et les corrections détaillées.</p></div></section>
+<section class="hero"><div class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><a href="index.html">Entraînement</a><span aria-hidden="true">›</span><span aria-current="page" id="test-crumb">Test du collège</span></nav><h1 id="test-hero-title">Je me teste au collège</h1><p id="test-hero-description">Réponds aux questions à ton rythme, puis découvre ton bilan de compétences et les corrections détaillées.</p></div></section>
 <noscript><div class="wrap"><p>Le test nécessite JavaScript. Tu peux toujours accéder aux <a href="../">cours et fiches du collège</a>.</p></div></noscript>
 <div class="wrap test-wrap">
 <section class="test-config" id="config" aria-labelledby="config-title">
@@ -28,7 +28,7 @@
  <p class="feedback" id="config-feedback" role="alert"></p>
  <button class="primary test-start" type="submit">Commencer le test</button>
  </form></div>
- <aside class="test-instructions"><h2>Comment ça marche ?</h2><ul><li>Prévois un brouillon.</li><li>Tu peux revenir aux questions précédentes et modifier tes réponses.</li><li>Pas d’indice ni de correction avant la fin.</li><li>Chaque question vaut le même nombre de points ; lorsqu’il y a plusieurs champs, ils doivent tous être justes.</li></ul><p class="note">Aucun compte, aucune réponse envoyée. Le test et le bilan disparaissent si tu fermes ou recharges cette page.</p></aside>
+ <aside class="test-instructions"><h2>Comment ça marche ?</h2><ul><li>Prévois un brouillon.</li><li>Tu peux revenir aux questions précédentes et modifier tes réponses.</li><li>Pas d’indice ni de correction avant la fin.</li><li id="evaluation-rule">Lorsqu’il y a plusieurs champs, ils doivent tous être justes.</li><li id="evaluation-explanation">Un niveau de maîtrise nécessite au moins quatre réponses valides dans la même compétence.</li></ul><p class="note">Aucun compte, aucune réponse envoyée. Le test et le bilan disparaissent si tu fermes ou recharges cette page.</p></aside>
 </section>
 <section id="active-test" class="test-active" aria-labelledby="test-title" hidden>
  <div class="test-top"><div><p class="level-kicker" id="test-context"></p><h2 id="test-title">Mon test</h2></div><button class="link-button" type="button" id="quit-test">Quitter le test</button></div>
@@ -44,8 +44,18 @@
  <section class="test-confirm" id="test-confirm" aria-labelledby="confirm-title" hidden><h3 id="confirm-title" tabindex="-1"></h3><p id="confirm-text"></p><div class="test-actions"><button class="secondary" type="button" id="cancel-confirm">Revenir au test</button><button class="primary" type="button" id="accept-confirm"></button></div></section>
 </section>
 <section class="test-results" id="test-results" aria-labelledby="results-title" hidden>
- <div class="test-score"><div><p class="level-kicker" id="result-context"></p><h2 id="results-title" tabindex="-1">Ton résultat</h2><p class="score-number" id="test-score"></p><p id="score-message"></p></div><div class="score-stats"><p><strong id="score-correct">0</strong><span>Justes</span></p><p><strong id="score-wrong">0</strong><span>Fausses</span></p><p><strong id="score-unanswered">0</strong><span>Sans réponse valide</span></p></div></div>
+ <div class="test-score"><div><p class="level-kicker" id="result-context"></p><h2 id="results-title" tabindex="-1">Ton bilan</h2><p class="score-number" id="test-score" hidden></p><p id="score-message"></p></div><div class="score-stats"><p><strong id="score-correct">0</strong><span>Justes</span></p><p><strong id="score-wrong">0</strong><span>Fausses</span></p><p><strong id="score-unanswered">0</strong><span>Sans réponse valide</span></p></div></div>
  <div class="test-actions result-actions"><button class="primary" type="button" id="retry-test">Refaire un test</button><button class="secondary" type="button" id="new-config">Changer les choix</button><a id="result-train-link" class="secondary button-link" href="index.html">M’entraîner</a></div>
+ <section class="competence-section" id="competence-bilan" aria-labelledby="competence-title">
+  <h2 id="competence-title">Mes compétences mathématiques</h2>
+  <p class="help">Ce bilan est indicatif : il porte sur les réponses de ce test, pas sur l’ensemble de tes compétences. Il ne vérifie pas ton brouillon ni la rédaction de tes justifications.</p>
+  <div id="competence-list" class="competence-grid"></div>
+  <details class="mastery-help"><summary>Comment est estimé mon niveau de maîtrise ?</summary><p id="mastery-intro"></p><ul id="mastery-thresholds"></ul><p>Ces repères sont propres à ce test d’autoévaluation, pas une grille officielle de validation. Pour un bilan plus précis, choisis si possible un test plus long. Les résultats des tests ne sont pas cumulés.</p></details>
+ </section>
+ <section class="competence-section" id="skill-bilan" aria-labelledby="skill-bilan-title">
+  <h2 id="skill-bilan-title">Mes savoir-faire</h2><p class="help">Retrouve les notions à retravailler ou à compléter, avec un lien vers l’entraînement.</p>
+  <div id="skill-bilan-list" class="skill-bilan-list"></div>
+ </section>
  <section id="review" aria-labelledby="review-title"><div class="test-top"><h2 id="review-title">Mes corrections</h2><button class="link-button" type="button" id="toggle-corrections">Tout afficher</button></div><div id="correction-list" class="correction-list"></div></section>
 </section>
 </div>
@@ -54,4 +64,5 @@
 <script type="module" src="test-app.mjs"></script>
 </body>
 </html>
+
 

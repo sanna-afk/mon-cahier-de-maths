@@ -3,3 +3,28 @@
 @media(max-width:850px){.test-question-layout{grid-template-columns:1fr;gap:16px}.test-nav{grid-row:2}.question-nav{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}.test-nav .secondary{width:100%}.test-config{grid-template-columns:1fr}.test-score{grid-template-columns:1fr}.test-top h2{font-size:1.35rem}}
 @media(max-width:520px){.test-wrap{padding-block:18px 32px}.test-instructions{padding:16px}.test-question-layout .exercise{padding:15px}.test-actions>button,.test-actions>.button-link{flex:1 1 124px;text-align:center}.question-nav{grid-template-columns:repeat(auto-fit,minmax(45px,1fr))}.test-confirm{padding:15px}.score-stats p{padding:10px 3px;font-size:.76rem}.test-correction summary{padding:12px}.correction-body{padding:0 12px 12px}}
 @media print{.test-score{display:block}.score-stats{display:flex}.test-active,.test-config,.result-actions,#toggle-corrections,.test-course-link{display:none!important}.test-correction{break-inside:avoid}.test-correction summary{font-weight:bold}}
+
+/* Bilan des compétences : le texte annonce le niveau, la couleur le renforce.
+   Contraste clair/sombre et repli en une colonne sur téléphone. */
+.competence-section{margin:0 0 30px;min-width:0}
+.competence-section h2{font-size:clamp(1.3rem,3vw,1.55rem)}
+.competence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px}
+.competence-card{--mastery-color:var(--soft);border:1.5px solid var(--line);border-left:5px solid var(--mastery-color);border-radius:12px;background:var(--paper);padding:14px;min-width:0}
+.competence-card h3{font-size:1.12rem}
+.competence-card[data-mastery="tres-bonne"]{--mastery-color:light-dark(#116040,#74e5b3)}
+.competence-card[data-mastery="satisfaisante"]{--mastery-color:light-dark(#397216,#ade482)}
+.competence-card[data-mastery="fragile"]{--mastery-color:var(--amber)}
+.competence-card[data-mastery="insuffisante"]{--mastery-color:var(--danger)}
+.mastery-label{color:var(--mastery-color);font-weight:700;margin:5px 0}
+.competence-count{font-size:.92rem;font-variant-numeric:tabular-nums}
+.competence-progress{display:block;width:100%;height:10px;accent-color:var(--mastery-color);margin:10px 0}
+.mastery-help,.skill-group{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px;margin-top:10px}
+.mastery-help summary,.skill-group summary{font-weight:600;cursor:pointer;min-height:44px;display:list-item;padding-block:9px}
+.mastery-help p,.mastery-help ul{font-size:.9rem;color:var(--soft);margin-top:8px}
+.mastery-help ul{padding-left:22px}
+.skill-bilan-list{margin-top:12px}
+.skill-list{list-style:none;padding:0;margin:6px 0}
+.skill-list li{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.skill-list a{font-weight:600;color:var(--k)}
+.skill-list .help{margin-top:2px}
+@media print{.competence-card,.skill-group{break-inside:avoid}.competence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

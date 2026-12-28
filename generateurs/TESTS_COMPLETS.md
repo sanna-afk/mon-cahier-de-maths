@@ -1,6 +1,6 @@
 # Tests de 6e — bilan de réalisation
 
-**Mise à jour :** le mode test s’étend désormais à la 5e, à la 4e et à la 3e. Voir [EXTENSION_COLLEGE.md](EXTENSION_COLLEGE.md) pour le bilan actualisé. Le reste de ce document conserve le bilan historique de la 6e.
+**Mise à jour :** le mode test s’étend désormais à la 5e, à la 4e et à la 3e. Voir [EXTENSION_COLLEGE.md](EXTENSION_COLLEGE.md) pour le bilan actualisé. Le 28 décembre 2026, le bilan par compétences a remplacé la note en 6e, 5e et 4e ; la 3e conserve la note avec le bilan. Voir [BILAN_COMPETENCES.md](BILAN_COMPETENCES.md). Le reste du document conserve le bilan historique de la 6e, avec l’ancien affichage de note.
 
 27 décembre 2026. Lot non publié, branche `chatgpt-generateurs`, dossier autonome `generateurs/`. Développement à partir des 39 générateurs de 6e déjà relus. Aucun changement de `main`, aucune mise en ligne. L'entraînement est conservé.
 
@@ -50,4 +50,5 @@ node generateurs/test-mobile-session.mjs
 ```
 
 Aucune mesure visuelle ni validation sur téléphone, lecteur d'écran, Safari ou Firefox n'est revendiquée. Le test de navigateur est une dépendance de développement, non du site.
+
 

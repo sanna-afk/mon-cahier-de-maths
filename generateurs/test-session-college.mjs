@@ -30,6 +30,27 @@ for(const [i,level] of LEVELS.entries()){
  for(const [j,ex] of expected.exercises.entries()){
   assert.equal($('test-question-number').textContent,`Question ${j+1} sur 40`);const a=ex.answer,inputs=$('test-answer-fields').querySelectorAll('input');if(a.kind==='choice')inputs.forEach(x=>x.checked=x.value===a.expected);else (a.kind==='fields'?a.fields:[a]).forEach((v,k)=>inputs[k].value=v.expected.n+'/'+v.expected.d);$('test-answer-fields').event('input');$('test-answer-form').event('submit');
  }
- assert(!$('test-confirm').hidden);assert.match($('confirm-text').textContent,/toutes les réponses/);$('accept-confirm').event('click');assert(!$('test-results').hidden);assert.equal($('test-score').textContent,'20 / 20');assert.equal($('correction-list').children.length,40);assert($('correction-list').children.every(x=>x.textContent.includes('Réponse attendue')));$('new-config').event('click');assert(!$('config').hidden);
+ assert(!$('test-confirm').hidden);assert.match($('confirm-text').textContent,/toutes les réponses/);$('accept-confirm').event('click');assert(!$('test-results').hidden);assert.equal($('test-score').hidden,level!=='3e');assert.equal($('test-score').textContent,level==='3e'?'20 / 20':'');
+ assert.equal($('competence-list').children.length,6);assert.equal($('competence-list').children[5].dataset.mastery,'non-evaluee');assert.match($('competence-list').children[5].textContent,/rédaction/);
+ assert.equal($('score-correct').textContent,'40');assert.match($('skill-bilan-list').textContent,/tous les savoir-faire proposés/);assert($('competence-list').textContent.includes('Très bonne maîtrise'));
+ const skillLinks=$('skill-bilan-list').children.find(x=>x.dataset.group==='reussis').children[1].children.map(x=>x.children[0].href);
+ assert.deepEqual(new Set(skillLinks),new Set(expected.exercises.map(ex=>'index.html?niveau='+level+'&chapitre='+ex.chapter+'&notion='+encodeURIComponent(ex.id))));
+
+ assert($('correction-list').children.every(x=>x.children[0].textContent.includes('/1')===(level==='3e')));assert.equal($('correction-list').children.length,40);assert($('correction-list').children.every(x=>x.textContent.includes('Réponse attendue')));$('new-config').event('click');assert(!$('config').hidden);
 }
-console.log('4 sessions complètes de 40 questions, niveau et note 20/20 vérifiés, 160 corrigés affichables : OK.');
+// 3e : score non maximal, réponses fausses et vides, puis test vide après un changement de niveau.
+$('test-grade').value='3e';$('test-grade').event('change');$('test-level').value='1';$('test-size').value='5';Math.random=seeded(610);
+const mixed=createTest({level:'3e',chapter:0,difficulty:1,size:5},seeded(610));
+$('test-config-form').event('submit');assert.match($('test-hero-description').textContent,/note sur 20/);
+for(let j=0;j<5;j++){
+ const ex=mixed.exercises[j],a=ex.answer,fields=a.kind==='fields'?a.fields:[a],inputs=$('test-answer-fields').querySelectorAll('input');
+ if(j<3){const good=j<2;if(a.kind==='choice')inputs.forEach(x=>{x.checked=good?x.value===a.expected:x.value===a.options.find(v=>v!==a.expected);});else fields.forEach((v,k)=>inputs[k].value=String(v.expected.n+(good?0:v.expected.d))+'/'+v.expected.d);$('test-answer-fields').event('input');}
+ $('test-answer-form').event('submit');
+}
+assert.match($('confirm-text').textContent,/0 point/);assert.match($('accept-confirm').textContent,/ma note/);$('accept-confirm').event('click');
+assert.equal($('test-score').textContent,'8 / 20');assert(!$('test-score').hidden);assert.equal($('score-correct').textContent,'2');assert.equal($('score-wrong').textContent,'1');assert.equal($('score-unanswered').textContent,'2');assert.match($('skill-bilan-list').textContent,/À retravailler/);assert.match($('skill-bilan-list').textContent,/À compléter/);
+$('retry-test').event('click');assert($('test-results').hidden);assert($('test-score').hidden);assert.equal($('competence-list').children.length,0);assert.equal($('skill-bilan-list').children.length,0);
+$('quit-test').event('click');$('accept-confirm').event('click');$('test-grade').value='4e';$('test-grade').event('change');
+assert(!$('test-hero-description').textContent.includes('note'));assert(!$('evaluation-rule').textContent.includes('point'));$('test-config-form').event('submit');$('finish-test').event('click');assert(!$('confirm-text').textContent.includes('point'));assert.match($('accept-confirm').textContent,/mon bilan/);$('accept-confirm').event('click');assert($('test-score').hidden);assert.equal($('test-score').textContent,'');assert($('competence-list').children.every(x=>['non-evaluee','insuffisamment-observee'].includes(x.dataset.mastery)));assert(!$('skill-bilan-list').textContent.includes('À retravailler'));assert.match($('skill-bilan-list').textContent,/À compléter/);assert.equal($('score-unanswered').textContent,'5');
+console.log('6 sessions simulées : 4 tests complets réussis, note 8/20 en 3e seulement, test vide sans maîtrise attribuée, 6 compétences, liens de savoir-faire, réinitialisation et 170 corrigés : OK.');
+

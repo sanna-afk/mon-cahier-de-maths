@@ -1,0 +1,32 @@
+
+=== test-competences ===
+6e : 39 correspondances, {"chercher":1,"modeliser":5,"representer":3,"raisonner":8,"calculer":22,"communiquer":0}
+5e : 40 correspondances, {"chercher":0,"modeliser":4,"representer":4,"raisonner":8,"calculer":24,"communiquer":0}
+4e : 40 correspondances, {"chercher":0,"modeliser":8,"representer":2,"raisonner":10,"calculer":20,"communiquer":0}
+3e : 33 correspondances, {"chercher":0,"modeliser":5,"representer":2,"raisonner":12,"calculer":14,"communiquer":0}
+152 correspondances vérifiées ; 12341 combinaisons de seuils et d’effectifs ; 3856 bilans de tests ; 46800 résultats de questions, aucun échec.
+
+=== test-session-college ===
+6 sessions simulées : 4 tests complets réussis, note 8/20 en 3e seulement, test vide sans maîtrise attribuée, 6 compétences, liens de savoir-faire, réinitialisation et 170 corrigés : OK.
+
+=== test-session ===
+Session simulée : paramètres, saisie, navigation, réponses conservées, formats, confirmation/annulation, bilans de compétences sans note, choix radio, corrigés, nouveau test et abandon : OK.
+
+=== test-interface-college ===
+456 parcours d’entraînement (4 niveaux, 3 difficultés) : sélection du niveau, liens, réponse et corrigé OK.
+
+=== test-interface ===
+Interface simulée : 117 parcours générateur × difficulté ; sélection, indice, validation, corrigé, nouvel exercice et compteurs : OK.
+
+=== test-composition-college ===
+6e : 6100 tests, 74000 questions ; 207 substitutions de notion dans le périmètre ; aucun doublon.
+5e : 6400 tests, 77500 questions ; 50 substitutions de notion dans le périmètre ; aucun doublon.
+4e : 6400 tests, 77500 questions ; 150 substitutions de notion dans le périmètre ; aucun doublon.
+3e : 5200 tests, 63500 questions ; 328 substitutions de notion dans le périmètre ; aucun doublon.
+TOTAL : 24100 tests complets ; 292500 questions ; couverture, difficulté, barème : OK.
+
+=== test-composition ===
+6100 tests complets, 74000 questions, aucune répétition d'énoncé dans un test ; 207 substitutions de notion dans le périmètre choisi. Couverture, équilibre des difficultés, notes (tout juste, tout vide, mélange), équivalences : OK.
+
+=== test-mobile-college (navigateur réel) ===
+Syntaxe Node : OK. Chromium ne démarre pas : /usr/lib/chromium/chromium: not found. Aucun rendu réel contrôlé.

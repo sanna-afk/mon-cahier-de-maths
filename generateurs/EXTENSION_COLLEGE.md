@@ -20,7 +20,7 @@ Depuis la racine du dépôt, lancer `python3 -m http.server 8000`, puis ouvrir :
 - test : http://localhost:8000/generateurs/test.html ;
 - présélection : `test.html?niveau=5e&chapitre=8` ou `index.html?niveau=4e&chapitre=3`.
 
-Le test choisit un niveau, un chapitre ou l'ensemble des chapitres, une difficulté fixe ou variée. 5, 10 ou 20 questions pour un chapitre ; 5, 10, 20 ou 40 pour toute la classe. Un test global de 20 questions passe par tous les chapitres du niveau ; celui de 40 couvre tous les savoir-faire de la banque. Les tests de 5 ou 10 questions sont des échantillons. Le moteur évite les doublons exacts dans une session ; il peut remplacer une notion saturée par une autre du périmètre choisi. Les réponses se corrigent après la remise, avec note sur 20 (un point par question, tous les champs justes pour le point). Aucun compte ni collecte, aucune persistance après rechargement. Ce n'est pas un examen sécurisé.
+Le test choisit un niveau, un chapitre ou l'ensemble des chapitres, une difficulté fixe ou variée. 5, 10 ou 20 questions pour un chapitre ; 5, 10, 20 ou 40 pour toute la classe. Un test global de 20 questions passe par tous les chapitres du niveau ; celui de 40 couvre tous les savoir-faire de la banque. Les tests de 5 ou 10 questions sont des échantillons. Le moteur évite les doublons exacts dans une session ; il peut remplacer une notion saturée par une autre du périmètre choisi. Les réponses se corrigent après la remise. Depuis le 28 décembre 2026, le résultat est un bilan de compétences en 6e, 5e et 4e, et une note sur 20 accompagnée du bilan en 3e (voir [BILAN_COMPETENCES.md](BILAN_COMPETENCES.md)). Tous les champs doivent être justes pour qu’une question soit réussie. Aucun compte ni collecte, aucune persistance après rechargement. Ce n'est pas un examen sécurisé.
 
 ## Programme de 2027–2028 et cohérence pédagogique
 
@@ -146,3 +146,4 @@ Les composants communs conservent le rendu des calculs en blocs insécables (`wh
 | 14. Probabilités | Calculer la probabilité du contraire ; Calculer une probabilité à deux épreuves |
 | 15. Géométrie dans l'espace | Calculer le volume exact d’une boule ; Agrandir une aire ou un volume |
 | 16. Programmation avec Scratch | Prévoir la sortie d’un algorithme avec condition ; Prévoir le résultat d’une boucle |
+

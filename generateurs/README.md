@@ -2,13 +2,15 @@
 
 **Extension aux quatre niveaux, 27 décembre 2026. Non publiée.**
 
-La même interface permet désormais de s’entraîner et de faire un test noté en 6e, 5e, 4e ou 3e. Choisir le niveau, puis le chapitre ou l’ensemble de la classe. Total : **75 chapitres, 152 savoir-faire**, chacun avec trois difficultés. Le paramètre URL facultatif `?niveau=4e` fonctionne dans l’entraînement et le test ; sans paramètre, la 6e reste le niveau par défaut.
+La même interface permet de s’entraîner et de faire un test en 6e, 5e, 4e ou 3e. Choisir le niveau, puis le chapitre ou l’ensemble de la classe. Total : **75 chapitres, 152 savoir-faire**, chacun avec trois difficultés. Le paramètre URL facultatif `?niveau=4e` fonctionne dans l’entraînement et le test ; sans paramètre, la 6e reste le niveau par défaut.
+
+Depuis le 28 décembre 2026, le test présente un **bilan indicatif par compétences en 6e, 5e et 4e**, et en 3e une **note sur 20 accompagnée du même bilan**. Les niveaux de maîtrise ne sont attribués qu’avec au moins quatre réponses valides par compétence ; les autres restent à confirmer ou non évaluées. Voir [BILAN_COMPETENCES.md](BILAN_COMPETENCES.md).
 
 Voir [EXTENSION_COLLEGE.md](EXTENSION_COLLEGE.md) pour le catalogue des nouvelles notions, le périmètre de programme, les résultats des contrôles et les limites (vérification mobile réelle à faire). Le contenu de la banque 6e n’a pas changé.
 
 ## Historique du lot 6e
 
-Le texte qui suit décrit le lot initial, avant l’extension aux autres niveaux.
+Le texte qui suit décrit le lot initial, avant l’extension aux autres niveaux et avant le passage au bilan de compétences. Les anciennes mentions de notes sont historiques.
 
 - Branche : `chatgpt-generateurs` ; dossier autonome `generateurs/`.
 - Référence de la progression : `index.html` de la branche main, relu au commit `8cf94427a9ac72cde6b8d9d659bf857fa6a03ad7`, programme 2027–2028 tel qu'organisé par Mon cahier de maths. Les 19 titres et numéros correspondent à cette version. Pas de modification dans les pages du site.
@@ -26,7 +28,7 @@ Depuis le dossier parent qui contient `generateurs/` :
 python3 -m http.server 8000
 ```
 
-Ouvrir http://localhost:8000/generateurs/ dans le navigateur. Le mode [test complet de 6e](test.html) est accessible depuis « Me tester » ou directement à http://localhost:8000/generateurs/test.html : choix du chapitre, 5 à 40 questions, note sur 20, corrections après validation. Voir [TESTS_COMPLETS.md](TESTS_COMPLETS.md) et [RESULTATS_TESTS.txt](RESULTATS_TESTS.txt). Les liens de retour au cahier nécessitent la racine du dépôt. Un chapitre peut être présélectionné avec `?chapitre=5` ; la notion peut être ajoutée avec `&notion=partage`, la difficulté avec `&difficulte=0` (0, 1, 2).
+Ouvrir http://localhost:8000/generateurs/ dans le navigateur. Le mode [test complet de 6e](test.html) est accessible depuis « Me tester » ou directement à http://localhost:8000/generateurs/test.html : choix du chapitre, 5 à 40 questions, bilan de compétences (note sur 20 en 3e uniquement), corrections après validation. Voir [TESTS_COMPLETS.md](TESTS_COMPLETS.md) et [RESULTATS_TESTS.txt](RESULTATS_TESTS.txt). Les liens de retour au cahier nécessitent la racine du dépôt. Un chapitre peut être présélectionné avec `?chapitre=5` ; la notion peut être ajoutée avec `&notion=partage`, la difficulté avec `&difficulte=0` (0, 1, 2).
 
 ## Tests reproductibles
 
@@ -37,6 +39,8 @@ node generateurs/test-relecture.mjs
 node generateurs/test-bornes.mjs
 node generateurs/test-composition.mjs
 node generateurs/test-session.mjs
+node generateurs/test-competences.mjs
+node generateurs/test-session-college.mjs
 ```
 
 Le premier script exécute **1 000 tirages POUR CHAQUE DIFFICULTÉ de chaque générateur**, avec une graine reproductible. Il vérifie la réponse en recalculant à partir des paramètres (oracles par notion avec comparaisons rationnelles exactes), les contraintes de domaine et plusieurs contrôles de plausibilité, l’unicité des choix, l’acceptation des fractions équivalentes et des décimaux finis avec virgule ou point, le rejet des valeurs erronées, des entrées invalides et de la division par zéro. Il vérifie également la présence de corrections en plusieurs étapes, l'absence de couleurs dans les énoncés et des marqueurs de calcul équilibrés. Pour les réponses libres, une unique valeur rationnelle est acceptée sous plusieurs écritures ; pour les paires, il faut que les deux valeurs soient correctes. Voir `RESULTATS.txt` pour les comptes par générateur.
@@ -133,4 +137,5 @@ Voir [RELECTURE.md](RELECTURE.md) pour le bilan indépendant initial du 27 déce
 **Chapitre 19 — Volumes**
 - Calculer le volume d’un pavé droit (`volume`)
 - Convertir un volume en contenance (`contenance`)
+
 

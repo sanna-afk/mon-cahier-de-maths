@@ -23,7 +23,7 @@ class El{
 const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);const map=new Map(ids.map(id=>[id,new El('div')]));globalThis.document={getElementById:id=>{assert(map.has(id),id);return map.get(id);},createElement:t=>new El(t),createTextNode:t=>new El('#text',t)};const $=id=>map.get(id);
 globalThis.location={search:'?niveau=3e&chapitre=11&notion=trigo-angle'};const x=0.31415926;Math.random=()=>x;await import('./app.mjs');assert.equal($('level-choice').value,'3e');assert.equal($('chapter').children.length,16);assert.equal($('skill').value,'trigo-angle');
 let total=0;
-for(const level of LEVELS){$('level-choice').value=level;$('level-choice').event('change');assert.equal($('chapter').children.length,curriculum[level].chapters.length);assert.equal($('count-correct').textContent,'0');
+for(const level of LEVELS){$('level-choice').value=level;$('level-choice').event('change');assert.equal($('chapter').children.length,curriculum[level].chapters.length);assert.equal($('count-correct').textContent,'0');assert.equal($('hero-test-link').textContent.includes('note sur 20'),level==='3e');
  for(const skill of curriculum[level].skills){$('chapter').value=String(skill.chapter);$('chapter').event('change');$('skill').value=skill.id;$('skill').event('change');
   for(let d=0;d<3;d++){$('difficulty-list').children[d].event('click');$('next').event('click');const ex=generateFor(level,skill.id,d,()=>x),a=ex.answer,inputs=$('answer-fields').querySelectorAll('input');
   if(a.kind==='choice')inputs.forEach(i=>i.checked=i.value===a.expected);else (a.kind==='fields'?a.fields:[a]).forEach((v,i)=>inputs[i].value=v.expected.n+'/'+v.expected.d);
@@ -32,3 +32,4 @@ for(const level of LEVELS){$('level-choice').value=level;$('level-choice').event
  }
 }
 assert.equal(total,152*3);console.log(`${total} parcours d’entraînement (4 niveaux, 3 difficultés) : sélection du niveau, liens, réponse et corrigé OK.`);
+
