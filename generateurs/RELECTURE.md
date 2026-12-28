@@ -521,3 +521,7 @@ Les réponses ci-dessous sont celles des cinq tirages initiaux, dans l'ordre. «
 - Comparer : n°1, 38,9 et 38,90 → = ; n°3, 42,036 et 42,0360 → =.
 - Division décimale : n°2, 6,03 ÷ 9 → 0,67 ; n°3, 0,16 ÷ 8 → 0,02 ; n°5, 0,368 ÷ 8 → 0,046.
 - Les autres changements de consigne/contenu de correction n’altèrent pas la valeur de la réponse.
+
+## Relecture des programmes de 2027–2028 (collège et lycée)
+
+Voir le [bilan documentaire et rédactionnel des 314 savoir-faire](RELECTURE_OFFICIELLE_2027-2028.md), qui complète ce bilan historique sans le remplacer.

@@ -48,3 +48,7 @@ Le savoir-faire `rang` reste au chapitre 1 de 6e (pas de changement des 314 savo
 - `test-rang.mjs` : 3 000 questions résolues par lecture indépendante des énoncés, les neuf combinaisons rang × type de question sont représentées, chiffres nuls inclus, distinction des réponses et écritures équivalentes vérifiées. Zéro échec.
 - `test-generateurs.mjs` : 117 000 tirages de 6e, zéro échec. `test-relecture.mjs` : les cinq nouveaux énoncés ont été résolus à nouveau avant comparaison ; l'ensemble des 195 résolutions et quatre tirages de remplacement reste valide. Interfaces et sessions simulées OK.
 - Règle pour les relectures ultérieures : consulter en priorité le BO applicable au niveau, puis les exemples de réussite et ressources d'accompagnement Éduscol, puis les évaluations nationales publiées et le cahier de cours. Adapter et rédiger de nouveaux exercices, sans reproduire une banque d'items. Consigner les sources et les écarts, sans modifier `main`. Ce complément concerne précisément la numération de 6e ; il ne certifie pas une nouvelle relecture documentaire exhaustive des autres 313 savoir-faire.
+
+## Nouvelle passe documentaire — 28 décembre 2026
+
+Le [rapport de concordance aux programmes 2027–2028](RELECTURE_OFFICIELLE_2027-2028.md) consigne les sources, les corrections rédactionnelles, la correspondance par chapitre et les limites de validation des 314 savoir-faire.
