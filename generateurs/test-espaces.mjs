@@ -4,6 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {LEVELS,curriculum} from './catalogue.mjs';
 import {FAMILY_GUIDES,FAMILY_COMPETENCES,routes,validLevel,validChapter,snapshot,skillRoute} from './espaces-donnees.mjs';
+import {NEXT,planningRoute} from './vacances-donnees.mjs';
 import {STORAGE_KEY,emptyProgress,localDay,plusDays} from './parcours-moteur.mjs';
 const root=process.argv[2]??'..';
 assert.equal(validLevel('inconnue'),'6e');assert.equal(validChapter('6e',999),0);
@@ -57,7 +58,7 @@ for(const level of LEVELS){
  assert.equal($('study-test').href,routes(level,1).test);
  assert.equal($('study-course').href,routes(level,1).course);
  assert.equal($('study-revision').href,routes(level,1).revision);
- assert.equal($('student-exam').hidden,!routes(level).exam);
+ assert.equal($('student-exam').hidden,!routes(level).exam);assert.equal($('study-holidays').href,planningRoute(level,'vacances'));assert.equal($('study-transition-card').hidden,!NEXT[level].length);
  if(level==='6e'){assert($('student-summary').textContent.includes('1 savoir-faire observé'));assert.equal($('student-priorities').children.length,1);assert($('daily-message').textContent.includes('réalisé'));}
  else assert.equal($('student-priorities').children.length,0);
  $('space-chapter').value='2';$('space-chapter').event('change');assert.equal($('study-test').href,routes(level,2).test);
@@ -66,7 +67,7 @@ for(const level of LEVELS){
  ({$,events}=dom('parents','?niveau='+level));await import('./espaces.mjs?parents='+level);
  assert.equal(reads,0,'le parent ne lit rien avant une demande');assert.equal($('family-progress').hidden,true);
  assert.equal($('family-chapters').children.length,FAMILY_GUIDES[level].chapters.length);assert.equal($('family-competences').children.length,6);
- assert.equal($('family-exam').hidden,!routes(level).exam);
+ assert.equal($('family-exam').hidden,!routes(level).exam);assert.equal($('family-holidays').href,planningRoute(level,'vacances'));assert.equal($('family-transition-card').hidden,!NEXT[level].length);
  $('family-show').event('click');assert.equal(reads,1);assert.equal($('family-progress').hidden,false);
  if(level==='6e')assert.equal($('family-priorities').children.length,1);
  else assert.equal($('family-priorities').children.length,0);

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Révise les maths pendant les vacances ou prépare ta prochaine classe à ton rythme, avec de courtes séances corrigées.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Vacances et prochaine classe – Mon cahier de maths</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="espaces.css">
+<link rel="stylesheet" href="vacances.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap top">
+<a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a>
+<nav aria-label="Navigation principale"><a id="holiday-student" href="eleve.html">Espace élève</a><a id="holiday-parents" href="parents.html">Parents</a><a href="../">Site principal</a></nav>
+</div></header>
+<main id="contenu">
+<section class="hero"><div class="wrap"><h1 id="holiday-title">Mes révisions de vacances</h1><p id="holiday-intro">Quelques minutes de maths, trois fois par semaine, pour entretenir ce que tu as appris.</p></div></section>
+<noscript><div class="wrap"><p>Active JavaScript pour composer ton programme. Les <a href="../">cours du cahier</a> restent accessibles.</p></div></noscript>
+<div class="wrap space-wrap">
+<section id="holiday-config" class="space-follow space-section" aria-labelledby="config-title">
+<h2 id="config-title">Choisis ton programme</h2>
+<form id="holiday-form" class="holiday-controls" novalidate>
+<div class="field"><label for="holiday-mode">Mon objectif</label><select id="holiday-mode"><option value="vacances">Réviser pendant les vacances</option><option value="transition">Préparer ma prochaine classe</option></select></div>
+<div class="field"><label for="holiday-level">Classe étudiée cette année</label><select id="holiday-level"></select></div>
+<div class="field" id="holiday-target-wrap" hidden><label for="holiday-target">Classe ou option que je prépare</label><select id="holiday-target"></select></div>
+<div class="field"><label for="holiday-chapter">Dernier chapitre déjà étudié</label><select id="holiday-chapter"></select></div>
+<div class="field"><label for="holiday-weeks">Durée de mon programme</label><select id="holiday-weeks"><option value="1">1 semaine · 3 séances</option><option value="2" selected>2 semaines · 6 séances</option><option value="4">4 semaines · 12 séances</option></select></div>
+<p class="help holiday-wide" id="holiday-scope-help">Choisis le dernier chapitre que tu as étudié ; aucun exercice des chapitres suivants ne sera proposé.</p>
+<p class="help holiday-wide">Si tu n’as pas suivi les chapitres dans l’ordre du cahier, préfère les entraînements ciblés pour les chapitres que tu connais.</p>
+<p class="help holiday-wide">Trois exercices corrigés par séance. Prévois environ dix minutes, sans limite de temps. Garde des jours de repos entre les séances.</p>
+<button type="submit" class="space-action filled">Créer mon programme</button>
+<p id="holiday-alert" class="feedback holiday-wide" role="alert"></p>
+</form>
+</section>
+<section id="holiday-plan" class="space-section" aria-labelledby="holiday-plan-title" hidden>
+<div class="space-heading"><h2 id="holiday-plan-title" tabindex="-1">Mon programme</h2><p id="holiday-plan-progress" class="holiday-progress" role="status"></p></div>
+<p id="holiday-plan-detail"></p>
+<p class="help">Le programme propose une sélection de notions déjà étudiées, pas un bilan complet de fin d’année. Une séance terminée ne veut pas dire que toutes ses notions sont maîtrisées.</p>
+<div id="holiday-weeks-list" class="holiday-weeks"></div>
+</section>
+<section id="holiday-exercise" class="space-section" aria-labelledby="holiday-session-title" hidden>
+<div class="space-heading"><h2 id="holiday-session-title" tabindex="-1"></h2><button class="link-button" id="holiday-leave" type="button">Quitter la séance</button></div>
+<p id="holiday-question-number" class="level-kicker" role="status"></p>
+<article class="exercise">
+<p class="exercise-count" id="holiday-skill"></p>
+<h3 id="holiday-question" tabindex="-1"></h3>
+<figure id="holiday-figure" class="math-figure" hidden></figure>
+<div id="holiday-formula" class="formula" hidden></div>
+<form id="holiday-answer" novalidate>
+<div id="holiday-fields"></div><p id="holiday-answer-help" class="help"></p>
+<div class="actions">
+<button type="submit" id="holiday-check" class="primary">Vérifier</button>
+<button type="button" class="secondary" id="holiday-hint-button">Un indice</button>
+</div>
+<button type="button" id="holiday-skip" class="link-button">Je ne sais pas : voir la correction</button>
+</form>
+<div id="holiday-hint" class="hint-box" hidden><strong>Indice</strong><p id="holiday-hint-text"></p></div>
+<p id="holiday-feedback" class="feedback" role="status"></p>
+<div id="holiday-correction" class="solution" hidden>
+<h3 id="holiday-correction-title" tabindex="-1">Correction détaillée</h3><ol id="holiday-steps"></ol><div class="result" id="holiday-expected"></div>
+<div class="holiday-review-links"><a id="holiday-course" href="../6e/">Revoir le cours</a><a id="holiday-repeat" href="index.html">Refaire un exercice de ce savoir-faire</a></div>
+</div>
+<div class="after-actions"><button class="space-action filled" type="button" id="holiday-next" hidden>Question suivante</button></div>
+</article>
+</section>
+<section id="holiday-result" class="space-section space-follow" aria-labelledby="holiday-result-title" hidden>
+<h2 id="holiday-result-title" tabindex="-1">Ta séance est terminée</h2><p id="holiday-result-text" role="status"></p>
+<p id="holiday-result-advice"></p><div id="holiday-review" class="space-priorities"></div>
+<button type="button" class="space-action filled" id="holiday-back">Retour à mon programme</button>
+</section>
+<section class="space-follow space-section" aria-labelledby="holiday-save-title">
+<h2 id="holiday-save-title">Retrouver mon programme</h2>
+<label class="holiday-save"><input type="checkbox" id="holiday-save"> Mémoriser les séances terminées sur cet appareil</label>
+<p class="help">Facultatif. Aucun compte, aucun envoi de données : seuls les choix du programme et les numéros des séances terminées sont mémorisés dans ce navigateur. Les réponses et résultats ne sont pas enregistrés.</p>
+<p id="holiday-storage" class="help" role="status"></p><div id="holiday-saved" class="space-priorities"></div><button id="holiday-clear" class="link-button" type="button">Effacer mon suivi de vacances</button>
+</section>
+<aside class="space-tip"><h3>Pour les familles</h3><p>Encouragez un travail régulier sans contrainte de temps. Laissez votre enfant chercher et rédiger sur son cahier ; relisez ensuite une correction avec lui. Les séances ne remplacent ni les cours ni l'évaluation de l'enseignant.</p><p><a id="holiday-official" href="https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A">Consulter les programmes officiels</a></p></aside>
+</div></main>
+<footer><div class="wrap"><p>Mon cahier de maths · Pour apprendre et progresser à son rythme.</p></div></footer>
+<script type="module" src="vacances.mjs"></script>
+</body></html>

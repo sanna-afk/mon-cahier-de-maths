@@ -1,4 +1,5 @@
 import {LEVELS,curriculum,levelLabel} from './catalogue.mjs';
+import {NEXT,planningRoute} from './vacances-donnees.mjs';
 import {readProgress} from './parcours-moteur.mjs';
 import {element,option} from './rendu.mjs';
 import {FAMILY_GUIDES,FAMILY_COMPETENCES,validLevel,validChapter,routes,snapshot,skillRoute} from './espaces-donnees.mjs';
@@ -34,6 +35,7 @@ function refreshStudent(){
  $('study-train').textContent=chapter?'M’entraîner sur ce chapitre':'Choisir un exercice';
  $('study-test').textContent=chapter?'Tester ce chapitre':'Préparer mon test';
  $('student-exam').hidden=!r.exam;if(r.exam)href('study-exam',r.exam);
+ href('study-holidays',planningRoute(level,'vacances'));$('study-transition-card').hidden=!NEXT[level].length;href('study-transition',planningRoute(level,'transition'));
  const data=currentSnapshot();$('student-summary').textContent=summaryText(data);
  priorityList('student-priorities',data);
  $('daily-message').textContent=data.daily?'Défi réalisé aujourd’hui.':'';
@@ -48,6 +50,7 @@ function refreshFamily(){
  $('family-class').textContent='Les repères de l’année · '+levelLabel(level);
  $('family-intro').textContent=guide.intro;$('family-tip').textContent=guide.tip;
  href('family-official',guide.official);href('family-all-courses',r.course);href('family-revision',r.revision);href('family-daily',r.daily);href('family-full-progress',r.progress);href('family-train',r.train);href('family-student',r.student);
+ href('family-holidays',planningRoute(level,'vacances'));$('family-transition-card').hidden=!NEXT[level].length;href('family-transition',planningRoute(level,'transition'));
  $('family-exam').hidden=!r.exam;if(r.exam)href('family-exam',r.exam);
  $('family-chapters').replaceChildren(...guide.chapters.map(n=>{
   const card=element('article',undefined,'space-chapter'),links=element('div',undefined,'space-chapter-links'),cr=routes(level,n);
