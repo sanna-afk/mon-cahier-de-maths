@@ -31,6 +31,7 @@ function renderControls(){
  $('skill-title').textContent=skill.label;
  $('course-link').href='../#'+level+'-'+String(chapter).padStart(2,'0');
  $('test-link').href='test.html?niveau='+level+'&chapitre='+chapter;
+ $('parcours-link').href='parcours.html?niveau='+encodeURIComponent(level);
  $('hero-test-link').href=$('test-link').href;
  $('hero-test-link').textContent=hasGrade(level)?'Faire un test et obtenir ma note sur 20':'Faire un test et découvrir mon bilan de compétences';
  // Le choix reste dans la page : aucune requête, aucun compte, aucun stockage.

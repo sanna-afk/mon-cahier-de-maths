@@ -12,6 +12,20 @@ Voir [EXTENSION_COLLEGE.md](EXTENSION_COLLEGE.md) pour le catalogue des nouvelle
 
 Le même générateur offre désormais les dix parcours du cahier : les quatre niveaux du collège et les six parcours du lycée (2de, 1re spécialité, 1re sans spécialité, terminale spécialité, maths complémentaires et maths expertes). **156 chapitres, 314 savoir-faire**, dont 81 chapitres et 162 savoir-faire nouveaux au lycée, à trois difficultés. En 3e et au lycée, le test donne une note sur 20 et un bilan indicatif par compétences ; en 6e–4e, un bilan sans note. Pour les paramètres, les tests, les programmes applicables en 2027–2028 et les limites, voir [EXTENSION_LYCEE.md](EXTENSION_LYCEE.md).
 
+## Cinq nouveaux outils de révision — 29 décembre 2026 (non publiés)
+
+Depuis l’entraînement ou le test, le lien **Mes outils de révision** ouvre [parcours.html](parcours.html). Les dix parcours du cahier y sont disponibles.
+
+1. Diagnostic et révisions personnalisées, avec périmètre correspondant aux chapitres étudiés.
+2. Cinq automatismes par jour, renouvelés à la date locale ; possibilité de limiter la progression.
+3. Fiches et évaluations imprimables, sujets A/B et corrigés séparés ; fonction d’impression/enregistrement PDF du navigateur.
+4. Banque de 54 erreurs types rédigées, avec accès au savoir-faire associé.
+5. Brevet et bac : mini-séries chronométrées facultativement, sujets et corrigés du cahier, liens ministériels, nouveau sujet blanc original de brevet.
+
+Le suivi est conservé dans la session ; une mémorisation sur **cet appareil uniquement** peut être activée volontairement et effacée. Les réponses et le suivi ne sont pas transmis. Les tests existants restent sans compte ni stockage ; seuls les résultats des séries du nouvel espace alimentent le suivi. Aucune page du site principal n’a changé, aucune fusion ni mise en ligne.
+
+Voir [OUTILS_REVISION.md](OUTILS_REVISION.md) pour les choix pédagogiques, les contrôles réalisés et les essais mobiles et PDF à terminer avant publication.
+
 ## Relecture pédagogique et figures — 28 décembre 2026
 
 Voir [RELECTURE_PEDAGOGIQUE.md](RELECTURE_PEDAGOGIQUE.md) : notations, vocabulaire, figures dynamiques en entraînement et en test, vérifications et limites.

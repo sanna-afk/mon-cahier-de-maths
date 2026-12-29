@@ -35,7 +35,7 @@ function fillSizes(preferred=10){
 }
 function scopeHint(){
  const n=Number(sizeSelect.value),all=chapterSelect.value==='0',level=gradeSelect.value,c=curriculum[level];
- const href='index.html?niveau='+level+(all?'':'&chapitre='+chapterSelect.value);$('train-link').href=href;$('result-train-link').href=href;
+ const href='index.html?niveau='+level+(all?'':'&chapitre='+chapterSelect.value);$('train-link').href=href;$('result-train-link').href=href;$('parcours-link').href='parcours.html?niveau='+encodeURIComponent(level);
  $('scope-help').textContent=all?(n===40?'Le test couvre les '+c.skills.length+' savoir-faire disponibles en '+levelLabel(level)+'.':'Le test sélectionne des notions parmi les '+c.chapters.length+' chapitres. Pour les couvrir tous, choisis 20 ou 40 questions.'):'Le test répartit les questions entre les savoir-faire de ce chapitre, selon les énoncés disponibles.';
 }
 function choices(){const raw=levelSelect.value;return {level:gradeSelect.value,chapter:Number(chapterSelect.value),difficulty:raw===MIXED?MIXED:Number(raw),size:Number(sizeSelect.value)};}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Réviser les maths à son rythme : diagnostic, automatismes quotidiens, fiches imprimables, erreurs fréquentes et examens.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Mes outils de révision – Mon cahier de maths</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="parcours.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header no-print"><div class="wrap top"><a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a><nav aria-label="Navigation principale"><a id="plus-train" href="index.html">M’entraîner</a><a id="plus-test" href="test.html">Me tester</a><a href="../">Accueil</a></nav></div></header>
+<main id="contenu" tabindex="-1">
+<section class="hero no-print"><div class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Mes outils de révision</span></nav><h1>Mes outils de révision</h1><p>Entraîne-toi régulièrement, repère tes difficultés et prépare tes prochaines évaluations.</p></div></section>
+<noscript><div class="wrap"><p>Ces outils nécessitent JavaScript. Tu peux toujours accéder aux <a href="../">cours et fiches du cahier</a>.</p></div></noscript>
+<div class="wrap plus-wrap">
+ <div class="plus-config no-print">
+  <div class="field level-field"><label for="plus-level">Ma classe</label><select id="plus-level"></select></div>
+  <div class="save-config"><label class="save-option"><input id="save-progress" type="checkbox"> Mémoriser mes progrès sur cet appareil</label><p class="help">Facultatif. Sans compte, sans envoi de données. À éviter sur un appareil partagé.</p><button class="link-button" id="clear-progress" type="button">Effacer mon suivi</button><p class="help" id="storage-status" role="status"></p></div>
+ </div>
+ <nav id="tool-nav" class="tool-nav no-print" aria-label="Outils de révision">
+  <button type="button" data-tool="revision" aria-pressed="true">Mes révisions</button>
+  <button type="button" data-tool="daily" aria-pressed="false">10 min par jour</button>
+  <button type="button" data-tool="paper" aria-pressed="false">Fiches et évaluations</button>
+  <button type="button" data-tool="errors" aria-pressed="false">Erreurs fréquentes</button>
+  <button type="button" data-tool="exam" aria-pressed="false">Brevet et bac</button>
+ </nav>
+ <section id="panel-revision" class="tool-panel no-print" aria-labelledby="revision-title">
+  <div class="panel-top"><div><h2 id="revision-title">Mon parcours personnalisé</h2><p>Commence par un diagnostic ou révise directement les notions à retravailler. Les conseils reposent sur tes réponses dans cet espace.</p></div></div>
+  <div class="revision-scope"><div class="field"><label for="revision-chapter">Dernier chapitre étudié</label><select id="revision-chapter"></select></div><p class="help">Le diagnostic et la révision ciblée ne proposeront pas les chapitres suivants.</p></div>
+  <div class="feature-grid">
+   <article class="feature-card"><h3>Faire le point</h3><p>Des questions de niveau standard, réparties par chapitre. Ce diagnostic ne couvre pas tous les savoir-faire.</p><div class="field"><label for="diagnostic-size">Nombre de questions</label><select id="diagnostic-size"><option value="10">10 questions</option><option value="20" selected>20 questions</option></select></div><button id="start-diagnostic" class="primary" type="button">Faire mon diagnostic</button></article>
+   <article class="feature-card"><h3>Ma prochaine révision</h3><p>5 exercices choisis selon tes difficultés, les notions encore non observées et les révisions arrivées à échéance.</p><button id="start-adaptive" class="primary" type="button">Réviser mes priorités</button></article>
+  </div>
+  <section class="progress-box" aria-labelledby="progress-title"><div class="panel-top"><div><h3 id="progress-title">Mon suivi par savoir-faire</h3><p id="progress-summary" class="help"></p></div><div class="field"><label for="progress-filter">Afficher</label><select id="progress-filter"><option value="all">Tous les savoir-faire</option><option value="priority">À consolider ou revoir</option><option value="unseen">À découvrir</option></select></div></div><div id="progress-list" class="progress-list"></div><p class="note">Les indicateurs décrivent jusqu’à cinq réponses valides récentes par savoir-faire. Ils ne constituent pas une validation officielle de compétence. Les révisions échues sont proposées à nouveau.</p></section>
+ </section>
+ <section id="panel-daily" class="tool-panel no-print" aria-labelledby="daily-title" hidden>
+  <div class="panel-top"><div><h2 id="daily-title">10 minutes de maths par jour</h2><p>5 courtes questions pour entretenir les acquis. Un nouveau défi est proposé chaque jour ; dix minutes sont un repère, pas une limite.</p></div></div>
+  <article class="feature-card daily-card"><p class="level-kicker" id="daily-date"></p><h3>Le défi du jour</h3><div class="field"><label for="daily-chapter">Dernier chapitre étudié</label><select id="daily-chapter"></select></div><p class="help">Choisis ta progression : les chapitres suivants ne seront pas proposés. Avec plusieurs chapitres, la série mélange les notions anciennes et récentes disponibles.</p><p id="daily-result" class="daily-result" role="status"></p><button id="start-daily" class="primary" type="button">Commencer le défi</button></article>
+  <div class="feature-card"><h3>Pour aller plus loin</h3><p>Retravaille les notions signalées par le diagnostic. Une réponse juste une seule fois ne suffit pas à considérer une notion maîtrisée.</p><button type="button" class="secondary" id="daily-revision">Voir mes révisions</button></div>
+ </section>
+ <section id="panel-paper" class="tool-panel" aria-labelledby="paper-title" hidden>
+  <div class="panel-top no-print"><div><h2 id="paper-title">Fiches et évaluations à imprimer</h2><p>Compose des exercices avec leurs corrigés. Pour obtenir un PDF, utilise « Imprimer / enregistrer en PDF » et choisis le format PDF dans le navigateur.</p></div></div>
+  <div class="paper-layout no-print">
+   <form id="paper-form" class="feature-card paper-controls" novalidate>
+    <div class="field"><label for="paper-chapter">Choisir les chapitres</label><select id="paper-chapter"></select></div>
+    <div class="select-skills"><div class="panel-top"><h3>Savoir-faire</h3><button class="link-button" type="button" id="paper-select-all">Tout sélectionner</button><button class="link-button" type="button" id="paper-select-none">Tout décocher</button></div><div id="paper-skills" class="skills-checks"></div></div>
+    <div class="form-grid"><div class="field"><label for="paper-size">Questions</label><select id="paper-size"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+    <div class="field"><label for="paper-difficulty">Difficulté</label><select id="paper-difficulty"><option value="mixte">Variée</option><option value="0">Découverte</option><option value="1">Standard</option><option value="2">Approfondissement</option></select></div>
+    <div class="field"><label for="paper-kind">Document</label><select id="paper-kind"><option value="fiche">Fiche d’exercices</option><option value="evaluation">Évaluation</option></select></div>
+    <div class="field"><label for="paper-variants">Versions</label><select id="paper-variants"><option value="1">Une version</option><option value="2">Sujets A et B</option></select></div></div>
+    <p class="help">Les sujets A et B suivent le même plan de savoir-faire et de difficultés. Les valeurs sont différentes ; leur difficulté réelle est à valider par l’enseignant.</p>
+    <button class="primary" type="submit">Générer le document</button><p id="paper-feedback" role="alert" class="feedback"></p>
+   </form>
+   <aside class="feature-card paper-guide"><h3>Préparer une évaluation</h3><ul><li>Sélectionne les savoir-faire réellement étudiés.</li><li>Les exercices de 6e, 5e et 4e indiquent la compétence principalement sollicitée, sans note proposée.</li><li>En 3e et au lycée, un barème de 1 point par question est proposé, à convertir sur 20.</li><li>Les corrigés sont imprimables séparément.</li></ul><p class="help">Les fiches sont composées localement. Le contrôle automatisé ne remplace pas l’appréciation de la rédaction ou des démarches ouvertes.</p></aside>
+  </div>
+  <section id="paper-preview" hidden aria-labelledby="paper-preview-title">
+   <div class="paper-toolbar no-print"><h3 id="paper-preview-title" tabindex="-1">Aperçu du document</h3><div class="field"><label for="paper-view">Document à afficher</label><select id="paper-view"></select></div><button id="print-paper" type="button" class="primary">Imprimer / enregistrer en PDF</button></div>
+   <div id="print-sheet" class="print-sheet"></div>
+  </section>
+ </section>
+ <section id="panel-errors" class="tool-panel no-print" aria-labelledby="errors-title" hidden>
+  <div class="panel-top"><div><h2 id="errors-title">Comprendre les erreurs fréquentes</h2><p>Lis le raisonnement proposé, cherche l’erreur, puis ouvre l’explication. Ces exemples illustrent des pièges courants ; ils ne diagnostiquent pas la cause de tes propres erreurs.</p></div><div class="field"><label for="error-chapter">Chapitre</label><select id="error-chapter"></select></div></div>
+  <div id="error-list" class="error-grid"></div>
+ </section>
+ <section id="panel-exam" class="tool-panel no-print" aria-labelledby="exam-title" hidden>
+  <div class="panel-top"><div><h2 id="exam-title">Préparer le brevet et le bac</h2><p>Entraînements thématiques, mini-séries chronométrées et sujets du cahier. Aucun résultat n’est un pronostic de note à l’examen.</p></div></div>
+  <div class="feature-card"><div class="field"><label for="exam-level">Épreuve à préparer</label><select id="exam-level"><option value="3e">Brevet (série générale)</option><option value="1re">Première spécialité</option><option value="1reES">Première sans spécialité</option><option value="Tle">Terminale spécialité</option></select></div><h3 id="exam-name"></h3><p id="exam-note"></p><label class="save-option"><input id="exam-timed" type="checkbox" checked> Activer le chronomètre d’entraînement</label><p class="help" id="exam-time-help"></p><button id="start-exam" class="primary" type="button">Commencer 10 questions</button><a id="exam-theme" href="test.html?niveau=3e">Réviser un chapitre au choix</a><a id="exam-source" href="#">Consulter le texte officiel</a></div>
+  <section class="feature-card"><h3>Sujets et corrigés</h3><div id="exam-papers"></div><p class="help">Vérifie les consignes et le format des sujets avant de les utiliser : un sujet antérieur ou construit par le cahier n’est pas une annale officielle de la session 2028.</p></section>
+ </section>
+ <section id="plus-session" class="tool-panel no-print" hidden aria-labelledby="session-title">
+  <div class="panel-top"><div><p class="level-kicker" id="session-context"></p><h2 id="session-title" tabindex="-1"></h2></div><button type="button" class="link-button" id="leave-session">Quitter la série</button></div>
+  <div class="session-progress"><label for="plus-progress" id="plus-progress-label"></label><progress id="plus-progress" value="0" max="5"></progress><p id="session-timer" class="level-kicker" hidden></p></div>
+  <article class="exercise"><p id="plus-question-number" class="exercise-count"></p><p id="plus-skill" class="level-kicker"></p><h3 id="plus-question" tabindex="-1"></h3><figure id="plus-figure" class="math-figure" hidden></figure><div id="plus-formula" class="formula" hidden></div>
+   <form id="plus-answer-form" novalidate><div id="plus-fields"></div><p id="plus-help" class="help"></p><div class="plus-actions"><button class="secondary" id="plus-prev" type="button">Précédente</button><button class="primary" id="plus-next" type="submit">Suivante</button></div></form>
+   <button id="plus-finish" type="button" class="link-button">Terminer et voir mon bilan</button>
+  </article>
+ </section>
+ <section id="plus-result" class="tool-panel no-print" hidden aria-labelledby="plus-result-title">
+  <div class="feature-card result-card"><h2 id="plus-result-title" tabindex="-1">Mon bilan</h2><p id="plus-result-score" class="result-score"></p><p id="plus-result-detail"></p><p id="plus-result-message"></p><div class="plus-actions"><button type="button" id="result-revise" class="primary">Réviser mes priorités</button><button type="button" id="result-back" class="secondary">Retour aux outils</button></div></div>
+  <section class="feature-card"><h3>Bilan indicatif par compétences</h3><p class="help">Ce résultat ne mesure pas toutes les démarches mathématiques. Une compétence reste à confirmer tant que quatre réponses valides n’ont pas été observées dans cette série.</p><div id="plus-competences" class="progress-list"></div></section>
+  <section><h3>Corrections détaillées</h3><div id="plus-corrections" class="correction-list"></div></section>
+ </section>
+ <p id="global-feedback" class="feedback no-print" role="alert"></p>
+</div>
+</main>
+<footer class="no-print"><div class="wrap"><p>Mon cahier de maths · Sanae GASMI, professeure certifiée de mathématiques.</p><p><a href="../#a-propos">À propos de l’autrice et contact</a> · <a href="../">Retour à l’accueil</a></p></div></footer>
+<script type="module" src="parcours-app.mjs"></script>
+</body>
+</html>
