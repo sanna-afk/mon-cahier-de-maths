@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Accompagner son enfant en mathématiques : comprendre les notions, encourager les bonnes méthodes et consulter le suivi local ensemble.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Espace parents – Mon cahier de maths</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="espaces.css">
+</head>
+<body data-espace="parents">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap top">
+<a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a>
+<nav aria-label="Navigation principale"><a id="space-student" href="eleve.html">Élèves</a><a id="space-parents" href="parents.html" aria-current="page">Parents</a><a href="../">Site principal</a></nav>
+</div></header>
+<main id="contenu">
+<section class="hero"><div class="wrap"><h1>Accompagner mon enfant</h1><p>Des repères pour comprendre ce qu’il apprend, l’aider à prendre confiance et trouver les ressources adaptées.</p></div></section>
+<noscript><div class="wrap"><p>Activez JavaScript pour afficher les ressources de la classe. Vous pouvez aussi consulter les <a href="../">cours du cahier</a>.</p></div></noscript>
+<div class="wrap space-wrap">
+<section class="space-select one-field" aria-label="Choix de la classe"><div class="field"><label for="space-level">Classe de mon enfant</label><select id="space-level"></select></div></section>
+<section class="space-section" aria-labelledby="family-class">
+<div class="space-heading"><h2 id="family-class">Les repères de l’année</h2><a id="family-official" href="https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3">Programme et ressources officiels (Éduscol)</a></div>
+<p id="family-intro"></p><p class="help">Quelques notions du cahier, parmi d’autres. L’ordre des chapitres dépend de la progression de l’enseignant.</p>
+<div id="family-chapters" class="space-chapters"></div>
+<a id="family-all-courses" class="space-action" href="../6e/">Voir tous les cours de la classe</a>
+</section>
+<section class="space-section" aria-labelledby="help-title">
+<h2 id="help-title">Comment l’aider sans faire à sa place ?</h2>
+<div class="space-grid">
+<article class="space-card"><h3>Avant l’exercice</h3><p>Demandez-lui de reformuler la consigne et de retrouver la notion utile. Laissez-lui le temps de chercher.</p></article>
+<article class="space-card"><h3>Pendant l’exercice</h3><p>Posez des questions plutôt que de donner la réponse. Encouragez les essais, les dessins et les calculs écrits.</p></article>
+<article class="space-card"><h3>Après l’exercice</h3><p>Relisez la correction ensemble. Faites refaire un exercice semblable un autre jour et valorisez les progrès.</p></article>
+</div>
+<aside class="space-tip"><h3>Un conseil pour cette classe</h3><p id="family-tip"></p></aside>
+</section>
+<section class="space-section" aria-labelledby="family-tools-title">
+<h2 id="family-tools-title">Une routine simple</h2><p>Il vaut mieux une courte séance régulière qu’une longue séance sous pression. Choisissez avec votre enfant les notions déjà étudiées.</p>
+<div class="space-grid">
+<article class="space-card"><h3>Faire le point</h3><p>Le diagnostic permet de repérer des notions à retravailler, sans donner un niveau scolaire global.</p><a id="family-revision" class="space-action" href="parcours.html?outil=revision">Accéder au diagnostic</a></article>
+<article class="space-card"><h3>Réviser 10 minutes</h3><p>5 exercices courts. Laissez votre enfant chercher ; échangez ensuite sur ses réponses.</p><a id="family-daily" class="space-action" href="parcours.html?outil=daily">Le défi quotidien</a></article>
+<article class="space-card"><h3>S’exercer en autonomie</h3><p>Votre enfant peut travailler un savoir-faire précis, comprendre sa correction et recommencer.</p><a id="family-train" class="space-action" href="index.html">Les exercices</a></article>
+</div>
+<a id="family-exam" class="space-action" href="parcours.html?outil=exam" hidden>Ressources pour préparer l’examen</a>
+</section>
+<section class="space-section space-follow" aria-labelledby="family-progress-title">
+<h2 id="family-progress-title">Faire le point ensemble</h2>
+<p>Si votre enfant a choisi de mémoriser son suivi, vous pouvez le consulter avec lui sur ce même appareil et ce même navigateur. Il n’y a pas de compte parent, ni de suivi à distance.</p>
+<button type="button" class="space-action" id="family-show" aria-expanded="false" aria-controls="family-progress">Consulter le suivi avec mon enfant</button>
+<div id="family-progress" hidden>
+<p id="family-summary" role="status"></p>
+<div id="family-priorities" class="space-priorities"></div>
+<a id="family-full-progress" href="parcours.html?outil=revision#progress-title">Voir le suivi détaillé avec mon enfant</a>
+</div>
+<p class="help">Ces indications concernent les réponses au diagnostic, aux révisions ciblées et aux défis. Les tests et entraînements classiques ne sont pas mémorisés dans ce suivi. Elles ne constituent ni une note scolaire ni une validation des compétences.</p>
+</section>
+<section class="space-section" aria-labelledby="ability-title">
+<h2 id="ability-title">Au-delà du résultat : les compétences en maths</h2><p>Ces six compétences se travaillent dans des situations variées. Une réponse juste ou fausse ne suffit pas à en déterminer la maîtrise.</p>
+<div id="family-competences" class="space-grid"></div>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Mon cahier de maths · Des ressources pour les élèves et leurs familles.</p><p><a id="family-student" href="eleve.html">Retrouver l’espace élève</a></p></div></footer>
+<script type="module" src="espaces.mjs"></script>
+</body></html>

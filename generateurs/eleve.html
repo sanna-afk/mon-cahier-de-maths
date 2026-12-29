@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Retrouve tes cours, exercices, tests et révisions personnalisées de mathématiques, de la 6e à la terminale.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Espace élève – Mon cahier de maths</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="espaces.css">
+</head>
+<body data-espace="eleve">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap top">
+<a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a>
+<nav aria-label="Navigation principale"><a id="space-student" href="eleve.html" aria-current="page">Élèves</a><a id="space-parents" href="parents.html">Parents</a><a href="../">Site principal</a></nav>
+</div></header>
+<main id="contenu">
+<section class="hero"><div class="wrap"><h1>Mon espace élève</h1><p>Comprendre, s’entraîner et progresser à son rythme.</p></div></section>
+<noscript><div class="wrap"><p>Active JavaScript pour choisir ta classe et voir ton suivi. Les <a href="../">cours du cahier</a> restent accessibles.</p></div></noscript>
+<div class="wrap space-wrap">
+<section class="space-select" aria-label="Choisir mes révisions">
+<div class="field"><label for="space-level">Ma classe</label><select id="space-level"></select></div>
+<div class="field"><label for="space-chapter">Chapitre à travailler</label><select id="space-chapter"></select></div>
+</section>
+<section class="space-section" aria-labelledby="study-title">
+<h2 id="study-title">Que veux-tu faire aujourd’hui ?</h2>
+<div class="space-grid">
+<article class="space-card"><h3>Comprendre mon cours</h3><p>Relis les définitions, les propriétés et les exemples.</p><a id="study-course" class="space-action" href="../6e/">Voir le cours</a></article>
+<article class="space-card"><h3>M’entraîner</h3><p>Un exercice à la fois, avec un indice si besoin et une correction détaillée.</p><a id="study-train" class="space-action" href="index.html">Choisir un exercice</a></article>
+<article class="space-card"><h3>Me tester</h3><p>Fais le point sur ce que tu sais faire avec un test en ligne.</p><a id="study-test" class="space-action" href="test.html">Préparer mon test</a></article>
+</div>
+</section>
+<section class="space-section" aria-labelledby="routine-title">
+<h2 id="routine-title">Progresser régulièrement</h2>
+<div class="space-grid">
+<article class="space-card space-emphasis"><h3>Mes 10 minutes de maths</h3><p>5 questions pour entretenir ce que tu as appris.</p><p id="daily-message" class="space-status" role="status"></p><a class="space-action filled" id="study-daily" href="parcours.html?outil=daily">Défi du jour</a></article>
+<article class="space-card"><h3>Revoir mes difficultés</h3><p>Un diagnostic puis des exercices choisis selon tes réponses.</p><a id="study-revision" class="space-action" href="parcours.html?outil=revision">Mes révisions</a></article>
+<article class="space-card"><h3>Comprendre mes erreurs</h3><p>Repère les pièges fréquents et apprends à les éviter.</p><a id="study-errors" class="space-action" href="parcours.html?outil=errors">Voir les erreurs fréquentes</a></article>
+</div>
+<p class="help">Dans le diagnostic et le défi, indique le dernier chapitre étudié pour ne pas travailler des notions que tu n’as pas encore vues.</p>
+</section>
+<section class="space-section space-follow" aria-labelledby="follow-title">
+<div class="space-heading"><h2 id="follow-title">Mes progrès</h2><a id="study-progress" href="parcours.html?outil=revision#progress-title">Mon suivi détaillé</a></div>
+<p id="student-summary" role="status"></p>
+<div id="student-priorities" class="space-priorities"></div>
+<p class="help">Seules les réponses aux diagnostics, aux révisions ciblées et aux défis sont prises en compte dans ce suivi. Il ne s’agit pas de notes scolaires.</p>
+</section>
+<section id="student-exam" class="space-section space-follow" aria-labelledby="exam-title" hidden>
+<h2 id="exam-title">Préparer mon examen</h2><p>Entraîne-toi avec les exercices et sujets disponibles pour ta classe.</p><a id="study-exam" class="space-action" href="parcours.html?outil=exam">Préparer mon examen</a>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Mon cahier de maths · Pour apprendre et progresser à son rythme.</p><p><a id="student-family" href="parents.html">Accompagner son enfant : espace parents</a></p></div></footer>
+<script type="module" src="espaces.mjs"></script>
+</body></html>

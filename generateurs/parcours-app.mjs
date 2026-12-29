@@ -62,7 +62,7 @@ select.replaceChildren(...LEVELS.map(l=>option(l,levelLabel(l))));select.value=l
 for(const b of nav)b.addEventListener('click',safe(()=>showMode(b.dataset.tool,{focus:true})));
 function chaptersFor(node,first,chosen=0){node.replaceChildren(option(0,first),...curriculum[level].chapters.map((title,i)=>option(i+1,(i+1)+' · '+title)));node.value=String(chosen);}
 function syncLevel(){
- select.value=level;$('plus-train').href='index.html?niveau='+encodeURIComponent(level);$('plus-test').href='test.html?niveau='+encodeURIComponent(level);
+ select.value=level;$('plus-student').href='eleve.html?niveau='+encodeURIComponent(level);$('plus-parents').href='parents.html?niveau='+encodeURIComponent(level);$('plus-train').href='index.html?niveau='+encodeURIComponent(level);$('plus-test').href='test.html?niveau='+encodeURIComponent(level);
  chaptersFor($('daily-chapter'),'Toute la classe',dailyResult(state,level)?.chapter??0);
  chaptersFor($('revision-chapter'),'Toute la classe');
  chaptersFor($('paper-chapter'),'Tous les chapitres');

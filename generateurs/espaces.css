@@ -1,0 +1,37 @@
+/* Styles propres aux deux espaces ; n'affectent pas les tests existants. */
+.space-wrap{display:grid;gap:32px;padding-block:26px 52px}
+.top nav a[aria-current=page]{color:var(--k);font-weight:750;text-decoration:underline;text-underline-offset:.35em}
+.space-select{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.space-select.one-field{grid-template-columns:minmax(0,440px)}
+.space-select select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:48px}
+.space-section{display:grid;gap:14px}
+.space-section h2{font-size:clamp(1.35rem,3vw,1.8rem)}
+.space-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 18px}
+.space-heading a,.space-chapters a,.space-priorities a,#family-full-progress{color:var(--k);font-weight:650}
+.space-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.space-card{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.space-card h3,.space-tip h3{font-size:1.15rem}
+.space-card p{color:var(--soft);font-size:.96rem}
+.space-card .space-action{margin-top:auto}
+.space-action{display:inline-flex;align-items:center;justify-content:center;text-align:center;align-self:start;justify-self:start;max-width:100%;min-height:46px;padding:9px 14px;border:1.5px solid var(--k);border-radius:10px;background:var(--bg);color:var(--k);font-weight:650;text-decoration:none;line-height:1.4}
+.space-action:hover{background:color-mix(in srgb,var(--k) 9%,var(--bg))}
+.space-action.filled{background:var(--k);color:var(--on)}
+.space-action.filled:hover{background:color-mix(in srgb,var(--k) 90%,var(--ink))}
+.space-emphasis{border-left:5px solid var(--k)}
+.space-card .space-status{color:var(--k);font-weight:650;font-size:.88rem}
+.space-status:empty{display:none}
+.space-follow,.space-tip{padding:clamp(16px,3vw,24px);background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.space-tip{display:grid;gap:8px;border-left:5px solid var(--k)}
+.space-priorities{display:grid;gap:8px;margin-block:8px}
+.space-priorities:empty{display:none}
+.space-priority{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 18px;background:var(--bg);border:1px solid var(--line);padding:11px 14px;border-radius:10px}
+.space-priority p{font-size:.88rem;color:var(--soft)}
+.space-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.space-chapter{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 15px;display:grid;gap:4px}
+.space-chapter h3{font-size:1rem;text-wrap:pretty}
+.space-chapter-links{display:flex;flex-wrap:wrap;gap:5px 20px}
+.space-chapter-links a{min-height:44px;display:inline-flex;align-items:center}
+.space-question{font-weight:600;color:var(--ink)!important}
+#family-progress{display:grid;gap:10px}
+@media(max-width:800px){.space-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.space-wrap{gap:25px;padding-block:18px 34px}.space-select,.space-select.one-field,.space-grid,.space-chapters{grid-template-columns:minmax(0,1fr)}.space-select,.space-card{padding:15px}.space-card .space-action{align-self:stretch}.space-heading{display:grid}.space-heading a{min-height:44px;display:inline-flex;align-items:center}.space-action{width:100%;justify-self:stretch}.space-priority{align-items:flex-start}}
