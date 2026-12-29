@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta name="description" content="Prépare le brevet et le bac pas à pas : automatismes, questions dans le temps imparti, rédaction et sujets complets.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Préparer le brevet et le bac – Mon cahier de maths</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="espaces.css"><link rel="stylesheet" href="examens.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap top"><a class="brand" href="../"><img src="logo.svg" width="40" height="40" alt=""><span>Mon cahier de <span class="brand-accent">maths</span></span></a><nav aria-label="Navigation principale"><a id="exam-student" href="eleve.html">Espace élève</a><a id="exam-parents" href="parents.html">Parents</a><a href="../">Site principal</a></nav></div></header>
+<main id="contenu">
+<section class="hero"><div class="wrap"><h1 id="exam-title">Préparer le brevet et le bac</h1><p>Travaille les bases, entraîne-toi à rédiger, puis mets-toi en conditions d’examen.</p></div></section>
+<noscript><div class="wrap"><p>Active JavaScript pour accéder aux entraînements. Tu peux aussi consulter les <a href="../">cours du cahier</a>.</p></div></noscript>
+<div class="wrap space-wrap exam-wrap">
+<section id="exam-settings" class="space-select exam-select" aria-label="Choisir mon épreuve">
+<div class="field"><label for="exam-level">Mon épreuve</label><select id="exam-level"></select></div>
+<div class="field"><label for="exam-scope">Dernier chapitre étudié</label><select id="exam-scope"></select></div>
+<p class="help exam-wide">Choisis les chapitres étudiés dans l’ordre du cahier ; les acquis des classes précédentes restent disponibles. Si ta progression est différente, utilise les entraînements ciblés.</p>
+</section>
+<section id="exam-home" class="space-section">
+<section class="space-follow space-section" aria-labelledby="format-title"><div class="space-heading"><h2 id="format-title">Le jour de l’épreuve</h2><a id="exam-official" href="#">Texte officiel</a></div><ul id="exam-format" class="exam-format"></ul><p class="help">Modalités vérifiées au 29 décembre 2026 ; consulte les consignes applicables à ta session.</p><a id="exam-more" href="#">Ressources officielles</a></section>
+<section class="space-section" aria-labelledby="exam-plan-title"><h2 id="exam-plan-title">Mon parcours de préparation</h2>
+<div class="exam-steps">
+<article class="space-card exam-step"><p class="level-kicker">Étape 1</p><h3 id="practice-name">Consolider les automatismes</h3><p>5 questions, avec correction après chaque réponse. Sans pression de temps.</p><div class="field"><label for="exam-theme">Thème à réviser</label><select id="exam-theme"></select></div><button id="exam-practice" type="button" class="space-action filled">M’entraîner</button></article>
+<article class="space-card exam-step"><p class="level-kicker">Étape 2</p><h3>Me mettre à l’épreuve</h3><p id="challenge-description"></p><label class="exam-checkbox"><input type="checkbox" id="exam-timed"> Utiliser le chronomètre d’entraînement</label><button id="exam-challenge" type="button" class="space-action filled">Démarrer la série</button></article>
+<article class="space-card exam-step"><p class="level-kicker">Étape 3</p><h3>Apprendre à rédiger</h3><p>Exercices à résoudre sur ton cahier, puis corrections expliquées et repères pour relire ta rédaction.</p><a href="#exam-writing-title" class="space-action">Choisir un exercice</a></article>
+<article class="space-card exam-step"><p class="level-kicker">Étape 4</p><h3>Faire un sujet complet</h3><p>En fin de préparation, compose sur papier sans regarder le corrigé. Respecte les consignes du sujet.</p><a href="#exam-papers-title" class="space-action">Voir les sujets</a></article>
+</div><p id="exam-global" class="feedback" role="alert"></p>
+</section>
+<section class="space-section" aria-labelledby="exam-writing-title"><h2 id="exam-writing-title">Exercices rédigés</h2><p id="exam-writing-help"></p><div id="exam-writing-list" class="exam-steps"></div></section>
+<section class="space-section" aria-labelledby="exam-papers-title"><h2 id="exam-papers-title">Sujets et corrigés</h2><p>Les sujets du cahier sont des entraînements originaux, non officiels. Ils mobilisent plusieurs chapitres ; réserve-les à la fin de tes révisions.</p><div id="exam-paper-list" class="space-priorities"></div><a id="exam-annale" href="#" hidden>Sujet officiel du brevet, session 2026</a><p class="help" id="exam-paper-note"></p></section>
+</section>
+<section id="exam-quiz" class="space-section exam-active" aria-labelledby="exam-quiz-title" hidden>
+<div class="space-heading"><h2 id="exam-quiz-title" tabindex="-1"></h2><button class="link-button" id="exam-leave" type="button">Quitter la série</button></div>
+<div class="exam-quiz-meta"><p id="exam-question-number" class="level-kicker"></p><p id="exam-timer" role="timer" hidden></p></div>
+<progress id="exam-quiz-progress" value="0" max="5" aria-label="Questions traitées"></progress>
+<article class="exercise"><p id="exam-skill" class="exercise-count"></p><h3 id="exam-question" tabindex="-1"></h3><figure id="exam-figure" class="math-figure" hidden></figure><div id="exam-formula" class="formula" hidden></div>
+<form id="exam-answer" novalidate><div id="exam-fields"></div><p id="exam-answer-help" class="help"></p>
+<div id="exam-practice-actions" class="actions"><button id="exam-check" type="submit" class="primary">Vérifier</button><button id="exam-hint-button" type="button" class="secondary">Un indice</button><button id="exam-skip" type="button" class="link-button">Voir la correction sans répondre</button></div>
+<div id="exam-challenge-actions" class="actions" hidden><button id="exam-prev" class="secondary" type="button">Précédente</button><button id="exam-advance" type="submit" class="primary">Suivante</button></div>
+</form>
+<div id="exam-hint" class="hint-box" hidden><strong>Indice</strong><p id="exam-hint-text"></p></div><p id="exam-feedback" class="feedback" role="status"></p>
+<div id="exam-correction" class="solution" hidden><h3 tabindex="-1" id="exam-correction-title">Correction détaillée</h3><ol id="exam-steps"></ol><div class="result" id="exam-expected"></div></div>
+<div class="after-actions"><button type="button" id="exam-next" class="space-action filled" hidden>Question suivante</button><button id="exam-finish" type="button" class="space-action" hidden>Remettre ma série</button></div>
+</article>
+</section>
+<section id="exam-result" class="space-section exam-active" aria-labelledby="exam-result-title" hidden>
+<div class="space-heading"><h2 id="exam-result-title" tabindex="-1">Mon bilan d’entraînement</h2><button class="link-button" id="exam-result-back" type="button">Retour au parcours</button></div><div class="space-follow space-section"><p class="exam-score" id="exam-result-score" role="status"></p><p id="exam-result-detail"></p><p>Ce résultat ne constitue ni une note d’examen ni une validation des compétences. Relis les corrections, puis reprends les notions à retravailler.</p></div>
+<h3>Corrections et exercices à refaire</h3><div id="exam-result-list" class="exam-result-list"></div>
+<button id="exam-retry" type="button" class="space-action filled">Refaire une série</button>
+</section>
+<section id="exam-written" class="space-section exam-active" aria-labelledby="exam-written-title" hidden>
+<div class="space-heading"><h2 id="exam-written-title" tabindex="-1"></h2><button id="exam-written-back" type="button" class="link-button">Retour au parcours</button></div><p id="exam-written-instructions"></p>
+<article class="exercise"><div id="exam-written-statement" class="exam-paragraphs"></div><div id="exam-written-figure"></div><ol id="exam-written-questions" class="exam-questions"></ol></article>
+<p>Rédige tes réponses et les justifications sur ton cahier avant de consulter la correction.</p><button id="exam-written-show" type="button" class="space-action filled" aria-expanded="false" aria-controls="exam-written-solution">Afficher le corrigé</button>
+<section id="exam-written-solution" class="space-section space-follow" aria-labelledby="exam-written-solution-title" hidden><h3 id="exam-written-solution-title" tabindex="-1">Corrigé détaillé</h3><div id="exam-written-answers" class="exam-paragraphs"></div><h3>Relis ta rédaction</h3><ul id="exam-written-criteria" class="exam-questions"></ul><p class="help">Compare avec ta propre démarche : une autre méthode correcte est possible. Le site ne note pas ta rédaction.</p></section>
+</section>
+<aside id="exam-family-note" class="space-tip"><h3>Pour les familles</h3><p>Encouragez un travail régulier : quelques questions courtes, un exercice entièrement rédigé et, lorsque l’année est suffisamment avancée, un sujet complet. Le bilan en ligne ne prédit pas la note de l’examen.</p></aside>
+</div></main>
+<footer><div class="wrap"><p>Mon cahier de maths · Pour apprendre et progresser à son rythme.</p></div></footer>
+<script type="module" src="examens.mjs"></script>
+</body></html>

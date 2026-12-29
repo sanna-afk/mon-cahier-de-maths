@@ -41,7 +41,7 @@ export function routes(level,chapter=0){
  const q='?niveau='+encodeURIComponent(level),scope=q+(chapter?'&chapitre='+chapter:'');
  const course='../'+level+(chapter?'/ch'+String(chapter).padStart(2,'0'):'')+'/';
  const tool=t=>'parcours.html'+q+'&outil='+t;
- return {level,chapter,label:levelLabel(level),course,train:'index.html'+scope,test:'test.html'+scope,revision:tool('revision'),daily:tool('daily'),errors:tool('errors'),progress:tool('revision')+'#progress-title',exam:['3e','1re','1reES','Tle'].includes(level)?tool('exam'):null,student:'eleve.html'+scope,parents:'parents.html'+q};
+ return {level,chapter,label:levelLabel(level),course,train:'index.html'+scope,test:'test.html'+scope,revision:tool('revision'),daily:tool('daily'),errors:tool('errors'),progress:tool('revision')+'#progress-title',exam:['3e','1re','1reES','Tle'].includes(level)?'examens.html'+q:null,student:'eleve.html'+scope,parents:'parents.html'+q};
 }
 // Présentation dérivée du suivi existant, seulement si l'élève a activé
 // l'enregistrement local. Aucun score global, aucun diagnostic ni écriture.

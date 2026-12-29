@@ -314,6 +314,7 @@ $('error-chapter').addEventListener('change',renderErrors);
 // Examens : sélectionner l'épreuve indépendamment du niveau précédent.
 function renderExam(){
  const l=$('exam-level').value||'3e',data=EXAMS[l];if(!data)return;
+ $('exam-progressive').href='examens.html?niveau='+encodeURIComponent(l);
  $('exam-name').textContent=data.title;$('exam-note').textContent=data.note;
  $('exam-time-help').textContent=data.duration+' minutes sont proposées pour ces 10 questions. Ce chronomètre n’est pas le barème ni la durée d’un sujet complet.';
  $('exam-theme').href='test.html?niveau='+encodeURIComponent(l);$('exam-source').href=data.source;
