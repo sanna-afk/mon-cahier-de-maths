@@ -114,3 +114,29 @@
 @media print{.competence-print-row{font-size:9pt;break-inside:avoid}.competence-print-row strong{flex-basis:100%}}
 .revision-scope{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:end;gap:8px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 @media(max-width:620px){.revision-scope{grid-template-columns:1fr}}
+/* Styles du document imprimable et des choix enseignants exclusivement. */
+.paper-targets{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.paper-targets legend{font-weight:700;padding-inline:5px}
+.competence-options{display:grid;gap:7px}
+.competence-option{display:flex;align-items:flex-start;gap:10px;padding:9px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.competence-option input{width:22px;height:22px;flex:none;accent-color:var(--k);margin-top:3px}
+.competence-option:has(input:checked){border-color:var(--k);background:var(--paper)}
+.competence-option:has(input:disabled){opacity:.7;cursor:default}
+.competence-option strong{display:block;font-size:.95rem}
+.target-description{display:block;font-size:.84rem;line-height:1.35;color:var(--soft);font-weight:400;margin-top:3px}
+.paper-identity{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:10px;font-size:.9rem}
+.paper-identity-field{display:flex;gap:6px;align-items:baseline;min-width:0;flex-wrap:wrap}
+.paper-identity-field .paper-space{flex:1;min-width:48px}
+.paper-response-label{font-size:.87rem;color:#435277}
+.paper-prompt{font-size:.92rem;font-weight:600}
+.paper-writing{display:grid;gap:3px;margin:2px 0 7px}
+.paper-writing .paper-space{min-height:28px}
+.paper-mastery,.teacher-levels{display:grid;gap:7px;padding-top:12px;margin-top:14px;break-inside:avoid}
+.paper-rubric{font-size:.85rem;border-collapse:collapse;width:100%;table-layout:fixed}
+.paper-rubric th,.paper-rubric td{border:1px solid #b9c3d9;padding:6px;text-align:left;overflow-wrap:break-word}
+.paper-rubric thead th{background:#edf1fa}
+.paper-rubric th:first-child{width:39%}.paper-rubric th:nth-child(2){width:34%}
+.teacher-guide{display:grid;gap:10px}.teacher-observation{padding:7px 0;border-top:1px solid #d3dcf3}.teacher-observation p{font-size:.93rem;margin-top:3px}
+.teacher-criterion{break-inside:auto}.teacher-observation{break-inside:avoid}
+@media(max-width:500px){.paper-identity{grid-template-columns:1fr}.paper-rubric th,.paper-rubric td{font-size:.78rem;padding:4px}.paper-identity-field .paper-space{min-width:80px}}
+@media print{.paper-identity{grid-template-columns:2fr 1fr}.paper-writing .paper-space{min-height:17pt}.paper-writing{gap:0}.paper-rubric{font-size:9pt}.paper-rubric tr{break-inside:avoid}.teacher-criterion{break-inside:auto;page-break-inside:auto}.teacher-observation{break-inside:avoid}.teacher-guide,.teacher-levels{display:block}.teacher-levels p{margin-block:4pt}}

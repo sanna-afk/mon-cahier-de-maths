@@ -3,7 +3,8 @@ import {emptyResponse,responseState} from './moteur-test.mjs';
 import {renderFigure} from './figures.mjs';
 import {element,option,rich,renderFormula,renderFields,readFields,renderSteps,renderExpected} from './rendu.mjs';
 import {ERRORS} from './erreurs.mjs';
-import {emptyProgress,localDay,readProgress,writeProgress,clearProgress,dailyResult,recordResult,recommendations,diagnostic,adaptive,daily,makePaper,paperMark,assessSession,EXAMS,examSession} from './parcours-moteur.mjs';
+import {PAPER_COMPETENCES,paperProfile,paperPool,composePaper,paperQuestion,paperSteps,paperTopics,paperScale,MASTERY_GUIDE} from './papier.mjs';
+import {emptyProgress,localDay,readProgress,writeProgress,clearProgress,dailyResult,recordResult,recommendations,diagnostic,adaptive,daily,assessSession,EXAMS,examSession} from './parcours-moteur.mjs';
 
 const $=id=>document.getElementById(id);
 const tools=['revision','daily','paper','errors','exam'];
@@ -67,7 +68,7 @@ function syncLevel(){
  chaptersFor($('paper-chapter'),'Tous les chapitres');
  chaptersFor($('error-chapter'),'Tous les chapitres');
  if(Object.hasOwn(EXAMS,level))$('exam-level').value=level;
- paper=null;$('paper-preview').hidden=true;$('print-sheet').replaceChildren();$('paper-skills').replaceChildren();renderPaperControls();
+ paper=null;$('paper-preview').hidden=true;$('print-sheet').replaceChildren();$('paper-skills').replaceChildren();$('paper-competences').replaceChildren();renderPaperControls();
  renderProgress();renderDaily(true);renderErrors();renderExam();
 }
 select.addEventListener('change',safe(()=>{
@@ -188,29 +189,47 @@ function correctionCard(l,item,i){
 $('result-revise').addEventListener('click',safe(()=>{mode='revision';start(adaptive(state,level,localDay(),Math.random,Number($('revision-chapter').value)),'Révision ciblée');}));
 $('result-back').addEventListener('click',()=>showMode(origin,{focus:true}));
 
-// Fiches et évaluations : sélection explicite, variantes et corrigés séparés.
+// Papier uniquement : compétences ciblées et critères d'observation distincts du test en ligne.
+function selectedSkills(){return [...$('paper-skills').querySelectorAll('input:checked')].map(x=>x.value);}
+function selectedCompetences(){return [...$('paper-competences').querySelectorAll('input:checked')].map(x=>x.value);}
+function renderPaperTargets(){
+ const selected=new Set(selectedCompetences()),ids=selectedSkills(),list=$('paper-competences');
+ list.replaceChildren(...PAPER_COMPETENCES.map(c=>{
+  const count=ids.filter(id=>paperProfile(level,id).id===c.id).length;
+  const l=element('label',undefined,'competence-option'),input=element('input');input.type='checkbox';input.value=c.id;input.checked=selected.has(c.id);input.disabled=count===0&&!input.checked;
+  const info=element('span');info.append(element('strong',c.label+' · '+count+' savoir-faire'),element('span',c.description,'target-description'));
+  if(count===0)info.append(element('span','Aucun savoir-faire dans la sélection actuelle.','target-description'));
+  l.append(input,info);return l;
+ }));
+ updatePaperTargetSummary();
+}
+function updatePaperTargetSummary(){
+ const ids=selectedSkills(),chosen=selectedCompetences(),pool=paperPool(level,ids,chosen);
+ $('paper-target-summary').textContent=pool.length+' savoir-faire admissibles après les choix.'+(chosen.length?' Les compétences cochées devront toutes figurer dans le document.':' Aucun filtre de compétence : sélection selon les savoir-faire.');
+}
 function renderPaperControls(){
  const ch=Number($('paper-chapter').value)||0,skills=curriculum[level].skills.filter(s=>!ch||s.chapter===ch);
  const list=$('paper-skills'),old=[...list.querySelectorAll('input:checked')].map(x=>x.value);
  const existing=[...list.querySelectorAll('input')].map(x=>x.value);
  const changed=existing.join('|')!==skills.map(s=>s.id).join('|');
- if(!changed)return;
- list.replaceChildren(...skills.map(s=>{
+ if(changed)list.replaceChildren(...skills.map(s=>{
   const l=element('label',undefined,'skill-check'),input=element('input');input.type='checkbox';input.value=s.id;input.checked=old.length===0||!existing.includes(s.id)||old.includes(s.id);
-  l.append(input,element('span',s.chapter+' · '+s.label));return l;
+  const info=element('span');info.append(element('span',s.chapter+' · '+s.label),element('small',paperProfile(level,s.id).label,'target-description'));
+  l.append(input,info);return l;
  }));
+ renderPaperTargets();
 }
 $('paper-chapter').addEventListener('change',()=>{ $('paper-skills').replaceChildren();renderPaperControls();});
-$('paper-select-all').addEventListener('click',()=>{for(const x of $('paper-skills').querySelectorAll('input'))x.checked=true;});
-$('paper-select-none').addEventListener('click',()=>{for(const x of $('paper-skills').querySelectorAll('input'))x.checked=false;});
+$('paper-select-all').addEventListener('click',()=>{for(const x of $('paper-skills').querySelectorAll('input'))x.checked=true;renderPaperTargets();});
+$('paper-select-none').addEventListener('click',()=>{for(const x of $('paper-skills').querySelectorAll('input'))x.checked=false;renderPaperTargets();});
+$('paper-skills').addEventListener('change',renderPaperTargets);
+$('paper-competences').addEventListener('change',()=>{const ids=selectedSkills();for(const x of $('paper-competences').querySelectorAll('input'))x.disabled=!x.checked&&!ids.some(id=>paperProfile(level,id).id===x.value);updatePaperTargetSummary();});
 $('paper-form').addEventListener('submit',e=>{
  e.preventDefault();$('paper-feedback').textContent='';
  try{
-  const diff=$('paper-difficulty').value;
-  const ids=[...$('paper-skills').querySelectorAll('input:checked')].map(x=>x.value);
-  if(!ids.length)throw Error('Sélectionne au moins un savoir-faire.');
-  paper={...makePaper({level,skillIds:ids,size:Number($('paper-size').value),difficulty:diff==='mixte'?diff:Number(diff),variants:Number($('paper-variants').value)}),kind:$('paper-kind').value};
-  const choices=paper.subjects.flatMap(s=>[option(s.name+'-subject','Sujet '+s.name),option(s.name+'-answer','Corrigé '+s.name)]);
+  const diff=$('paper-difficulty').value,kind=$('paper-kind').value;
+  paper=composePaper({level,skillIds:selectedSkills(),competences:selectedCompetences(),communication:$('paper-communication').checked,size:Number($('paper-size').value),difficulty:diff==='mixte'?diff:Number(diff),variants:Number($('paper-variants').value),kind,space:$('paper-space').value||'sheet'});
+  const choices=paper.subjects.flatMap(s=>[option(s.name+'-subject','Sujet '+s.name),option(s.name+'-answer','Corrigé '+s.name),...(kind==='evaluation'?[option(s.name+'-teacher','Grille enseignant '+s.name)]:[])]);
   $('paper-view').replaceChildren(...choices);$('paper-view').value='A-subject';
   $('paper-preview').hidden=false;renderPaper();$('paper-preview-title').focus({preventScroll:true});
  }catch(err){
@@ -218,49 +237,61 @@ $('paper-form').addEventListener('submit',e=>{
   $('paper-feedback').textContent=err.message;
  }
 });
-function paperAnswers(node,a,kind){
- if(a.kind==='choice'){
-  const list=element('ul');for(const opt of a.options)list.append(element('li','□  '+opt));node.append(list);return;
+function paperAnswers(node,ex,profile,space){
+ // L'énoncé est une question ouverte, sans boutons radio ni carrés à cocher.
+ // Les libellés nécessaires à certaines réponses multiples sont conservés.
+ const a=ex.answer;
+ if(a.kind==='fields')node.append(element('p','À préciser dans ta réponse : '+a.fields.map(v=>v.label).join(' ; ')+'.','paper-response-label'));
+ else if(a.kind==='number'&&!['Ta réponse','Résultat','Résultat exact','Solution exacte','Valeur exacte'].includes(a.label))node.append(element('p','À préciser : '+a.label+'.','paper-response-label'));
+ node.append(element('p',profile.prompt,'paper-prompt'));
+ if(space==='sheet'){
+  const area=element('div',undefined,'paper-writing');
+  const count=profile.lines+(a.kind==='fields'?Math.min(3,a.fields.length-1):0);
+  for(let i=0;i<count;i++)area.append(element('div',undefined,'paper-space'));
+  node.append(area);
  }
- for(const v of a.kind==='fields'?a.fields:[a]){
-  const row=element('div',undefined,'paper-field');row.append(element('span',v.label+' :'),element('span',undefined,'paper-space'));node.append(row);
+}
+function paperTable(groups){
+ const grid=element('section',undefined,'paper-mastery');grid.append(element('h3','Bilan réservé à l’enseignant'),element('p','Inscrire un niveau au regard des traces écrites observées, sans calcul de pourcentage de réussite.'));
+ const table=element('table',undefined,'paper-rubric'),head=element('thead'),row=element('tr');for(const label of ['Compétence','Exercices','Niveau observé'])row.append(element('th',label));head.append(row);table.append(head);
+ const body=element('tbody');for(const g of groups){const tr=element('tr');tr.append(element('th',g.label),element('td',g.items.map(x=>x.number).join(', ')),element('td','................'));body.append(tr);}table.append(body);grid.append(table);
+ grid.append(element('p','MI : maîtrise insuffisante · MF : maîtrise fragile · MS : maîtrise satisfaisante · TBM : très bonne maîtrise · NE : non évaluée (preuves insuffisantes).','paper-response-label'),element('p','Observations :'),element('div',undefined,'paper-space'));
+ return grid;
+}
+function teacherGuide(head,subject,scale){
+ const groups=paperTopics(paper,subject),list=element('section',undefined,'teacher-guide');
+ list.append(element('h3','Guide d’appréciation'),element('p','Repères pédagogiques proposés, non réglementaires. Les compétences sont liées à des traces précises du travail écrit. Ne pas déduire une maîtrise globale d’une seule tâche. La correspondance proposée n’est pas unique : le professeur peut apprécier d’autres compétences si les traces le justifient. La grille porte sur les tâches réellement posées ; inscrire NE lorsque les traces ne permettent pas de conclure. Une démarche différente et valide doit être acceptée.'));
+ for(const c of groups){const section=element('section',undefined,'paper-question teacher-criterion');section.append(element('h3',c.label),element('p',c.description));
+  if(c.id==='communiquer')section.append(element('p','Sur les exercices rédigés : apprécier la précision des notations et du vocabulaire, la lisibilité des étapes et le lien entre le résultat et la question. Ne pas confondre qualité de la rédaction et exactitude du calcul.'));
+  else for(const item of c.items){const skill=curriculum[paper.level].skills.find(s=>s.id===item.ex.id);const r=element('div',undefined,'teacher-observation');r.append(element('strong','Exercice '+item.number+' · '+skill.label),element('p',item.profile.evidence));const trace=element('ol');renderSteps(trace,paperSteps(paper.level,item.ex));const detail=element('div',undefined,'teacher-trace');detail.append(element('p','Traces possibles dans une solution :'),trace);r.append(detail);section.append(r);}
+  list.append(section);
  }
- if(kind==='evaluation')node.append(element('div',undefined,'paper-space'),element('div',undefined,'paper-space'));
+ if(scale.graded)list.append(element('p','Barème proposé : '+scale.unit+' pt'+(scale.unit>1?'s':'')+' par exercice. Avec une démarche pertinente mais une erreur de calcul ou une conclusion incomplète, attribuer un crédit partiel selon les étapes du corrigé. Adapter le barème à la complexité ; ne pas pénaliser deux fois une même erreur. La note et le bilan de compétences restent distincts.'));
+ const levels=element('section',undefined,'teacher-levels');levels.append(element('h3','Repères pour les niveaux de maîtrise'));for(const [abbr,label,criterion] of MASTERY_GUIDE)levels.append(element('p',abbr+' — '+label+' : '+criterion));list.append(levels,paperTable(groups));
+ $('print-sheet').replaceChildren(head,list);
 }
 function renderPaper(){
  if(!paper)return;
- const [name,type]=$('paper-view').value.split('-'),subject=paper.subjects.find(x=>x.name===name),answer=type==='answer';
+ const [name,type]=$('paper-view').value.split('-'),subject=paper.subjects.find(x=>x.name===name),answer=type==='answer',teacher=type==='teacher';
  if(!subject)throw Error('Document indisponible.');
- const head=element('header',undefined,'paper-head'),graded=hasGrade(paper.level)&&paper.kind==='evaluation';
- const title=(paper.kind==='evaluation'?'Évaluation':'Fiche d’exercices')+' — '+levelLabel(paper.level)+' — '+(answer?'Corrigé ':'Sujet ')+name;
- head.append(element('p','Mon cahier de maths'),element('h2',title),element('p',paper.size+' exercices · '+(paper.variants===2?'deux versions de même plan':'savoir-faire sélectionnés')));
- if(!answer)head.append(element('p','Nom : ................................................    Date : ........................'));
- if(graded)head.append(element('p','Barème proposé : 1 point par question, soit '+paper.size+' points à convertir sur 20. Tous les champs doivent être exacts.'));
- else if(paper.kind==='evaluation')head.append(element('p','Bilan par compétences : compétence principalement sollicitée indiquée pour chaque exercice. L’enseignant apprécie aussi les démarches et justifications.'));
- if(!answer)head.append(element('p','Cherche et rédige tes calculs sur la feuille ou sur ton cahier.','paper-instruction'));
+ const head=element('header',undefined,'paper-head'),scale=paperScale(paper),graded=scale.graded,evaluation=paper.kind==='evaluation';
+ const title=(paper.kind==='evaluation'?'Évaluation':'Fiche d’exercices')+' — '+levelLabel(paper.level)+' — '+(teacher?'Grille enseignant ':answer?'Corrigé ':'Sujet ')+name;
+ head.append(element('p','Mon cahier de maths'),element('h2',title),element('p',paper.size+' exercices'));
+ if(!answer&&!teacher){const identity=element('div',undefined,'paper-identity');for(const label of ['Nom et prénom :','Date :']){const field=element('div',undefined,'paper-identity-field');field.append(element('span',label),element('span',undefined,'paper-space'));identity.append(field);}head.append(identity);}
+ if(graded)head.append(element('p',scale.on20?'Barème indicatif : 1 point par exercice, total sur '+scale.total+' à ramener sur 20 par proportionnalité.':'Barème indicatif : '+scale.unit+' point'+(scale.unit>1?'s':'')+' par exercice, note sur 20.'));
+ else if(evaluation)head.append(element('p','Évaluation par compétences, sans note chiffrée.'));
+ if(!answer&&!teacher){head.append(element('p',paper.space==='sheet'?'Rédige tes réponses dans les espaces prévus.':'Rédige tes réponses sur une copie séparée, en numérotant les exercices.','paper-instruction'),element('p','Fais apparaître tes calculs et tes justifications. Réponds à la question par une conclusion lorsque c’est nécessaire.','paper-instruction'));if(paper.communication)head.append(element('p','Soigne aussi la clarté de la rédaction, le vocabulaire et les notations.','paper-instruction'));}
+ if(teacher){teacherGuide(head,subject,scale);return;}
  const blocks=subject.exercises.map((ex,i)=>{
-  const skill=curriculum[paper.level].skills.find(s=>s.id===ex.id),block=element('article',undefined,'paper-question');
-  block.append(element('h3',(i+1)+'. '+skill.label+(paper.kind==='evaluation'?' — '+paperMark(paper.level,ex):'')));
-  exerciseBody(block,ex,paper.level);
-  if(answer){const ol=element('ol');renderSteps(ol,ex.steps);block.append(ol);const res=element('div',undefined,'result');renderExpected(res,ex.answer);block.append(res);}
-  else paperAnswers(block,ex.answer,paper.kind);
-  // Les expressions longues restent d'un seul tenant ; une taille légèrement
-  // réduite en impression est préférée à une coupure d'opération.
+  const skill=curriculum[paper.level].skills.find(s=>s.id===ex.id),profile=paperProfile(paper.level,ex.id),block=element('article',undefined,'paper-question');
+  block.append(element('h3','Exercice '+(i+1)+(answer||!evaluation?' — '+skill.label:'')+(graded?' ('+scale.unit+' pt'+(scale.unit>1?'s':'')+')':'')));
+  exerciseBody(block,{...ex,question:paperQuestion(paper.level,ex)},paper.level);
+  if(answer){const ol=element('ol');renderSteps(ol,paperSteps(paper.level,ex));block.append(ol);const res=element('div',undefined,'result');renderExpected(res,ex.answer);block.append(res);}
+  else paperAnswers(block,ex,profile,paper.space);
   for(const x of block.querySelectorAll('.math-inline,.math-line'))if(x.textContent.length>80)x.classList.add('compact-math');
   return block;
  });
- const extra=[];
- if(paper.kind==='evaluation'&&!hasGrade(paper.level)&&!answer){
-  const grid=element('section',undefined,'paper-question');
-  grid.append(element('h3','Bilan de l’enseignant par compétences'),element('p','Cocher le niveau observé en tenant compte aussi de la démarche et de la rédaction. Grille indicative, à adapter.'));
-  for(const name of new Set(subject.exercises.map(ex=>paperMark(paper.level,ex)))){
-   const row=element('div',undefined,'competence-print-row');row.append(element('strong',name));
-   for(const label of ['Insuffisante','Fragile','Satisfaisante','Très bonne','Non évaluée'])row.append(element('span','□ '+label));
-   grid.append(row);
-  }
-  grid.append(element('p','Observations : ..........................................................'));
-  extra.push(grid);
- }
+ const extra=evaluation&&!graded&&!answer?[paperTable(paperTopics(paper,subject))]:[];
  $('print-sheet').replaceChildren(head,...blocks,...extra);
 }
 $('paper-view').addEventListener('change',safe(renderPaper));

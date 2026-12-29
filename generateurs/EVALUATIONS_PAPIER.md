@@ -1,0 +1,36 @@
+# Évaluations imprimables et espace enseignant — 29 décembre 2026
+
+Branche `chatgpt-generateurs` uniquement. Base `0ecd5fb480251ea8d6fc52d2ec6f39049fc1ec3b`. Le site officiel, `main`, la branche Claude, `index.html`, `test.html`, `app.mjs`, `test-app.mjs`, `competences.mjs`, `moteur-test.mjs`, `parcours-moteur.mjs`, les 314 familles de questions et leurs oracles restent inchangés. Dans `parcours-app.mjs`, seules l'initialisation des réglages papier et les fonctions de composition/rendu papier sont modifiées. Les sessions en ligne, leur notation et les autres outils ne sont pas modifiés.
+
+## Principes
+
+- Sujet papier : aucune case Oui/Non, aucun QCM à cocher, aucune correction automatique. Répondre par écrit. Les consignes qui dépendaient d'options sont reformulées sans changer la question mathématique : ensemble numérique en 2de, inéquation, choix de la propriété de Pythagore en 4e. Les labels de réponses multiples et les unités utiles sont conservés. Une réponse courte correcte seule ne suffit pas lorsqu'une justification est demandée.
+- Au choix : espace de rédaction proportionné à la tâche ou copie séparée, avec sujet et corrigé. Les titres du sujet d'évaluation ne dévoilent plus une méthode ou un théorème. Le corrigé reprend les étapes existantes et ajoute, dans l'espace papier seulement, les règles ou propriétés vérifiables qui étaient implicites (dont la somme des angles du triangle en 6e, la symétrie, la médiatrice, etc.). Les démarches valides équivalentes doivent être acceptées. Il ne s'agit pas d'une relecture indépendante exhaustive des 314 corrigés.
+- 6e–4e : sans notation, grille de maîtrise à compléter par l'enseignant (MI/MF/MS/TBM/NE) en fin de sujet. Les niveaux ne sont jamais déduits d'un score ; NE signifie absence de preuve suffisante. À partir de la 3e : barème uniforme indicatif sur 20 (15 questions : total sur 15 converti par proportionnalité), possibilité de crédit partiel et révision du barème par le professeur ; pas de calcul de maîtrise à partir de la note.
+- La grille enseignant est un troisième document séparé, pour chaque sujet A/B. Elle associe les exercices et savoir-faire effectivement posés aux critères de production attendus et aux traces numériques ou déductives des solutions possibles. Aucun indicateur de compétence n'est imposé si les données ne permettent pas de conclure. La classification est une proposition locale et ne prétend pas faire consensus ni constituer une grille nationale ; le professeur demeure libre de retenir d'autres observations ou NE.
+
+## Sélection raisonnée des compétences
+
+Le module indépendant `papier.mjs` propose des critères d'observation portant sur une **production écrite**, et non la correspondance utilisée pour les réponses fermées des tests en ligne. Il fait appel aux six compétences travaillées en mathématiques mais distingue :
+
+- Chercher : traitement/organisation des données ou étape de recherche réellement demandée. Par exemple 6e filtre, 4e et 3e série ordonnée et repérage des valeurs, 2de fréquences marginales/conditionnelles, Tle dichotomie. Ces tâches ne suffisent pas à évaluer toutes les dimensions de Chercher (initiative, expérimentation, etc.).
+- Modéliser : passer du contexte à une relation mathématique, puis interpréter le résultat. Une substitution dans un modèle déjà donné n'est pas revendiquée comme modélisation complète ; plusieurs parcours n'ont donc pas de tâches dédiées dans le catalogue actuel.
+- Représenter : changements de registre ou utilisation d'une représentation ; Raisonner : argumentation, propriétés ou relations justifiant la conclusion ; Calculer : technique exercée. Une tâche pouvant mobiliser plusieurs compétences, le filtre privilégie une seule observation principale sans interdire d'autres observations par l'enseignant.
+- Communiquer : option transversale explicite, distincte du filtre de tâches ; la grille examine précision du vocabulaire et des notations, enchaînement lisible et conclusion pertinente, sans assimiler résultat faux à communication insuffisante. Cette fonctionnalité ne mesure que l'écrit, pas l'oral.
+- Les choix s'appuient sur les savoir-faire sélectionnés et indiquent les effectifs disponibles. En l'absence de filtre, le document suit les savoir-faire. Si plusieurs compétences sont ciblées, chacune doit être présente ; génération refusée si l'une n'est pas disponible ou si le nombre de tirages distincts est insuffisant. Les sujets A et B ont le même plan de compétences, notions et difficultés, avec des questions distinctes. Pas de garantie d'équivalence psychométrique.
+- Les niveaux de maîtrise sont des repères descriptifs proposés à l'enseignant : pas de seuil de pourcentage ni de validation automatique. La grille ne prétend ni couvrir toutes les compétences d'un programme, ni évaluer la maîtrise globale sur un seul sujet. Le catalogue actuel privilégie des applications courtes ; pas de fausse attribution pour remplir des cases.
+
+Sources institutionnelles consultées pour les définitions (non pour une correspondance officielle exercice par exercice) :
+
+- Éduscol, [Évaluation nationale de début de 6e, 2025 – présentation des exercices et compétences](https://eduscol.education.gouv.fr/sites/default/files/document/25eva6mathematiquesdocpropdf-113202.pdf).
+- Éduscol, [Évaluation nationale de début de 4e, 2025 – document aux équipes pédagogiques](https://eduscol.education.gouv.fr/sites/default/files/document/25eva4docpromapdf-113166.pdf).
+- Éduscol, [Les compétences mathématiques au lycée](https://cache.media.eduscol.education.fr/file/Mathematiques/90/0/Competences_mathematiques_Lycee_282900.pdf).
+- Éduscol, [Les automatismes au collège](https://eduscol.education.fr/document/33866/download), notamment les automatismes méthodologiques. Ces documents éclairent les compétences, mais ne fixent ni le classement proposé ici ni un barème de maîtrise. Les contenus disciplinaires du cahier restent inchangés.
+
+## Vérifications
+
+`node generateurs/test-papier.mjs` : 4 710 tirages (5 par difficulté pour chaque savoir-faire), 405 choix fermés testés pour adaptation en question ouverte, 3 831 compositions A/B réussies soit 95 680 questions et 9 refus explicites de saturation. Vérifications de l'offre de compétences, des profils, des plans identiques, de la non-duplication, des réponses par l'oracle existant, de la séparation papier/auto-correction, du barème et des grilles. Ce n'est pas un recalcul indépendant de toutes les solutions.
+
+`node generateurs/test-parcours-ui.mjs` : 10 niveaux × 5 outils, simulation des sujets/corrigés/grilles, absence de cases à cocher et d'entrées interactives dans le sujet, espaces de rédaction, copie séparée, filtres, maintien des autres parcours. Test d'interface simulé, pas de rendu visuel.
+
+Scripts de non-régression des entraînements/test en ligne exécutés séparément. `test-parcours-mobile.mjs` étendu aux grilles et évaluations, mais Chromium n'est pas exécutable dans cet environnement (binaire absent). À vérifier sur iPhone/Android et à l'impression A4 : lisibilité de l'espace de rédaction, pagination des ouvrages longs et débordements éventuels d'une expression très longue. L'aperçu privé, distinct du site officiel, permet ce contrôle utilisateur.

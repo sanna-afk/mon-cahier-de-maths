@@ -57,13 +57,13 @@ try{
    await checkLayout(level+' défi');await page.locator('#plus-finish').click();await page.locator('#plus-result').waitFor();
    await page.locator('#plus-corrections details').first().locator('summary').click();await checkLayout(level+' correction');
    await page.locator('#result-back').click();
-   await page.locator('[data-tool=paper]').click();await page.locator('#paper-size').selectOption('5');await page.locator('#paper-variants').selectOption('2');
+   await page.locator('[data-tool=paper]').click();await page.locator('#paper-kind').selectOption('evaluation');await page.locator('#paper-size').selectOption('5');await page.locator('#paper-variants').selectOption('2');
    await page.locator('#paper-form button[type=submit]').click();await page.locator('#print-sheet .paper-question').first().waitFor();
-   assert.equal(await page.locator('#print-sheet .result').count(),0);
+   assert.equal(await page.locator('#print-sheet .result').count(),0);assert.equal(await page.locator('#print-sheet input').count(),0);assert.equal(await page.locator('#print-sheet .paper-writing').count(),5);
    await checkLayout(level+' fiche A');
    await page.locator('#paper-view').selectOption('B-answer');
    assert.equal(await page.locator('#print-sheet .result').count(),5);
-   await checkLayout(level+' corrigé B');
+   await checkLayout(level+' corrigé B');await page.locator('#paper-view').selectOption('B-teacher');await checkLayout(level+' grille enseignant B');await page.locator('#paper-view').selectOption('B-answer');
    // Contrôle PDF sur les 10 parcours, à largeur de contenu A4.
    if(width===768&&colorScheme==='light'){
     await page.setViewportSize({width:695,height:1000});await page.emulateMedia({media:'print'});

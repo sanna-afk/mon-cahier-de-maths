@@ -7,6 +7,7 @@ import {resolve} from 'node:path';
 import {LEVELS,curriculum} from './catalogue.mjs';
 import {STORAGE_KEY} from './parcours-moteur.mjs';
 import {ERRORS} from './erreurs.mjs';
+import {paperProfile} from './papier.mjs';
 class El{
  constructor(tag,text=''){this.tagName=tag;this.children=[];this.attrs={};this.events={};this.dataset={};this._value='';this._text=text;this.hidden=false;this.disabled=false;this.checked=false;this.open=false;this.className='';this.classList={toggle:(n,on)=>{let l=this.className.split(' ').filter(x=>x&&x!==n);if(on)l.push(n);this.className=l.join(' ');},add:n=>{if(!this.className.split(' ').includes(n))this.className+=' '+n;}};}
  set textContent(s){this._text=String(s);this.children=[];}get textContent(){return this._text+this.children.map(c=>c.textContent).join('');}
@@ -35,7 +36,7 @@ function dom(query){
  const map=new Map(ids.map(m=>{const el=new El(m[1]);el.hidden=/\bhidden\b/.test(m[2]+m[4]);return [m[3],el];}));
  const $=id=>{assert(map.has(id),'id absent '+id);return map.get(id);};
  for(const n of ['revision','daily','paper','errors','exam']){const b=new El('button');b.dataset.tool=n;$('tool-nav').append(b);$('panel-'+n).append(new El('h2'));}
- for(const [id,val] of Object.entries({'progress-filter':'all','diagnostic-size':'20','paper-size':'5','paper-difficulty':'mixte','paper-kind':'evaluation','paper-variants':'2','exam-level':'3e'}))$(id).value=val;
+ for(const [id,val] of Object.entries({'progress-filter':'all','diagnostic-size':'20','paper-size':'5','paper-difficulty':'mixte','paper-kind':'evaluation','paper-variants':'2','paper-space':'sheet','exam-level':'3e'}))$(id).value=val;
  $('exam-timed').checked=false;
  let printCount=0,confirmResult=true,timer=null;
  globalThis.document={getElementById:$,createElement:t=>new El(t),createElementNS:(_ns,t)=>new El(t),createTextNode:t=>new El('#text',t)};
@@ -76,11 +77,20 @@ for(const level of LEVELS){
  // Fiches : sélection vide refusée, plan A/B, sujet sans corrigé, corrigé séparé, impression.
  selectTool('paper');$('paper-select-none').event('click');$('paper-form').event('submit');assert.match($('paper-feedback').textContent,/au moins/);assert($('paper-preview').hidden);
  $('paper-select-all').event('click');$('paper-form').event('submit');assert(!$('paper-preview').hidden);
- assert.equal($('paper-view').children.length,4);assert.match($('print-sheet').children[0].textContent,/Sujet A/);
- assert.equal($('print-sheet').querySelectorAll('.result').length,0);
+ assert.equal($('paper-view').children.length,6);assert.match($('print-sheet').children[0].textContent,/Sujet A/);
+ assert.equal($('print-sheet').querySelectorAll('.result').length,0);assert.equal($('print-sheet').querySelectorAll('input').length,0);assert(!$('print-sheet').textContent.includes('□'));assert.equal($('print-sheet').querySelectorAll('.paper-writing').length,5);
  $('paper-view').value='B-subject';$('paper-view').event('change');assert.match($('print-sheet').children[0].textContent,/Sujet B/);
  $('paper-view').value='B-answer';$('paper-view').event('change');assert.match($('print-sheet').children[0].textContent,/Corrigé B/);assert.equal($('print-sheet').querySelectorAll('.result').length,5);
+ $('paper-view').value='B-teacher';$('paper-view').event('change');assert.match($('print-sheet').textContent,/Guide d’appréciation/);assert.match($('print-sheet').textContent,/Traces possibles dans une solution/);assert.match($('print-sheet').textContent,/Maîtrise fragile/);
  $('print-paper').event('click');assert.equal(ui.printCount(),1);
+ // Focus compétence (exactement le sous-ensemble choisi), rédaction sur copie.
+ const c=$('paper-competences').querySelectorAll('input').find(x=>!x.disabled);assert(c);c.checked=true;$('paper-competences').event('change');
+ $('paper-communication').checked=true;$('paper-space').value='copy';$('paper-form').event('submit');assert(!$('paper-preview').hidden);assert.equal($('print-sheet').querySelectorAll('.paper-writing').length,0);
+ $('paper-view').value='A-teacher';$('paper-view').event('change');assert.match($('print-sheet').textContent,/Communiquer/);
+ const targeted=$('print-sheet').querySelectorAll('.teacher-criterion');assert.equal(targeted.length,2);
+ // Fiche et réponse papier sans choix fermés.
+ $('paper-kind').value='fiche';$('paper-space').value='sheet';$('paper-form').event('submit');assert(!$('paper-preview').hidden);assert.equal($('paper-view').children.length,4);
+
  // Banque : tous les exemples ont un détail de correction et un lien de notion.
  selectTool('errors');assert.equal($('error-list').children.length,ERRORS[level].length);
  for(const card of $('error-list').children){assert(card.querySelector('details'));assert.match(card.querySelector('a').href,/notion=/);}
