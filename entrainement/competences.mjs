@@ -4,7 +4,7 @@
    Chercher = ici, sélectionner des données selon un critère ;
    Communiquer = non observable dans une saisie de résultat seul.
    Les correspondances sont explicites, par niveau et identifiant, et auditées. */
-import {LEVELS,LYCEE_LEVELS,curriculum} from './catalogue.mjs';
+import {LEVELS,LYCEE_LEVELS,hasGrade,curriculum} from './catalogue.mjs';
 
 export const COMPETENCES=Object.freeze([
  {id:'chercher',label:'Chercher',description:'Repérer et sélectionner les informations utiles.'},
@@ -49,7 +49,7 @@ const groupes={
   cours:'translation-conserve diagonales-parallelogramme reciproque-contraposee oppose-inverse milieux-longueur milieu-parallele milieux-droites rayon-circonscrit mediane-rectangle point-cercle compter-pyramide'
  }
 };
-const mappings=Object.fromEntries(LEVELS.map(level=>{
+const mappings=Object.fromEntries(LEVELS.filter(l=>!hasGrade(l)).map(level=>{
  const catalogue=curriculum[level].skills,known=new Set(catalogue.map(s=>s.id)),mapping=new Map();
  if(LYCEE_LEVELS.includes(level)){
   for(const s of catalogue){
@@ -67,6 +67,7 @@ const mappings=Object.fromEntries(LEVELS.map(level=>{
  return [level,Object.freeze(Object.fromEntries(mapping))];
 }));
 export const competenceFor=(level,skillId)=>{
+ if(hasGrade(level))return null; // en 3e, le test est noté sur 20, sans bilan par compétences
  const id=LEVELS.includes(level)&&Object.hasOwn(mappings[level],skillId)?mappings[level][skillId]:null;
  if(!id)throw Error('Savoir-faire inconnu : '+level+' '+skillId);
  return COMPETENCES.find(c=>c.id===id);
@@ -105,17 +106,17 @@ export function competenceReport(level,items){
   if(ex.level!==undefined&&ex.level!==level)throw Error('Niveau incohérent dans le bilan.');
   if(!['correct','wrong','empty','partial','invalid'].includes(item.status))throw Error('Statut de réponse invalide.');
   const c=competenceFor(level,ex.id);
-  byCompetence.get(c.id).push(item);
+  if(c)byCompetence.get(c.id).push(item);
   if(!bySkill.has(ex.id))bySkill.set(ex.id,[]);
   bySkill.get(ex.id).push(item);
  }
- const competences=COMPETENCES.map(c=>{
+ const competences=hasGrade(level)?[]:COMPETENCES.map(c=>{
   const counts=tally(byCompetence.get(c.id));
   return {...c,...counts,mastery:mastery(counts.correct,counts.total,counts.valid)};
  });
  const skills=curriculum[level].skills.filter(s=>bySkill.has(s.id)).map(s=>{
   const rows=bySkill.get(s.id);
-  return {...s,competence:competenceFor(level,s.id).id,...tally(rows)};
+  return {...s,competence:competenceFor(level,s.id)?.id,...tally(rows)};
  });
  return {competences,skills};
 }

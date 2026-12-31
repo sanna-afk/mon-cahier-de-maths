@@ -21,9 +21,9 @@ function fillChapters(preferred=0){
  $('test-hero-title').textContent='Je me teste en '+levelLabel(level);$('test-crumb').textContent='Test de '+levelLabel(level);$('test-cahier-link').textContent='Cahier de '+levelLabel(level);$('test-cahier-link').href='../#'+level;
  document.title='Je me teste en '+levelLabel(level)+' – Mon cahier de maths';
  const graded=hasGrade(level);
- $('test-hero-description').textContent=graded?'Réponds aux questions à ton rythme, puis découvre ta note sur 20, ton bilan de compétences et les corrections détaillées.':'Réponds aux questions à ton rythme, puis découvre ton bilan et les corrections détaillées.';
+ $('test-hero-description').textContent=graded?'Réponds aux questions à ton rythme, puis découvre ta note sur 20, les savoir-faire à revoir et les corrections détaillées.':'Réponds aux questions à ton rythme, puis découvre ton bilan et les corrections détaillées.';
  $('evaluation-rule').textContent=graded?'Chaque question vaut le même nombre de points. Lorsqu’il y a plusieurs champs, ils doivent tous être justes.':'Une question est réussie si la réponse est juste. Lorsqu’il y a plusieurs champs, ils doivent tous être justes.';
- $('evaluation-explanation').textContent='Tes résultats par compétence s’ajoutent d’un test à l’autre.';
+ $('evaluation-explanation').textContent=graded?'À la fin, tu vois aussi les savoir-faire à revoir.':'Tes résultats par compétence s’ajoutent d’un test à l’autre.';
 }
 levelSelect.append(option(MIXED,'Variée (les trois niveaux)'),...DIFFICULTIES.map((name,i)=>option(i,name)));
 fillChapters(Number(params.get('chapitre')));
@@ -75,7 +75,7 @@ function ask(intent){
  if(phase!=='active')return;save();confirmIntent=intent;
  const incomplete=states().filter(s=>s!=='complete').length;
  $('confirm-title').textContent=intent==='quit'?'Quitter le test ?':'Terminer le test ?';
- const graded=hasGrade(test.level),resultName=graded?'ta note, ton bilan et les corrigés':'ton bilan de compétences et les corrigés';
+ const graded=hasGrade(test.level),resultName=graded?'ta note sur 20 et les corrigés':'ton bilan de compétences et les corrigés';
  $('confirm-text').textContent=intent==='quit'?'Tes réponses seront perdues et aucun résultat ne sera calculé.':incomplete?'Il reste '+incomplete+' question(s) sans réponse complète ou au format valide. '+(graded?'Elles compteront 0 point. ':'Elles ne seront pas comptées comme réussies. ')+'Après validation, tu ne pourras plus modifier tes réponses.':'Tu as renseigné toutes les réponses. Après validation, tu découvriras '+resultName+' ; tu ne pourras plus modifier tes réponses.';
  $('accept-confirm').textContent=intent==='quit'?'Quitter le test':graded?'Valider et voir ma note':'Valider et voir mon bilan';$('test-question-layout').hidden=true;$('test-confirm').hidden=false;$('confirm-title').focus();
 }
@@ -88,7 +88,7 @@ function pupilAnswer(node,answer,raw){
    if(answer.kind==='fields')p.append(document.createTextNode(f.label+' : '));
    if(!value)p.append(document.createTextNode('—'));
    else if(f.kind==='number'&&responseState({answer:f},[value])==='complete')math(p,value);
-   else p.append(document.createTextNode(value));
+   else if(/[A-Z]{2}\/[A-Z]{2}(?![A-Z(])/.test(value))math(p,value);else p.append(document.createTextNode(value));
    node.append(p);
  }
 }
@@ -97,7 +97,7 @@ function correction(item,index){
  summary.append(document.createTextNode('Question '+(index+1)+' · '+ex.label));const status=element('span',statusLabel[item.status]+(hasGrade(test.level)?' · '+item.point+'/1':''),'test-status');status.dataset.status=item.status;
  // Le statut est indiqué en toutes lettres, pas uniquement par une couleur.
  summary.append(status);details.append(summary);
- const body=element('div',undefined,'correction-body'),question=element('p',undefined,'question'),formula=element('div',undefined,'formula');rich(question,ex.question);renderFormula(formula,ex.formula,LYCEE_LEVELS.includes(ex.level));const figure=element('figure',undefined,'math-figure');renderFigure(figure,ex);body.append(element('p',(competenceFor(test.level,ex.id).id==='cours'?'':'Compétence travaillée : ')+competenceFor(test.level,ex.id).label,'help'),question,figure,formula);
+ const body=element('div',undefined,'correction-body'),question=element('p',undefined,'question'),formula=element('div',undefined,'formula');rich(question,ex.question);renderFormula(formula,ex.formula,LYCEE_LEVELS.includes(ex.level));const figure=element('figure',undefined,'math-figure');renderFigure(figure,ex);const comp=competenceFor(test.level,ex.id);if(comp)body.append(element('p',(comp.id==='cours'?'':'Compétence travaillée : ')+comp.label,'help'));body.append(question,figure,formula);
  const pupil=element('div',undefined,'pupil-response');pupilAnswer(pupil,ex.answer,item.raw);body.append(pupil);
  const sol=element('section',undefined,'solution'),ol=element('ol'),expected=element('div',undefined,'result');sol.append(element('h3','Correction détaillée'));renderSteps(ol,ex.steps);renderExpected(expected,ex.answer,'Réponse attendue : ');sol.append(ol,expected);body.append(sol);
  const course=element('a','Revoir cette notion','test-course-link');course.href='index.html?niveau='+ex.level+'&chapitre='+ex.chapter+'&notion='+encodeURIComponent(ex.id)+'&difficulte='+ex.difficulty;body.append(course);details.append(body);return details;
@@ -151,10 +151,11 @@ function finish(){
  $('result-context').textContent=context()+' · '+difficultyText(test.difficulty);
  const graded=hasGrade(test.level);$('test-score').hidden=!graded;
  $('test-score').textContent=graded?result.score.toLocaleString('fr-FR',{maximumFractionDigits:2})+' / 20':'';
- $('results-title').textContent=graded?'Ta note et ton bilan':'Ton bilan';
+ $('results-title').textContent=graded?'Ta note':'Ton bilan';
  $('score-message').textContent='Questions réussies : '+result.correct+' sur '+result.total+'.'+(result.correct===result.total?' Bravo !':' Relis les corrigés pour progresser.');
  $('score-correct').textContent=result.correct;$('score-wrong').textContent=result.wrong;$('score-unanswered').textContent=result.unanswered;
- const report=competenceReport(test.level,result.items);memoire=lire();memoire[test.level]=ajouter(memoire[test.level],result.items);ecrire(memoire);renderCompetences();renderSkillBilan(report);
+ const report=competenceReport(test.level,result.items);$('competence-bilan').hidden=graded;
+ if(!graded){memoire=lire();memoire[test.level]=ajouter(memoire[test.level],result.items);ecrire(memoire);renderCompetences();}renderSkillBilan(report);
  detailNodes=result.items.map(correction);$('correction-list').replaceChildren(...detailNodes);$('toggle-corrections').textContent='Tout afficher';showPhase('results');$('results-title').focus();
 }
 gradeSelect.addEventListener('change',()=>{if(phase==='config'){fillChapters();fillSizes(Number(sizeSelect.value));}});
