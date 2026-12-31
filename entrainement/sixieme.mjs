@@ -147,9 +147,9 @@ add('mediatrice',11,'Utiliser la propriété de la médiatrice',(r,d)=>{
  return ex('A et B sont deux points distincts. '+M('MA = '+a+' cm')+' et '+M('MB = '+b+' cm')+'. Le point M appartient-il à la médiatrice de [AB] ?','Un point est sur la médiatrice d’un segment s’il est à égale distance de ses deux extrémités. Sinon, il n’y est pas.',[
  a===b?M('MA = MB')+'.':M('MA ≠ MB')+'.',a===b?'M est à égale distance de A et de B, donc il appartient à la médiatrice de [AB].':'M n’est pas à égale distance de A et de B, donc il n’appartient pas à la médiatrice de [AB].'],C(a===b?'Oui':'Non',['Oui','Non']),{a,b});});
 add('symetrie',11,'Utiliser la conservation des longueurs par symétrie axiale',(r,d)=>{
- const t=d===2?10:1,n=r.int(3,30+d*5);
- return ex('Les points A′ et B′ sont les symétriques respectifs de A et B par rapport à une même droite. '+M('AB = '+fmt(n,t)+' cm')+'. Quelle est la longueur A′B′ ?','Que devient une longueur quand on construit une figure symétrique ?',[
- 'Le segment [A′B′] est le symétrique du segment [AB]. La symétrie axiale conserve les longueurs.',M('A′B′ = AB')+'.',M('A′B′ = '+fmt(n,t)+' cm')+'.'],N(q(n,t),'A′B′ en cm'),{n,t});});
+ const t=d===0?1:10,a=r.int(4*t,8*t),b=r.int(4*t,8*t),c=r.int(Math.abs(a-b)+t,a+b-t),p=a+b+c,f=n=>fmt(n,t),DEB='Le triangle A′B′C′ est le symétrique du triangle ABC par rapport à une droite. ',K='La symétrie axiale conserve les longueurs.';
+ if(d===2)return ex(DEB+'Le périmètre du triangle ABC est '+M(f(p)+' cm')+'. On sait que '+M('AB = '+f(a)+' cm')+' et '+M('BC = '+f(b)+' cm')+'. Calcule la longueur A′C′.','Calcule d’abord la longueur AC.',['On calcule AC : on enlève les deux longueurs connues au périmètre.',M(f(a)+' + '+f(b)+' = '+f(a+b))+'.',M('AC = '+f(p)+' − '+f(a+b)+' = '+f(c)+' cm')+'.',K+' '+M('A′C′ = AC')+'.',M('A′C′ = '+f(c)+' cm')+'.'],N(q(c,t),'A′C′ en cm'),{n:1});
+ return ex(DEB+M('AB = '+f(a)+' cm')+', '+M('BC = '+f(b)+' cm')+' et '+M('AC = '+f(c)+' cm')+'. Calcule le périmètre du triangle A′B′C′.','Que devient une longueur quand on construit une figure symétrique ?',[K,M('A′B′ = '+f(a)+' cm')+', '+M('B′C′ = '+f(b)+' cm')+' et '+M('A′C′ = '+f(c)+' cm')+'.',M('P = '+f(a)+' + '+f(b)+' + '+f(c)+' = '+f(p)+' cm')+'.','Le périmètre du triangle A′B′C′ est '+M(f(p)+' cm')+'.'],N(q(p,t),'Périmètre en cm'),{n:1});});
 add('duree',12,'Calculer une durée entre deux horaires',(r,d)=>{
  const a=r.int(7*60,16*60);let delta=d===0?r.int(20,59):r.int(61,60+60*d);if(delta%60===0)delta++;
  const b=a+delta,ronde=Math.ceil(a/60)*60,x=ronde-a,y=b-ronde,steps=[];

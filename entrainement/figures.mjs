@@ -55,19 +55,23 @@ function points(pts){const c=canvas('Points '+pts.map(p=>p[0]).join(', ')+' dans
  for(let i=-8;i<=8;i++)c.line(f(i,-6),f(i,6),i?'figure-grid':'figure-axis');for(let i=-6;i<=6;i++)c.line(f(-8,i),f(8,i),i?'figure-grid':'figure-axis');
  for(const [a,b] of [[1,0],[0,1]])c.label(a?[f(1,0)[0],f(0,0)[1]+15]:[f(0,0)[0]-7,f(0,1)[1]+5],'1');if(!pts.some(p=>p[0]==='O'))c.label([f(0,0)[0]-8,f(0,0)[1]+15],'0');
  for(const [n,a,b] of pts)c.point(f(a,b),n,n==='O'?[-10,16]:[10,-7]);return c;}
-function paralleles(m){const c=canvas('Droites (d₁) et (d₂) coupées par la sécante (t)',200),t=rad(m.a),dx=36/Math.tan(t),U=[160+dx,62],V=[160-dx,134],e=34/Math.tan(t);
- c.line([20,62],[290,62]);c.line([20,134],[290,134]);c.line([U[0]+e,28],[V[0]-e,168]);c.label([306,66],'(d₁)');c.label([306,138],'(d₂)');c.label([V[0]-e+(m.a<90?-12:14),182],'(t)');
- const hb=[Math.cos(t)*30,-Math.sin(t)*30],lab=(P,ang,txt)=>c.label([P[0]+36*Math.cos(ang),P[1]-36*Math.sin(ang)+5],txt);
- if(m.alt){c.arc(U,[U[0]-30,62],[U[0]-hb[0],62-hb[1]],18);lab(U,Math.PI+t/2,m.a+'°');}else{c.arc(U,[U[0]+30,62],[U[0]+hb[0],62+hb[1]],18);lab(U,t/2,m.a+'°');}
- c.arc(V,[V[0]+30,134],[V[0]+hb[0],134+hb[1]],18);lab(V,t/2,'?');
- const nom=(P,ang,n)=>c.label([P[0]+17*Math.cos(ang),P[1]-17*Math.sin(ang)+5],n);nom(U,m.alt?t/2:Math.PI+t/2,'A');nom(V,Math.PI+t/2,'B');return c;}
+function paralleles(m){ // m.g en A (secteur m.s), « ? » ou m.b en B (secteur m.u) ; ① au secteur m.s de B
+ const c=canvas('Droites (d₁) et (d₂) coupées par la sécante (t)',220),deg=m.s%2?180-m.g:m.g,t=rad(deg),dx=39/Math.tan(t),U=[155+dx,66],V=[155-dx,144],e=36/Math.tan(t);
+ c.line([20,66],[290,66]);c.line([20,144],[290,144]);c.line([U[0]+e,30],[V[0]-e,180]);c.label([306,70],'(d₁)');c.label([306,148],'(d₂)');c.label([V[0]-e+(deg<90?-12:14),198],'(t)');
+ const R=[0,t,Math.PI,Math.PI+t,2*Math.PI],mi=k=>(R[k]+R[k+1])/2,loin=(k,d,e)=>Math.max(d,e/Math.sin((R[k+1]-R[k])/2)),v=(P,a,l)=>[P[0]+l*Math.cos(a),P[1]-l*Math.sin(a)];
+ const angle=(P,k,texte)=>{c.arc(P,v(P,R[k],30),v(P,R[k+1],30),18);const x=v(P,mi(k),loin(k,35,16));c.label([x[0],x[1]+5],texte);},nom=(P,k,n)=>{const x=v(P,mi(k),loin(k,17,12));c.label([x[0],x[1]+5],n);};
+ angle(U,m.s,m.g+'°');angle(V,m.u,m.b?m.b+'°':m.un?'②':'?');if(m.un)angle(V,m.s,'①');nom(U,(m.s+2)%4,'A');nom(V,(m.u+2)%4,'B');return c;}
+function triangleParallele(m){const c=canvas('Triangle ABC et parallèle à (AB) passant par C',196),[a,b,g]=m.tri,k=Math.min(110,210/(1/Math.tan(rad(a))+1/Math.tan(rad(b)))),l=k/Math.tan(rad(a)),n=k/Math.tan(rad(b)),x=160-(l+n)/2,A=[x,158],B=[x+l+n,158],Cc=[x+l,158-k];
+ c.poly([A,B,Cc]);c.line([Math.min(24,Cc[0]-70),Cc[1]],[Math.max(296,Cc[0]+70),Cc[1]]);c.point(A,'A',[-8,15]);c.point(B,'B',[8,15]);c.point(Cc,'C',[0,-10]);c.point([Cc[0]-62,Cc[1]],'D',[0,-10]);c.point([Cc[0]+62,Cc[1]],'E',[0,-10]);
+ const D=[Cc[0]-62,Cc[1]];c.arc(Cc,D,A,20);const w=(P,u,r)=>[P[0]+r*Math.cos(u),P[1]-r*Math.sin(u)+5];c.label(w(Cc,Math.PI+rad(a)/2,40),a+'°');
+ const mc=Math.PI+rad(a)+rad(g)/2;c.arc(Cc,A,B,15);c.label(w(Cc,mc,Math.max(34,17/Math.sin(rad(g)/2))),m.ab?g+'°':'?');c.arc(B,A,Cc,20);c.label(w(B,Math.PI-rad(b)/2,38),m.ab?'?':b+'°');return c;}
 function isocele(m){const c=canvas('Triangle ABC isocèle en A',198),h=Math.min(118,80*Math.tan(rad(m.b))),w=h/Math.tan(rad(m.b)),B=[160-w,150],Cc=[160+w,150],A=[160,150-h];c.poly([A,B,Cc]);c.tick(A,B);c.tick(A,Cc);c.point(A,'A');c.point(B,'B',[-9,14]);c.point(Cc,'C',[9,14]);
  if(m.iso==='base'){c.arc(B,Cc,A,15);c.label([160,188],'angle en B : '+m.b+'°');}else{c.arc(A,B,Cc,15);c.label([160,188],'angle en A : '+(180-2*m.b)+'°');}return c;}
 function prisme(m){const c=canvas('Prisme droit à base triangulaire',204),A=[50,152],B=[150,152],S=[50,72],f=p=>[p[0]+120,p[1]-32];c.poly([A,B,S]);c.right(A,B,S);c.line(B,f(B));c.line(S,f(S));c.line(f(B),f(S));c.line(A,f(A),'figure-hidden');c.line(f(A),f(B),'figure-hidden');c.line(f(A),f(S),'figure-hidden');c.label([100,172],cm(m.a));c.label([43,116],cm(m.b),'end');c.label([218,156],cm(m.h),'start');return c;}
 function aplat(m,tri){const c=canvas(tri?'Triangle, base et hauteur':'Parallélogramme',168),A=[45,124],B=[225,124],Cc=[270,32],Q=[90,32],H=[90,124],u=' '+(m.u||'cm');c.poly(tri?[A,B,Q]:[A,B,Cc,Q]);
  if(m.h){c.line(Q,H,'figure-highlight');c.right(H,Q,B);c.label([98,84],fmt(m.h,tri?1:m.t)+u,'start');c.label([135,150],fmt(m.a)+u);}else{for(const [p,n,o] of [[A,'A',[-8,14]],[B,'B',[8,14]],[Cc,'C',[8,-7]],[Q,'D',[-8,-7]]])c.point(p,n,o);c.label([258,84],cm(m.b,m.t),'start');c.label([135,146],cm(m.a,m.t));}return c;}
-function centrale(m){const c=canvas('Symétrie centrale de centre O',204),O=[160,100],B=[88,112],A=[36,112],t=rad(m.angle),Cc=[88-48*Math.cos(t),112-48*Math.sin(t)],s=p=>[2*O[0]-p[0],2*O[1]-p[1]],[Ap,Bp,Cp]=[A,B,Cc].map(s);
- for(const p of [A,B,Cc])c.line(p,s(p),'figure-hidden');c.line(A,B);c.line(B,Cc);c.line(Ap,Bp);c.line(Bp,Cp);c.point(O,'O',[0,18]);c.point(A,'A',[-6,15]);c.point(B,'B',[6,15]);c.point(Cc,'C');c.point(Ap,'A′',[6,-9]);c.point(Bp,'B′',[-4,-9]);c.point(Cp,'C′',[0,17]);c.arc(B,A,Cc,14);c.arc(Bp,Ap,Cp,14);return c;}
+function centrale(){const c=canvas('Symétrie centrale de centre O',214),O=[160,104],T=[[34,112],[96,146],[104,64]],s=p=>[2*O[0]-p[0],2*O[1]-p[1]],Tp=T.map(s);
+ T.forEach((p,i)=>c.line(p,Tp[i],'figure-hidden'));c.poly(T);c.poly(Tp);c.point(O,'O',[0,20]);T.forEach((p,i)=>c.point(p,'ABC'[i],[[-9,0],[0,18],[0,-9]][i]));Tp.forEach((p,i)=>c.point(p,'ABC'[i]+'′',[[11,4],[0,-9],[0,18]][i]));return c;}
 // À partir des données publiques : aucune lecture du champ answer.
 export function figureFor(ex){const m=ex.meta??{},f=m.family??ex.id;
  if(ex.level==='6e')switch(f){
@@ -77,7 +81,7 @@ export function figureFor(ex){const m=ex.meta??{},f=m.family??ex.id;
  const shift=Math.max(0,30-B[0]);for(const p of [O,A,B,C])p[0]+=shift;c.line(O,A);c.line(O,B);c.line(O,C,'figure-highlight');c.point(O,'O',[-8,16]);c.point(A,'A',[9,14]);c.point(B,'B');c.point(C,'C');c.arc(O,A,C,24);c.arc(O,C,B,24);for(const u of [t/2,3*t/2])c.line([O[0]+20*Math.cos(u),O[1]-20*Math.sin(u)],[O[0]+28*Math.cos(u),O[1]-28*Math.sin(u)],'figure-code');return c;}
  case 'perimetre':case 'aire':return rectangle(m.a,m.b,m.t);
  case 'triangle-angles':return angles(m.a,m.b);
- case 'symetrie':{const c=canvas('Symétrie axiale de deux segments',165),A=[54,105],B=[105,42],Ap=[266,105],Bp=[215,42];c.line([160,16],[160,151],'figure-axis');c.line(A,B);c.line(Ap,Bp);c.line(A,Ap,'figure-hidden');c.line(B,Bp,'figure-hidden');c.point(A,'A',[-6,14]);c.point(B,'B');c.point(Ap,'A′',[7,14]);c.point(Bp,'B′');c.label([71,66],cm(m.n,m.t),'end');return c;}
+ case 'symetrie':{const c=canvas('Symétrie axiale d’un triangle',176),T=[[36,112],[98,150],[122,52]],Tp=T.map(p=>[320-p[0],p[1]]);c.line([160,14],[160,168],'figure-axis');T.forEach((p,i)=>c.line(p,Tp[i],'figure-hidden'));c.poly(T);c.poly(Tp);T.forEach((p,i)=>c.point(p,'ABC'[i],[[-9,0],[0,18],[0,-9]][i]));Tp.forEach((p,i)=>c.point(p,'ABC'[i]+'′',[[11,4],[0,18],[0,-9]][i]));return c;}
  case 'volume':return solids(m,'volume');
  }
  if(ex.level==='5e')switch(f){
@@ -87,7 +91,8 @@ export function figureFor(ex){const m=ex.meta??{},f=m.family??ex.id;
  case 'angles-triangle':return m.a?angles(m.a,m.b):null;
  case 'isocele':return isocele(m);
  case 'conservation-symetrie':return centrale(m);
- case 'angles-paralleles':return m.a?paralleles(m):null;
+ case 'angles-paralleles':return m.tri?triangleParallele(m):paralleles(m);
+ case 'droites-paralleles':return m.g?paralleles(m):null;
  case 'angles-supplementaires':{if(!m.sup)return null;const c=canvas('Angles EOG et GOF',140),O=[160,108],t=rad(m.sup),G=[160+80*Math.cos(t),108-80*Math.sin(t)];c.line([40,108],[280,108]);c.line(O,G);c.point([50,108],'E',[0,18]);c.point([270,108],'F',[0,18]);c.point(O,'O',[0,18]);c.point(G,'G',[m.sup<90?12:-12,4]);c.arc(O,[270,108],G,20);c.label([160+42*Math.cos(t/2),113-42*Math.sin(t/2)],m.sup+'°');return c;}
  case 'perimetre-parallelogramme':case 'aire-parallelogramme':return m.a?aplat(m,false):null;
  case 'aire-triangle':return m.a?aplat(m,true):null;
