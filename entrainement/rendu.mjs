@@ -11,7 +11,7 @@ export function math(parent,source,className='math-inline'){
  let pos=0;
  // Les quotients simples (numériques ou littéraux) sont des fractions
  // verticales ; une barre oblique ne sert jamais à relier des sommets.
- const pattern=/√(\d+(?:,\d+)?)|vec\{([A-Za-z]+)\}|∠([A-Z]{3})|(?<![\p{L}\d.,])(?!(?:km\/h|m\/s|L\/min|g\/cm)(?!\p{L}))([−-]?(?:\d+|[A-Za-z]{1,3}))\/([1-9]\d*|[A-Za-z]{1,3})(?![\p{L}\d.,])/gu;
+ const pattern=/√(\d+(?:,\d+)?)|vec\{([A-Za-z]+)\}|∠([A-Z]{3})|(?<![\p{L}\d.,])(?!(?:km\/h|m\/s|L\/min|g\/cm)(?!\p{L}))([−-]?(?:\d+(?:,\d+)?|[A-Za-z]{1,3}))\/([1-9]\d*(?:,\d+)?[⁰¹²³⁴⁵⁶⁷⁸⁹]*|[A-Za-z]{1,3})(?![\p{L}\d.,])/gu;
  for(const hit of String(source).matchAll(pattern)){
    content.append(texte(source.slice(pos,hit.index)));
    if(hit[1]){const v=element('span',grouper(hit[1]),'math-rad');v.setAttribute('role','math');v.setAttribute('aria-label','racine carrée de '+hit[1]);content.append(v);}
@@ -47,12 +47,14 @@ export function renderFormula(node,text,structured=false){
  const lines=text.split('\n'),list=lines.length>1;
  for(const line of lines){if(list)node.append(element('div',grouper(line).replace(/^ +/,s=>'\u00a0'.repeat(s.length)),'math-line'));else math(node,line,'math-line');}
 }
+// Rapports de longueurs et angles : dessinés comme dans le cours.
+function choix(node,t){if(/[A-Z]{2}\/[A-Z]{2}(?![A-Z(])/.test(t))math(node,t);else node.textContent=t;return node;}
 export function renderFields(fields,help,a,values=[],prefix='response',helpId='format-help'){
  fields.replaceChildren();
  if(a.kind==='choice'){
    const fs=element('fieldset',undefined,'choice-list');fs.append(element('legend',a.label));
    for(const [i,opt] of a.options.entries()){
-     const l=element('label'),input=element('input');input.type='radio';input.name=prefix;input.value=opt;input.id=prefix+'-option-'+i;input.checked=values[0]===opt;l.append(input,element('span',opt));fs.append(l);
+     const l=element('label'),input=element('input');input.type='radio';input.name=prefix;input.value=opt;input.id=prefix+'-option-'+i;input.checked=values[0]===opt;l.append(input,choix(element('span'),opt));fs.append(l);
    }
    fields.append(fs);help.textContent='';
  }else{
@@ -72,6 +74,6 @@ export function renderExpected(node,a,label='Réponse : '){
  node.replaceChildren(element('strong',label));
  if(a.kind==='fields')for(const v of a.fields){const row=element('div',undefined,'result-line');row.append(document.createTextNode(libelle(v)+' : '));math(row,answerText(v));node.append(row);}
  else if(a.kind==='number')math(node,answerText(a));
- else node.append(document.createTextNode(answerText(a)));
+ else node.append(choix(element('span'),answerText(a)));
 }
 
