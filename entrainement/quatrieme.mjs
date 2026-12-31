@@ -558,3 +558,6 @@ export function generate(id,difficulty=1,random=Math.random){
  const e=item.make(rng(random),difficulty);
  return {...e,id,level:'4e',chapter:item.chapter,label:item.label,difficulty};
 }
+// Repris en 3e : mêmes écritures et mêmes méthodes.
+export const maker=id=>registry.get(id).make;
+export {cl,par,suite,tx,stx,aff,nz,ppcm,E,fr,pfr,melange,et,lignes,fini,simp,somme,proba,resout,arr,sq,cotes,NOMS,TRI,TH,SCR};
