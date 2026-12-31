@@ -11,7 +11,7 @@ export function math(parent,source,className='math-inline'){
  let pos=0;
  // Les quotients simples (numériques ou littéraux) sont des fractions
  // verticales ; une barre oblique ne sert jamais à relier des sommets.
- const pattern=/√(\d+(?:,\d+)?)|vec\{([A-Za-z]+)\}|∠([A-Z]{3})|(?<![\p{L}\d.,])([−-]?(?:\d+|[A-Za-z]{1,3}))\/([1-9]\d*|[A-Za-z]{1,3})(?![\p{L}\d.,])/gu;
+ const pattern=/√(\d+(?:,\d+)?)|vec\{([A-Za-z]+)\}|∠([A-Z]{3})|(?<![\p{L}\d.,])(?!(?:km\/h|m\/s|L\/min|g\/cm)(?!\p{L}))([−-]?(?:\d+|[A-Za-z]{1,3}))\/([1-9]\d*|[A-Za-z]{1,3})(?![\p{L}\d.,])/gu;
  for(const hit of String(source).matchAll(pattern)){
    content.append(texte(source.slice(pos,hit.index)));
    if(hit[1]){const v=element('span',grouper(hit[1]),'math-rad');v.setAttribute('role','math');v.setAttribute('aria-label','racine carrée de '+hit[1]);content.append(v);}
