@@ -65,7 +65,7 @@ function updateProgress(){
  }
 }
 function renderQuestion(){
- const ex=test.exercises[position];$('test-question-number').textContent='Question '+(position+1)+' sur '+test.size;
+ const ex=test.exercises[position];$('test-question-number').textContent='Question '+(position+1)+' sur '+test.size+' · '+DIFFICULTIES[ex.difficulty];
  $('test-skill').textContent=ex.label;rich($('test-question'),ex.question);renderFigure($('test-figure'),ex);renderFormula($('test-formula'),ex.formula,LYCEE_LEVELS.includes(ex.level));renderFields(fields,$('test-format-help'),ex.answer,responses[position],'test-response','test-format-help');
  $('prev-question').disabled=position===0;$('next-question').textContent=position===test.size-1?'Terminer le test':'Suivante →';
  $('question-nav').replaceChildren(...test.exercises.map((_,i)=>{const b=element('button',String(i+1));b.type='button';b.addEventListener('click',()=>go(i));return b;}));updateProgress();$('test-question').focus();
@@ -113,8 +113,11 @@ function renderCompetences(){
   const card=element('article',undefined,'competence-card'),cours=c.id==='cours',manque=MIN_VALID_RESPONSES-c.total;
   card.dataset.mastery=cours||manque>0?'':c.mastery.id;
   card.append(element('h3',c.label),element('p',cours?'Hors compétences':manque>0?'Encore '+manque+' réponse'+(manque>1?'s':'')+' pour voir ton résultat':c.mastery.label,'mastery-label'),element('p','Réussies : '+c.correct+' sur '+c.total,'competence-count'));
-  const meter=element('progress',undefined,'competence-progress');meter.max=c.total;meter.value=c.correct;meter.setAttribute('aria-label',c.label+' : '+c.correct+' questions réussies sur '+c.total);
-  card.append(meter,element('p',c.description,'help'));return card;
+  const jauge=element('div',undefined,'jauge'),plein=element('div',undefined,'jauge-plein');
+  jauge.setAttribute('role','img');jauge.setAttribute('aria-label',c.label+' : '+c.correct+' questions réussies sur '+c.total);
+  if(cours||manque>0)jauge.dataset.neutre='';
+  plein.style.clipPath='inset(0 '+(100-100*c.correct/c.total)+'% 0 0)';jauge.append(plein);
+  card.append(jauge,element('p',c.description,'help'));return card;
  });
  $('competence-list').replaceChildren(...cards);$('competence-vide').hidden=vues.length>0;
  const absentes=tout.filter(c=>!c.total&&['chercher','modeliser','representer','calculer'].includes(c.id));

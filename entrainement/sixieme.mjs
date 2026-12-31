@@ -32,6 +32,7 @@ add('comparer',1,'Comparer deux nombres décimaux',(r,d)=>{
  'Donc '+M(sa+' '+z+' '+sb)+'.'],C(z,['<','=','>']),{a,b,t},sa+' … '+sb);});
 add('arrondir',1,'Arrondir un nombre décimal',(r,d)=>{
  const t=10**d,a=r.int(10,850);let v=100*a+r.int(1,99);
+ if(d===2)v=100*Math.floor(v/100)+10*(Math.floor(v/10)%10||3); // 6,358 au centième
  if(d&&Math.floor((v+50)/100)%10===0)v+=100; // l’arrondi garde un dernier chiffre non nul
  const digit=Math.floor(v/10)%10,z=Math.floor((v+50)/100),garde=Math.floor(v/100)%10,names=['à l’unité','au dixième','au centième'],rang=['unités','dixièmes','centièmes'][d];
  return ex('Arrondis ce nombre '+names[d]+'.','Regarde le chiffre situé juste à droite du chiffre des '+rang+'.',[
@@ -61,11 +62,13 @@ add('cercle',2,'Passer du rayon au diamètre, et inversement',(r,d)=>{
  return inverse?ex('Le diamètre d’un cercle mesure '+M(D2+' cm')+'. Combien mesure son rayon ?','Un diamètre passe par le centre du cercle : combien contient-il de rayons ?',['Le rayon est la moitié du diamètre.','Rayon : '+M(D2+' ÷ 2 = '+R)+'.','Le rayon mesure '+M(R+' cm')+'.'],N(q(a,t),'Rayon en cm'),{a,t,inverse})
  :ex('Le rayon d’un cercle mesure '+M(R+' cm')+'. Combien mesure son diamètre ?','Un diamètre passe par le centre du cercle : combien contient-il de rayons ?',['Le diamètre est le double du rayon.','Diamètre : '+M('2 × '+R+' = '+D2)+'.','Le diamètre mesure '+M(D2+' cm')+'.'],N(q(2*a,t),'Diamètre en cm'),{a,t,inverse});});
 add('somme',3,'Additionner des nombres décimaux',(r,d)=>{
- const t=10**(d+1),a=r.int(3,60)*t+r.int(1,t-1),b=r.int(2,40)*t+r.int(1,t-1);
+ const t=d?100:10,x=d===2?r.pick([r.int(12,150)*100,r.int(31,600)*10]):r.int(3,60)*t+r.int(1,t-1),y=r.int(2,40)*t+(d===2?10*r.int(0,9)+r.int(1,9):r.int(1,t-1));
+ // Approfondissement : 105 + 6,07 ou 7,6 + 18,95, avec des nombres de chiffres différents.
+ const [a,b]=d===2&&r.pick([true,false])?[y,x]:[x,y];
  return ex('Calcule la somme.','Aligne les virgules avant d’additionner les chiffres de même rang.',[
 ...(r0(a,b,t)?['On écrit les deux nombres avec autant de chiffres après la virgule : '+M(pad(a,t))+' et '+M(pad(b,t))+'.']:[]),'On pose l’addition en alignant les virgules, puis on calcule.',M(fmt(a,t)+' + '+fmt(b,t)+' = '+fmt(a+b,t))+'.'],N(q(a+b,t)),{a,b,t},fmt(a,t)+' + '+fmt(b,t));});
 add('difference',3,'Soustraire des nombres décimaux',(r,d)=>{
- const t=10**(d+1),b=r.int(4,50)*t+r.int(1,t-1),a=b+r.int(1,30*t);
+ const t=d?100:10,b=r.int(4,50)*t+(d===2?10*r.int(0,9)+r.int(1,9):r.int(1,t-1)),a=d===2?(r.pick([true,false])?100*r.int(Math.floor(b/100)+1,Math.floor(b/100)+30):10*r.int(Math.floor(b/10)+1,Math.floor(b/10)+300)):b+r.int(1,30*t); // 15 − 6,43
  return ex('Calcule la différence.','Aligne les virgules et complète par des zéros si nécessaire.',[
 ...(r0(a,b,t)?['On écrit les deux nombres avec autant de chiffres après la virgule : '+M(pad(a,t))+' et '+M(pad(b,t))+'.']:[]),'On pose la soustraction en alignant les virgules, puis on calcule.',M(fmt(a,t)+' − '+fmt(b,t)+' = '+fmt(a-b,t))+'.'],N(q(a-b,t)),{a,b,t},fmt(a,t)+' − '+fmt(b,t));});
 add('effectif',4,'Calculer un effectif total',(r,d)=>{
@@ -92,7 +95,7 @@ add('produit',6,'Multiplier des nombres décimaux',(r,d)=>{
  M(a+' × '+b+' = '+a*b)+'.',s?'On a multiplié le premier facteur par '+10**p+' et le second par '+10**s+'. Le produit a donc été multiplié par '+10**(p+s)+'.':'On a multiplié '+M(fmt(a,10**p))+' par '+10**p+'. Le produit a donc été multiplié par '+10**p+'.',
  'On divise '+a*b+' par '+10**(p+s)+'.',M(fmt(a,10**p)+' × '+fmt(b,10**s)+' = '+fmt(a*b,10**(p+s)))+'.'],N(q(a*b,10**(p+s))),{a,b,p,s},fmt(a,10**p)+' × '+fmt(b,10**s));});
 add('puissance-dix',6,'Multiplier par 10, 100, 1 000, 0,1, 0,01 ou 0,001',(r,d)=>{
- const t=100,a=r.int(21,935),k=r.pick(d===0?[1,2]:d===1?[1,2,-1]:[1,2,3,-1,-2,-3]),u=k>=0?10**k:1,w=k>=0?1:10**(-k);
+ const k=r.pick(d===0?[1,2]:d===1?[1,2,-1]:[1,2,3,-1,-2,-3]),t=k===-3?1:k===-2?10:100,a=r.int(21,935),u=k>=0?10**k:1,w=k>=0?1:10**(-k);
  return ex('Calcule le produit.','Réfléchis à la valeur de chaque chiffre après la multiplication.',[
  k>0?'Chaque chiffre prend une valeur '+10**k+' fois plus grande : il se décale de '+k+' '+pl(k,'rang')+' vers la gauche.':'Multiplier par '+M(fmt(u,w))+' revient à diviser par '+10**(-k)+'. Chaque chiffre prend une valeur '+10**(-k)+' fois plus petite : il se décale de '+(-k)+' '+pl(-k,'rang')+' vers la droite.',
  M(fmt(a,t)+' × '+fmt(u,w)+' = '+fmt(a*u,t*w))+'.'],N(q(a*u,t*w)),{a,t,k},fmt(a,t)+' × '+fmt(u,w));});
@@ -122,9 +125,15 @@ add('division-euclidienne',9,'Effectuer une division euclidienne',(r,d)=>{
  return ex('Effectue la division euclidienne de '+a+' par '+b+'. Donne le quotient et le reste.','Cherche le plus grand multiple du diviseur qui ne dépasse pas le dividende.',[
  M(b+' × '+c+' = '+b*c)+' et '+M(b+' × '+(c+1)+' = '+b*(c+1))+'.',M(a+' − '+b*c+' = '+rem)+'.',M(a+' = '+b+' × '+c+' + '+rem)+', avec '+M('0 ≤ '+rem+' < '+b)+'.'],P(N(c,'Quotient'),N(rem,'Reste')),{a,b});});
 add('division-decimale',9,'Diviser un nombre décimal par un entier',(r,d)=>{
- const t=10**(d+1),b=r.int(2,9),n=r.int(11,70+d*12),a=b*n;
- return ex('Calcule ce quotient.','Combien de '+RANGS[d]+'s y a-t-il en tout dans '+M(fmt(a,t))+' ? Partage-les.',[
- M(fmt(a,t))+', c’est '+a+' '+RANGS[d]+'s.',M(a+' ÷ '+b+' = '+n)+' : le quotient est '+n+' '+RANGS[d]+'s.',M(fmt(a,t)+' ÷ '+b+' = '+fmt(n,t))+'.'],N(q(n,t)),{a,b,t},fmt(a,t)+' ÷ '+b);});
+ // Découverte : 8,4 ÷ 2. Standard : 8,04 ÷ 6. Approfondissement : 15 ÷ 4 ou 3,3 ÷ 5 (on ajoute des zéros).
+ let a,b,p; // dividende a/10^p
+ if(d<2){p=d+1;b=r.int(2,9);a=b*(d?r.int(101,260):r.int(11,60));}
+ else{p=r.pick([0,1]);b=r.pick(p?[2,4,5]:[4,5,8]);a=p?r.int(11,95):r.int(3,45);if(a%b===0)a++;}
+ let k=p;while(a*10**(k-p)%b)k++;
+ const A=a*10**(k-p),n=A/b,D1=fmt(a,10**p),rang=RANGS[k-1]+'s';
+ return ex('Calcule ce quotient.',k>p?'Tu peux écrire des zéros après la virgule du dividende pour continuer la division.':'Combien de '+rang+' y a-t-il en tout dans '+M(D1)+' ? Partage-les.',[
+ ...(k>p?['On ajoute des zéros pour continuer la division : '+M(D1+' = '+pad(A,10**k))+'.']:[]),
+ M(D1)+', c’est '+A+' '+rang+'.',M(A+' ÷ '+b+' = '+n)+' : le quotient est '+n+' '+rang+'.',M(D1+' ÷ '+b+' = '+fmt(n,10**k))+'.'],N(q(n,10**k)),{a,b,p,k},D1+' ÷ '+b);});
 add('somme-difference',10,'Résoudre un problème somme et différence',(r,d)=>{
  const a=r.int(6,25+d*20),b=r.int(2,12+d*6),sum=2*a+b;
  return ex('Lina et Sami ont ensemble '+sum+' cartes. Lina a '+b+' cartes de plus que Sami. Combien Lina a-t-elle de cartes ?','Retire les cartes de plus à Lina : les deux parts restantes sont égales.',[
