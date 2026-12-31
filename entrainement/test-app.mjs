@@ -1,12 +1,12 @@
 import {renderFigure} from './figures.mjs';
 import {LEVELS,LYCEE_LEVELS,levelLabel,hasGrade,DIFFICULTIES,curriculum} from './catalogue.mjs';
 import {createTest,emptyResponse,evaluateTest,responseState,TEST_SIZES,MIXED} from './moteur-test.mjs';
-import {competenceReport,competenceFor,MIN_VALID_RESPONSES,MASTERY} from './competences.mjs';
+import {competenceReport,competenceFor,ajouter,bilanCumule,MEMOIRE,MIN_VALID_RESPONSES,MASTERY} from './competences.mjs';
 import {element,option,math,rich,renderFormula,renderFields,readFields,renderSteps,renderExpected} from './rendu.mjs';
 const $=id=>document.getElementById(id);
 const gradeSelect=$('test-grade'),chapterSelect=$('test-chapter'),levelSelect=$('test-level'),sizeSelect=$('test-size'),fields=$('test-answer-fields');
 const params=new URLSearchParams(location.search);
-$('mastery-intro').textContent='Il faut au moins '+MIN_VALID_RESPONSES+' réponses dans une compétence pour voir un résultat. Le site regarde ensuite la part de questions réussies, parmi toutes les questions de cette compétence :';
+$('mastery-intro').textContent='Le site regarde les '+MEMOIRE+' dernières réponses de chaque savoir-faire, dans tous tes tests. Il faut au moins '+MIN_VALID_RESPONSES+' réponses dans une compétence pour voir un résultat. Les questions laissées sans réponse ne comptent pas. Ensuite, le résultat dépend de la part de réponses justes :';
 $('mastery-thresholds').replaceChildren(...MASTERY.map((m,i)=>{
  const next=MASTERY[i+1],range=i===0?'Moins de '+next.min+' %':next?'De '+m.min+' % à moins de '+next.min+' %':'À partir de '+m.min+' %';
  return element('li',range+' : '+m.label.toLowerCase()+'.');
@@ -21,9 +21,9 @@ function fillChapters(preferred=0){
  $('test-hero-title').textContent='Je me teste en '+levelLabel(level);$('test-crumb').textContent='Test de '+levelLabel(level);$('test-cahier-link').textContent='Cahier de '+levelLabel(level);$('test-cahier-link').href='../#'+level;
  document.title='Je me teste en '+levelLabel(level)+' – Mon cahier de maths';
  const graded=hasGrade(level);
- $('test-hero-description').textContent=graded?'Réponds aux questions à ton rythme, puis découvre ta note sur 20, ton bilan de compétences et les corrections détaillées.':'Réponds aux questions à ton rythme, puis découvre ton bilan de compétences et les corrections détaillées.';
+ $('test-hero-description').textContent=graded?'Réponds aux questions à ton rythme, puis découvre ta note sur 20, ton bilan de compétences et les corrections détaillées.':'Réponds aux questions à ton rythme, puis découvre ton bilan et les corrections détaillées.';
  $('evaluation-rule').textContent=graded?'Chaque question vaut le même nombre de points. Lorsqu’il y a plusieurs champs, ils doivent tous être justes.':'Une question est réussie si la réponse est juste. Lorsqu’il y a plusieurs champs, ils doivent tous être justes.';
- $('evaluation-explanation').textContent='Il faut au moins '+MIN_VALID_RESPONSES+' réponses dans une compétence pour voir un résultat.';
+ $('evaluation-explanation').textContent='Tes résultats par compétence s’ajoutent d’un test à l’autre.';
 }
 levelSelect.append(option(MIXED,'Variée (les trois niveaux)'),...DIFFICULTIES.map((name,i)=>option(i,name)));
 fillChapters(Number(params.get('chapitre')));
@@ -102,21 +102,23 @@ function correction(item,index){
  const sol=element('section',undefined,'solution'),ol=element('ol'),expected=element('div',undefined,'result');sol.append(element('h3','Correction détaillée'));renderSteps(ol,ex.steps);renderExpected(expected,ex.answer,'Réponse attendue : ');sol.append(ol,expected);body.append(sol);
  const course=element('a','Revoir cette notion','test-course-link');course.href='index.html?niveau='+ex.level+'&chapitre='+ex.chapter+'&notion='+encodeURIComponent(ex.id)+'&difficulte='+ex.difficulty;body.append(course);details.append(body);return details;
 }
-function renderCompetences(report){
- const cards=report.competences.filter(c=>c.id!=='cours'||c.total).map(c=>{
-  const card=element('article',undefined,'competence-card');
-  card.dataset.mastery=c.mastery.id;card.append(element('h3',c.label),element('p',c.id==='cours'?'Hors compétences':c.mastery.label,'mastery-label'));
-  if(c.total===0){
-   card.append(element('p',c.id==='communiquer'||c.id==='raisonner'?'Ce test ne regarde que ta réponse finale : il ne peut pas évaluer cette compétence.':'Aucune question de ce test ne permet d’estimer cette compétence.','competence-count'));
-  }else{
-   const counts='Réussies : '+c.correct+' sur '+c.total+(c.unanswered?' · '+c.unanswered+' sans réponse valide':'');
-   card.append(element('p',counts,'competence-count'));
-   const meter=element('progress',undefined,'competence-progress');meter.max=c.total;meter.value=c.correct;meter.setAttribute('aria-label',c.label+' : '+c.correct+' questions réussies sur '+c.total);card.append(meter);
-   if(c.id!=='cours'&&c.valid<MIN_VALID_RESPONSES)card.append(element('p',c.valid+' réponse'+(c.valid>1?'s':'')+' valide'+(c.valid>1?'s':'')+' sur les '+MIN_VALID_RESPONSES+' nécessaires.','help'));
-  }
-  card.append(element('p',c.description,'help'));return card;
+// Réponses des tests gardées sur cet appareil seulement (comme les coches du cahier).
+const CLE='mg-tests';
+function lire(){try{const x=JSON.parse(localStorage.getItem(CLE)||'{}');return x&&typeof x==='object'?x:{};}catch{return {};}}
+function ecrire(x){try{localStorage.setItem(CLE,JSON.stringify(x));}catch{/* le bilan du test reste affiché */}}
+let memoire=lire();
+function renderCompetences(){
+ const tout=bilanCumule(test.level,memoire[test.level]),vues=tout.filter(c=>c.total),noms=l=>l.map(c=>c.label).join(', ').replace(/, ([^,]*)$/,' et $1');
+ const cards=vues.map(c=>{
+  const card=element('article',undefined,'competence-card'),cours=c.id==='cours',manque=MIN_VALID_RESPONSES-c.total;
+  card.dataset.mastery=cours||manque>0?'':c.mastery.id;
+  card.append(element('h3',c.label),element('p',cours?'Hors compétences':manque>0?'Encore '+manque+' réponse'+(manque>1?'s':'')+' pour voir ton résultat':c.mastery.label,'mastery-label'),element('p','Réussies : '+c.correct+' sur '+c.total,'competence-count'));
+  const meter=element('progress',undefined,'competence-progress');meter.max=c.total;meter.value=c.correct;meter.setAttribute('aria-label',c.label+' : '+c.correct+' questions réussies sur '+c.total);
+  card.append(meter,element('p',c.description,'help'));return card;
  });
- $('competence-list').replaceChildren(...cards);
+ $('competence-list').replaceChildren(...cards);$('competence-vide').hidden=vues.length>0;
+ const absentes=tout.filter(c=>!c.total&&['chercher','modeliser','representer','calculer'].includes(c.id));
+ $('competence-reste').textContent=(absentes.length?'Pas encore travaillée'+(absentes.length>1?'s':'')+' : '+noms(absentes)+'. Fais des tests sur d’autres chapitres. ':'')+'Raisonner et Communiquer se travaillent sur le cahier : un test en ligne ne voit que ta réponse finale.';
 }
 function renderSkillBilan(report){
  const groups=[
@@ -146,10 +148,10 @@ function finish(){
  $('result-context').textContent=context()+' · '+difficultyText(test.difficulty);
  const graded=hasGrade(test.level);$('test-score').hidden=!graded;
  $('test-score').textContent=graded?result.score.toLocaleString('fr-FR',{maximumFractionDigits:2})+' / 20':'';
- $('results-title').textContent=graded?'Ta note et ton bilan':'Ton bilan de compétences';
+ $('results-title').textContent=graded?'Ta note et ton bilan':'Ton bilan';
  $('score-message').textContent='Questions réussies : '+result.correct+' sur '+result.total+'.'+(result.correct===result.total?' Bravo !':' Relis les corrigés pour progresser.');
  $('score-correct').textContent=result.correct;$('score-wrong').textContent=result.wrong;$('score-unanswered').textContent=result.unanswered;
- const report=competenceReport(test.level,result.items);renderCompetences(report);renderSkillBilan(report);
+ const report=competenceReport(test.level,result.items);memoire=lire();memoire[test.level]=ajouter(memoire[test.level],result.items);ecrire(memoire);renderCompetences();renderSkillBilan(report);
  detailNodes=result.items.map(correction);$('correction-list').replaceChildren(...detailNodes);$('toggle-corrections').textContent='Tout afficher';showPhase('results');$('results-title').focus();
 }
 gradeSelect.addEventListener('change',()=>{if(phase==='config'){fillChapters();fillSizes(Number(sizeSelect.value));}});
@@ -163,6 +165,7 @@ $('new-config').addEventListener('click',()=>configure());$('retry-test').addEve
 $('toggle-corrections').addEventListener('click',()=>{const open=detailNodes.some(node=>!node.open);for(const node of detailNodes)node.open=open;$('toggle-corrections').textContent=open?'Tout masquer':'Tout afficher';});
 // Garder le libellé cohérent si l'élève ouvre ou ferme chaque corrigé.
 $('correction-list').addEventListener('toggle',()=>{$('toggle-corrections').textContent=detailNodes.every(node=>node.open)?'Tout masquer':'Tout afficher';},true);
+$('oublier').addEventListener('click',()=>{memoire=lire();memoire[test.level]={};ecrire(memoire);renderCompetences();$('competence-title').focus();});
 fillSizes();configure(false);
 
 

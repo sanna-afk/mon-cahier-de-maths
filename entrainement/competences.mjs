@@ -102,3 +102,16 @@ export function competenceReport(level,items){
  return {competences,skills};
 }
 
+// Bilan cumulé : les 10 dernières réponses de chaque savoir-faire, tous tests
+// confondus. Une réponse juste vaut 1, une fausse 0 ; sans réponse : ignorée.
+export const MEMOIRE=10;
+export function ajouter(hist,items){
+ const h={...hist};
+ for(const i of items)if(i.status==='correct'||i.status==='wrong')h[i.exercise.id]=((h[i.exercise.id]??'')+(i.status==='correct'?'1':'0')).slice(-MEMOIRE);
+ return h;
+}
+export function bilanCumule(level,hist){
+ const par=new Map(COMPETENCES.map(c=>[c.id,'']));
+ for(const s of curriculum[level].skills){const v=hist?.[s.id];if(typeof v==='string'&&/^[01]{1,10}$/.test(v)){const c=competenceFor(level,s.id).id;par.set(c,par.get(c)+v);}}
+ return COMPETENCES.map(c=>{const v=par.get(c.id),total=v.length,correct=v.split('1').length-1;return {...c,total,correct,mastery:mastery(correct,total,total)};});
+}
