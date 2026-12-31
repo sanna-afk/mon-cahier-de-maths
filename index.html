@@ -1025,8 +1025,8 @@ function niveau(k,q){
 }
 /* Sujets d'entraînement au bac */
 const bacCard=(k,st)=>{const g=BAC.find(x=>x[1]===k);return g?`<a class="esscard" href="#sujets-bac" style="${st}"><span><b>Sujets d'entraînement au bac</b><span>${g[4].length} sujets au format de l'épreuve, avec leurs corrigés.</span></span><em>Voir <i class="i i-r" aria-hidden="true"></i></em></a>`:""};
-/* Appli AstuceMathsX Concours : carte sous les chapitres de terminale spécialité seulement */
-const CONCOURS={niv:["Tle"],url:"https://reflexe-maths.sanaegasmi69.workers.dev/",t:"Préparer un concours post-bac",d:"Mon appli AstuceMathsX Concours : des exercices corrigés pour les écoles d'ingénieurs (Avenir, Advance, Puissance Alpha, Geipi Polytech) et de commerce (Sésame). Une partie est gratuite, la version complète est payante."};
+/* Appli AstuceMathsX Concours : carte sous les chapitres de 1re et de terminale spécialité */
+const CONCOURS={niv:["1re","Tle"],url:"https://reflexe-maths.sanaegasmi69.workers.dev/",t:"Préparer un concours post-bac",d:"Mon appli AstuceMathsX Concours : des exercices corrigés pour les écoles d'ingénieurs (Avenir, Advance, Puissance Alpha, Geipi Polytech) et de commerce (Sésame). Une partie est gratuite, la version complète est payante."};
 const concoursCard=k=>CONCOURS.niv.includes(k)?`<a class="esscard" href="${CONCOURS.url}" target="_blank" rel="noopener" style="margin:22px 0 0"><span><b>${CONCOURS.t}</b><span>${CONCOURS.d}</span></span><em>Ouvrir l'appli<span class="vh"> (nouvel onglet)</span> <i class="i i-r" aria-hidden="true"></i></em></a>`:"";
 function bac(){
   $("v-bac").innerHTML=`<div class="lvhead band" style="--k:var(--ink)"><div class="wrap">${crumb([["Accueil","#accueil"],["Lycée","#lycee"],["Sujets de bac"]])}<h1>Sujets d'entraînement au bac</h1><p>Ce sont des sujets originaux, écrits pour s'entraîner au format des épreuves de maths. Ce ne sont pas des sujets officiels.</p></div></div>
