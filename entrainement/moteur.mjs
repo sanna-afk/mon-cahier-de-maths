@@ -48,7 +48,9 @@ export function grade(ex,raw){
   }
   return check(a,data[0]);
 }
-const UNITES={cm:'cm',m:'m',mm:'mm',km:'km','cm²':'cm²','dm²':'dm²','m²':'m²','cm³':'cm³',litres:'L',minutes:'min','degrés':'°',euros:'€'};
+const UNITES={cm:'cm',m:'m',mm:'mm',km:'km','cm²':'cm²','dm²':'dm²','m²':'m²','cm³':'cm³',dm:'dm',g:'g','°C':'°C','%':'%',litres:'L',minutes:'min','degrés':'°',euros:'€'};
+// L’unité est écrite après la valeur : on ne la répète pas dans le libellé.
+export const libelle=x=>UNITES[x.label.match(/ en (\S+)$/)?.[1]]?x.label.replace(/,? en \S+$/,''):x.label;
 export function answerText(a){
   if(a.kind==='number'){
     const u=UNITES[a.label.match(/ en (\S+)$/)?.[1]];
@@ -56,7 +58,7 @@ export function answerText(a){
     return (a.prefer==='euro'&&v.includes(',')?v.padEnd(v.indexOf(',')+3,'0'):v)+(u?(u==='°'?u:' '+u):'');
   }
   if(a.kind==='choice')return a.expected;
-  if(a.kind==='fields')return a.fields.map(x=>x.label+' : '+answerText(x)).join(' ; ');
+  if(a.kind==='fields')return a.fields.map(x=>libelle(x)+' : '+answerText(x)).join(' ; ');
   throw new Error('Réponse inconnue');
 }
 export function rng(fn){

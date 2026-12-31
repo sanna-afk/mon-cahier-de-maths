@@ -30,14 +30,14 @@ fillChapters(Number(params.get('chapitre')));
 levelSelect.value=MIXED;
 function fillSizes(preferred=10){
  const all=chapterSelect.value==='0',sizes=TEST_SIZES.filter(n=>all||n!==40);
- sizeSelect.replaceChildren(...sizes.map(n=>option(n,n===40?'40 questions ('+curriculum[gradeSelect.value].skills.length+' savoir-faire couverts)':n+' questions')));
+ sizeSelect.replaceChildren(...sizes.map(n=>option(n,n+' questions')));
  sizeSelect.value=String(sizes.includes(Number(preferred))?preferred:20);
  scopeHint();
 }
 function scopeHint(){
  const n=Number(sizeSelect.value),all=chapterSelect.value==='0',level=gradeSelect.value,c=curriculum[level];
  const href='index.html?niveau='+level+(all?'':'&chapitre='+chapterSelect.value);$('train-link').href=href;$('result-train-link').href=href;
- $('scope-help').textContent=all?(n===40?'Le test couvre les '+c.skills.length+' savoir-faire disponibles en '+levelLabel(level)+'.':'Le test sélectionne des notions parmi les '+c.chapters.length+' chapitres. Pour les couvrir tous, choisis 20 ou 40 questions.'):'Le test répartit les questions entre les savoir-faire de ce chapitre, selon les énoncés disponibles.';
+ $('scope-help').textContent=all?(n>=c.skills.length?'Le test couvre les '+c.skills.length+' savoir-faire disponibles en '+levelLabel(level)+'.':'Le test sélectionne des notions parmi les '+c.chapters.length+' chapitres. Pour les couvrir tous, choisis '+(c.chapters.length>20?40:20)+' questions ou plus.'):'Le test répartit les questions entre les savoir-faire de ce chapitre, selon les énoncés disponibles.';
 }
 function choices(){const raw=levelSelect.value;return {level:gradeSelect.value,chapter:Number(chapterSelect.value),difficulty:raw===MIXED?MIXED:Number(raw),size:Number(sizeSelect.value)};}
 function context(){return test.chapter?levelLabel(test.level)+' · Chapitre '+test.chapter+' · '+curriculum[test.level].chapters[test.chapter-1]:levelLabel(test.level)+' · Tous les chapitres';}

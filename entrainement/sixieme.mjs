@@ -7,16 +7,16 @@ const records=[];
 const add=(id,chapter,label,make)=>records.push({id,chapter,label,make});
 const ex=(question,hint,steps,answer,meta,formula='')=>({question,hint,steps,answer,meta,formula});
 // Écritures mathématiques délimitées : jamais de coupure au milieu d'un calcul.
-const M=s=>'[['+s+']]';
-const fmt=(n,d=1)=>D(q(n,d));
-const simplify=(a,b)=>{const v=q(a,b),g=b/v.d;return g===1?[]:['On divise le numérateur et le dénominateur par '+g+' : '+M(a+'/'+b+' = '+F(v))+'.'];};
+export const M=s=>'[['+s+']]';
+export const fmt=(n,d=1)=>D(q(n,d));
+export const simplify=(a,b)=>{const v=q(a,b),g=b/v.d;return g===1?[]:['On divise le numérateur et le dénominateur par '+g+' : '+M(a+'/'+b+' = '+F(v))+'.'];};
 // Horaire : 9 h, 9 h 05. Durée : 45 min, 2 h, 1 h 05 min.
 const h=m=>Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0')+' min':'');
-const pl=(n,mot)=>n>1?mot+'s':mot;
+export const pl=(n,mot)=>n>1?mot+'s':mot;
 // Écriture avec un nombre fixé de décimales (3,40) ; prix : 3,50 € ou 4 €.
 const pad=(n,t)=>t===1?String(n):Math.floor(n/t)+','+String(n%t).padStart(String(t).length-1,'0');
-const euro=c=>c%100?pad(c,100):String(c/100);
+export const euro=c=>c%100?pad(c,100):String(c/100);
 const r0=(a,b,t)=>(fmt(a,t).split(',')[1]??'').length!==(fmt(b,t).split(',')[1]??'').length;
 const RANGS=['dixième','centième','millième'];
 

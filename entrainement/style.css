@@ -53,3 +53,4 @@
 @media(max-width:380px){.exercise{padding:12px}.solution{padding:12px 10px}.solution ol{padding-left:19px}.solution .math-inline{font-size:.88em}.formula{padding-inline:6px}.correction-body{padding-inline:10px}}
 /* Le titre reçoit le focus pour les lecteurs d'écran, sans cadre visible. */
 [tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
+.figure-grid{stroke:currentColor;stroke-width:.8;opacity:.28;fill:none}

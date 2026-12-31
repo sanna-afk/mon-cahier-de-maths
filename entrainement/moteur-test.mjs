@@ -24,7 +24,7 @@ function plan(pool,size,random){
  }
  return result;
 }
-export function fingerprint(ex){return ex.question+'\0'+ex.formula;}
+export function fingerprint(ex){return ex.question+'\0'+ex.formula+'\0'+JSON.stringify(ex.answer);}
 export function createTest({level='6e',chapter=0,difficulty=MIXED,size=10}={},random=Math.random){
  if(!LEVELS.includes(level))throw Error('Niveau inconnu.');
  const {chapters,skills}=curriculum[level];
