@@ -1,7 +1,8 @@
 /* Niveaux disponibles en ligne. */
 import * as N6 from './sixieme.mjs';
 import * as N5 from './cinquieme.mjs';
-const niveaux={'6e':N6,'5e':N5},DIFFICULTIES=N6.DIFFICULTIES;
+import * as N4 from './quatrieme.mjs';
+const niveaux={'6e':N6,'5e':N5,'4e':N4},DIFFICULTIES=N6.DIFFICULTIES;
 export const LYCEE_LEVELS=Object.freeze([]);
 export const LEVELS=Object.freeze(Object.keys(niveaux));
 export const hasGrade=()=>false; // 6e, 5e, 4e : compétences, pas de note
