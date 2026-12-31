@@ -59,7 +59,7 @@ function showSolution(){
  $('solution').hidden=false;$('reveal').textContent='Masquer le corrigé';$('reveal').setAttribute('aria-expanded','true');
 }
 function hideSolution(){$('solution').hidden=true;$('reveal').textContent='Voir le corrigé';$('reveal').setAttribute('aria-expanded','false');}
-function fingerprint(x){return x.id+'|'+x.question+'|'+x.formula;}
+function fingerprint(x){return x.id+'|'+x.question+'|'+x.formula+'|'+JSON.stringify(x.answer);}
 function start(focus=false){
  reprendre();
  let next=generateFor(level,skill.id,diff);

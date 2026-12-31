@@ -29,6 +29,15 @@ const groupes={
   calculer:'comparer arrondir milieu somme difference effectif produit puissance-dix bissectrice perimetre longueur-conversion division-euclidienne division-decimale duree horaire somme-fractions fraction-nombre pourcentage aire aire-conversion triangle-angles probabilite frequence volume contenance',
   communiquer:'',
   cours:'cercle type-angle mediatrice symetrie triangle-existence'
+ },
+ '5e':{
+  chercher:'frequence',
+  modeliser:'temperature multiple-commun prix-unitaire distance-vitesse valeur-manquante probleme-equation grandeur-formule programme-calcul boucle prevoir',
+  representer:'lire-abscisse lire-coordonnees sommet-rectangle coordonnees-symetrique tableau-valeurs egalite-fractions',
+  raisonner:'',
+  calculer:'priorites division-decimale comparer-relatifs encadrer-relatif angles-triangle isocele somme-relatifs difference-relatifs suite-relatifs divisibilite diviseur comparer-fractions somme-fractions pourcentage moyenne carre-cube retrouver-carre expression-puissance substitution tester-egalite developper reduire angles-supplementaires perimetre-parallelogramme angles-parallelogramme aire-parallelogramme equation-une-etape equation-deux-etapes aire-triangle polygone-regulier probabilite frequence-experience volume-prisme volume-contenance aire-disque volume-cylindre',
+  communiquer:'',
+  cours:'oppose-distance axes symetrique-longueur conservation-symetrie angles-paralleles droites-paralleles mediane cercle-circonscrit'
  }
 };
 const mappings=Object.fromEntries(LEVELS.map(level=>{

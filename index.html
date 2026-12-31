@@ -1032,8 +1032,8 @@ function bac(){
 }
 const essCard=(k,n)=>`${AE[`${k}-${pad(n)}`]?`<a class="esscard" href="#${k}-${pad(n)}-essentiel"><span><b>L'essentiel du chapitre</b><span>Ce que je dois savoir faire, avec un exemple corrigé pour chaque point. À relire avant un contrôle.</span></span><em>Lire <i class="i i-r" aria-hidden="true"></i></em></a>`:""}`;
 /* Exercices en ligne : dossier entrainement/, niveaux disponibles dans ENT */
-const ENT=["6e"];
-const entCard=(k,n)=>ENT.includes(k)?["index|Je m'entraîne en ligne|Des exercices toujours différents, avec un indice et le corrigé détaillé.|M'entraîner","test|Je me teste en ligne|Un petit test sans aide, puis mon bilan et tous les corrigés.|Me tester"].map(x=>{const [f,t,d,b]=x.split("|");return `<a class="esscard" href="entrainement/${f}.html?chapitre=${n}"><span><b>${t}</b><span>${d}</span></span><em>${b} <i class="i i-r" aria-hidden="true"></i></em></a>`}).join(""):"";
+const ENT=["6e","5e"];
+const entCard=(k,n)=>ENT.includes(k)?["index|Je m'entraîne en ligne|Des exercices toujours différents, avec un indice et le corrigé détaillé.|M'entraîner","test|Je me teste en ligne|Un petit test sans aide, puis mon bilan et tous les corrigés.|Me tester"].map(x=>{const [f,t,d,b]=x.split("|");return `<a class="esscard" href="entrainement/${f}.html?niveau=${k}&chapitre=${n}"><span><b>${t}</b><span>${d}</span></span><em>${b} <i class="i i-r" aria-hidden="true"></i></em></a>`}).join(""):"";
 function chap(k,n){
   const v=LV[k],list=DATA[k],ix=list.findIndex(c=>c[0]===n);if(ix<0)return false;const c=list[ix];
   const prev=list[ix-1],next=list[ix+1];

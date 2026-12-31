@@ -1,5 +1,5 @@
 /* Rendu partagé : texte sûr, expressions insécables, réponses accessibles. */
-import {answerText} from './moteur.mjs';
+import {answerText,libelle} from './moteur.mjs';
 // 2500 s'affiche 2 500, avec une espace insécable.
 const grouper=t=>String(t).replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0').replace(/(?<![\d,])\d{4,}/g,n=>n.replace(/\B(?=(\d{3})+$)/g,'\u00a0'));
 // « appartient-il » reste sur une ligne.
@@ -68,7 +68,7 @@ export function readFields(fields,a){return a.kind==='choice'?[fields.querySelec
 export function renderSteps(ol,steps){ol.replaceChildren();for(const step of steps){const li=element('li');rich(li,step);ol.append(li);}}
 export function renderExpected(node,a,label='Réponse : '){
  node.replaceChildren(element('strong',label));
- if(a.kind==='fields')for(const v of a.fields){const row=element('div',undefined,'result-line');row.append(document.createTextNode(v.label+' : '));math(row,answerText(v));node.append(row);}
+ if(a.kind==='fields')for(const v of a.fields){const row=element('div',undefined,'result-line');row.append(document.createTextNode(libelle(v)+' : '));math(row,answerText(v));node.append(row);}
  else if(a.kind==='number')math(node,answerText(a));
  else node.append(document.createTextNode(answerText(a)));
 }
