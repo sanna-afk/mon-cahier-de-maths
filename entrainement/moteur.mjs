@@ -4,7 +4,7 @@ export function q(n,d=1){
   if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d===0)throw new Error('Rationnel invalide');
   if(d<0){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};
 }
-export function fraction(v){return v.d===1?String(v.n):v.n+'/'+v.d;}
+export function fraction(v){return (v.n<0?'−':'')+Math.abs(v.n)+(v.d===1?'':'/'+v.d);}
 /* Rend une écriture décimale finie, sinon la fraction exacte. */
 export function decimal(v){
   let n=Math.abs(v.n),d=v.d,res=String(Math.floor(n/d)),r=n%d,tail='';
@@ -48,7 +48,7 @@ export function grade(ex,raw){
   }
   return check(a,data[0]);
 }
-const UNITES={cm:'cm',m:'m',mm:'mm',km:'km','cm²':'cm²','dm²':'dm²','m²':'m²','cm³':'cm³',dm:'dm',g:'g','°C':'°C','%':'%',litres:'L',minutes:'min','degrés':'°',euros:'€'};
+const UNITES={cm:'cm',m:'m',mm:'mm',km:'km','cm²':'cm²','dm²':'dm²','m²':'m²','cm³':'cm³',dm:'dm',g:'g','°C':'°C','%':'%',litres:'L',minutes:'min','degrés':'°',euros:'€','km/h':'km/h','m/s':'m/s','L/min':'L/min','g/cm³':'g/cm³',mL:'mL'};
 // L’unité est écrite après la valeur : on ne la répète pas dans le libellé.
 export const libelle=x=>UNITES[x.label.match(/ en (\S+)$/)?.[1]]?x.label.replace(/,? en \S+$/,''):x.label;
 export function answerText(a){

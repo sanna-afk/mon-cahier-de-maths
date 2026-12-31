@@ -38,6 +38,15 @@ const groupes={
   calculer:'priorites division-decimale comparer-relatifs encadrer-relatif angles-triangle isocele somme-relatifs difference-relatifs suite-relatifs divisibilite diviseur comparer-fractions somme-fractions pourcentage moyenne carre-cube retrouver-carre expression-puissance substitution tester-egalite developper reduire angles-supplementaires perimetre-parallelogramme angles-parallelogramme aire-parallelogramme equation-une-etape equation-deux-etapes aire-triangle polygone-regulier probabilite frequence-experience volume-prisme volume-contenance aire-disque volume-cylindre',
   communiquer:'',
   cours:'oppose-distance axes symetrique-longueur conservation-symetrie angles-paralleles droites-paralleles mediane cercle-circonscrit'
+ },
+ '4e':{
+  chercher:'contre-exemple',
+  modeliser:'phrase-calcul traduire-programme formule-motif quatrieme-proportionnelle ratio-part-connue probleme-fractions formule-tableur probleme-equation mettre-en-equation formule-prix variables condition boucle-variable',
+  representer:'abscisse-fraction translation-image graphique-vitesse diagramme-barres lire-graphique reconnaitre-solide',
+  raisonner:'',
+  calculer:'somme-relatifs produit-relatifs signe-produit carre-cube-relatif quotient-relatifs priorites-relatifs simplifier comparer-fractions somme-fractions fraction-nombre racine-carree encadrer-racine hypotenuse cote-angle-droit substitution tester-egalite reduire reduire-produit angles-parallelogramme coefficient evolution pourcentage-mental ratio-partage ratios-egaux developper factoriser developper-reduire calcul-astucieux rectangle-ou-non produit-fractions quotient-fractions priorites-fractions vitesse distance-duree conversion-vitesse debit grandeur-quotient moyenne-ponderee mediane-etendue solution-equation equation-simple equation-deux-etapes puissance-calcul puissance-dix produit-puissances priorites-puissances equation-deux-membres programme-appliquer programme-remonter probabilite evenements deux-epreuves frequence volume-pyramide volume-cone',
+  communiquer:'',
+  cours:'translation-conserve diagonales-parallelogramme reciproque-contraposee oppose-inverse milieux-longueur milieu-parallele milieux-droites rayon-circonscrit mediane-rectangle point-cercle compter-pyramide'
  }
 };
 const mappings=Object.fromEntries(LEVELS.map(level=>{

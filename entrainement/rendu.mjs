@@ -11,14 +11,15 @@ export function math(parent,source,className='math-inline'){
  let pos=0;
  // Les quotients simples (numériques ou littéraux) sont des fractions
  // verticales ; une barre oblique ne sert jamais à relier des sommets.
- const pattern=/vec\{([A-Za-z]+)\}|∠([A-Z]{3})|(?<![\p{L}\d.,])([−-]?(?:\d+|[A-Za-z]{1,3}))\/([1-9]\d*|[A-Za-z]{1,3})(?![\p{L}\d.,])/gu;
+ const pattern=/√(\d+(?:,\d+)?)|vec\{([A-Za-z]+)\}|∠([A-Z]{3})|(?<![\p{L}\d.,])(?!(?:km\/h|m\/s|L\/min|g\/cm)(?!\p{L}))([−-]?(?:\d+|[A-Za-z]{1,3}))\/([1-9]\d*|[A-Za-z]{1,3})(?![\p{L}\d.,])/gu;
  for(const hit of String(source).matchAll(pattern)){
    content.append(texte(source.slice(pos,hit.index)));
-   if(hit[1]||hit[2]){const v=element('span',hit[1]??hit[2],hit[1]?'math-vector':'math-angle');v.setAttribute('role','math');v.setAttribute('aria-label',(hit[1]?'vecteur ':'angle ')+(hit[1]??hit[2]));content.append(v);}
+   if(hit[1]){const v=element('span',grouper(hit[1]),'math-rad');v.setAttribute('role','math');v.setAttribute('aria-label','racine carrée de '+hit[1]);content.append(v);}
+   else if(hit[2]||hit[3]){const v=element('span',hit[2]??hit[3],hit[2]?'math-vector':'math-angle');v.setAttribute('role','math');v.setAttribute('aria-label',(hit[2]?'vecteur ':'angle ')+(hit[2]??hit[3]));content.append(v);}
    else{
      const f=element('span',undefined,'math-frac');
-     f.setAttribute('role','math');f.setAttribute('aria-label',hit[3]+' sur '+hit[4]);
-     const top=element('span',hit[3]),bottom=element('span',grouper(hit[4]));
+     f.setAttribute('role','math');f.setAttribute('aria-label',hit[4]+' sur '+hit[5]);
+     const top=element('span',hit[4]),bottom=element('span',grouper(hit[5]));
      top.setAttribute('aria-hidden','true');bottom.setAttribute('aria-hidden','true');f.append(top,bottom);content.append(f);
    }
    pos=hit.index+hit[0].length;
@@ -36,6 +37,7 @@ export function rich(node,text){
 }
 export function renderFormula(node,text,structured=false){
  node.replaceChildren();node.hidden=!text;
+ if(text&&text.split(' ; ').length>6)structured=true; // longue série : une valeur par case
  node.classList.toggle('is-data',!!text&&structured);
  node.classList.toggle('is-list',!!text&&!structured&&text.includes('\n'));
  if(!text)return;
@@ -43,7 +45,7 @@ export function renderFormula(node,text,structured=false){
  // autoriser le retour à la ligne entre elles, jamais dans une affectation.
  if(structured){for(const datum of text.split(' ; '))math(node,datum,'math-inline math-datum');return;}
  const lines=text.split('\n'),list=lines.length>1;
- for(const line of lines){if(list)node.append(element('div',grouper(line),'math-line'));else math(node,line,'math-line');}
+ for(const line of lines){if(list)node.append(element('div',grouper(line).replace(/^ +/,s=>'\u00a0'.repeat(s.length)),'math-line'));else math(node,line,'math-line');}
 }
 export function renderFields(fields,help,a,values=[],prefix='response',helpId='format-help'){
  fields.replaceChildren();

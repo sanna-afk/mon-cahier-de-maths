@@ -40,7 +40,7 @@ function rectangle(a,b,d){const c=canvas('Rectangle',155),A=[55,25],B=[265,25],C
 function solids(m,kind){const c=canvas(kind==='volume'?'Pavé droit':kind==='sphere'?'Boule':kind==='cone'?'Cône de révolution':kind==='cylindre'?'Cylindre de révolution':'Prisme droit ou pyramide',194);
  if(kind==='volume'){const A=[56,56],B=[204,56],C=[204,146],D=[56,146],v=[51,-27],f=p=>[p[0]+v[0],p[1]+v[1]];c.poly([A,B,C,D]);c.poly([A,f(A),f(B),B]);c.poly([B,f(B),f(C),C]);c.label([130,169],cm(m.a));c.label([240,158],cm(m.b));c.label([48,106],cm(m.c),'end');}
  else if(kind==='sphere'){c.circle([160,93],65);c.ellipse([160,93],65,18,'figure-hidden');c.line([160,93],[225,93],'figure-highlight');c.point([160,93],'O');c.label([196,82],cm(m.a));}
- else if(kind==='cone'||kind==='cylindre'){const P=[160,143];c.ellipse(P,65,17);c.line(P,[225,143],'figure-highlight');c.label([194,137],cm(m.a));if(kind==='cone'){c.line([95,143],[160,24]);c.line([225,143],[160,24]);c.line(P,[160,24],'figure-hidden');}else{c.ellipse([160,36],65,17);c.line([95,36],[95,143]);c.line([225,36],[225,143]);c.line(P,[160,36],'figure-hidden');}c.label([150,91],cm(m.h),'end');}
+ else if(kind==='cone'||kind==='cylindre'){const P=[160,143];c.ellipse(P,65,17);c.line(P,[225,143],'figure-highlight');c.label([194,137],cm(m.a));if(kind==='cone'){c.line([95,143],[160,24]);c.line([225,143],[160,24]);c.line(P,[160,24],'figure-hidden');}else{c.ellipse([160,36],65,17);c.line([95,36],[95,143]);c.line([225,36],[225,143]);c.line(P,[160,36],'figure-hidden');}c.label([154,kind==='cone'?117:91],cm(m.h),'end');}
  else return null;return c;
 }
 // Droite graduée ou repère : lecture d'un point, sans donner sa position dans le texte.
@@ -51,10 +51,10 @@ function repere({x,y,t}){const c=canvas('Repère gradué avec le point A',286,tr
  for(let i=-m;i<=m;i++){c.line(f(i,-m),f(i,m),i?'figure-grid':'figure-axis');c.line(f(-m,i),f(m,i),i?'figure-grid':'figure-axis');}
  for(let i=-m;i<=m;i++)if(i&&i%t===0){const v=fmt(i,t);c.label([f(i,0)[0]+(t===2?0:0),f(0,0)[1]+16],v);c.label([f(0,0)[0]-6,f(0,i)[1]+5],v,'end');}
  c.label([f(0,0)[0]-7,f(0,0)[1]+16],'0');const p=f(x,y);c.line([p[0]-5,p[1]-5],[p[0]+5,p[1]+5],'figure-highlight');c.line([p[0]-5,p[1]+5],[p[0]+5,p[1]-5],'figure-highlight');c.label([p[0]+12,p[1]-8],'A');return c;}
-function points(pts){const c=canvas('Points '+pts.map(p=>p[0]).join(', ')+' dans un repère',268,true),g=19,f=(a,b)=>[160+a*g,134-b*g];
+function points(pts,nom){const c=canvas('Points '+pts.map(p=>p[0]).join(', ')+' dans un repère',268,true),g=19,f=(a,b)=>[160+a*g,134-b*g];
  for(let i=-8;i<=8;i++)c.line(f(i,-6),f(i,6),i?'figure-grid':'figure-axis');for(let i=-6;i<=6;i++)c.line(f(-8,i),f(8,i),i?'figure-grid':'figure-axis');
  for(const [a,b] of [[1,0],[0,1]])c.label(a?[f(1,0)[0],f(0,0)[1]+15]:[f(0,0)[0]-7,f(0,1)[1]+5],'1');if(!pts.some(p=>p[0]==='O'))c.label([f(0,0)[0]-8,f(0,0)[1]+15],'0');
- for(const [n,a,b] of pts)c.point(f(a,b),n,n==='O'?[-10,16]:[10,-7]);return c;}
+ for(const [n,a,b] of pts)c.point(f(a,b),n,nom?.[n]??(n==='O'?[-10,16]:[10,-7]));return c;}
 function paralleles(m){ // m.g en A (secteur m.s), « ? » ou m.b en B (secteur m.u) ; ① au secteur m.s de B
  const c=canvas('Droites (d₁) et (d₂) coupées par la sécante (t)',220),deg=m.s%2?180-m.g:m.g,t=rad(deg),dx=39/Math.tan(t),U=[155+dx,66],V=[155-dx,144],e=36/Math.tan(t);
  c.line([20,66],[290,66]);c.line([20,144],[290,144]);c.line([U[0]+e,30],[V[0]-e,180]);c.label([306,70],'(d₁)');c.label([306,148],'(d₂)');c.label([V[0]-e+(deg<90?-12:14),198],'(t)');
@@ -72,6 +72,29 @@ function aplat(m,tri){const c=canvas(tri?'Triangle, base et hauteur':'Parallélo
  if(m.h){c.line(Q,H,'figure-highlight');c.right(H,Q,B);c.label([98,84],fmt(m.h,tri?1:m.t)+u,'start');c.label([135,150],fmt(m.a)+u);}else{for(const [p,n,o] of [[A,'A',[-8,14]],[B,'B',[8,14]],[Cc,'C',[8,-7]],[Q,'D',[-8,-7]]])c.point(p,n,o);c.label([258,84],cm(m.b,m.t),'start');c.label([135,146],cm(m.a,m.t));}return c;}
 function centrale(){const c=canvas('Symétrie centrale de centre O',214),O=[160,104],T=[[34,112],[96,146],[104,64]],s=p=>[2*O[0]-p[0],2*O[1]-p[1]],Tp=T.map(s);
  T.forEach((p,i)=>c.line(p,Tp[i],'figure-hidden'));c.poly(T);c.poly(Tp);c.point(O,'O',[0,20]);T.forEach((p,i)=>c.point(p,'ABC'[i],[[-9,0],[0,18],[0,-9]][i]));Tp.forEach((p,i)=>c.point(p,'ABC'[i]+'′',[[11,4],[0,-9],[0,18]][i]));return c;}
+// 4e : les noms et les valeurs viennent de l'énoncé ; « ? » marque la longueur cherchée.
+const dehors=(c,a,b,g,t)=>{const m=mid(a,b),d=Math.hypot(m[0]-g[0],m[1]-g[1])||1,l=13+Math.abs(m[0]-g[0])/d*t.length*3;c.label([m[0]+(m[0]-g[0])*l/d,m[1]+(m[1]-g[1])*l/d+5],t);};
+function rectangle3(m){const [xy,xz]=[...m.n].slice(1).map(z=>Object.entries(m.v).find(([k])=>k===m.n[0]+z||k===z+m.n[0])[1]);let k=Math.min(3,Math.max(1/2.4,xy/xz)),h=Math.min(130,190/k),w=h*k;if(w<62){w=62;}
+ const c=canvas(m.mur?'Échelle posée contre un mur':'Triangle '+m.n+' rectangle en '+m.n[0],h+62),x=160-w/2,A=[x,h+28],B=[x+w,h+28],Cc=[x,28],g=[x+w/3,28+2*h/3];if(m.mur){c.line([x,14],[x,h+28]);c.line([x-14,h+28],[x+w+40,h+28]);}
+ c.poly([A,B,Cc]);c.right(A,B,Cc);c.point(A,m.n[0],[-10,14]);c.point(B,m.n[1],[10,14]);c.point(Cc,m.n[2],[-10,-4]);c.label([x+w/2,h+46],m.xy);c.label([x-8,h/2+32],m.xz,'end');c.label([x+w/2+8,h/2+20],m.yz,'start');return c;}
+function parallelo(m){const c=canvas('Parallélogramme '+m.n,176),o=m.para==='angle'&&m.a>90,s=m.para==='angle'?Math.min(90,95/Math.abs(Math.tan(rad(m.a))))*(o?-1:1):45,L=150,x=160-(L+s)/2,A=[x,140],B=[x+L,140],Cc=[x+L+s,36],Q=[x+s,36],n=m.n;c.poly([A,B,Cc,Q]);[[A,-10,14],[B,10,14],[Cc,10,-6],[Q,-10,-6]].forEach(([p,u,v],i)=>c.point(p,n[i],[u,v]));
+ if(m.para==='diag'){c.line(A,Cc,'figure-highlight');c.line(B,Q,'figure-highlight');c.point(mid(A,Cc),'O',[0,-11]);}else if(m.a){c.arc(A,B,Q,18);const t=rad(m.a)/2;c.label([A[0]+38*Math.cos(t),A[1]-38*Math.sin(t)+5],m.a+'°');}return c;}
+function droiteFraction({k,n}){const c=canvas('Droite graduée avec le point A',104,true),un=88,x=i=>116+i*un/n;c.line([14,56],[306,56]);c.line([306,56],[299,52]);c.line([306,56],[299,60]);for(let i=-n;i<=2*n;i++){const g=i%n===0;c.line([x(i),g?48:52],[x(i),g?64:60]);if(g)c.label([x(i),82],fmt(i/n));}
+ c.line([x(k)-5,51],[x(k)+5,61],'figure-highlight');c.line([x(k)-5,61],[x(k)+5,51],'figure-highlight');c.label([x(k),38],'A');return c;}
+function tableau(T){const c=canvas('Tableau de proportionnalité',104,true);c.poly([[70,14],[250,14],[250,90],[70,90]]);c.line([70,52],[250,52]);c.line([160,14],[160,90]);T.forEach((l,i)=>l.forEach((t,j)=>c.label([115+90*j,38+38*i],t)));return c;}
+function graphique(g){const nx=Math.max(8,g.pts.at(-1)[0]),ny=Math.max(5,...g.pts.map(p=>p[1]))+1,X=250/nx,Y=Math.min(26,190/ny),H=ny*Y,c=canvas('Graphique : '+g.yl+' en fonction de '+g.xl,H+72,true),f=(a,b)=>[46+a*X,26+H-b*Y];
+ for(let i=0;i<=nx;i++){c.line(f(i,0),f(i,ny),i?'figure-grid':'figure-axis');if(i%g.ux===0&&i)c.label([f(i,0)[0],H+43],fmt(i*g.sx,g.ux));}for(let j=0;j<=ny;j++){c.line(f(0,j),f(nx,j),j?'figure-grid':'figure-axis');if(j)c.label([40,f(0,j)[1]+5],fmt(j*g.sy),'end');}
+ c.label([38,H+40],'0');c.label([300,H+62],g.xl,'end');c.label([10,14],g.yl,'start');for(let i=1;i<g.pts.length;i++)c.line(f(...g.pts[i-1]),f(...g.pts[i]),'figure-highlight');if(!g.droite)g.pts.forEach(p=>c.circle(f(...p),2.7,'figure-point'));return c;}
+function barres({e,o}){const M=Math.max(...e),Y=20,H=(M+1)*Y,c=canvas('Diagramme en barres',H+72,true),X=240/e.length;for(let j=1;j<=M;j++){c.line([50,26+H-j*Y],[300,26+H-j*Y],'figure-grid');c.label([43,31+H-j*Y],String(j),'end');}
+ e.forEach((v,i)=>{const x=56+X*(i+.5),y=26+H;c.poly([[x-13,y],[x+13,y],[x+13,y-v*Y],[x-13,y-v*Y]]);c.label([x,y+18],String(i+o));});c.line([50,26],[50,26+H],'figure-axis');c.line([50,26+H],[300,26+H],'figure-axis');c.label([300,H+62],'nombre de buts','end');c.label([10,14],'nombre de matchs','start');return c;}
+function milieux(m){const K=m.d,c=canvas(K?'Triangle KLM':'Triangle ABC et milieux',190),A=[130,28],B=[48,154],Cc=[272,154],I=mid(A,B),J=mid(A,Cc);c.poly([A,B,Cc]);if(K)c.line([I[0]-42,I[1]],[J[0]+52,J[1]],'figure-highlight');else c.line(I,J,'figure-highlight');c.tick(A,I);c.tick(I,B);if(!K){c.tick(A,J,2);c.tick(J,Cc,2);}
+ if(m.trois){const S=mid(B,Cc);c.line(I,S,'figure-highlight');c.line(J,S,'figure-highlight');c.tick(B,S,3);c.tick(S,Cc,3);}
+ c.point(A,K?'K':'A');c.point(B,K?'L':'B',[-9,14]);c.point(Cc,K?'M':'C',[9,14]);if(!m.trois){c.point(I,K?'P':'I',[-9,-8]);c.point(J,K?'R':'J',[10,-8]);}if(K)c.label([J[0]+66,J[1]+5],'(d)');return c;}
+function inscrit(m){const c=canvas('Triangle '+m.cc+' et cercle',190),O=[160,96],R=70,t=1.05,A=[160-R*Math.cos(t),96-R*Math.sin(t)],B=[90,96],Cc=[230,96],n=m.cc;if(!m.med)c.circle(O,R);c.poly([A,B,Cc]);if(n!=='MEF')c.right(A,B,Cc);c.point(A,n[0]);c.point(B,n[1],[-11,5]);c.point(Cc,n[2],[11,5]);if(m.med){c.line(A,O,'figure-highlight');c.tick(B,O);c.tick(O,Cc);c.point(O,'I',[0,18]);}return c;}
+function pyramide(m){const c=canvas('Pyramide',206),A=[62,150],B=[186,150],Cc=[250,112],Q=[126,112],S=[156,26],O=mid(A,Cc);c.line(A,B);c.line(B,Cc);c.line(A,Q,'figure-hidden');c.line(Q,Cc,'figure-hidden');for(const p of [A,B,Cc])c.line(S,p);c.line(S,Q,'figure-hidden');if(m.h){c.line(S,O,'figure-highlight');c.label([124,170],cm(m.a));c.label([226,144],cm(m.b),'start');c.label([182,103],cm(m.h),'start');}return c;}
+function figure4(id,m){
+ if(m.pts&&id==='translation-image'){const f=p=>[160+p[1]*19,134-p[2]*19],R=f(m.pts[0]),S=f(m.pts[1]),l=Math.hypot(S[0]-R[0],S[1]-R[1]),u=[(S[0]-R[0])/l,(S[1]-R[1])/l],P=[S[0]-3*u[0],S[1]-3*u[1]],c=points(m.pts,{R:[-13*u[0],5-13*u[1]],S:[13*u[0],5+13*u[1]]});c.line(R,P,'figure-highlight');for(const s of [1,-1])c.line(P,[P[0]-9*u[0]-5*s*u[1],P[1]-9*u[1]+5*s*u[0]],'figure-highlight');return c;}
+ if(m.xy)return rectangle3(m);if(m.para)return parallelo(m);if(m.n&&m.k!==undefined)return droiteFraction(m);if(m.tab)return tableau(m.tab);if(m.g)return graphique(m.g);if(m.bar)return barres(m.bar);if(m.mil)return milieux(m.mil);if(m.cc)return inscrit(m);if(m.pyr)return pyramide(m.pyr);if(m.cone)return solids(m.cone,'cone');return null;}
 // À partir des données publiques : aucune lecture du champ answer.
 export function figureFor(ex){const m=ex.meta??{},f=m.family??ex.id;
  if(ex.level==='6e')switch(f){
@@ -102,6 +125,7 @@ export function figureFor(ex){const m=ex.meta??{},f=m.family??ex.id;
  case 'aire-disque':{const c=canvas('Disque',176),O=[160,88],v=cm(m.diam?2*m.n:m.n,m.t);c.circle(O,64);c.line(m.diam?[96,88]:O,[224,88],'figure-highlight');c.point(O,'O',[-8,-8]);c.label(m.diam?[160,110]:[194,80],v);return c;}
  case 'volume-cylindre':return m.diam===false?solids({a:m.r,h:m.h},'cylindre'):null;
  }
+ if(ex.level==='4e')return figure4(ex.id,m);
  return null;
 }
 export function renderFigure(node,ex){
