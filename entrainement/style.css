@@ -47,5 +47,7 @@
 .math-vector::after{content:'';position:absolute;right:0;top:.02em;width:.22em;height:.22em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
 .math-angle::before{content:'';position:absolute;left:0;right:0;top:.03em;height:.21em;border-top:1.4px solid currentColor;border-radius:60% 60% 0 0}
 
+/* Pause et bilan de l'entraînement. */
+.pause{padding:clamp(16px,3vw,28px);border:1.5px solid var(--line);border-left:6px solid var(--k);border-radius:16px;background:var(--paper)}.pause p,.pause ul{margin:10px 0 0}.pause ul{padding-left:20px}.pause .button-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.stop-row{margin-top:16px;text-align:center}
 /* Très petits écrans : les calculs les plus longs tiennent encore sur une ligne. */
 @media(max-width:380px){.exercise{padding:12px}.solution{padding:12px 10px}.solution ol{padding-left:19px}.solution .math-inline{font-size:.88em}.formula{padding-inline:6px}.correction-body{padding-inline:10px}}

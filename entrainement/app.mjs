@@ -39,6 +39,17 @@ function renderControls(){
 levelSelect.addEventListener('change',()=>{if(!LEVELS.includes(levelSelect.value))return;level=levelSelect.value;({chapters:CHAPTERS,skills:SKILLS}=curriculum[level]);chapter=1;skill=SKILLS[0];count=0;correct=0;revealed=0;exercise=null;fillChapters();updateCounter();renderControls();start();});
 chapterSelect.addEventListener('change',()=>{chapter=Number(chapterSelect.value);skill=SKILLS.find(x=>x.chapter===chapter);renderControls();start();});
 skillSelect.addEventListener('change',()=>{skill=SKILLS.find(x=>x.id===skillSelect.value)||skill;renderControls();start();});
+// Bilan de la séance : par savoir-faire, exercices réussis ou corrigés consultés.
+const seance=new Map();let faits=0;
+function noter(ok){const x=seance.get(skill.id)??{label:skill.label,ok:0,vus:0};ok?x.ok++:x.vus++;seance.set(skill.id,x);faits++;}
+function pause(auto){
+ $('pause-title').textContent=auto?'Tu as fait '+faits+' exercices : on fait une pause ?':'Mon bilan d’entraînement';
+ $('pause-text').textContent=faits?'Exercices réussis : '+correct+' sur '+faits+'.':'Tu n’as pas encore terminé d’exercice.';
+ $('pause-list').replaceChildren(...[...seance.values()].map(x=>element('li',x.label+' : '+x.ok+' sur '+(x.ok+x.vus)+(x.vus>x.ok?'. À revoir dans le cours.':'.'))));
+ $('pause-test').href='test.html?niveau='+level+'&chapitre='+chapter;
+ $('pause').hidden=false;$('exercise').hidden=true;$('stop').hidden=true;$('pause-title').focus();
+}
+function reprendre(){$('pause').hidden=true;$('exercise').hidden=false;$('stop').hidden=false;}
 function updateCounter(){$('count-correct').textContent=correct;$('count-revealed').textContent=revealed;}
 function showFeedback(g){feedback.textContent=g.message;feedback.dataset.status=g.status;}
 function lock(){for(const input of fields.querySelectorAll('input'))input.disabled=true;$('verify').disabled=true;$('hint').disabled=true;}
@@ -50,6 +61,7 @@ function showSolution(){
 function hideSolution(){$('solution').hidden=true;$('reveal').textContent='Voir le corrigé';$('reveal').setAttribute('aria-expanded','false');}
 function fingerprint(x){return x.id+'|'+x.question+'|'+x.formula;}
 function start(focus=false){
+ reprendre();
  let next=generateFor(level,skill.id,diff);
  for(let i=0;i<16&&exercise&&fingerprint(next)===fingerprint(exercise);i++)next=generateFor(level,skill.id,diff);
  exercise=next;phase='open';count++;
@@ -60,12 +72,15 @@ function start(focus=false){
 }
 $('answer-form').addEventListener('submit',e=>{e.preventDefault();if(phase!=='open')return;
  const g=grade(exercise,readFields(fields,exercise.answer));showFeedback(g);
- if(g.status==='correct'){phase='correct';correct++;updateCounter();lock();showSolution();$('next').focus({preventScroll:true});}
+ if(g.status==='correct'){phase='correct';correct++;noter(true);updateCounter();lock();showSolution();$('next').focus({preventScroll:true});}
  else if(g.status==='invalid')fields.querySelector('input:not(:disabled)')?.focus();
 });
 $('hint').addEventListener('click',()=>{if(phase!=='open')return;const open=$('hint-box').hidden;$('hint-box').hidden=!open;$('hint').textContent=open?'Masquer l’indice':'Un indice';$('hint').setAttribute('aria-expanded',String(open));});
-$('reveal').addEventListener('click',()=>{if(!$('solution').hidden){hideSolution();return;}if(phase==='open'){phase='revealed';revealed++;updateCounter();lock();showFeedback({status:'format',message:'Corrigé consulté. Essaie un nouvel exercice pour t’entraîner.'});}showSolution();});
-$('next').addEventListener('click',()=>start(true));
+$('reveal').addEventListener('click',()=>{if(!$('solution').hidden){hideSolution();return;}if(phase==='open'){phase='revealed';revealed++;noter(false);updateCounter();lock();showFeedback({status:'format',message:'Corrigé consulté. Essaie un nouvel exercice pour t’entraîner.'});}showSolution();});
+let palier=0;
+$('next').addEventListener('click',()=>{if(faits>=palier+10){palier=faits;start();pause(true);}else start(true);});
+$('stop').addEventListener('click',()=>pause(false));
+$('pause-continue').addEventListener('click',()=>{if(phase==='open'){reprendre();$('question-title').focus();}else start(true);});
 renderControls();start();
 
 

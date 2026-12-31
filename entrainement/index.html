@@ -29,7 +29,8 @@
 </aside>
 <section class="training" aria-labelledby="skill-title">
 <div class="training-head"><div><p class="level-kicker" id="chapter-label"></p><h2 id="skill-title">Choisis un savoir-faire</h2></div><div class="session" aria-label="Bilan de cette session"><span>Réussis : <b id="count-correct">0</b></span><span>Corrigés consultés : <b id="count-revealed">0</b></span></div></div>
-<article class="exercise" aria-labelledby="question-title">
+<section class="pause" id="pause" aria-labelledby="pause-title" hidden><h3 id="pause-title" tabindex="-1">Mon bilan d’entraînement</h3><p id="pause-text"></p><ul id="pause-list"></ul><div class="actions"><button type="button" class="primary" id="pause-continue">Continuer à m’entraîner</button><a class="secondary button-link" id="pause-test" href="test.html">Faire un test</a></div></section>
+<article class="exercise" id="exercise" aria-labelledby="question-title">
 <p class="exercise-count" id="exercise-count">Exercice 1</p>
 <h3 id="question-title" tabindex="-1"></h3>
 <figure id="exercise-figure" class="math-figure" hidden></figure>
@@ -39,7 +40,8 @@
 <div class="after-actions"><button class="link-button" type="button" id="reveal" aria-expanded="false" aria-controls="solution">Voir le corrigé</button><button type="button" class="secondary next" id="next">Nouvel exercice <span aria-hidden="true">→</span></button></div>
 <section class="solution" id="solution" aria-labelledby="solution-title" hidden><h3 id="solution-title">Correction détaillée</h3><ol id="solution-steps"></ol><div class="result" id="result"></div></section>
 </article>
-<p class="note">Le bilan compte les exercices réussis avant l’affichage du corrigé. Les réponses et le bilan restent dans cette page : aucun compte, aucune réponse envoyée.</p>
+<p class="stop-row"><button type="button" class="secondary" id="stop">J’arrête et je vois mon bilan</button></p>
+<p class="note">Tu peux faire autant d’exercices que tu veux : les nombres changent à chaque fois. Le bilan compte les exercices réussis avant l’affichage du corrigé. Les réponses et le bilan restent dans cette page : aucun compte, aucune réponse envoyée.</p>
 </section>
 </div>
 </main>
