@@ -34,7 +34,7 @@ let nb=0;for(const level of niveaux)for(const s of curriculum[level].skills)for(
    X=ex.meta.x!==undefined&&(level==='4e'||level==='3e'||level==='5e'&&!/^x = \d/.test(h[1]))?ex.meta.x:undefined;V=ex.meta.v??{};const p=(ex.meta.v?h[1]:h[1].replace(/^(?!x )\w[\w′]* = (?=.*\d)/,'')).split(/ ([=<>≈≠]) /);
    for(let k=0;k+2<p.length;k+=2){const x=val(p[k]),y=val(p[k+2]);if(x===null||y===null)continue;egalites++;
     // « 14,2 × 100 = 1420 cm » : l'unité peut n'être écrite qu'une fois
-    const uni=t=>t.replace(/(?<=[\dπ)]) ?(km|m²|dm²|cm²|cm³|dm|cm|mm|m|L|min|€)$/,''),z=val(uni(p[k])),w=val(uni(p[k+2]));
+    const uni=t=>t.replace(/(?<=[\dπ)]) ?(km|m²|dm²|cm²|cm³|dm³|m³|dm|cm|mm|m|L|min|€)$/,''),z=val(uni(p[k])),w=val(uni(p[k+2]));
     const deux=/\d ?(?:[cdkm]?m[²³]?|L)$/.test(p[k])&&/\d ?(?:[cdkm]?m[²³]?|L)$/.test(p[k+2]),A=deux?x:z??x,B=deux?y:w??y,e=Math.abs(A-B)<1e-9*Math.max(Math.abs(A),Math.abs(B))+1e-14;
     if(p[k+1]==='≈'?Math.abs(A-B)>.5*10**-((p[k+2].match(/,(\d+)/)?.[1]??'').length)+1e-9:p[k+1]==='≠'?e:p[k+1]==='='?!e:p[k+1]==='<'?!(A<B&&!e):!(A>B&&!e))err(ex,'égalité fausse : '+h[1]);}
   }
